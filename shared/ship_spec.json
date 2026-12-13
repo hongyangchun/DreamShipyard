@@ -1,0 +1,666 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "project": "DreamShipyard",
+    "codename": "Obsidian Pearl",
+    "style": "17th-18th century three-masted black fast galleon (Black Pearl-inspired original design)",
+    "scale": "1:50",
+    "scaleDenominator": 50,
+    "craftMethod": "POB-double-planked-with-building-jig",
+    "units": "mm",
+    "licenseNote": "Original historically-informed naval design with zero copyrighted film logos or trademarks."
+  },
+  "coordinateSystem": {
+    "handedness": "right-handed",
+    "unit": "mm",
+    "xAxis": "+X forward toward bow and bowsprit tip; midship origin X=0.0; sternpost aft face at X=-380.0, stempost forward face at X=+380.0",
+    "yAxis": "+Y port, -Y starboard; centerline symmetry plane Y=0.0",
+    "zAxis": "+Z upward from bottom of external keel baseline Z=0.0"
+  },
+  "principalDimensionsMm": {
+    "lengthOverall": 1040.0,
+    "hullLength": 760.0,
+    "beamMax": 215.0,
+    "heightOverall": 840.0,
+    "draft": 95.0,
+    "xAftExtreme": -440.0,
+    "xForeExtreme": 600.0,
+    "xSternpostAft": -380.0,
+    "xStempostFore": 380.0
+  },
+  "manufacturing": {
+    "lumberLibraryMm": {
+      "keelAndBulkheads": {
+        "thickness": 5.0,
+        "material": "birch_aircraft_plywood",
+        "sheetSize": [600.0, 400.0]
+      },
+      "buildingJig": {
+        "thickness": 3.0,
+        "material": "basswood_plywood",
+        "sheetSize": [600.0, 400.0]
+      },
+      "firstPlanking": {
+        "thickness": 1.5,
+        "width": 5.0,
+        "material": "limewood_strip"
+      },
+      "secondPlanking": {
+        "thickness": 0.6,
+        "width": 4.5,
+        "material": "ebonized_walnut_veneer_strip"
+      },
+      "deckPlanking": {
+        "thickness": 0.5,
+        "width": 3.5,
+        "material": "aged_teak_tanganyika_strip"
+      },
+      "sternGalleryTrim": {
+        "thickness": 1.0,
+        "material": "pearwood_and_etched_brass"
+      }
+    },
+    "tolerancesMm": {
+      "laserKerf": 0.12,
+      "slotFitClearance": 0.10,
+      "minSlotWallThickness": 4.0,
+      "blueprintMaxError": 0.05
+    },
+    "partIdPrefixes": [
+      "JIG",
+      "K",
+      "BH",
+      "DK",
+      "PLK",
+      "STN",
+      "FIT",
+      "SPR",
+      "RIG",
+      "SAIL"
+    ]
+  },
+  "hullLines": {
+    "keel": {
+      "thicknessMm": 7.5,
+      "heightMm": 14.0,
+      "stemThicknessMm": 8.0,
+      "sternpostThicknessMm": 8.0,
+      "rudderChordBottomMm": 24.0,
+      "rudderChordTopMm": 14.0,
+      "rudderHeightMm": 115.0
+    },
+    "wales": [
+      {
+        "id": "main_wale_lower",
+        "zOffsetFromWaterlineMm": 8.0,
+        "heightMm": 7.5,
+        "protrusionMm": 2.4
+      },
+      {
+        "id": "main_wale_upper",
+        "zOffsetFromWaterlineMm": 20.0,
+        "heightMm": 6.5,
+        "protrusionMm": 2.2
+      },
+      {
+        "id": "channel_wale",
+        "zOffsetFromWaterlineMm": 74.0,
+        "heightMm": 5.0,
+        "protrusionMm": 1.8
+      }
+    ],
+    "stations": [
+      {
+        "id": "BH-01",
+        "xMm": 330.0,
+        "zKeelMm": 52.0,
+        "zRabbetMm": 62.0,
+        "halfBeamMm": 34.0,
+        "zMaxBeamMm": 152.0,
+        "gunwaleHalfBeamMm": 32.0,
+        "zSheerMm": 216.0,
+        "bilgeFullness": 0.35,
+        "camberMm": 2.0
+      },
+      {
+        "id": "BH-02",
+        "xMm": 290.0,
+        "zKeelMm": 22.0,
+        "zRabbetMm": 32.0,
+        "halfBeamMm": 64.0,
+        "zMaxBeamMm": 136.0,
+        "gunwaleHalfBeamMm": 59.0,
+        "zSheerMm": 212.0,
+        "bilgeFullness": 0.48,
+        "camberMm": 3.0
+      },
+      {
+        "id": "BH-03",
+        "xMm": 248.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 20.0,
+        "halfBeamMm": 84.0,
+        "zMaxBeamMm": 122.0,
+        "gunwaleHalfBeamMm": 75.5,
+        "zSheerMm": 206.0,
+        "bilgeFullness": 0.58,
+        "camberMm": 3.8
+      },
+      {
+        "id": "BH-04",
+        "xMm": 205.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 18.0,
+        "halfBeamMm": 96.5,
+        "zMaxBeamMm": 114.0,
+        "gunwaleHalfBeamMm": 84.5,
+        "zSheerMm": 199.0,
+        "bilgeFullness": 0.65,
+        "camberMm": 4.2
+      },
+      {
+        "id": "BH-05",
+        "xMm": 162.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 17.0,
+        "halfBeamMm": 103.0,
+        "zMaxBeamMm": 110.0,
+        "gunwaleHalfBeamMm": 88.5,
+        "zSheerMm": 190.0,
+        "bilgeFullness": 0.70,
+        "camberMm": 4.5
+      },
+      {
+        "id": "BH-06",
+        "xMm": 118.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 16.5,
+        "halfBeamMm": 106.0,
+        "zMaxBeamMm": 108.0,
+        "gunwaleHalfBeamMm": 90.0,
+        "zSheerMm": 183.0,
+        "bilgeFullness": 0.73,
+        "camberMm": 4.8
+      },
+      {
+        "id": "BH-07",
+        "xMm": 74.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 16.0,
+        "halfBeamMm": 107.2,
+        "zMaxBeamMm": 107.0,
+        "gunwaleHalfBeamMm": 90.5,
+        "zSheerMm": 179.5,
+        "bilgeFullness": 0.75,
+        "camberMm": 5.0
+      },
+      {
+        "id": "BH-08",
+        "xMm": 30.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 16.0,
+        "halfBeamMm": 107.5,
+        "zMaxBeamMm": 106.0,
+        "gunwaleHalfBeamMm": 90.5,
+        "zSheerMm": 178.0,
+        "bilgeFullness": 0.76,
+        "camberMm": 5.0
+      },
+      {
+        "id": "BH-09",
+        "xMm": -14.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 16.0,
+        "halfBeamMm": 107.5,
+        "zMaxBeamMm": 106.0,
+        "gunwaleHalfBeamMm": 90.0,
+        "zSheerMm": 178.5,
+        "bilgeFullness": 0.76,
+        "camberMm": 5.0
+      },
+      {
+        "id": "BH-10",
+        "xMm": -58.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 16.5,
+        "halfBeamMm": 106.0,
+        "zMaxBeamMm": 108.0,
+        "gunwaleHalfBeamMm": 88.5,
+        "zSheerMm": 182.0,
+        "bilgeFullness": 0.74,
+        "camberMm": 4.8
+      },
+      {
+        "id": "BH-11",
+        "xMm": -102.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 17.5,
+        "halfBeamMm": 103.0,
+        "zMaxBeamMm": 112.0,
+        "gunwaleHalfBeamMm": 85.5,
+        "zSheerMm": 191.0,
+        "bilgeFullness": 0.70,
+        "camberMm": 4.5
+      },
+      {
+        "id": "BH-12",
+        "xMm": -146.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 19.0,
+        "halfBeamMm": 98.0,
+        "zMaxBeamMm": 118.0,
+        "gunwaleHalfBeamMm": 81.0,
+        "zSheerMm": 204.0,
+        "bilgeFullness": 0.65,
+        "camberMm": 4.2
+      },
+      {
+        "id": "BH-13",
+        "xMm": -190.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 22.0,
+        "halfBeamMm": 91.5,
+        "zMaxBeamMm": 126.0,
+        "gunwaleHalfBeamMm": 75.5,
+        "zSheerMm": 219.0,
+        "bilgeFullness": 0.58,
+        "camberMm": 3.8
+      },
+      {
+        "id": "BH-14",
+        "xMm": -234.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 28.0,
+        "halfBeamMm": 83.0,
+        "zMaxBeamMm": 136.0,
+        "gunwaleHalfBeamMm": 68.5,
+        "zSheerMm": 234.0,
+        "bilgeFullness": 0.50,
+        "camberMm": 3.4
+      },
+      {
+        "id": "BH-15",
+        "xMm": -278.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 38.0,
+        "halfBeamMm": 73.0,
+        "zMaxBeamMm": 148.0,
+        "gunwaleHalfBeamMm": 60.5,
+        "zSheerMm": 248.0,
+        "bilgeFullness": 0.42,
+        "camberMm": 3.0
+      },
+      {
+        "id": "BH-16",
+        "xMm": -316.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 56.0,
+        "halfBeamMm": 62.5,
+        "zMaxBeamMm": 160.0,
+        "gunwaleHalfBeamMm": 52.5,
+        "zSheerMm": 260.0,
+        "bilgeFullness": 0.34,
+        "camberMm": 2.6
+      },
+      {
+        "id": "BH-17",
+        "xMm": -350.0,
+        "zKeelMm": 14.0,
+        "zRabbetMm": 84.0,
+        "halfBeamMm": 52.0,
+        "zMaxBeamMm": 172.0,
+        "gunwaleHalfBeamMm": 45.0,
+        "zSheerMm": 270.0,
+        "bilgeFullness": 0.28,
+        "camberMm": 2.2
+      }
+    ]
+  },
+  "decksAndOrdnance": {
+    "decks": [
+      {
+        "id": "DK-01_lower_gundeck",
+        "xStartMm": -330.0,
+        "xEndMm": 310.0,
+        "zMidMm": 110.0,
+        "zForeMm": 124.0,
+        "zAftMm": 128.0,
+        "camberMm": 4.0
+      },
+      {
+        "id": "DK-02_weather_deck",
+        "xStartMm": -350.0,
+        "xEndMm": 335.0,
+        "zMidMm": 148.0,
+        "zForeMm": 166.0,
+        "zAftMm": 164.0,
+        "camberMm": 4.8
+      },
+      {
+        "id": "DK-03_forecastle",
+        "xStartMm": 175.0,
+        "xEndMm": 345.0,
+        "zMidMm": 182.0,
+        "zForeMm": 192.0,
+        "zAftMm": 180.0,
+        "camberMm": 3.5
+      },
+      {
+        "id": "DK-04_quarterdeck",
+        "xStartMm": -365.0,
+        "xEndMm": -85.0,
+        "zMidMm": 178.0,
+        "zForeMm": 170.0,
+        "zAftMm": 194.0,
+        "camberMm": 4.0
+      },
+      {
+        "id": "DK-05_poop_deck",
+        "xStartMm": -405.0,
+        "xEndMm": -244.0,
+        "zMidMm": 228.0,
+        "zForeMm": 220.0,
+        "zAftMm": 240.0,
+        "camberMm": 3.0
+      }
+    ],
+    "ordnance": {
+      "totalGuns": 28,
+      "lowerDeckGunsPerSide": 8,
+      "upperDeckGunsPerSide": 6,
+      "portSizeMm": {
+        "width": 16.0,
+        "height": 15.0
+      },
+      "cannonSpecMm": {
+        "lowerBarrelLength": 44.0,
+        "lowerBreechDiameter": 7.6,
+        "lowerMuzzleDiameter": 4.8,
+        "lowerProtrusion": 18.0,
+        "upperBarrelLength": 38.0,
+        "upperBreechDiameter": 6.6,
+        "upperMuzzleDiameter": 4.2,
+        "upperProtrusion": 15.0
+      },
+      "lowerDeckPorts": [
+        { "id": "GUN-L1", "xMm": 192.0, "zMm": 134.0 },
+        { "id": "GUN-L2", "xMm": 138.0, "zMm": 130.0 },
+        { "id": "GUN-L3", "xMm": 84.0, "zMm": 127.5 },
+        { "id": "GUN-L4", "xMm": 30.0, "zMm": 126.5 },
+        { "id": "GUN-L5", "xMm": -24.0, "zMm": 127.0 },
+        { "id": "GUN-L6", "xMm": -78.0, "zMm": 129.0 },
+        { "id": "GUN-L7", "xMm": -132.0, "zMm": 132.5 },
+        { "id": "GUN-L8", "xMm": -186.0, "zMm": 137.0 }
+      ],
+      "upperDeckPorts": [
+        { "id": "GUN-U1", "xMm": 112.0, "zMm": 156.5 },
+        { "id": "GUN-U2", "xMm": 58.0, "zMm": 155.0 },
+        { "id": "GUN-U3", "xMm": 4.0, "zMm": 154.5 },
+        { "id": "GUN-U4", "xMm": -50.0, "zMm": 155.5 },
+        { "id": "GUN-U5", "xMm": -118.0, "zMm": 180.0 },
+        { "id": "GUN-U6", "xMm": -172.0, "zMm": 184.5 }
+      ]
+    }
+  },
+  "sternCastle": {
+    "rakeAngleDeg": 11.3,
+    "transomBaseXMm": -380.0,
+    "transomBaseZMm": 138.0,
+    "transomTopXMm": -408.0,
+    "transomTopZMm": 278.0,
+    "transomBottomHalfWidthMm": 46.5,
+    "transomTopHalfWidthMm": 40.5,
+    "galleryTiers": [
+      {
+        "id": "STN-GAL-LOWER",
+        "zCenterMm": 176.0,
+        "windowHeightMm": 24.0,
+        "windowCount": 5,
+        "archStyle": "gothic_mullioned"
+      },
+      {
+        "id": "STN-GAL-UPPER",
+        "zCenterMm": 224.0,
+        "windowHeightMm": 26.0,
+        "windowCount": 5,
+        "archStyle": "crowned_leaded"
+      }
+    ],
+    "quarterGalleries": {
+      "xStartMm": -382.0,
+      "xEndMm": -308.0,
+      "zBottomMm": 168.0,
+      "zTopMm": 252.0,
+      "outboardProtrusionMm": 15.0,
+      "cupolaHeightMm": 22.0
+    },
+    "lanterns": [
+      {
+        "id": "STN-LANTERN-PORT",
+        "xMm": -416.0,
+        "yMm": 26.0,
+        "zBaseMm": 274.0,
+        "heightMm": 32.0,
+        "radiusMm": 8.0,
+        "sides": 6
+      },
+      {
+        "id": "STN-LANTERN-CENTER",
+        "xMm": -422.0,
+        "yMm": 0.0,
+        "zBaseMm": 280.0,
+        "heightMm": 38.0,
+        "radiusMm": 9.5,
+        "sides": 6
+      },
+      {
+        "id": "STN-LANTERN-STBD",
+        "xMm": -416.0,
+        "yMm": -26.0,
+        "zBaseMm": 274.0,
+        "heightMm": 32.0,
+        "radiusMm": 8.0,
+        "sides": 6
+      }
+    ]
+  },
+  "mastsAndSpars": {
+    "bowsprit": {
+      "id": "SPR-BOWSPRIT",
+      "stepXMm": 285.0,
+      "stepZMm": 182.0,
+      "tipXMm": 600.0,
+      "tipZMm": 312.0,
+      "steeveAngleDeg": 22.4,
+      "baseDiameterMm": 14.0,
+      "capDiameterMm": 9.5,
+      "tipDiameterMm": 4.2,
+      "dolphinStrikerXMm": 468.0,
+      "dolphinStrikerLengthMm": 44.0,
+      "yards": [
+        {
+          "id": "SPR-YARD-SPRITSAIL",
+          "tAlongSpar": 0.50,
+          "spanMm": 142.0,
+          "centerDiameterMm": 5.5
+        },
+        {
+          "id": "SPR-YARD-SPRITTOP",
+          "tAlongSpar": 0.78,
+          "spanMm": 96.0,
+          "centerDiameterMm": 4.0
+        }
+      ]
+    },
+    "masts": [
+      {
+        "id": "SPR-MAST-FORE",
+        "name": "Foremast",
+        "stepXMm": 212.0,
+        "stepZMm": 24.0,
+        "rakeDeg": 2.5,
+        "truckZMm": 755.0,
+        "sections": [
+          { "name": "lower", "zStartMm": 24.0, "zEndMm": 430.0, "baseDiaMm": 15.0, "tipDiaMm": 11.8 },
+          { "name": "topmast", "zStartMm": 408.0, "zEndMm": 616.0, "baseDiaMm": 10.8, "tipDiaMm": 7.8 },
+          { "name": "topgallant", "zStartMm": 598.0, "zEndMm": 755.0, "baseDiaMm": 7.2, "tipDiaMm": 3.8 }
+        ],
+        "fightingTop": {
+          "zMm": 408.0,
+          "widthMm": 68.0,
+          "lengthMm": 54.0,
+          "thicknessMm": 4.0
+        },
+        "crosstreesZMm": 598.0,
+        "yards": [
+          { "id": "SPR-YARD-F1", "name": "Fore Course", "zMm": 382.0, "spanMm": 268.0, "centerDiaMm": 9.2, "sailDropMm": 134.0 },
+          { "id": "SPR-YARD-F2", "name": "Fore Topsail", "zMm": 512.0, "spanMm": 212.0, "centerDiaMm": 7.5, "sailDropMm": 112.0 },
+          { "id": "SPR-YARD-F3", "name": "Fore Topgallant", "zMm": 622.0, "spanMm": 152.0, "centerDiaMm": 5.6, "sailDropMm": 90.0 },
+          { "id": "SPR-YARD-F4", "name": "Fore Royal", "zMm": 702.0, "spanMm": 104.0, "centerDiaMm": 4.2, "sailDropMm": 62.0 }
+        ]
+      },
+      {
+        "id": "SPR-MAST-MAIN",
+        "name": "Mainmast",
+        "stepXMm": 6.0,
+        "stepZMm": 22.0,
+        "rakeDeg": 4.0,
+        "truckZMm": 840.0,
+        "sections": [
+          { "name": "lower", "zStartMm": 22.0, "zEndMm": 470.0, "baseDiaMm": 17.0, "tipDiaMm": 13.5 },
+          { "name": "topmast", "zStartMm": 446.0, "zEndMm": 678.0, "baseDiaMm": 12.2, "tipDiaMm": 8.8 },
+          { "name": "topgallant", "zStartMm": 660.0, "zEndMm": 840.0, "baseDiaMm": 8.2, "tipDiaMm": 4.2 }
+        ],
+        "fightingTop": {
+          "zMm": 446.0,
+          "widthMm": 76.0,
+          "lengthMm": 60.0,
+          "thicknessMm": 4.5
+        },
+        "crosstreesZMm": 660.0,
+        "yards": [
+          { "id": "SPR-YARD-M1", "name": "Main Course", "zMm": 416.0, "spanMm": 308.0, "centerDiaMm": 10.5, "sailDropMm": 152.0 },
+          { "id": "SPR-YARD-M2", "name": "Main Topsail", "zMm": 560.0, "spanMm": 246.0, "centerDiaMm": 8.4, "sailDropMm": 124.0 },
+          { "id": "SPR-YARD-M3", "name": "Main Topgallant", "zMm": 684.0, "spanMm": 178.0, "centerDiaMm": 6.4, "sailDropMm": 104.0 },
+          { "id": "SPR-YARD-M4", "name": "Main Royal", "zMm": 774.0, "spanMm": 120.0, "centerDiaMm": 4.6, "sailDropMm": 70.0 }
+        ]
+      },
+      {
+        "id": "SPR-MAST-MIZZEN",
+        "name": "Mizzenmast",
+        "stepXMm": -202.0,
+        "stepZMm": 30.0,
+        "rakeDeg": 6.0,
+        "truckZMm": 675.0,
+        "sections": [
+          { "name": "lower", "zStartMm": 30.0, "zEndMm": 405.0, "baseDiaMm": 13.0, "tipDiaMm": 10.0 },
+          { "name": "topmast", "zStartMm": 386.0, "zEndMm": 560.0, "baseDiaMm": 9.2, "tipDiaMm": 6.5 },
+          { "name": "topgallant", "zStartMm": 546.0, "zEndMm": 675.0, "baseDiaMm": 6.0, "tipDiaMm": 3.5 }
+        ],
+        "fightingTop": {
+          "zMm": 386.0,
+          "widthMm": 56.0,
+          "lengthMm": 45.0,
+          "thicknessMm": 3.6
+        },
+        "crosstreesZMm": 546.0,
+        "yards": [
+          { "id": "SPR-YARD-Z1", "name": "Crossjack", "zMm": 362.0, "spanMm": 208.0, "centerDiaMm": 7.6, "sailDropMm": 0.0 },
+          { "id": "SPR-YARD-Z2", "name": "Mizzen Topsail", "zMm": 472.0, "spanMm": 164.0, "centerDiaMm": 6.2, "sailDropMm": 94.0 },
+          { "id": "SPR-YARD-Z3", "name": "Mizzen Topgallant", "zMm": 572.0, "spanMm": 116.0, "centerDiaMm": 4.8, "sailDropMm": 82.0 }
+        ],
+        "spanker": {
+          "boomJawsZMm": 302.0,
+          "boomTipXMm": -440.0,
+          "boomTipZMm": 336.0,
+          "boomDiaMm": 6.4,
+          "gaffJawsZMm": 376.0,
+          "gaffPeakXMm": -404.0,
+          "gaffPeakZMm": 472.0,
+          "gaffDiaMm": 5.6
+        }
+      }
+    ]
+  },
+  "riggingAndSails": {
+    "defaultSailMode": "full",
+    "supportedSailModes": ["full", "furled"],
+    "shroudGroups": [
+      { "mastId": "SPR-MAST-FORE", "pairsPerSide": 7, "channelXStartMm": 165.0, "channelXEndMm": 222.0, "channelZBelowSheerMm": 4.0, "channelThicknessMm": 3.8, "channelWidthMm": 13.0, "lineDiaMm": 1.2 },
+      { "mastId": "SPR-MAST-MAIN", "pairsPerSide": 8, "channelXStartMm": -52.0, "channelXEndMm": 14.0, "channelZBelowSheerMm": 4.0, "channelThicknessMm": 3.8, "channelWidthMm": 13.0, "lineDiaMm": 1.2 },
+      { "mastId": "SPR-MAST-MIZZEN", "pairsPerSide": 5, "channelXStartMm": -252.0, "channelXEndMm": -204.0, "channelZBelowSheerMm": 4.0, "channelThicknessMm": 3.6, "channelWidthMm": 11.5, "lineDiaMm": 0.9 }
+    ],
+    "stays": [
+      { "id": "RIG-BOBSTAY", "lineDiaMm": 1.4 },
+      { "id": "RIG-FORESTAY", "lineDiaMm": 1.4 },
+      { "id": "RIG-FORETOPSTAY", "lineDiaMm": 1.0 },
+      { "id": "RIG-FLYINGJIBSTAY", "lineDiaMm": 0.8 },
+      { "id": "RIG-MAINSTAY", "lineDiaMm": 1.4 },
+      { "id": "RIG-MAINTOPSTAY", "lineDiaMm": 1.0 },
+      { "id": "RIG-MIZZENSTAY", "lineDiaMm": 1.0 }
+    ],
+    "sails": {
+      "materialName": "Mat_BlackSail",
+      "squareSailBellyRatio": 0.14,
+      "weatheredHemDepthMm": 5.5,
+      "jibs": [
+        { "id": "SAIL-FLYING-JIB", "bowspritT": 0.97, "foreMastZMm": 710.0, "footLengthMm": 112.0 },
+        { "id": "SAIL-OUTER-JIB", "bowspritT": 0.78, "foreMastZMm": 598.0, "footLengthMm": 120.0 },
+        { "id": "SAIL-FORE-STAYSAIL", "bowspritT": 0.54, "foreMastZMm": 415.0, "footLengthMm": 108.0 }
+      ]
+    }
+  },
+  "materialsPalette": {
+    "Mat_CharredOak": {
+      "label": "Weathered Charred Oak Hull (Linear RGB)",
+      "baseColor": [0.014, 0.012, 0.011, 1.0],
+      "wornEdgeColor": [0.044, 0.037, 0.031, 1.0],
+      "roughness": 0.50
+    },
+    "Mat_CharredOakTrim": {
+      "label": "Carved Ebonized Oak Trim & Wales (Linear RGB)",
+      "baseColor": [0.009, 0.008, 0.008, 1.0],
+      "wornEdgeColor": [0.030, 0.025, 0.021, 1.0],
+      "roughness": 0.38
+    },
+    "Mat_DeckPlank": {
+      "label": "Oiled Aged Walnut & Teak Deck Planking",
+      "baseColor": [0.16, 0.105, 0.062, 1.0],
+      "caulkColor": [0.012, 0.010, 0.009, 1.0],
+      "roughness": 0.44
+    },
+    "Mat_AntiqueBrass": {
+      "label": "Burnished Antique Brass",
+      "baseColor": [0.74, 0.52, 0.18, 1.0],
+      "metallic": 0.94,
+      "roughness": 0.26
+    },
+    "Mat_CannonMetal": {
+      "label": "Dark Gunmetal & Aged Bronze Cannons",
+      "baseColor": [0.055, 0.052, 0.048, 1.0],
+      "metallic": 0.88,
+      "roughness": 0.34
+    },
+    "Mat_Rigging": {
+      "label": "Tarred Hemp Standing & Running Rigging",
+      "baseColor": [0.024, 0.020, 0.016, 1.0],
+      "roughness": 0.82
+    },
+    "Mat_BlackSail": {
+      "label": "Weathered Charcoal-Black Stitched Linen Sails (Linear RGB)",
+      "baseColor": [0.008, 0.008, 0.009, 1.0],
+      "sheenColor": [0.042, 0.044, 0.050, 1.0],
+      "roughness": 0.86
+    },
+    "Mat_LanternGlow": {
+      "label": "Warm Amber Candle Lantern & Gallery Glass",
+      "baseColor": [1.0, 0.68, 0.24, 1.0],
+      "emissionStrength": 8.0
+    },
+    "Mat_Cradle": {
+      "label": "Dark Polished Walnut Museum Display Cradle",
+      "baseColor": [0.085, 0.046, 0.024, 1.0],
+      "roughness": 0.38
+    }
+  }
+}

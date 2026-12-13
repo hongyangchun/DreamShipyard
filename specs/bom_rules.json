@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "targetSpec": "shared/ship_spec.json",
+  "wasteFactors": {
+    "plywoodLaserCut": 1.12,
+    "firstPlankingStrips": 1.15,
+    "secondPlankingStrips": 1.15,
+    "deckPlankingStrips": 1.12,
+    "riggingCordage": 1.25,
+    "sailCloth": 1.20
+  },
+  "lumberSheetsMm": {
+    "birchPlywood5mm": {
+      "thicknessMm": 5.0,
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "estimatedSheets": 3,
+      "usedForPrefixes": ["K", "BH"]
+    },
+    "basswoodPlywood3mm": {
+      "thicknessMm": 3.0,
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "estimatedSheets": 2,
+      "usedForPrefixes": ["JIG", "DK"]
+    },
+    "pearwoodSheet1mm": {
+      "thicknessMm": 1.0,
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "estimatedSheets": 2,
+      "usedForPrefixes": ["STN", "FIT"]
+    }
+  },
+  "stripStockMm": {
+    "firstPlankingLimewood": {
+      "thicknessMm": 1.5,
+      "widthMm": 5.0,
+      "stockLengthMm": 1000.0,
+      "estimatedStrips": 65
+    },
+    "secondPlankingEbonizedWalnut": {
+      "thicknessMm": 0.6,
+      "widthMm": 4.5,
+      "stockLengthMm": 1000.0,
+      "estimatedStrips": 72
+    },
+    "deckPlankingTeak": {
+      "thicknessMm": 0.5,
+      "widthMm": 3.5,
+      "stockLengthMm": 1000.0,
+      "estimatedStrips": 45
+    }
+  },
+  "riggingLineDiametersMm": [0.25, 0.5, 0.8, 0.9, 1.0, 1.2, 1.4],
+  "fittingsMultipliers": {
+    "cannonBarrels": {
+      "sourceField": "decksAndOrdnance.ordnance.totalGuns",
+      "spareRatio": 1.07
+    },
+    "gunCarriages": {
+      "sourceField": "decksAndOrdnance.ordnance.totalGuns",
+      "spareRatio": 1.07
+    },
+    "deadeyes3_5mm": {
+      "perShroudLine": 2,
+      "spareRatio": 1.15
+    },
+    "singleBlocks3mm": {
+      "perYard": 6,
+      "spareRatio": 1.15
+    },
+    "doubleBlocks4mm": {
+      "perMast": 12,
+      "spareRatio": 1.15
+    },
+    "belayingPins": {
+      "baseCount": 68,
+      "spareRatio": 1.15
+    },
+    "sternLanternsBrass": {
+      "sourceField": "sternCastle.lanterns",
+      "spareRatio": 1.0
+    }
+  }
+}
