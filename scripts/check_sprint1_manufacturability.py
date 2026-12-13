@@ -12,6 +12,7 @@ Runs purely in Python (no Blender required; executes in GitHub Actions CI) and e
 """
 from __future__ import annotations
 
+import argparse
 import math
 import os
 import re
@@ -33,7 +34,7 @@ from blueprint_nesting import (
     polygons_overlap,
 )
 from hull_lines import HullLines
-from ship_spec import BLUEPRINTS_SPRINT1_DIR, load_ship_spec
+from ship_spec import BLUEPRINTS_SPRINT1_DIR, clamp, deck_z_at_mm, lerp, load_ship_spec, mast_center_x_mm
 from skeleton_parts import Part2D, Point2D, bbox_of_points, build_all_sprint1_parts, offset_polygon, point_to_polyline_dist
 
 PT_PER_MM = 72.0 / 25.4
@@ -89,28 +90,30 @@ def _audit_slot_interlocks(spec: dict[str, Any], parts: list[Part2D], errors: li
     else:
         errors.append("Failed to locate BH-08 kerf-compensated keel slot vertices")
 
-    # 3. Upper stringer half-lap pairs (BH-02..BH-16 <-> STR-UP-*)
-    str_up_slots: dict[tuple[str, float], dict[str, Any]] = {}
-    for pid in ("STR-UP-PA", "STR-UP-PB", "STR-UP-SA", "STR-UP-SB"):
-        sp = by_id[pid]
-        for sl in sp.metadata["slots"]:
-            str_up_slots[(sl["stationId"], round(sp.assembly_offset_mm, 1))] = sl
+    # 3. Upper & lower horizontal stringer pass-through mortises (BH-02..16 & BH-03..14)
+    str_cfg = fab["stringersMm"]
+    exp_up_h = float(str_cfg["upperHeightMm"]) + clr
+    exp_lo_h = float(str_cfg["lowerHeightMm"]) + clr
+    up_mortise_cnt = 0
     for i in range(2, 17):
         sid = f"BH-{i:02d}"
-        for bsl in by_id[sid].metadata["upperStringerSlots"]:
-            key = (sid, round(bsl["yCenterMm"], 1))
-            ssl = str_up_slots.get(key)
-            if ssl is None:
-                errors.append(f"Missing upper stringer mating slot for {key}")
-                continue
-            if abs(bsl["widthMm"] - exp_5) > 0.005 or abs(ssl["widthMm"] - exp_5) > 0.005:
-                errors.append(f"Upper stringer slot width error at {key}")
-            z_err = abs(bsl["zBottomMm"] - ssl["zNotchTopMm"])
-            max_depth_err = max(max_depth_err, z_err)
-            if z_err > 0.01:
-                errors.append(f"Upper stringer Z interlock error at {key}: {z_err:.4f}mm")
+        morts = by_id[sid].metadata.get("upperStringerMortises", [])
+        if len(morts) != 2:
+            errors.append(f"{sid}: expected 2 upperStringerMortises, found {len(morts)}")
+        for m in morts:
+            up_mortise_cnt += 1
+            if abs(m["widthMm"] - exp_5) > 0.005 or abs(m["heightMm"] - exp_up_h) > 0.005:
+                errors.append(f"{sid} upper stringer mortise size mismatch: {m}")
+    for i in range(3, 15):
+        sid = f"BH-{i:02d}"
+        morts = by_id[sid].metadata.get("lowerStringerMortises", [])
+        if len(morts) != 2:
+            errors.append(f"{sid}: expected 2 lowerStringerMortises, found {len(morts)}")
+        for m in morts:
+            if abs(m["widthMm"] - exp_5) > 0.005 or abs(m["heightMm"] - exp_lo_h) > 0.005:
+                errors.append(f"{sid} lower stringer mortise size mismatch: {m}")
 
-    # 4. Jig gates <-> Jig base & spine rails
+    # 4. Jig gates <-> Jig base & spine rails (bottom-entry cross-lap verification)
     base_gate_xs: dict[str, float] = {}
     for bid in ("JIG-BASE-A", "JIG-BASE-B"):
         for sl in by_id[bid].metadata["slots"]:
@@ -118,6 +121,12 @@ def _audit_slot_interlocks(spec: dict[str, Any], parts: list[Part2D], errors: li
                 base_gate_xs[sl["gateId"]] = sl["xMm"]
                 if abs(sl["widthMm"] - exp_3) > 0.005:
                     errors.append(f"Jig base gate slot width {sl['widthMm']} != {exp_3}")
+    for rid in ("JIG-SPINE-LA", "JIG-SPINE-LB", "JIG-SPINE-RA", "JIG-SPINE-RB"):
+        rm = by_id[rid].metadata
+        if rm.get("notchEntry") != "bottom":
+            errors.append(f"{rid}: gate cross-lap notches must enter from bottom to mate JIG-GATE")
+        if abs(rm["notchWidthMm"] - exp_3) > 0.005:
+            errors.append(f"{rid}: gate notch width {rm['notchWidthMm']} != {exp_3}")
     for g_idx in range(1, 7):
         gid = f"JIG-GATE-{g_idx:02d}"
         gp = by_id[gid]
@@ -126,7 +135,105 @@ def _audit_slot_interlocks(spec: dict[str, Any], parts: list[Part2D], errors: li
         if abs(gp.metadata["keelSlotWidthMm"] - exp_5) > 0.005 or abs(gp.metadata["railNotchWidthMm"] - exp_3) > 0.005:
             errors.append(f"{gid} slot width error")
 
-    return {"keelSlots": len(keel_slots), "upperStringerPairs": len(str_up_slots), "maxSlotErrorMm": round(max_depth_err, 5)}
+    return {"keelSlots": len(keel_slots), "upperStringerMortises": up_mortise_cnt, "maxSlotErrorMm": round(max_depth_err, 5)}
+
+
+def _audit_2d_assembly_clearances(spec: dict[str, Any], parts: list[Part2D], errors: list[str]) -> dict[str, Any]:
+    """Audit pure-Python 2D assembly-plane clearances: scarfs, jig rails, sub-decks vs horns/stringers/masts."""
+    by_id = {p.part_id: p for p in parts}
+    fab = spec["sprint1Fabrication"]
+    birch_t = float(fab["sheets"]["birch5mm"]["thicknessMm"])
+    bass_t = float(fab["sheets"]["basswood3mm"]["thicknessMm"])
+    deck_ded = float(fab["tolerancesMm"]["deckTotalDeductionMm"])
+    rail_h = float(fab["buildingJigMm"]["spineRailHeightMm"])
+    decks_by_id = {d["id"]: d for d in spec["decksAndOrdnance"]["decks"]}
+    masts_by_id = {m["id"]: m for m in spec["mastsAndSpars"]["masts"]}
+    hull = HullLines(spec)
+
+    # 1. Stringer scarf pairs must have ZERO 2D overlap
+    for a_id, b_id in (("STR-UP-PA", "STR-UP-PB"), ("STR-UP-SA", "STR-UP-SB"), ("STR-LO-PA", "STR-LO-PB"), ("STR-LO-SA", "STR-LO-SB")):
+        if polygons_overlap(by_id[a_id].outer_loop, by_id[b_id].outer_loop):
+            errors.append(f"Stringer scarf overlap between {a_id} and {b_id}")
+
+    # 2. Jig spine rail top vs all 17 bulkhead bottoms & gate solid tooth cross-lap
+    min_bh_rail_clr = 1e9
+    for i in range(1, 18):
+        bh = by_id[f"BH-{i:02d}"]
+        clr = bh.metadata["keelSlot"]["zBottomMm"] - rail_h
+        min_bh_rail_clr = min(min_bh_rail_clr, clr)
+        if clr < 0.5:
+            errors.append(f"{bh.part_id} bottom Z clears JIG-SPINE top ({rail_h}mm) by only {clr:.2f}mm (< 0.5mm)")
+    for rid in ("JIG-SPINE-LA", "JIG-SPINE-LB", "JIG-SPINE-RA", "JIG-SPINE-RB"):
+        notch_top = float(by_id[rid].metadata["notchTopZMm"])
+        if rail_h - notch_top < 4.0:
+            errors.append(f"{rid} top bridge above gate notch={rail_h - notch_top:.2f}mm < 4.0mm")
+        for g_idx in range(1, 7):
+            gate_solid_top = float(by_id[f"JIG-GATE-{g_idx:02d}"].metadata["railSolidTopZMm"])
+            if notch_top < gate_solid_top + 0.02:
+                errors.append(f"{rid} notchTopZ ({notch_top}) collides with JIG-GATE-{g_idx:02d} solid tooth ({gate_solid_top})")
+
+    # 3. Upper stringer Z_max strictly below every sub-deck underside
+    str_up_top = float(by_id["STR-UP-PA"].metadata["zMaxMm"])
+    min_str_dk_clr = 1e9
+    for sub_id in ("DK-SUB-FC", "DK-SUB-MAIN", "DK-SUB-QD", "DK-SUB-POOP"):
+        sub = by_id[sub_id]
+        dk = decks_by_id[sub.metadata["deckId"]]
+        for sx, sy in sub.metadata["portEdgeSampled"]:
+            p = hull.params_at_x(sx)
+            z_bot = deck_z_at_mm(dk, sx, min(sy, 38.0), p.half_beam_mm) - deck_ded
+            clr = z_bot - str_up_top
+            min_str_dk_clr = min(min_str_dk_clr, clr)
+            if clr < 1.0:
+                errors.append(f"{sub_id} underside ({z_bot:.2f}mm) crowds/collides STR-UP top ({str_up_top:.2f}mm)")
+                break
+
+    # 4. Every sub-deck outer edge strictly inside bulkhead tumblehome horns across 5mm plate thickness
+    min_horn_clr = 1e9
+    bhs = [by_id[f"BH-{i:02d}"] for i in range(1, 18)]
+    for sub_id in ("DK-SUB-FC", "DK-SUB-MAIN", "DK-SUB-QD", "DK-SUB-POOP"):
+        sub = by_id[sub_id]
+        edge = sub.metadata["portEdgeSampled"]
+        for bh in bhs:
+            bx = float(bh.metadata["stationXMm"])
+            yh = float(bh.metadata["hornInnerYMm"])
+            for ex, ey in edge:
+                if abs(ex - bx) <= 0.5 * birch_t + 0.5:
+                    clr = yh - ey
+                    min_horn_clr = min(min_horn_clr, clr)
+                    if clr < 0.30:
+                        errors.append(f"{sub_id} at X={ex:.1f}mm (Y={ey:.2f}) collides/crowds {bh.part_id} horn (Y={yh:.2f})")
+
+    # 5. All 3 raked masts must clear their sub-deck mast hole at BOTH top and bottom faces
+    min_mast_clr = 1e9
+    checked_masts = 0
+    for sub_id in ("DK-SUB-FC", "DK-SUB-MAIN", "DK-SUB-QD", "DK-SUB-POOP"):
+        for mh in by_id[sub_id].metadata["mastHoles"]:
+            checked_masts += 1
+            mast = masts_by_id[mh["mastId"]]
+            sec0 = mast["sections"][0]
+            rake_rad = math.radians(float(mast["rakeDeg"]))
+            mx_hole, rx, ry = float(mh["xMm"]), float(mh["rxMm"]), float(mh["ryMm"])
+            for z_face in (float(mh["zSubBotMm"]), float(mh["zSubTopMm"])):
+                t_sec = clamp((z_face - float(sec0["zStartMm"])) / max(1.0, float(sec0["zEndMm"]) - float(sec0["zStartMm"])), 0.0, 1.0)
+                r_m = 0.5 * lerp(float(sec0["baseDiaMm"]), float(sec0["tipDiaMm"]), t_sec)
+                x_m = mast_center_x_mm(mast, z_face)
+                r_x_proj = r_m / math.cos(rake_rad)
+                clr_fore = (mx_hole + rx) - (x_m + r_x_proj)
+                clr_aft = (x_m - r_x_proj) - (mx_hole - rx)
+                clr_y = ry - r_m
+                clr = min(clr_fore, clr_aft, clr_y)
+                min_mast_clr = min(min_mast_clr, clr)
+                if clr < 0.30:
+                    errors.append(f"{sub_id} mast hole {mh['mastId']} at Z={z_face:.1f}mm clearance={clr:.3f}mm < 0.30mm")
+    if checked_masts != 3:
+        errors.append(f"Expected 3 sub-deck mast holes audited, found {checked_masts}")
+    _ = bass_t
+    return {
+        "minBhToRailClrMm": round(min_bh_rail_clr, 3),
+        "minStrToDeckClrMm": round(min_str_dk_clr, 3),
+        "minSubdeckToHornClrMm": round(min_horn_clr, 3),
+        "minRakedMastClrMm": round(min_mast_clr, 3),
+    }
 
 
 def _boundary_min_distance(poly_a: list[Point2D], poly_b: list[Point2D]) -> float:
@@ -404,39 +511,60 @@ def _audit_planking_deduction(spec: dict[str, Any], parts: list[Part2D], errors:
     return {"targetDeductionMm": target, "maxPlankingErrMm": round(worst_err, 4), "pokeThroughs": poke_throughs}
 
 
-def run_manufacturability_audit(spec: dict[str, Any] | None = None) -> tuple[list[str], dict[str, Any]]:
-    """Run all Sprint 1 manufacturability & 1:1 dimensional checks and return (errors, metrics)."""
+def run_manufacturability_audit(
+    spec: dict[str, Any] | None = None,
+    parts: list[Part2D] | None = None,
+    sheets: list[NestedSheet] | None = None,
+) -> tuple[list[str], dict[str, Any]]:
+    """Run all Sprint 1 manufacturability, 2D assembly, and 1:1 dimensional checks."""
     data = spec if spec is not None else load_ship_spec()
-    parts = build_all_sprint1_parts(data)
-    sheets = nest_all_sprint1_sheets(data, parts)
+    all_parts = parts if parts is not None else build_all_sprint1_parts(data)
+    all_sheets = sheets if sheets is not None else nest_all_sprint1_sheets(data)
     errors: list[str] = []
 
     metrics = {
-        "totalParts": len(parts),
-        "slotAudit": _audit_slot_interlocks(data, parts, errors),
-        "wallAudit": _audit_wall_thickness_and_geometry(data, parts, errors),
-        "nestingAudit": _audit_nesting_and_overlap(data, sheets, errors),
-        "blueprintAudit": _audit_exported_blueprints_1to1(data, sheets, errors),
-        "plankingAudit": _audit_planking_deduction(data, parts, errors),
+        "totalParts": len(all_parts),
+        "slotAudit": _audit_slot_interlocks(data, all_parts, errors),
+        "assemblyAudit": _audit_2d_assembly_clearances(data, all_parts, errors),
+        "wallAudit": _audit_wall_thickness_and_geometry(data, all_parts, errors),
+        "nestingAudit": _audit_nesting_and_overlap(data, all_sheets, errors),
+        "blueprintAudit": _audit_exported_blueprints_1to1(data, all_sheets, errors),
+        "plankingAudit": _audit_planking_deduction(data, all_parts, errors),
     }
     return errors, metrics
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Run Sprint 1 manufacturability & 1:1 blueprint audit.")
+    parser.add_argument("--check-exports", action="store_true", help="Also verify deterministic laser DXF/SVG & tiled A4 PDF exports using cached nesting")
+    args = parser.parse_args()
+
     errors, m = run_manufacturability_audit()
+    if args.check_exports:
+        from export_laser_cut import export_laser_cut
+        from export_tiled_pdf import export_tiled_pdfs
+
+        ok_l, msgs_l = export_laser_cut(check=True)
+        if not ok_l:
+            errors.extend(msgs_l)
+        ok_p, msgs_p = export_tiled_pdfs(check=True)
+        if not ok_p:
+            errors.extend(msgs_p)
+
     if errors:
         print("SPRINT 1 MANUFACTURABILITY AUDIT FAILED:")
         for err in errors:
             print(f"  - {err}")
         return 1
+    aa = m["assemblyAudit"]
     print(
-        f"OK: Sprint 1 manufacturability audit passed "
+        f"OK: Sprint 1 manufacturability & 2D assembly audit passed "
         f"({m['totalParts']} parts, {m['nestingAudit']['sheetCount']} sheets, "
-        f"minWall={m['wallAudit']['minWallMm']:.2f}mm >= 4.0mm, "
-        f"minGap={m['nestingAudit']['minPartGapMm']:.2f}mm >= 4.0mm, "
-        f"maxSlotErr={m['slotAudit']['maxSlotErrorMm']:.4f}mm, "
-        f"max1to1Err={m['blueprintAudit']['maxBlueprintErrorMm']:.4f}mm < 0.05mm, "
-        f"maxPlankErr={m['plankingAudit']['maxPlankingErrMm']:.4f}mm <= 0.15mm, "
+        f"minWall={m['wallAudit']['minWallMm']:.2f}mm, minGap={m['nestingAudit']['minPartGapMm']:.2f}mm, "
+        f"maxSlotErr={m['slotAudit']['maxSlotErrorMm']:.4f}mm, max1to1Err={m['blueprintAudit']['maxBlueprintErrorMm']:.4f}mm, "
+        f"maxPlankErr={m['plankingAudit']['maxPlankingErrMm']:.4f}mm, "
+        f"clr(bh/rail={aa['minBhToRailClrMm']:.2f}mm, str/dk={aa['minStrToDeckClrMm']:.2f}mm, "
+        f"dk/horn={aa['minSubdeckToHornClrMm']:.2f}mm, mast={aa['minRakedMastClrMm']:.2f}mm), "
         f"0 overlaps, 0 poke-throughs)."
     )
     return 0

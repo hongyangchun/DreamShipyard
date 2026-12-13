@@ -141,7 +141,7 @@ def generate_laser_sheets_preview(output_dir: str = RENDERS_SPRINT1_DIR) -> str:
                     "outer": outer_k,
                     "inners": inners_k,
                     "engraves": pp.engrave_sheets,
-                    "labels": [{"t": lb.text, "x": lb.x_mm, "y": lb.y_mm, "h": lb.height_mm} for lb in pp.label_sheets],
+                    "labels": [{"t": lb.text, "x": lb.x_mm, "y": lb.y_mm, "h": lb.height_mm, "a": lb.angle_deg} for lb in pp.label_sheets],
                 }
             )
         payload.append(
@@ -233,7 +233,17 @@ for idx, sh in enumerate(sheets):
         if pt["labels"]:
             lb = pt["labels"][0]
             lx, ly = to_px((lb["x"], lb["y"]))
-            draw.text((lx - 24, ly - 6), pt["id"], fill=(15, 55, 195), font=font_lbl)
+            ang = float(lb.get("a", 0.0))
+            txt = pt["id"]
+            if abs(ang) < 1.0:
+                draw.text((lx - 20, ly - 6), txt, fill=(15, 55, 195), font=font_lbl)
+            else:
+                bbox = font_lbl.getbbox(txt)
+                tw, th = max(1, bbox[2] - bbox[0] + 4), max(1, bbox[3] - bbox[1] + 4)
+                stamp = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+                ImageDraw.Draw(stamp).text((2, 1), txt, fill=(15, 55, 195, 255), font=font_lbl)
+                rot_s = stamp.rotate(ang, expand=True, resample=Image.Resampling.BICUBIC)
+                img.paste(rot_s, (int(lx - rot_s.width * 0.5), int(ly - rot_s.height * 0.5)), rot_s)
 
     draw.rectangle([ox, oy + cell_h, ox + cell_w, oy + cell_h + cap_h], fill=(28, 33, 41))
     cap = f"{sh['id']}  |  {sh['thick']:.1f}mm {sh['mat']}  |  {len(sh['parts'])} parts  |  Utilization: {sh['util']:.1f}%"
@@ -285,7 +295,13 @@ def render_sprint1_all(
                     bo.location = (0.0, 0.0, dz)
             doubler_r = bpy.data.objects.get("K-01D-R")
             if doubler_r is not None:
-                doubler_r.location = (0.0, -0.028, 0.0)
+                doubler_r.location = (0.0, -0.014, 0.0)
+            # Extend brass alignment pins cleanly through the slightly pulled-out starboard doubler
+            for idx in range(1, 5):
+                pin = bpy.data.objects.get(f"Pin_Scarf_{idx:02d}")
+                if pin is not None:
+                    pin.location = (0.0, -0.008, 0.0)
+                    pin.scale = (1.0, 1.95, 1.0)
         scene.camera = cam
         out_path = os.path.join(output_dir, fname)
         scene.render.filepath = out_path

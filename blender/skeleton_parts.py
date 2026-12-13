@@ -304,7 +304,12 @@ def compute_station_schedule(spec: dict[str, Any], hull: HullLines) -> list[dict
         p = hull.params_at_x(x_mm)
         dk = primary_deck_for_x(decks_by_id, x_mm)
         z_dk_center_bot = deck_z_at_mm(dk, x_mm, 0.0, p.half_beam_mm) - deck_ded
-        z_dk_str_bot = deck_z_at_mm(dk, x_mm, y_str_up, p.half_beam_mm) - deck_ded
+        # Account for 5mm plate half-thickness under sloped forecastle/poop sheer so square edges never clip sub-deck
+        z_dk_fore = deck_z_at_mm(dk, x_mm + 2.5, 0.0, p.half_beam_mm) - deck_ded
+        z_dk_aft = deck_z_at_mm(dk, x_mm - 2.5, 0.0, p.half_beam_mm) - deck_ded
+        sheer_drop = max(0.0, z_dk_center_bot - min(z_dk_fore, z_dk_aft))
+        z_dk_center_bot -= sheer_drop
+        z_dk_str_bot = deck_z_at_mm(dk, x_mm, y_str_up, p.half_beam_mm) - deck_ded - sheer_drop
         inner_prof = _inward_offset_hull_half_profile(hull, x_mm, plank_ded, slot_half_w, num_samples=44)
         z_bh_bot = inner_prof[0][1]
         z_split = round(z_bh_bot + 0.48 * (z_dk_center_bot - z_bh_bot), 2)
@@ -316,6 +321,7 @@ def compute_station_schedule(spec: dict[str, Any], hull: HullLines) -> list[dict
                 "params": p,
                 "deck": dk,
                 "deck_id": dk["id"],
+                "sheer_drop_mm": round(sheer_drop, 4),
                 "z_keel_mm": p.z_keel_mm,
                 "z_rabbet_mm": p.z_rabbet_mm,
                 "z_bh_bot_mm": round(z_bh_bot, 3),
@@ -418,15 +424,25 @@ def _build_top_spine_profile(
             events.append((bx, "break", bx))
     events.sort(key=lambda e: e[0])
 
+    def _append_curved_span(x_a: float, x_b: float) -> None:
+        if x_b - x_a > 12.0:
+            n_sub = max(2, int((x_b - x_a) / 10.0))
+            for k in range(1, n_sub):
+                xk = lerp(x_a, x_b, k / n_sub)
+                pts.append((xk, _keel_spine_top_z(xk, decks_by_id, hull, deck_ded)))
+
     for ev_x, kind, payload in events:
         if kind == "break":
+            _append_curved_span(pts[-1][0], ev_x - 0.5)
             pts.append((ev_x - 0.5, _keel_spine_top_z(ev_x - 0.5, decks_by_id, hull, deck_ded)))
             pts.append((ev_x + 0.5, _keel_spine_top_z(ev_x + 0.5, decks_by_id, hull, deck_ded)))
         else:
             xc = payload["x_mm"]
             z_top = payload["z_dk_center_bot_mm"]
             z_sp = payload["z_split_mm"]
+            _append_curved_span(pts[-1][0], xc - half_sw)
             pts.extend([(xc - half_sw, z_top), (xc - half_sw, z_sp), (xc + half_sw, z_sp), (xc + half_sw, z_top)])
+    _append_curved_span(pts[-1][0], hi_x)
     pts.append((hi_x, _keel_spine_top_z(hi_x, decks_by_id, hull, deck_ded)))
     return pts
 
@@ -720,7 +736,8 @@ def _build_bulkhead_parts(
 
     str_cfg = fab["stringersMm"]
     y_str_up = float(str_cfg["upperYOffsetMm"])
-    d_str_up = float(str_cfg["upperNotchDepthMm"])
+    z_str_up_c = float(str_cfg["upperZCenterMm"])
+    h_str_up = float(str_cfg["upperHeightMm"]) + float(tol["slotFitClearanceMm"])
     y_str_lo = float(str_cfg["lowerYOffsetMm"])
     z_str_lo_c = float(str_cfg["lowerZCenterMm"])
     h_str_lo = float(str_cfg["lowerHeightMm"]) + float(tol["slotFitClearanceMm"])
@@ -750,31 +767,14 @@ def _build_bulkhead_parts(
         y_top_tip = _interp_y_at_z(inner_prof, z_horn_top)
         stbd_curve.append((y_top_tip, z_horn_top))
 
-        # Bulwark horn inner face descends cleanly to cambered deck saddle
+        # Bulwark horn inner face descends cleanly to smooth unbroken cambered deck saddle
+        sheer_drop = float(st["sheer_drop_mm"])
         y_horn_in = max(half_sw + 8.0, y_top_tip - horn_w)
-        if has_up_str:
-            y_horn_in = max(y_horn_in, y_str_up + half_sw + 4.5)
-        z_saddle_edge = deck_z_at_mm(dk, x_mm, y_horn_in, p.half_beam_mm) - deck_ded
-
-        # Build right-side (+Y) top deck saddle from horn inner edge back to centerline (Y=0)
+        z_saddle_edge = deck_z_at_mm(dk, x_mm, y_horn_in, p.half_beam_mm) - deck_ded - sheer_drop
         saddle_pos: list[Point2D] = [(y_horn_in, z_horn_top), (y_horn_in, z_saddle_edge)]
-        if has_up_str:
-            # Sample gently from horn inward to upper stringer outer wall
-            z_so = deck_z_at_mm(dk, x_mm, y_str_up + half_sw, p.half_beam_mm) - deck_ded
-            z_si = deck_z_at_mm(dk, x_mm, y_str_up - half_sw, p.half_beam_mm) - deck_ded
-            z_notch_bot = round(st["z_dk_str_bot_mm"] - d_str_up, 3)
-            saddle_pos.extend(
-                [
-                    (y_str_up + half_sw, z_so),
-                    (y_str_up + half_sw, z_notch_bot),
-                    (y_str_up - half_sw, z_notch_bot),
-                    (y_str_up - half_sw, z_si),
-                ]
-            )
-        # Smooth cambered arch across centerline
-        for k in range(1, 5):
-            yk = lerp(y_str_up - half_sw if has_up_str else y_horn_in, 0.0, k / 4.0)
-            zk = deck_z_at_mm(dk, x_mm, yk, p.half_beam_mm) - deck_ded
+        for k in range(1, 9):
+            yk = lerp(y_horn_in, 0.0, k / 8.0)
+            zk = deck_z_at_mm(dk, x_mm, yk, p.half_beam_mm) - deck_ded - sheer_drop
             saddle_pos.append((yk, zk))
 
         # Mirror symmetrically across Y=0 for complete CCW outer contour
@@ -783,8 +783,17 @@ def _build_bulkhead_parts(
         center_slot = [(-half_sw, stbd_curve[0][1]), (-half_sw, z_split), (half_sw, z_split), (half_sw, stbd_curve[0][1])]
         outer_pts = ensure_ccw(stbd_curve + saddle_pos + saddle_neg + port_curve + center_slot)
 
-        # Inner cutouts: lower bilge stringer pass-through mortises + safe lightening cutouts
+        # Inner cutouts: upper hull-clamp stringer mortises, lower bilge stringer mortises, and lightening cutouts
         inner_loops: list[list[Point2D]] = []
+        up_slot_meta: list[dict[str, float]] = []
+        if has_up_str:
+            z_up_0 = z_str_up_c - 0.5 * h_str_up
+            z_up_1 = z_str_up_c + 0.5 * h_str_up
+            for sgn in (1.0, -1.0):
+                yc = sgn * y_str_up
+                inner_loops.append(rect_loop(yc - half_sw, z_up_0, yc + half_sw, z_up_1))
+                up_slot_meta.append({"yCenterMm": yc, "widthMm": slot_w, "heightMm": h_str_up, "zMinMm": round(z_up_0, 3), "zMaxMm": round(z_up_1, 3)})
+
         lo_slot_meta: list[dict[str, float]] = []
         if has_lo_str:
             z_lo_0 = z_str_lo_c - 0.5 * h_str_lo
@@ -792,11 +801,11 @@ def _build_bulkhead_parts(
             for sgn in (1.0, -1.0):
                 yc = sgn * y_str_lo
                 inner_loops.append(rect_loop(yc - half_sw, z_lo_0, yc + half_sw, z_lo_1))
-                lo_slot_meta.append({"yCenterMm": yc, "widthMm": slot_w, "heightMm": h_str_lo, "zMinMm": z_lo_0, "zMaxMm": z_lo_1})
+                lo_slot_meta.append({"yCenterMm": yc, "widthMm": slot_w, "heightMm": h_str_lo, "zMinMm": round(z_lo_0, 3), "zMaxMm": round(z_lo_1, 3)})
 
-        # Safe symmetric lightening cutouts outboard of lower stringer
+        # Safe symmetric lightening cutouts outboard of lower stringer and >= 10mm below upper stringer
         z_l0 = max(st["z_rabbet_mm"] + 26.0, 56.0)
-        z_l1 = st["z_dk_str_bot_mm"] - d_str_up - 10.0
+        z_l1 = (z_str_up_c - 0.5 * h_str_up) - 10.0
         if z_l1 - z_l0 >= 22.0:
             y_out_lo = _interp_y_at_z(stbd_curve, z_l0) - min_rim
             y_out_mid = _interp_y_at_z(stbd_curve, 0.5 * (z_l0 + z_l1)) - min_rim
@@ -839,7 +848,7 @@ def _build_bulkhead_parts(
             engraves.append(bevel_pos)
             engraves.append([(-y, z) for y, z in bevel_pos])
 
-        # Engraved labels (ID, Station X, Bevel angle, WL, FWD face note)
+        # Engraved labels (ID, Station X, Bevel angle, WL)
         z_lbl = min(z_dk_c - 12.0, z_split + 0.5 * (z_dk_c - z_split))
         labels = [
             EngraveLabel(sid, 0.0, z_lbl + 5.5, 4.8),
@@ -864,14 +873,10 @@ def _build_bulkhead_parts(
                 metadata={
                     "stationXMm": x_mm,
                     "deckId": st["deck_id"],
+                    "hornInnerYMm": round(y_horn_in, 3),
                     "keelSlot": {"yCenterMm": 0.0, "widthMm": slot_w, "zBottomMm": round(stbd_curve[0][1], 3), "zTopMm": z_split},
                     "zDeckCenterBotMm": z_dk_c,
-                    "upperStringerSlots": (
-                        [{"yCenterMm": y_str_up, "widthMm": slot_w, "depthMm": d_str_up, "zBottomMm": round(st["z_dk_str_bot_mm"] - d_str_up, 3)},
-                         {"yCenterMm": -y_str_up, "widthMm": slot_w, "depthMm": d_str_up, "zBottomMm": round(st["z_dk_str_bot_mm"] - d_str_up, 3)}]
-                        if has_up_str
-                        else []
-                    ),
+                    "upperStringerMortises": up_slot_meta,
                     "lowerStringerMortises": lo_slot_meta,
                     "hullOuterCurveSampled": stbd_curve,
                     "maxBevelDeg": round(max_bevel_deg, 2),
@@ -882,165 +887,101 @@ def _build_bulkhead_parts(
     return parts
 
 
+def _make_scarfed_stringer_pair(
+    prefix: str,
+    xs: list[float],
+    y_off: float,
+    z_center: float,
+    height_mm: float,
+    x_split: float,
+    scarf_len: float,
+    clr: float,
+    birch_t: float,
+    mat_birch: str,
+) -> list[Part2D]:
+    """Build a non-overlapping stepped half-lap scarfed stringer pair (Fore A + Aft B)."""
+    x_aft, x_fore = xs[0] - 8.0, xs[-1] + 8.0
+    zb, zt, zm = z_center - 0.5 * height_mm, z_center + 0.5 * height_mm, z_center
+    # Fore half: full height [x_split, x_fore], upper lip [x_split - scarf_len, x_split]
+    fore_poly = ensure_ccw(
+        [
+            (x_split, zb),
+            (x_fore, zb),
+            (x_fore, zt),
+            (x_split - scarf_len, zt),
+            (x_split - scarf_len, zm + 0.5 * clr),
+            (x_split, zm + 0.5 * clr),
+        ]
+    )
+    # Aft half: full height [x_aft, x_split - scarf_len - clr], lower lip [x_split - scarf_len - clr, x_split - clr]
+    x_aft_shoulder = x_split - scarf_len - clr
+    x_aft_tip = x_split - clr
+    aft_poly = ensure_ccw(
+        [
+            (x_aft, zb),
+            (x_aft_tip, zb),
+            (x_aft_tip, zm - 0.5 * clr),
+            (x_aft_shoulder, zm - 0.5 * clr),
+            (x_aft_shoulder, zt),
+            (x_aft, zt),
+        ]
+    )
+    fore_ticks = [[(x, zb + 1.0), (x, zt - 1.0)] for x in xs if x > x_split]
+    aft_ticks = [[(x, zb + 1.0), (x, zt - 1.0)] for x in xs if x < x_split]
+    # Place labels cleanly centered inside wide station bays (+96 between +74/+118; -124 between -102/-146)
+    fore_lbl_x = 96.0
+    aft_lbl_x = -124.0
+    return [
+        Part2D(
+            part_id=f"{prefix}A",
+            category="stringer",
+            thickness_mm=birch_t,
+            material=mat_birch,
+            outer_loop=fore_poly,
+            engrave_lines=fore_ticks,
+            engrave_labels=[EngraveLabel(f"{prefix}A", fore_lbl_x, zm, 3.2)],
+            assembly_plane="XZ",
+            assembly_offset_mm=y_off,
+            metadata={"heightMm": height_mm, "zCenterMm": z_center, "zMinMm": zb, "zMaxMm": zt, "scarfSplitXMm": x_split},
+        ),
+        Part2D(
+            part_id=f"{prefix}B",
+            category="stringer",
+            thickness_mm=birch_t,
+            material=mat_birch,
+            outer_loop=aft_poly,
+            engrave_lines=aft_ticks,
+            engrave_labels=[EngraveLabel(f"{prefix}B", aft_lbl_x, zm, 3.2)],
+            assembly_plane="XZ",
+            assembly_offset_mm=y_off,
+            metadata={"heightMm": height_mm, "zCenterMm": z_center, "zMinMm": zb, "zMaxMm": zt, "scarfSplitXMm": x_split},
+        ),
+    ]
+
+
 def _build_stringer_parts(
     spec: dict[str, Any],
     schedule: list[dict[str, Any]],
 ) -> list[Part2D]:
-    """Generate upper half-lap deck-girder stringers (STR-UP-*) and lower bilge keelsons (STR-LO-*)."""
+    """Generate straight horizontal upper hull clamps (STR-UP-*) and lower bilge keelsons (STR-LO-*)."""
     fab = spec["sprint1Fabrication"]
     birch_t = float(fab["sheets"]["birch5mm"]["thicknessMm"])
     mat_birch = str(fab["sheets"]["birch5mm"]["material"])
     clr = float(fab["tolerancesMm"]["slotFitClearanceMm"])
-    slot_w = birch_t + clr
-    half_sw = 0.5 * slot_w
     sc = fab["stringersMm"]
     x_split = float(sc["splitXMm"])
-    y_up = float(sc["upperYOffsetMm"])
-    d_up = float(sc["upperDepthMm"])
-    n_up = float(sc["upperNotchDepthMm"])
-    y_lo = float(sc["lowerYOffsetMm"])
-    z_lo_c = float(sc["lowerZCenterMm"])
-    h_lo = float(sc["lowerHeightMm"])
+    scarf_len = float(sc.get("scarfLengthMm", 8.0))
+    y_up, z_up_c, h_up = float(sc["upperYOffsetMm"]), float(sc["upperZCenterMm"]), float(sc["upperHeightMm"])
+    y_lo, z_lo_c, h_lo = float(sc["lowerYOffsetMm"]), float(sc["lowerZCenterMm"]), float(sc["lowerHeightMm"])
 
-    up_st = [s for s in schedule if 1 <= s["index"] <= 15]  # BH-02..BH-16
-    lo_st = [s for s in schedule if 2 <= s["index"] <= 13]  # BH-03..BH-14
-    up_xs = [s["x_mm"] for s in sorted(up_st, key=lambda s: s["x_mm"])]
-    up_zs = [s["z_dk_str_bot_mm"] for s in sorted(up_st, key=lambda s: s["x_mm"])]
-
-    def interp_top_z(x: float) -> float:
-        if x <= up_xs[0]:
-            return up_zs[0]
-        if x >= up_xs[-1]:
-            return up_zs[-1]
-        for i in range(len(up_xs) - 1):
-            if up_xs[i] <= x <= up_xs[i + 1]:
-                t = (x - up_xs[i]) / max(1e-9, up_xs[i + 1] - up_xs[i])
-                return lerp(up_zs[i], up_zs[i + 1], t)
-        return up_zs[-1]
+    up_xs = sorted(s["x_mm"] for s in schedule if 1 <= s["index"] <= 15)  # BH-02..BH-16
+    lo_xs = sorted(s["x_mm"] for s in schedule if 2 <= s["index"] <= 13)  # BH-03..BH-14
 
     parts: list[Part2D] = []
-
-    def make_upper_half(part_id: str, x0: float, x1: float, y_off: float, is_fore: bool) -> Part2D:
-        sts = sorted([s for s in up_st if x0 + 2.0 < s["x_mm"] < x1 - 2.0], key=lambda s: s["x_mm"])
-        z_sp = interp_top_z(x_split)
-        # Bottom edge left->right with upward half-lap slots at each station
-        bot: list[Point2D] = []
-        if is_fore:
-            # Stepped lap at x_split (fore carries upper lip x_split-6..x_split)
-            bot.append((x_split, z_sp - d_up))
-        else:
-            bot.append((x0, interp_top_z(x0) - d_up))
-        for st in sts:
-            xc = st["x_mm"]
-            zt = st["z_dk_str_bot_mm"]
-            zb = zt - d_up
-            z_not = zt - n_up
-            bot.extend(
-                [
-                    (xc - half_sw, zb),
-                    (xc - half_sw, z_not),
-                    (xc + half_sw, z_not),
-                    (xc + half_sw, zb),
-                ]
-            )
-        if is_fore:
-            bot.append((x1, interp_top_z(x1) - d_up))
-        else:
-            bot.extend([(x_split + 6.0, z_sp - d_up), (x_split + 6.0, z_sp - 0.5 * d_up), (x_split + clr, z_sp - 0.5 * d_up)])
-
-        # Top edge right->left
-        top_pts: list[Point2D] = []
-        if is_fore:
-            top_pts.append((x1, interp_top_z(x1)))
-            for st in reversed(sts):
-                top_pts.append((st["x_mm"], st["z_dk_str_bot_mm"]))
-            top_pts.extend([(x_split - 6.0, z_sp), (x_split - 6.0, z_sp - 0.5 * d_up + 0.5 * clr), (x_split, z_sp - 0.5 * d_up + 0.5 * clr)])
-        else:
-            top_pts.append((x_split + clr, z_sp))
-            for st in reversed(sts):
-                top_pts.append((st["x_mm"], st["z_dk_str_bot_mm"]))
-            top_pts.append((x0, interp_top_z(x0)))
-
-        outer = ensure_ccw(bot + top_pts)
-        xm = 0.5 * (x0 + x1)
-        return Part2D(
-            part_id=part_id,
-            category="stringer",
-            thickness_mm=birch_t,
-            material=mat_birch,
-            outer_loop=outer,
-            engrave_labels=[EngraveLabel(part_id, xm, interp_top_z(xm) - 4.5, 3.2)],
-            assembly_plane="XZ",
-            assembly_offset_mm=y_off,
-            metadata={
-                "slots": [
-                    {"stationId": s["id"], "xMm": s["x_mm"], "widthMm": slot_w, "depthMm": n_up, "zNotchTopMm": round(s["z_dk_str_bot_mm"] - n_up, 3)}
-                    for s in sts
-                ]
-            },
-        )
-
-    x_up_aft = up_xs[0] - 8.0
-    x_up_fore = up_xs[-1] + 8.0
     for s_tag, y_off in (("P", y_up), ("S", -y_up)):
-        parts.append(make_upper_half(f"STR-UP-{s_tag}A", x_split, x_up_fore, y_off, is_fore=True))
-        parts.append(make_upper_half(f"STR-UP-{s_tag}B", x_up_aft, x_split, y_off, is_fore=False))
-
-    # Lower bilge pass-through keelsons (STR-LO-PA/PB/SA/SB) split at x_split with stepped scarf
-    lo_xs = sorted(s["x_mm"] for s in lo_st)
-    x_lo_aft, x_lo_fore = lo_xs[0] - 8.0, lo_xs[-1] + 8.0
-    zb, zt, zm = z_lo_c - 0.5 * h_lo, z_lo_c + 0.5 * h_lo, z_lo_c
+        parts.extend(_make_scarfed_stringer_pair(f"STR-UP-{s_tag}", up_xs, y_off, z_up_c, h_up, x_split, scarf_len, clr, birch_t, mat_birch))
     for s_tag, y_off in (("P", y_lo), ("S", -y_lo)):
-        fore_poly = ensure_ccw(
-            [
-                (x_split, zb),
-                (x_lo_fore, zb),
-                (x_lo_fore, zt),
-                (x_split - 8.0, zt),
-                (x_split - 8.0, zm + 0.5 * clr),
-                (x_split, zm + 0.5 * clr),
-            ]
-        )
-        aft_poly = ensure_ccw(
-            [
-                (x_lo_aft, zb),
-                (x_split + 8.0, zb),
-                (x_split + 8.0, zm - 0.5 * clr),
-                (x_split + clr, zm - 0.5 * clr),
-                (x_split + clr, zt),
-                (x_lo_aft, zt),
-            ]
-        )
-        fore_ticks = [[(x, zb + 1.0), (x, zt - 1.0)] for x in lo_xs if x > x_split]
-        aft_ticks = [[(x, zb + 1.0), (x, zt - 1.0)] for x in lo_xs if x < x_split]
-        parts.append(
-            Part2D(
-                part_id=f"STR-LO-{s_tag}A",
-                category="stringer",
-                thickness_mm=birch_t,
-                material=mat_birch,
-                outer_loop=fore_poly,
-                engrave_lines=fore_ticks,
-                engrave_labels=[EngraveLabel(f"STR-LO-{s_tag}A", 110.0, zm, 3.4)],
-                assembly_plane="XZ",
-                assembly_offset_mm=y_off,
-                metadata={"heightMm": h_lo, "zCenterMm": z_lo_c},
-            )
-        )
-        parts.append(
-            Part2D(
-                part_id=f"STR-LO-{s_tag}B",
-                category="stringer",
-                thickness_mm=birch_t,
-                material=mat_birch,
-                outer_loop=aft_poly,
-                engrave_lines=aft_ticks,
-                engrave_labels=[EngraveLabel(f"STR-LO-{s_tag}B", -140.0, zm, 3.4)],
-                assembly_plane="XZ",
-                assembly_offset_mm=y_off,
-                metadata={"heightMm": h_lo, "zCenterMm": z_lo_c},
-            )
-        )
+        parts.extend(_make_scarfed_stringer_pair(f"STR-LO-{s_tag}", lo_xs, y_off, z_lo_c, h_lo, x_split, scarf_len, clr, birch_t, mat_birch))
     return parts
 
 
@@ -1048,18 +989,48 @@ def _build_subdeck_parts(
     spec: dict[str, Any],
     hull: HullLines,
     schedule: list[dict[str, Any]],
+    bulkheads: list[Part2D],
 ) -> list[Part2D]:
-    """Generate 3mm basswood false sub-decks (DK-SUB-FC, DK-SUB-MAIN, DK-SUB-QD, DK-SUB-POOP)."""
+    """Generate 3mm basswood false sub-decks cleanly inside bulkhead tumblehome horns with raked mast holes."""
     fab = spec["sprint1Fabrication"]
     bass_t = float(fab["sheets"]["basswood3mm"]["thicknessMm"])
     mat_bass = str(fab["sheets"]["basswood3mm"]["material"])
     plank_ded = float(fab["tolerancesMm"]["plankingDeductionMm"])
     deck_ded = float(fab["tolerancesMm"]["deckTotalDeductionMm"])
     horn_w = float(fab["bulkheadDetailMm"]["bulwarkHornWidthMm"])
+    birch_t = float(fab["sheets"]["birch5mm"]["thicknessMm"])
     decks_by_id = {d["id"]: d for d in spec["decksAndOrdnance"]["decks"]}
     masts = spec["mastsAndSpars"]["masts"]
 
-    # Non-overlapping structural sub-deck spans matching bulkhead stations
+    # Station-exact bulkhead horn inner Y lookup (ascending X) so sub-decks NEVER clip tumblehome horns
+    bh_horns = sorted((float(b.metadata["stationXMm"]), float(b.metadata["hornInnerYMm"])) for b in bulkheads)
+
+    def safe_subdeck_half_y(x_mm: float, dk: dict[str, Any]) -> float:
+        p = hull.params_at_x(x_mm)
+        z_dk = deck_z_at_mm(dk, x_mm, 0.0, p.half_beam_mm) - deck_ded
+        y_sheer_in = hull.half_breadth_at(x_mm, p.z_sheer_mm - plank_ded) - plank_ded - horn_w
+        y_dk_in = hull.half_breadth_at(x_mm, z_dk) - plank_ded - horn_w
+        # Linearly interpolate station horn inner Y
+        if x_mm <= bh_horns[0][0]:
+            y_interp = bh_horns[0][1]
+        elif x_mm >= bh_horns[-1][0]:
+            y_interp = bh_horns[-1][1]
+        else:
+            y_interp = y_sheer_in
+            for idx in range(len(bh_horns) - 1):
+                xa, ya = bh_horns[idx]
+                xb, yb = bh_horns[idx + 1]
+                if xa <= x_mm <= xb:
+                    y_interp = lerp(ya, yb, (x_mm - xa) / max(1e-9, xb - xa))
+                    break
+        y_lim = min(y_sheer_in, y_dk_in, y_interp)
+        # Also clamp strictly inside any bulkhead whose 5mm plate overlaps x_mm (with 0.6mm margin)
+        half_plate = 0.5 * birch_t + 0.6
+        for sx, yh in bh_horns:
+            if abs(x_mm - sx) <= half_plate + 4.0:
+                y_lim = min(y_lim, yh)
+        return max(12.0, round(y_lim - 0.65, 3))
+
     deck_defs = [
         ("DK-SUB-FC", "DK-03_forecastle", 180.0, 336.0, None),
         ("DK-SUB-MAIN", "DK-02_weather_deck", -80.0, 174.0, (48.0, 114.0, 26.0)),
@@ -1070,45 +1041,57 @@ def _build_subdeck_parts(
     parts: list[Part2D] = []
     for part_id, dk_id, x0, x1, hatch in deck_defs:
         dk = decks_by_id[dk_id]
-        n_x = 18
-        port_edge: list[Point2D] = []
-        for i in range(n_x):
-            x = lerp(x0, x1, i / (n_x - 1))
-            z_dk = deck_z_at_mm(dk, x, 0.0, 90.0) - deck_ded
-            hb = hull.half_breadth_at(x, z_dk)
-            # Inset inside bulwark horn faces with clean 0.6mm clearance
-            y_edge = max(14.0, hb - plank_ded - horn_w - 0.6)
-            port_edge.append((x, y_edge))
+        # Include uniform grid + exact station bracket points (sx +/- 3.0mm) so chords never clip horns
+        x_samples = {round(lerp(x0, x1, i / 18.0), 3) for i in range(19)}
+        for sx, _ in bh_horns:
+            for dx_s in (-3.0, 0.0, 3.0):
+                xc = sx + dx_s
+                if x0 + 0.5 < xc < x1 - 0.5:
+                    x_samples.add(round(xc, 3))
+        xs_ordered = sorted(x_samples)
+        port_edge: list[Point2D] = [(x, safe_subdeck_half_y(x, dk)) for x in xs_ordered]
         stbd_edge = [(x, -y) for x, y in reversed(port_edge)]
         outer = ensure_ccw(stbd_edge + port_edge)
 
         inners: list[list[Point2D]] = []
-        # Raked mast cutout holes
-        mast_holes: list[dict[str, float]] = []
+        mast_holes: list[dict[str, Any]] = []
         for mast in masts:
-            z_dk_c = deck_z_at_mm(dk, float(mast["stepXMm"]), 0.0, 90.0)
-            mx = mast_center_x_mm(mast, z_dk_c)
-            if x0 + 12.0 <= mx <= x1 - 12.0:
+            # Evaluate exact mast center at sub-deck midplane and account for 3mm raked travel
+            z_est = deck_z_at_mm(dk, float(mast["stepXMm"]), 0.0, 90.0) - deck_ded + 0.5 * bass_t
+            mx = mast_center_x_mm(mast, z_est)
+            z_dk_at_mx = deck_z_at_mm(dk, mx, 0.0, 90.0)
+            z_sub_bot = z_dk_at_mx - deck_ded
+            z_sub_mid = z_sub_bot + 0.5 * bass_t
+            mx = mast_center_x_mm(mast, z_sub_mid)
+            if x0 + 10.0 <= mx <= x1 - 10.0:
                 sec0 = mast["sections"][0]
-                t_sec = clamp((z_dk_c - float(sec0["zStartMm"])) / max(1.0, float(sec0["zEndMm"]) - float(sec0["zStartMm"])), 0.0, 1.0)
-                dia = lerp(float(sec0["baseDiaMm"]), float(sec0["tipDiaMm"]), t_sec)
-                ry = 0.5 * dia + 0.35
-                rx = ry / max(0.85, math.cos(math.radians(float(mast["rakeDeg"]))))
-                inners.append(ellipse_loop(mx, 0.0, rx, ry, segments=24))
-                mast_holes.append({"mastId": mast["id"], "xMm": round(mx, 2), "rxMm": round(rx, 2), "ryMm": round(ry, 2)})
+                t_sec = clamp((z_sub_bot - float(sec0["zStartMm"])) / max(1.0, float(sec0["zEndMm"]) - float(sec0["zStartMm"])), 0.0, 1.0)
+                dia_bot = lerp(float(sec0["baseDiaMm"]), float(sec0["tipDiaMm"]), t_sec)
+                r_mast = 0.5 * dia_bot
+                rake_rad = math.radians(float(mast["rakeDeg"]))
+                ry = r_mast + 0.55
+                rx = (r_mast / math.cos(rake_rad)) + (0.5 * bass_t * math.tan(rake_rad)) + 0.55
+                inners.append(ellipse_loop(mx, 0.0, rx, ry, segments=28))
+                mast_holes.append(
+                    {
+                        "mastId": mast["id"],
+                        "xMm": round(mx, 3),
+                        "rxMm": round(rx, 3),
+                        "ryMm": round(ry, 3),
+                        "zSubBotMm": round(z_sub_bot, 3),
+                        "zSubTopMm": round(z_sub_bot + bass_t, 3),
+                    }
+                )
 
-        # Main hatch / grating opening where clear of mast holes & perimeter rim >= 12mm
         if hatch is not None:
             hx0, hx1, hy_half = hatch
             inners.append(rect_loop(hx0, -hy_half, hx1, hy_half))
 
-        # Engraved centerline & station alignment lines
         engraves: list[list[Point2D]] = [[(x0 + 4.0, 0.0), (x1 - 4.0, 0.0)]]
         for st in schedule:
             sx = st["x_mm"]
             if x0 + 3.0 < sx < x1 - 3.0:
-                z_s = deck_z_at_mm(dk, sx, 0.0, 90.0) - deck_ded
-                y_s = max(10.0, hull.half_breadth_at(sx, z_s) - plank_ded - horn_w - 4.0)
+                y_s = max(8.0, safe_subdeck_half_y(sx, dk) - 3.5)
                 engraves.append([(sx, -y_s), (sx, y_s)])
 
         z_mid = deck_z_at_mm(dk, 0.5 * (x0 + x1), 0.0, 90.0) - deck_ded + 0.5 * bass_t
@@ -1128,7 +1111,7 @@ def _build_subdeck_parts(
                 engrave_labels=labels,
                 assembly_plane="XY",
                 assembly_offset_mm=round(z_mid, 3),
-                metadata={"deckId": dk_id, "xMinMm": x0, "xMaxMm": x1, "mastHoles": mast_holes},
+                metadata={"deckId": dk_id, "xMinMm": x0, "xMaxMm": x1, "mastHoles": mast_holes, "portEdgeSampled": port_edge},
             )
         )
     return parts
@@ -1248,22 +1231,29 @@ def _build_jig_parts(
 
     parts = _build_jig_base_parts(spec, gates_info, fore_rail_tenons, aft_rail_tenons, y_rail, gate_tenon_half_y)
 
-    # Twin 3mm keel clamp rails (JIG-SPINE-LA/LB/RA/RB)
+    # Twin 3mm keel clamp rails (JIG-SPINE-LA/LB/RA/RB) with BOTTOM-entry gate cross-lap notches!
+    z_lap = 0.5 * rail_h
+    z_notch_top = round(z_lap + 0.5 * clr, 3)
     for tag, y_off in (("L", y_rail), ("R", -y_rail)):
-        for sub_id, x0, x1, tenons in (
-            (f"JIG-SPINE-{tag}A", x_split + 0.1, 260.0, fore_rail_tenons),
-            (f"JIG-SPINE-{tag}B", -376.0, x_split - 0.1, aft_rail_tenons),
+        for sub_id, x0, x1, tenons, lbl_x in (
+            (f"JIG-SPINE-{tag}A", x_split + 0.1, 260.0, fore_rail_tenons, 120.0),
+            (f"JIG-SPINE-{tag}B", -376.0, x_split - 0.1, aft_rail_tenons, -197.0),
         ):
+            g_in = sorted([g for g in gates_info if x0 + 6.0 < g["xMm"] < x1 - 6.0], key=lambda g: g["xMm"])
+            events: list[tuple[float, str, Any]] = [(tx0, "tenon", (tx0, tx1)) for tx0, tx1 in tenons]
+            events.extend((g["xMm"] - half_js, "gate", g["xMm"]) for g in g_in)
+            events.sort(key=lambda e: e[0])
+
             bot: list[Point2D] = [(x0, 0.0)]
-            for tx0, tx1 in sorted(tenons):
-                bot.extend([(tx0, 0.0), (tx0, -tab_d), (tx1, -tab_d), (tx1, 0.0)])
+            for _, kind, payload in events:
+                if kind == "tenon":
+                    tx0, tx1 = payload
+                    bot.extend([(tx0, 0.0), (tx0, -tab_d), (tx1, -tab_d), (tx1, 0.0)])
+                else:
+                    gx = float(payload)
+                    bot.extend([(gx - half_js, 0.0), (gx - half_js, z_notch_top), (gx + half_js, z_notch_top), (gx + half_js, 0.0)])
             bot.append((x1, 0.0))
-            g_in = sorted([g for g in gates_info if x0 + 6.0 < g["xMm"] < x1 - 6.0], key=lambda g: g["xMm"], reverse=True)
-            top: list[Point2D] = [(x1, rail_h)]
-            for g in g_in:
-                gx = g["xMm"]
-                top.extend([(gx + half_js, rail_h), (gx + half_js, 0.5 * rail_h), (gx - half_js, 0.5 * rail_h), (gx - half_js, rail_h)])
-            top.append((x0, rail_h))
+            top: list[Point2D] = [(x1, rail_h), (x0, rail_h)]
             parts.append(
                 Part2D(
                     part_id=sub_id,
@@ -1271,10 +1261,16 @@ def _build_jig_parts(
                     thickness_mm=bass_t,
                     material=mat_bass,
                     outer_loop=ensure_ccw(bot + top),
-                    engrave_labels=[EngraveLabel(sub_id, 0.5 * (x0 + x1), 5.0, 3.5)],
+                    engrave_labels=[EngraveLabel(sub_id, lbl_x, z_notch_top + 0.5 * (rail_h - z_notch_top), 3.4)],
                     assembly_plane="XZ",
                     assembly_offset_mm=y_off,
-                    metadata={"gateNotchesX": [g["xMm"] for g in g_in], "notchWidthMm": jig_slot_w, "notchDepthMm": 0.5 * rail_h},
+                    metadata={
+                        "gateNotchesX": [g["xMm"] for g in g_in],
+                        "notchEntry": "bottom",
+                        "notchWidthMm": jig_slot_w,
+                        "notchTopZMm": z_notch_top,
+                        "railHeightMm": rail_h,
+                    },
                 )
             )
 
@@ -1315,7 +1311,7 @@ def _build_jig_parts(
                 material=mat_bass,
                 outer_loop=ensure_ccw(u_bot + u_top_right + u_top_left),
                 engrave_lines=[[(0.0, -9.0), (0.0, -2.0)]],
-                engrave_labels=[EngraveLabel(f"{g['gateId']} {g['stationId']}", 0.0, -6.0, 3.4)],
+                engrave_labels=[EngraveLabel(f"{g['gateId']} {g['stationId']}", 28.0, -5.8, 3.2)],
                 assembly_plane="YZ",
                 assembly_offset_mm=gx,
                 metadata={
@@ -1323,6 +1319,7 @@ def _build_jig_parts(
                     "xMm": gx,
                     "keelSlotWidthMm": keel_slot_w,
                     "railNotchWidthMm": jig_slot_w,
+                    "railSolidTopZMm": z_lap,
                     "baseTenonSpanYMm": [-gate_tenon_half_y, gate_tenon_half_y],
                 },
             )
@@ -1336,11 +1333,12 @@ def build_all_sprint1_parts(spec: dict[str, Any] | None = None) -> list[Part2D]:
     hull = HullLines(data)
     schedule = compute_station_schedule(data, hull)
 
+    bulkheads = _build_bulkhead_parts(data, hull, schedule)
     parts: list[Part2D] = []
     parts.extend(_build_backbone_spine_parts(data, hull, schedule))
     parts.extend(_build_external_keel_parts(data, hull))
-    parts.extend(_build_bulkhead_parts(data, hull, schedule))
+    parts.extend(bulkheads)
     parts.extend(_build_stringer_parts(data, schedule))
-    parts.extend(_build_subdeck_parts(data, hull, schedule))
+    parts.extend(_build_subdeck_parts(data, hull, schedule, bulkheads))
     parts.extend(_build_jig_parts(data, hull, schedule))
     return parts

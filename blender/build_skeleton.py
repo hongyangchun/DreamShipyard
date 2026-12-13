@@ -184,22 +184,67 @@ def _map_local_to_ship_mm(
     v: float,
     w: float,
     part: Part2D,
-    decks_by_id: dict[str, dict[str, Any]],
-    hull: HullLines,
-    deck_ded: float,
 ) -> tuple[float, float, float]:
-    """Map part-local `(u, v)` + thickness offset `w` into ship 3D `(X, Y, Z)` mm."""
+    """Map part-local `(u, v)` + thickness offset `w` into ship 3D `(X, Y, Z)` mm (flat for subdecks before camber)."""
     if part.assembly_plane == "XZ":
         return (u, part.assembly_offset_mm + w, v)
     if part.assembly_plane == "YZ":
         return (part.assembly_offset_mm + w, u, v)
-    # XY plane (sub-decks conform gently to exact cambered bulkhead deck shoulders!)
-    if part.category == "subdeck" and "deckId" in part.metadata:
-        dk = decks_by_id[part.metadata["deckId"]]
-        p = hull.params_at_x(u)
-        z_bot = deck_z_at_mm(dk, u, v, p.half_beam_mm) - deck_ded
-        return (u, v, z_bot + 0.5 * part.thickness_mm + w)
+    if part.category == "subdeck":
+        return (u, v, w)
     return (u, v, part.assembly_offset_mm + w)
+
+
+def _subdivide_and_camber_subdeck_bm(
+    bm: bmesh.types.BMesh,
+    part: Part2D,
+    decks_by_id: dict[str, dict[str, Any]],
+    hull: HullLines,
+    deck_ded: float,
+) -> None:
+    """Bisect a flat watertight sub-deck across Y & X strips, then project exact parabolic deck camber."""
+    dk = decks_by_id[part.metadata["deckId"]]
+    # Longitudinal slice planes (explicitly including Y=0 crown, offset clear of hatch edges ±20/±26)
+    for y_mm in (-74.0, -60.0, -46.0, -32.0, -10.0, 0.0, 10.0, 32.0, 46.0, 60.0, 74.0):
+        geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+        bmesh.ops.bisect_plane(
+            bm,
+            geom=geom,
+            dist=1e-6,
+            plane_co=(0.0, mm_to_m(y_mm), 0.0),
+            plane_no=(0.0, 1.0, 0.0),
+            clear_outer=False,
+            clear_inner=False,
+        )
+    x0_m = float(part.metadata["xMinMm"])
+    x1_m = float(part.metadata["xMaxMm"])
+    avoid_xs: list[tuple[float, float]] = [(float(mh["xMm"]) - float(mh["rxMm"]) - 2.0, float(mh["xMm"]) + float(mh["rxMm"]) + 2.0) for mh in part.metadata.get("mastHoles", [])]
+    x_cur = x0_m + 22.0
+    while x_cur < x1_m - 12.0:
+        if not any(lo <= x_cur <= hi for lo, hi in avoid_xs):
+            geom = list(bm.verts) + list(bm.edges) + list(bm.faces)
+            bmesh.ops.bisect_plane(
+                bm,
+                geom=geom,
+                dist=1e-6,
+                plane_co=(mm_to_m(x_cur), 0.0, 0.0),
+                plane_no=(1.0, 0.0, 0.0),
+                clear_outer=False,
+                clear_inner=False,
+            )
+        x_cur += 22.0
+
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    bmesh.ops.dissolve_degenerate(bm, dist=1e-4, edges=bm.edges)
+
+    half_t = 0.5 * part.thickness_mm
+    for v in bm.verts:
+        x_mm = v.co.x * 1000.0
+        y_mm = v.co.y * 1000.0
+        w_mm = v.co.z * 1000.0  # -half_t on underside, +half_t on topside
+        p = hull.params_at_x(x_mm)
+        z_bot = deck_z_at_mm(dk, x_mm, y_mm, p.half_beam_mm) - deck_ded + 0.08
+        v.co.z = mm_to_m(z_bot + half_t + w_mm)
 
 
 def _remove_collinear_2d(pts: list[tuple[float, float]], eps: float = 1e-5) -> list[tuple[float, float]]:
@@ -310,14 +355,8 @@ def extrude_part2d_to_object(
 
     half_t = 0.5 * part.thickness_mm
     bm = bmesh.new()
-    v_bot = [
-        bm.verts.new(pt_mm_to_m(*_map_local_to_ship_mm(u, v, -half_t, part, decks_by_id, hull, deck_ded)))
-        for u, v in flat_uv
-    ]
-    v_top = [
-        bm.verts.new(pt_mm_to_m(*_map_local_to_ship_mm(u, v, +half_t, part, decks_by_id, hull, deck_ded)))
-        for u, v in flat_uv
-    ]
+    v_bot = [bm.verts.new(pt_mm_to_m(*_map_local_to_ship_mm(u, v, -half_t, part))) for u, v in flat_uv]
+    v_top = [bm.verts.new(pt_mm_to_m(*_map_local_to_ship_mm(u, v, +half_t, part))) for u, v in flat_uv]
 
     cap_faces: list[bmesh.types.BMFace] = []
     for a, b, c in tris:
@@ -345,9 +384,10 @@ def extrude_part2d_to_object(
                 pass
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    # Flip any collinear ear-clipping diagonals across stepped notches into valid positive-area triangles
     bmesh.ops.beautify_fill(bm, faces=cap_faces, method="ANGLE")
     bmesh.ops.dissolve_degenerate(bm, dist=1e-7, edges=bm.edges)
+    if part.category == "subdeck" and "deckId" in part.metadata:
+        _subdivide_and_camber_subdeck_bm(bm, part, decks_by_id, hull, deck_ded)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(part.part_id)
     bm.to_mesh(mesh)
@@ -424,6 +464,7 @@ def set_sprint1_view_mode(exploded: bool = False, show_ghost: bool = False, show
     col_bb = bpy.data.collections.get("Skeleton_Backbone")
     if col_bb:
         for obj in col_bb.objects:
+            obj.scale = Vector((1.0, 1.0, 1.0))
             if obj.name.startswith("K-02"):
                 obj.location = Vector((0.0, 0.0, 0.055 if exploded else 0.0))
             elif obj.name == "K-01D-L":

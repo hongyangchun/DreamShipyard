@@ -10,6 +10,8 @@ This module MUST NOT import `bpy` or `bmesh`.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 from dataclasses import dataclass
 from typing import Any
@@ -184,32 +186,79 @@ def polygon_self_intersects(poly: list[Point2D]) -> bool:
     return False
 
 
-def polygons_too_close(poly_a: list[Point2D], poly_b: list[Point2D], clearance: float) -> bool:
+_NEST_CACHE: dict[str, list[NestedSheet]] = {}
+_SegTuple = tuple[float, float, float, float, float, float, float, float]
+
+
+def _build_seg_table(poly: list[Point2D], clearance: float) -> list[_SegTuple]:
+    """Precompute segment coordinates and clearance-inflated AABBs for a closed polygon."""
+    n = len(poly)
+    out: list[_SegTuple] = []
+    for j in range(n):
+        x0, y0 = poly[j]
+        x1, y1 = poly[(j + 1) % n]
+        out.append(
+            (
+                x0, y0, x1, y1,
+                (x0 if x0 <= x1 else x1) - clearance,
+                (x1 if x0 <= x1 else x0) + clearance,
+                (y0 if y0 <= y1 else y1) - clearance,
+                (y1 if y0 <= y1 else y0) + clearance,
+            )
+        )
+    return out
+
+
+def _pt_seg_dist_sq(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
+    dx = bx - ax
+    dy = by - ay
+    lsq = dx * dx + dy * dy
+    if lsq < 1e-12:
+        ex, ey = px - ax, py - ay
+        return ex * ex + ey * ey
+    t = ((px - ax) * dx + (py - ay) * dy) / lsq
+    if t < 0.0:
+        t = 0.0
+    elif t > 1.0:
+        t = 1.0
+    ex = px - (ax + t * dx)
+    ey = py - (ay + t * dy)
+    return ex * ex + ey * ey
+
+
+def polygons_too_close(
+    poly_a: list[Point2D],
+    poly_b: list[Point2D],
+    clearance: float,
+    b_segs: list[_SegTuple] | None = None,
+    b_bb: tuple[float, float, float, float] | None = None,
+) -> bool:
     """Fast exact check: return True if `poly_a` and `poly_b` overlap or come closer than `clearance`."""
     if point_in_polygon(poly_a[0], poly_b) or point_in_polygon(poly_b[0], poly_a):
         return True
     c_sq = clearance * clearance
-    na, nb = len(poly_a), len(poly_b)
-    # Precompute segment bounds for poly_b once
-    b_segs = []
-    for j in range(nb):
-        bx0, by0 = poly_b[j]
-        bx1, by1 = poly_b[(j + 1) % nb]
-        b_segs.append((bx0, by0, bx1, by1, min(bx0, bx1) - clearance, max(bx0, bx1) + clearance, min(by0, by1) - clearance, max(by0, by1) + clearance))
+    na = len(poly_a)
+    segs_b = b_segs if b_segs is not None else _build_seg_table(poly_b, clearance)
+    bb_b = b_bb if b_bb is not None else bbox_of_points(poly_b)
+    b_x0, b_y0, b_x1, b_y1 = bb_b[0] - clearance, bb_b[1] - clearance, bb_b[2] + clearance, bb_b[3] + clearance
 
     for i in range(na):
         ax0, ay0 = poly_a[i]
         ax1, ay1 = poly_a[(i + 1) % na]
         amin_x, amax_x = (ax0, ax1) if ax0 <= ax1 else (ax1, ax0)
+        if amax_x < b_x0 or amin_x > b_x1:
+            continue
         amin_y, amax_y = (ay0, ay1) if ay0 <= ay1 else (ay1, ay0)
-        for bx0, by0, bx1, by1, bmin_x, bmax_x, bmin_y, bmax_y in b_segs:
+        if amax_y < b_y0 or amin_y > b_y1:
+            continue
+        for bx0, by0, bx1, by1, bmin_x, bmax_x, bmin_y, bmax_y in segs_b:
             if amax_x < bmin_x or amin_x > bmax_x or amax_y < bmin_y or amin_y > bmax_y:
                 continue
             if segments_intersect((ax0, ay0), (ax1, ay1), (bx0, by0), (bx1, by1)):
                 return True
-            if point_to_segment_dist(ax0, ay0, bx0, by0, bx1, by1) ** 2 < c_sq:
+            if _pt_seg_dist_sq(ax0, ay0, bx0, by0, bx1, by1) < c_sq:
                 return True
-            if point_to_segment_dist(bx0, by0, ax0, ay0, ax1, ay1) ** 2 < c_sq:
+            if _pt_seg_dist_sq(bx0, by0, ax0, ay0, ax1, ay1) < c_sq:
                 return True
     return False
 
@@ -233,24 +282,24 @@ def _fits_on_sheet_at(
     y_min: float,
     x_max: float,
     y_max: float,
-    placed_polys: list[tuple[list[Point2D], tuple[float, float, float, float]]],
+    placed_polys: list[tuple[list[Point2D], tuple[float, float, float, float], list[_SegTuple]]],
     clearance: float,
 ) -> list[Point2D] | None:
     """Return translated polygon if valid within bounds and clear of all placed polygons."""
     if x_pos < x_min - 1e-6 or y_pos < y_min - 1e-6 or x_pos + w > x_max + 1e-6 or y_pos + h > y_max + 1e-6:
         return None
     bb = (x_pos, y_pos, x_pos + w, y_pos + h)
-    near = [p_poly for p_poly, p_bb in placed_polys if _aabb_gap_too_close(bb, p_bb, clearance)]
-    cand = [(round(px + x_pos, 4), round(py + y_pos, 4)) for px, py in poly_zero]
-    for p_poly in near:
-        if polygons_too_close(cand, p_poly, clearance):
+    near = [(p_poly, p_bb, p_segs) for p_poly, p_bb, p_segs in placed_polys if _aabb_gap_too_close(bb, p_bb, clearance)]
+    cand = [(px + x_pos, py + y_pos) for px, py in poly_zero]
+    for p_poly, p_bb, p_segs in near:
+        if polygons_too_close(cand, p_poly, clearance, b_segs=p_segs, b_bb=p_bb):
             return None
-    return cand
+    return [(round(px, 4), round(py, 4)) for px, py in cand]
 
 
 def _find_best_placement(
     part: Part2D,
-    placed_polys: list[tuple[list[Point2D], tuple[float, float, float, float]]],
+    placed_polys: list[tuple[list[Point2D], tuple[float, float, float, float], list[_SegTuple]]],
     x_min: float,
     y_min: float,
     x_max: float,
@@ -259,8 +308,10 @@ def _find_best_placement(
 ) -> tuple[float, float, int, list[Point2D]] | None:
     """Find deterministic bottom-left polygon-aware placement across 0/90/180/270 deg rotations."""
     best: tuple[float, float, float, int, list[Point2D]] | None = None
+    # Axis-aligned rectangles have identical shape under 180/270 deg rotations
+    rots = (0, 90) if len(part.outer_loop) == 4 else (0, 90, 180, 270)
 
-    for rot in (0, 90, 180, 270):
+    for rot in rots:
         rot_pts = [rotate_point(p, rot) for p in part.outer_loop]
         rx0, ry0, rx1, ry1 = bbox_of_points(rot_pts)
         w, h = rx1 - rx0, ry1 - ry0
@@ -268,15 +319,14 @@ def _find_best_placement(
             continue
         poly_zero = [(px - rx0, py - ry0) for px, py in rot_pts]
 
-        # Build candidate Y and X coordinates combining exact neighbor edges + 24mm concave-tuck grid
         y_cands = {round(y_min, 3)}
         x_cands = {round(x_min, 3)}
-        for _, p_bb in placed_polys:
+        for _, p_bb, _ in placed_polys:
             y_cands.add(round(p_bb[3] + clearance, 3))
             y_cands.add(round(p_bb[1], 3))
             x_cands.add(round(p_bb[2] + clearance, 3))
             x_cands.add(round(p_bb[0], 3))
-        grid_step = 10.0 if min(w, h) <= 30.0 else 22.0
+        grid_step = 10.0 if min(w, h) <= 30.0 else 24.0
         y_cur = y_min
         while y_cur <= y_max - h + 1e-6:
             y_cands.add(round(y_cur, 3))
@@ -394,7 +444,7 @@ def _nest_thickness_group(
         ),
     )
 
-    sheet_buckets: list[tuple[list[PlacedPart], list[tuple[list[Point2D], tuple[float, float, float, float]]]]] = []
+    sheet_buckets: list[tuple[list[PlacedPart], list[tuple[list[Point2D], tuple[float, float, float, float], list[_SegTuple]]]]] = []
     for part in ordered:
         placed_ok = False
         for s_idx, (placed_list, placed_polys) in enumerate(sheet_buckets):
@@ -404,7 +454,7 @@ def _nest_thickness_group(
                 sid = f"{sheet_prefix}-{s_idx + 1:02d}"
                 pp = _make_placed_part(part, sid, dx, dy, rot, outer_s)
                 placed_list.append(pp)
-                placed_polys.append((outer_s, pp.bbox_mm))
+                placed_polys.append((outer_s, pp.bbox_mm, _build_seg_table(outer_s, eff_clearance)))
                 placed_ok = True
                 break
         if not placed_ok:
@@ -414,7 +464,7 @@ def _nest_thickness_group(
                 raise RuntimeError(f"Part {part.part_id} exceeds usable sheet bounds ({x_max - x_min:.1f} x {y_max - y_min:.1f} mm)")
             dx, dy, rot, outer_s = res
             pp = _make_placed_part(part, sid, dx, dy, rot, outer_s)
-            sheet_buckets.append(([pp], [(outer_s, pp.bbox_mm)]))
+            sheet_buckets.append(([pp], [(outer_s, pp.bbox_mm, _build_seg_table(outer_s, eff_clearance))]))
 
     sheets: list[NestedSheet] = []
     for s_idx, (placed_list, _) in enumerate(sheet_buckets):
@@ -454,6 +504,12 @@ def nest_all_sprint1_sheets(
 ) -> list[NestedSheet]:
     """Nest all Sprint 1 parts into deterministic 5mm birch & 3mm basswood 600x400mm sheets."""
     data = spec if spec is not None else load_ship_spec()
+    cache_key: str | None = None
+    if parts is None:
+        cache_key = hashlib.sha256(json.dumps(data, sort_keys=True).encode("utf-8")).hexdigest()
+        if cache_key in _NEST_CACHE:
+            return _NEST_CACHE[cache_key]
+
     all_parts = parts if parts is not None else build_all_sprint1_parts(data)
     fab = data["sprint1Fabrication"]
     kerf = float(fab["tolerancesMm"]["laserKerfMm"])
@@ -464,4 +520,7 @@ def nest_all_sprint1_sheets(
 
     sheets_5mm = _nest_thickness_group(parts_5mm, "SHEET-5MM", fab["sheets"]["birch5mm"], cal, kerf)
     sheets_3mm = _nest_thickness_group(parts_3mm, "SHEET-3MM", fab["sheets"]["basswood3mm"], cal, kerf)
-    return sheets_5mm + sheets_3mm
+    result = sheets_5mm + sheets_3mm
+    if cache_key is not None:
+        _NEST_CACHE[cache_key] = result
+    return result

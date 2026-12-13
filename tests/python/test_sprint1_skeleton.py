@@ -2,6 +2,7 @@
 Pure-Python unit test suite for DreamShipyard Sprint 1:
   - POB interlocking skeleton & building jig parametric geometry
   - Uniform 2.10 mm double-planking deduction & bevel fairing guides
+  - 2D assembly clearances (stringer scarfs, jig cross-laps, sub-deck horns, raked masts)
   - Minimum wall thickness >= 4.0 mm & exact half-lap slot mating
   - Polygon-aware 600x400 mm nesting with zero overlap & >= 4.0 mm spacing
   - Kerf compensation math (+0.06 mm outer / -0.06 mm inner)
@@ -10,6 +11,7 @@ Pure-Python unit test suite for DreamShipyard Sprint 1:
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 import unittest
@@ -21,11 +23,11 @@ for p in (BLENDER_DIR, SCRIPTS_DIR):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from blueprint_nesting import nest_all_sprint1_sheets
+from blueprint_nesting import nest_all_sprint1_sheets, polygons_overlap
 from check_sprint1_manufacturability import run_manufacturability_audit
 from export_laser_cut import export_laser_cut
 from export_tiled_pdf import export_tiled_pdfs
-from ship_spec import BLUEPRINTS_SPRINT1_DIR, load_ship_spec
+from ship_spec import BLUEPRINTS_SPRINT1_DIR, clamp, lerp, load_ship_spec, mast_center_x_mm
 from skeleton_parts import bbox_of_points, build_all_sprint1_parts, offset_polygon, rect_loop
 
 
@@ -35,7 +37,8 @@ class TestSprint1SkeletonAndBlueprints(unittest.TestCase):
         cls.spec = load_ship_spec()
         cls.parts = build_all_sprint1_parts(cls.spec)
         cls.by_id = {p.part_id: p for p in cls.parts}
-        cls.sheets = nest_all_sprint1_sheets(cls.spec, cls.parts)
+        # Populate in-process nesting cache once for all tests in this suite
+        cls.sheets = nest_all_sprint1_sheets(cls.spec)
 
     def test_expected_part_inventory_and_usable_sheet_bounds(self) -> None:
         required_ids = {
@@ -73,17 +76,53 @@ class TestSprint1SkeletonAndBlueprints(unittest.TestCase):
             bh = self.by_id[sid]
             self.assertTrue(bh.metadata["hasBevelGuide"], f"{sid} missing engraved bevel guide lines")
             self.assertGreater(bh.metadata["maxBevelDeg"], 10.0, f"{sid} expected >10 deg bevel angle")
-        # Midships BH-08 should be nearly perpendicular (minimal bevel)
         self.assertLess(self.by_id["BH-08"].metadata["maxBevelDeg"], 2.0)
 
+    def test_raked_mast_top_and_bottom_subdeck_clearances(self) -> None:
+        """All 3 raked masts must clear their 3mm sub-deck cutout holes at BOTH top and bottom faces."""
+        masts_by_id = {m["id"]: m for m in self.spec["mastsAndSpars"]["masts"]}
+        found_masts: set[str] = set()
+        for sub_id in ("DK-SUB-FC", "DK-SUB-MAIN", "DK-SUB-QD", "DK-SUB-POOP"):
+            for mh in self.by_id[sub_id].metadata["mastHoles"]:
+                mid = mh["mastId"]
+                found_masts.add(mid)
+                mast = masts_by_id[mid]
+                sec0 = mast["sections"][0]
+                rake_rad = math.radians(float(mast["rakeDeg"]))
+                mx_hole, rx, ry = float(mh["xMm"]), float(mh["rxMm"]), float(mh["ryMm"])
+                for z_face in (float(mh["zSubBotMm"]), float(mh["zSubTopMm"])):
+                    t_sec = clamp((z_face - float(sec0["zStartMm"])) / max(1.0, float(sec0["zEndMm"]) - float(sec0["zStartMm"])), 0.0, 1.0)
+                    r_m = 0.5 * lerp(float(sec0["baseDiaMm"]), float(sec0["tipDiaMm"]), t_sec)
+                    x_m = mast_center_x_mm(mast, z_face)
+                    r_x_proj = r_m / math.cos(rake_rad)
+                    self.assertGreater((mx_hole + rx) - (x_m + r_x_proj), 0.30, f"{sub_id}/{mid} fore clearance at Z={z_face}")
+                    self.assertGreater((x_m - r_x_proj) - (mx_hole - rx), 0.30, f"{sub_id}/{mid} aft clearance at Z={z_face}")
+                    self.assertGreater(ry - r_m, 0.30, f"{sub_id}/{mid} Y clearance at Z={z_face}")
+        self.assertEqual(found_masts, {"SPR-MAST-FORE", "SPR-MAST-MAIN", "SPR-MAST-MIZZEN"})
+
+    def test_2d_assembly_clearances_zero_collisions(self) -> None:
+        """Verify stringer scarfs do not overlap, jig rails use bottom cross-laps, and bulkheads clear rails."""
+        for a, b in (("STR-UP-PA", "STR-UP-PB"), ("STR-UP-SA", "STR-UP-SB"), ("STR-LO-PA", "STR-LO-PB"), ("STR-LO-SA", "STR-LO-SB")):
+            self.assertFalse(polygons_overlap(self.by_id[a].outer_loop, self.by_id[b].outer_loop), f"{a}/{b} overlap")
+        rail_h = float(self.spec["sprint1Fabrication"]["buildingJigMm"]["spineRailHeightMm"])
+        self.assertEqual(rail_h, 16.0)
+        for rid in ("JIG-SPINE-LA", "JIG-SPINE-LB", "JIG-SPINE-RA", "JIG-SPINE-RB"):
+            self.assertEqual(self.by_id[rid].metadata["notchEntry"], "bottom")
+        for i in range(1, 18):
+            self.assertGreater(self.by_id[f"BH-{i:02d}"].metadata["keelSlot"]["zBottomMm"], rail_h + 1.0)
+
     def test_full_manufacturability_audit_passes(self) -> None:
-        errors, metrics = run_manufacturability_audit(self.spec)
+        errors, metrics = run_manufacturability_audit(self.spec, parts=self.parts, sheets=self.sheets)
         self.assertEqual(errors, [], f"Manufacturability audit errors: {errors}")
         self.assertGreaterEqual(metrics["wallAudit"]["minWallMm"], 4.0)
         self.assertGreaterEqual(metrics["nestingAudit"]["minPartGapMm"], 4.0)
         self.assertLess(metrics["blueprintAudit"]["maxBlueprintErrorMm"], 0.05)
         self.assertEqual(metrics["plankingAudit"]["pokeThroughs"], 0)
         self.assertLessEqual(metrics["plankingAudit"]["maxPlankingErrMm"], 0.15)
+        self.assertGreater(metrics["assemblyAudit"]["minBhToRailClrMm"], 1.0)
+        self.assertGreater(metrics["assemblyAudit"]["minStrToDeckClrMm"], 3.0)
+        self.assertGreater(metrics["assemblyAudit"]["minSubdeckToHornClrMm"], 0.3)
+        self.assertGreater(metrics["assemblyAudit"]["minRakedMastClrMm"], 0.3)
 
     def test_deterministic_laser_cut_and_tiled_pdf_exports(self) -> None:
         ok_laser, msgs_laser = export_laser_cut(check=True)

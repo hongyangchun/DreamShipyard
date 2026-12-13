@@ -137,6 +137,8 @@
     },
     "stringersMm": {
       "upperYOffsetMm": 38.0,
+      "upperZCenterMm": 131.0,
+      "upperHeightMm": 14.0,
       "upperDepthMm": 14.0,
       "upperNotchDepthMm": 7.0,
       "upperStartStation": "BH-02",
@@ -146,6 +148,7 @@
       "lowerHeightMm": 12.0,
       "lowerStartStation": "BH-03",
       "lowerEndStation": "BH-14",
+      "scarfLengthMm": 8.0,
       "splitXMm": -36.0
     },
     "bulkheadDetailMm": {
@@ -159,7 +162,7 @@
       "baseXMaxMm": 396.0,
       "baseHalfWidthMm": 124.0,
       "splitXMm": -36.0,
-      "spineRailHeightMm": 18.0,
+      "spineRailHeightMm": 16.0,
       "spineRailTabDepthMm": 3.0,
       "gateStationIds": ["BH-02", "BH-05", "BH-08", "BH-11", "BH-14", "BH-16"],
       "gateOffsetFromStationMm": 4.10,

@@ -13,13 +13,13 @@
 
 | Sheet ID | Thickness | Material | Parts | Utilization | Files |
 | :--- | :---: | :--- | :---: | :---: | :--- |
-| `SHEET-5MM-01` | `5.0 mm` | `birch_aircraft_plywood` | 7 | 59.8% | `laser/SHEET-5MM-01.dxf` / `.svg` |
-| `SHEET-5MM-02` | `5.0 mm` | `birch_aircraft_plywood` | 7 | 54.6% | `laser/SHEET-5MM-02.dxf` / `.svg` |
-| `SHEET-5MM-03` | `5.0 mm` | `birch_aircraft_plywood` | 7 | 50.8% | `laser/SHEET-5MM-03.dxf` / `.svg` |
-| `SHEET-5MM-04` | `5.0 mm` | `birch_aircraft_plywood` | 11 | 32.4% | `laser/SHEET-5MM-04.dxf` / `.svg` |
-| `SHEET-3MM-01` | `3.0 mm` | `basswood_plywood` | 7 | 66.6% | `laser/SHEET-3MM-01.dxf` / `.svg` |
-| `SHEET-3MM-02` | `3.0 mm` | `basswood_plywood` | 2 | 55.8% | `laser/SHEET-3MM-02.dxf` / `.svg` |
-| `SHEET-3MM-03` | `3.0 mm` | `basswood_plywood` | 7 | 43.8% | `laser/SHEET-3MM-03.dxf` / `.svg` |
+| `SHEET-5MM-01` | `5.0 mm` | `birch_aircraft_plywood` | 8 | 58.0% | `laser/SHEET-5MM-01.dxf` / `.svg` |
+| `SHEET-5MM-02` | `5.0 mm` | `birch_aircraft_plywood` | 6 | 52.1% | `laser/SHEET-5MM-02.dxf` / `.svg` |
+| `SHEET-5MM-03` | `5.0 mm` | `birch_aircraft_plywood` | 7 | 51.1% | `laser/SHEET-5MM-03.dxf` / `.svg` |
+| `SHEET-5MM-04` | `5.0 mm` | `birch_aircraft_plywood` | 11 | 37.2% | `laser/SHEET-5MM-04.dxf` / `.svg` |
+| `SHEET-3MM-01` | `3.0 mm` | `basswood_plywood` | 7 | 65.5% | `laser/SHEET-3MM-01.dxf` / `.svg` |
+| `SHEET-3MM-02` | `3.0 mm` | `basswood_plywood` | 2 | 54.2% | `laser/SHEET-3MM-02.dxf` / `.svg` |
+| `SHEET-3MM-03` | `3.0 mm` | `basswood_plywood` | 7 | 42.3% | `laser/SHEET-3MM-03.dxf` / `.svg` |
 
 ## 3. Track A: Taobao Laser Cutting Instructions / 淘宝激光切割下单说明
 1. **Format / 文件格式**: Send `laser/SHEET-*.dxf` (DXF R12, units = **mm**, 1:1) — backup `laser/SHEET-*.svg` is also exact `600.000mm × 400.000mm`.
