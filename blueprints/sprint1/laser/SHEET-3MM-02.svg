@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600.000mm" height="400.000mm" viewBox="0 0 600.000 400.000">
+<defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>
+<rect width="600.000" height="400.000" fill="#FFFFFF"/>
+<g id="ENGRAVE_LINE" fill="none" stroke="#0000FF" stroke-width="0.20" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0.0000" y="0.0000" width="600.0000" height="400.0000" stroke-dasharray="4,2"/>
+  <rect id="CALIBRATION_BOX" x="492.0000" y="10.0000" width="100.0000" height="20.0000"/>
+  <line x1="502.0000" y1="30.0000" x2="502.0000" y2="26.5000"/>
+  <line x1="512.0000" y1="30.0000" x2="512.0000" y2="26.5000"/>
+  <line x1="522.0000" y1="30.0000" x2="522.0000" y2="26.5000"/>
+  <line x1="532.0000" y1="30.0000" x2="532.0000" y2="26.5000"/>
+  <line x1="542.0000" y1="30.0000" x2="542.0000" y2="24.0000"/>
+  <line x1="552.0000" y1="30.0000" x2="552.0000" y2="26.5000"/>
+  <line x1="562.0000" y1="30.0000" x2="562.0000" y2="26.5000"/>
+  <line x1="572.0000" y1="30.0000" x2="572.0000" y2="26.5000"/>
+  <line x1="582.0000" y1="30.0000" x2="582.0000" y2="26.5000"/>
+  <polyline data-part-id="JIG-BASE-B" points="14.2800,267.7200 352.2800,267.7200"/>
+  <polyline data-part-id="JIG-BASE-B" points="310.3800,383.7200 310.3800,151.7200"/>
+  <polyline data-part-id="JIG-BASE-B" points="178.3800,383.7200 178.3800,151.7200"/>
+  <polyline data-part-id="JIG-BASE-B" points="96.3800,383.7200 96.3800,151.7200"/>
+  <polyline data-part-id="JIG-BASE-B" points="88.2800,157.7200 188.2800,157.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="464.8408,387.7200 464.8408,141.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="547.1677,149.7200 382.5139,149.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="548.7554,193.7200 380.9262,193.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="549.4919,237.7200 380.1897,237.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="549.6652,281.7200 380.0164,281.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="549.6347,325.7200 380.0469,325.7200"/>
+  <polyline data-part-id="DK-SUB-MAIN" points="548.9372,369.7200 380.7444,369.7200"/>
+</g>
+<g id="ENGRAVE_TEXT" fill="#0000FF" stroke="none">
+  <text x="542.0000" y="19.0000" font-size="4.2" text-anchor="middle">CAL 100.0 x 20.0 mm</text>
+  <text x="10.0000" y="18.0000" font-size="4.8" font-weight="bold">DREAMSHIPYARD OBSIDIAN PEARL 1:50 | SHEET-3MM-02 | 3.0mm basswood_plywood | KERF 0.12mm | RED=CUT BLUE=ENGRAVE</text>
+  <text x="316.3800" y="373.7200" font-size="3.60" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 316.3800 373.7200)">JIG-GATE-04 (BH-11)</text>
+  <text x="184.3800" y="373.7200" font-size="3.60" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 184.3800 373.7200)">JIG-GATE-05 (BH-14)</text>
+  <text x="102.3800" y="373.7200" font-size="3.60" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 102.3800 373.7200)">JIG-GATE-06 (BH-16)</text>
+  <text x="198.2800" y="159.7200" font-size="4.50" text-anchor="middle" dominant-baseline="central">JIG-BASE-B AFT (3mm)</text>
+  <text x="500.8408" y="264.7200" font-size="4.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 500.8408 264.7200)">DK-SUB-MAIN</text>
+  <text x="464.8408" y="161.7200" font-size="3.60" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 464.8408 161.7200)">FWD -&gt;</text>
+</g>
+<g id="CUT_INNER" fill="none" stroke="#FF0000" stroke-width="0.22" stroke-linejoin="round">
+  <polygon data-part-id="JIG-BASE-B" data-hole="0" points="58.2900,265.1600 84.2700,265.1600 84.2700,262.1800 58.2900,262.1800"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="1" points="58.2900,273.2600 84.2700,273.2600 84.2700,270.2800 58.2900,270.2800"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="2" points="196.2900,265.1600 226.2700,265.1600 226.2700,262.1800 196.2900,262.1800"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="3" points="196.2900,273.2600 226.2700,273.2600 226.2700,270.2800 196.2900,270.2800"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="4" points="320.2900,265.1600 346.2700,265.1600 346.2700,262.1800 320.2900,262.1800"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="5" points="320.2900,273.2600 346.2700,273.2600 346.2700,270.2800 320.2900,270.2800"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="6" points="308.8900,329.7100 311.8700,329.7100 311.8700,205.7300 308.8900,205.7300"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="7" points="176.8900,329.7100 179.8700,329.7100 179.8700,205.7300 176.8900,205.7300"/>
+  <polygon data-part-id="JIG-BASE-B" data-hole="8" points="94.8900,329.7100 97.8700,329.7100 97.8700,205.7300 94.8900,205.7300"/>
+  <polygon data-part-id="DK-SUB-MAIN" data-hole="0" points="464.8408,306.2171 462.6934,306.5005 460.6923,307.3314 458.9739,308.6532 457.6553,310.3758 456.8265,312.3818 456.5437,314.5346 456.8265,316.6874 457.6553,318.6934 458.9739,320.4161 460.6923,321.7378 462.6934,322.5687 464.8408,322.8521 466.9882,322.5687 468.9893,321.7378 470.7077,320.4161 472.0263,318.6934 472.8551,316.6874 473.1379,314.5346 472.8551,312.3818 472.0263,310.3758 470.7077,308.6532 468.9893,307.3314 466.9882,306.5005"/>
+  <polygon data-part-id="DK-SUB-MAIN" data-hole="1" points="490.7808,263.6600 490.7808,197.7800 438.9008,197.7800 438.9008,263.6600"/>
+</g>
+<g id="CUT_OUTER" fill="none" stroke="#FF0000" stroke-width="0.25" stroke-linejoin="round">
+  <polygon data-part-id="JIG-BASE-B" points="8.2200,391.7800 372.3400,391.7800 372.3400,285.7100 364.2700,285.7100 364.2700,301.7100 356.2400,301.7100 356.2400,233.7300 364.2700,233.7300 364.2700,249.7300 372.3400,249.7300 372.3400,143.6600 8.2200,143.6600"/>
+  <polygon data-part-id="DK-SUB-MAIN" points="379.8701,137.6600 378.8972,152.6579 378.2259,167.6001 377.7383,182.5418 377.3850,197.4834 377.0766,212.4248 376.8320,227.3664 376.7039,242.3078 376.6556,257.2492 376.6122,272.1903 376.5214,287.1316 376.4900,302.0729 376.5351,317.0144 376.6388,331.9559 376.8366,346.8975 377.1156,361.8388 377.4407,376.7802 377.8056,391.7800 551.8760,391.7800 552.2409,376.7802 552.5660,361.8388 552.8450,346.8975 553.0428,331.9559 553.1465,317.0144 553.1916,302.0729 553.1602,287.1316 553.0694,272.1903 553.0260,257.2492 552.9777,242.3078 552.8496,227.3664 552.6050,212.4248 552.2966,197.4834 551.9433,182.5418 551.4557,167.6001 550.7844,152.6579 549.8115,137.6600"/>
+</g>
+</svg>

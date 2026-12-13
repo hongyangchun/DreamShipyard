@@ -70,6 +70,7 @@
       "JIG",
       "K",
       "BH",
+      "STR",
       "DK",
       "PLK",
       "STN",
@@ -78,6 +79,101 @@
       "RIG",
       "SAIL"
     ]
+  },
+  "sprint1Fabrication": {
+    "sheets": {
+      "birch5mm": {
+        "thicknessMm": 5.0,
+        "widthMm": 600.0,
+        "heightMm": 400.0,
+        "borderMarginMm": 8.0,
+        "usableWidthMm": 584.0,
+        "usableHeightMm": 384.0,
+        "partSpacingMm": 4.0,
+        "material": "birch_aircraft_plywood"
+      },
+      "basswood3mm": {
+        "thicknessMm": 3.0,
+        "widthMm": 600.0,
+        "heightMm": 400.0,
+        "borderMarginMm": 8.0,
+        "usableWidthMm": 584.0,
+        "usableHeightMm": 384.0,
+        "partSpacingMm": 4.0,
+        "material": "basswood_plywood"
+      }
+    },
+    "tolerancesMm": {
+      "laserKerfMm": 0.12,
+      "slotFitClearanceMm": 0.10,
+      "minWallThicknessMm": 4.0,
+      "plankingDeductionMm": 2.1,
+      "firstPlankingMm": 1.5,
+      "secondPlankingMm": 0.6,
+      "subDeckThicknessMm": 3.0,
+      "deckPlankingThicknessMm": 0.5,
+      "deckTotalDeductionMm": 3.5,
+      "blueprintMaxErrorMm": 0.05
+    },
+    "backboneScarfMm": {
+      "splitXMm": -36.0,
+      "keyNeckHeightMm": 14.0,
+      "keyHeadHeightMm": 28.0,
+      "keyNeckDepthMm": 5.0,
+      "keyHeadDepthMm": 5.0,
+      "keyCenterZMm": 75.0,
+      "doublerXMinMm": -54.0,
+      "doublerXMaxMm": -18.0,
+      "doublerZMinMm": 26.0,
+      "doublerZMaxMm": 126.0,
+      "doublerThicknessMm": 5.0,
+      "pinHoleDiaMm": 3.1,
+      "pinHoleCoordsXZ": [
+        [-24.0, 42.0],
+        [-24.0, 108.0],
+        [-48.0, 42.0],
+        [-48.0, 108.0]
+      ]
+    },
+    "stringersMm": {
+      "upperYOffsetMm": 38.0,
+      "upperDepthMm": 14.0,
+      "upperNotchDepthMm": 7.0,
+      "upperStartStation": "BH-02",
+      "upperEndStation": "BH-16",
+      "lowerYOffsetMm": 30.0,
+      "lowerZCenterMm": 72.0,
+      "lowerHeightMm": 12.0,
+      "lowerStartStation": "BH-03",
+      "lowerEndStation": "BH-14",
+      "splitXMm": -36.0
+    },
+    "bulkheadDetailMm": {
+      "bulwarkHornWidthMm": 7.0,
+      "minLighteningRimMm": 12.0,
+      "minLighteningSlotBridgeMm": 9.0,
+      "lighteningInnerYMm": 44.0
+    },
+    "buildingJigMm": {
+      "baseXMinMm": -400.0,
+      "baseXMaxMm": 396.0,
+      "baseHalfWidthMm": 124.0,
+      "splitXMm": -36.0,
+      "spineRailHeightMm": 18.0,
+      "spineRailTabDepthMm": 3.0,
+      "gateStationIds": ["BH-02", "BH-05", "BH-08", "BH-11", "BH-14", "BH-16"],
+      "gateOffsetFromStationMm": 4.10,
+      "gateHullClearanceMm": 3.0,
+      "gateMaxHeightMm": 108.0
+    },
+    "tiledPdfMm": {
+      "pageWidthMm": 210.0,
+      "pageHeightMm": 297.0,
+      "marginMm": 10.0,
+      "overlapMm": 15.0,
+      "calibrationBarMm": 100.0
+    },
+    "calibrationBoxMm": [100.0, 20.0]
   },
   "hullLines": {
     "keel": {

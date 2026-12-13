@@ -16,17 +16,26 @@ for arg in "$@"; do
   esac
 done
 
-echo "[1/4] Checking Python/Blender architecture guardrails..."
+echo "[1/7] Checking Python/Blender architecture guardrails..."
 python3 scripts/check_architecture.py
 
-echo "[2/4] Validating SSOT schema & BOM rules..."
+echo "[2/7] Validating SSOT schema & BOM rules..."
 python3 scripts/check_ssot_schema.py
 
-echo "[3/4] Running pure-Python unit test suite..."
+echo "[3/7] Running Sprint 1 manufacturability & 1:1 blueprint dimensional audit..."
+python3 scripts/check_sprint1_manufacturability.py
+
+echo "[4/7] Running pure-Python unit test suite (Sprint 0 + Sprint 1)..."
 python3 -m unittest discover -s tests/python -v
 
-echo "[4/4] Verifying deterministic 2D naval lines preview SVG..."
+echo "[5/7] Verifying deterministic Sprint 0 2D naval lines preview SVG..."
 python3 blender/export_lines_preview.py --check
+
+echo "[6/7] Verifying deterministic Sprint 1 laser-cut DXF/SVG sheets & manifest..."
+python3 blender/export_laser_cut.py --check
+
+echo "[7/7] Verifying deterministic Sprint 1 1:1 tiled A4 PDFs..."
+python3 blender/export_tiled_pdf.py --check
 
 if [[ "$WITH_BLENDER" -eq 1 ]]; then
   BLENDER_BIN="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
@@ -34,8 +43,10 @@ if [[ "$WITH_BLENDER" -eq 1 ]]; then
     echo "ERROR: Blender binary not found or not executable at: $BLENDER_BIN" >&2
     exit 1
   fi
-  echo "[5/5] Running headless Blender 3D silhouette verification..."
+  echo "[8/9] Running headless Blender Sprint 0 3D silhouette verification..."
   "$BLENDER_BIN" -b --python scripts/verify_blender_scene.py
+  echo "[9/9] Running headless Blender Sprint 1 3D POB skeleton manifold verification..."
+  "$BLENDER_BIN" -b --python scripts/verify_sprint1_blender.py
 fi
 
 echo "ALL CHECKS PASSED."

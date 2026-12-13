@@ -1,0 +1,1172 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "DreamShipyard",
+  "codename": "Obsidian Pearl",
+  "scale": "1:50",
+  "units": "mm",
+  "kerfMm": 0.12,
+  "slotFitClearanceMm": 0.1,
+  "plankingDeductionMm": 2.1,
+  "deckTotalDeductionMm": 3.5,
+  "totalSheets": 7,
+  "totalParts": 48,
+  "sheets": [
+    {
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 7,
+      "utilizationPct": 59.81,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-5MM-01.dxf",
+      "svgFile": "laser/SHEET-5MM-01.svg",
+      "partIds": [
+        "K-01B",
+        "BH-11",
+        "BH-04",
+        "BH-03",
+        "BH-16",
+        "K-02B",
+        "K-01D-L"
+      ]
+    },
+    {
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 7,
+      "utilizationPct": 54.61,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-5MM-02.dxf",
+      "svgFile": "laser/SHEET-5MM-02.svg",
+      "partIds": [
+        "K-01A",
+        "BH-12",
+        "BH-07",
+        "BH-06",
+        "BH-01",
+        "K-01D-R",
+        "STR-LO-PA"
+      ]
+    },
+    {
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 7,
+      "utilizationPct": 50.79,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-5MM-03.dxf",
+      "svgFile": "laser/SHEET-5MM-03.svg",
+      "partIds": [
+        "BH-08",
+        "BH-09",
+        "BH-05",
+        "BH-10",
+        "BH-13",
+        "BH-02",
+        "STR-UP-PA"
+      ]
+    },
+    {
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 11,
+      "utilizationPct": 32.39,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-5MM-04.dxf",
+      "svgFile": "laser/SHEET-5MM-04.svg",
+      "partIds": [
+        "BH-15",
+        "BH-14",
+        "BH-17",
+        "K-02A",
+        "STR-UP-SA",
+        "K-02C",
+        "STR-UP-PB",
+        "STR-UP-SB",
+        "STR-LO-SA",
+        "STR-LO-PB",
+        "STR-LO-SB"
+      ]
+    },
+    {
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 7,
+      "utilizationPct": 66.57,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-3MM-01.dxf",
+      "svgFile": "laser/SHEET-3MM-01.svg",
+      "partIds": [
+        "JIG-BASE-A",
+        "JIG-GATE-06",
+        "JIG-GATE-05",
+        "JIG-SPINE-LB",
+        "JIG-SPINE-RB",
+        "JIG-SPINE-LA",
+        "JIG-SPINE-RA"
+      ]
+    },
+    {
+      "sheetId": "SHEET-3MM-02",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 2,
+      "utilizationPct": 55.8,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-3MM-02.dxf",
+      "svgFile": "laser/SHEET-3MM-02.svg",
+      "partIds": [
+        "JIG-BASE-B",
+        "DK-SUB-MAIN"
+      ]
+    },
+    {
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 600.0,
+      "heightMm": 400.0,
+      "marginMm": 8.0,
+      "partSpacingMm": 4.0,
+      "partCount": 7,
+      "utilizationPct": 43.76,
+      "calibrationBoxMm": [
+        492.0,
+        370.0,
+        592.0,
+        390.0
+      ],
+      "dxfFile": "laser/SHEET-3MM-03.dxf",
+      "svgFile": "laser/SHEET-3MM-03.svg",
+      "partIds": [
+        "DK-SUB-QD",
+        "DK-SUB-FC",
+        "JIG-GATE-04",
+        "JIG-GATE-02",
+        "JIG-GATE-01",
+        "JIG-GATE-03",
+        "DK-SUB-POOP"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "K-01B",
+      "category": "backbone",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 336.0,
+      "heightMm": 223.391,
+      "areaMm2": 55076.83,
+      "innerCutoutCount": 3,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        344.28,
+        231.671
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 0.0
+    },
+    {
+      "partId": "BH-11",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 201.759,
+      "heightMm": 169.69,
+      "areaMm2": 23223.75,
+      "innerCutoutCount": 2,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        348.55,
+        8.28,
+        550.309,
+        177.97
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -102.0
+    },
+    {
+      "partId": "BH-04",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 188.709,
+      "heightMm": 177.216,
+      "areaMm2": 23128.25,
+      "innerCutoutCount": 2,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        227.78,
+        159.28,
+        416.489,
+        336.496
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 205.0
+    },
+    {
+      "partId": "BH-03",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 163.792,
+      "heightMm": 182.246,
+      "areaMm2": 19561.88,
+      "innerCutoutCount": 2,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        420.259,
+        161.28,
+        584.051,
+        343.526
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 248.0
+    },
+    {
+      "partId": "BH-16",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 120.785,
+      "heightMm": 199.328,
+      "areaMm2": 14749.9,
+      "innerCutoutCount": 0,
+      "rotationDeg": 270,
+      "sheetBboxMm": [
+        8.28,
+        226.28,
+        207.608,
+        347.065
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -316.0
+    },
+    {
+      "partId": "K-02B",
+      "category": "keel_external",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 323.9,
+      "heightMm": 14.0,
+      "areaMm2": 4194.79,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        150.78,
+        347.796,
+        474.68,
+        361.796
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 0.0
+    },
+    {
+      "partId": "K-01D-L",
+      "category": "backbone",
+      "sheetId": "SHEET-5MM-01",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 36.0,
+      "heightMm": 100.0,
+      "areaMm2": 3600.0,
+      "innerCutoutCount": 4,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        554.579,
+        8.28,
+        590.579,
+        108.28
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 5.0
+    },
+    {
+      "partId": "K-01A",
+      "category": "backbone",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 412.0,
+      "heightMm": 199.0,
+      "areaMm2": 53664.07,
+      "innerCutoutCount": 4,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        420.28,
+        207.28
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 0.0
+    },
+    {
+      "partId": "BH-12",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 191.655,
+      "heightMm": 181.266,
+      "areaMm2": 22221.67,
+      "innerCutoutCount": 2,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        151.28,
+        199.935,
+        332.546
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -146.0
+    },
+    {
+      "partId": "BH-07",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 210.198,
+      "heightMm": 159.677,
+      "areaMm2": 21166.31,
+      "innerCutoutCount": 4,
+      "rotationDeg": 270,
+      "sheetBboxMm": [
+        419.55,
+        8.28,
+        579.227,
+        218.478
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 74.0
+    },
+    {
+      "partId": "BH-06",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 207.79,
+      "heightMm": 162.703,
+      "areaMm2": 21149.02,
+      "innerCutoutCount": 4,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        239.78,
+        183.28,
+        447.57,
+        345.983
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 118.0
+    },
+    {
+      "partId": "BH-01",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 63.798,
+      "heightMm": 148.466,
+      "areaMm2": 5720.47,
+      "innerCutoutCount": 0,
+      "rotationDeg": 270,
+      "sheetBboxMm": [
+        403.78,
+        293.28,
+        552.246,
+        357.078
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 330.0
+    },
+    {
+      "partId": "K-01D-R",
+      "category": "backbone",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 36.0,
+      "heightMm": 100.0,
+      "areaMm2": 3600.0,
+      "innerCutoutCount": 4,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        451.84,
+        222.78,
+        551.84,
+        258.78
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -5.0
+    },
+    {
+      "partId": "STR-LO-PA",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-02",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 300.0,
+      "heightMm": 12.0,
+      "areaMm2": 3551.6,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        337.28,
+        308.28,
+        349.28
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 30.0
+    },
+    {
+      "partId": "BH-08",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 210.8,
+      "heightMm": 158.18,
+      "areaMm2": 21057.47,
+      "innerCutoutCount": 4,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        219.08,
+        166.459
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 30.0
+    },
+    {
+      "partId": "BH-09",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 210.8,
+      "heightMm": 158.68,
+      "areaMm2": 21009.5,
+      "innerCutoutCount": 4,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        221.85,
+        8.28,
+        432.65,
+        166.96
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -14.0
+    },
+    {
+      "partId": "BH-05",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 201.704,
+      "heightMm": 169.201,
+      "areaMm2": 20846.34,
+      "innerCutoutCount": 2,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        32.78,
+        138.28,
+        234.484,
+        307.481
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 162.0
+    },
+    {
+      "partId": "BH-10",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 207.799,
+      "heightMm": 161.706,
+      "areaMm2": 20654.49,
+      "innerCutoutCount": 4,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        424.78,
+        8.28,
+        586.486,
+        216.079
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -58.0
+    },
+    {
+      "partId": "BH-13",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 178.737,
+      "heightMm": 193.305,
+      "areaMm2": 20508.01,
+      "innerCutoutCount": 2,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        238.254,
+        142.28,
+        416.991,
+        335.585
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -190.0
+    },
+    {
+      "partId": "BH-02",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 123.776,
+      "heightMm": 175.939,
+      "areaMm2": 13385.43,
+      "innerCutoutCount": 0,
+      "rotationDeg": 270,
+      "sheetBboxMm": [
+        402.28,
+        220.349,
+        578.219,
+        344.125
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 290.0
+    },
+    {
+      "partId": "STR-UP-PA",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-03",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 340.0,
+      "heightMm": 49.406,
+      "areaMm2": 4431.57,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        8.28,
+        304.751,
+        348.28,
+        354.157
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 38.0
+    },
+    {
+      "partId": "BH-15",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 141.779,
+      "heightMm": 205.794,
+      "areaMm2": 19008.34,
+      "innerCutoutCount": 0,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        214.074,
+        150.059
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -278.0
+    },
+    {
+      "partId": "BH-14",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 161.775,
+      "heightMm": 202.104,
+      "areaMm2": 17759.42,
+      "innerCutoutCount": 2,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        165.28,
+        8.28,
+        367.384,
+        170.055
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -234.0
+    },
+    {
+      "partId": "BH-17",
+      "category": "bulkhead",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 99.791,
+      "heightMm": 180.987,
+      "areaMm2": 10658.31,
+      "innerCutoutCount": 0,
+      "rotationDeg": 270,
+      "sheetBboxMm": [
+        349.28,
+        8.28,
+        530.267,
+        108.071
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -350.0
+    },
+    {
+      "partId": "K-02A",
+      "category": "keel_external",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 328.0,
+      "heightMm": 142.0,
+      "areaMm2": 5332.99,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        214.844,
+        46.78,
+        542.844,
+        188.78
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 0.0
+    },
+    {
+      "partId": "STR-UP-SA",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 340.0,
+      "heightMm": 49.406,
+      "areaMm2": 4431.57,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        8.28,
+        160.28,
+        348.28,
+        209.686
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -38.0
+    },
+    {
+      "partId": "K-02C",
+      "category": "keel_external",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 167.9,
+      "heightMm": 222.0,
+      "areaMm2": 4304.44,
+      "innerCutoutCount": 0,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        360.28,
+        138.28,
+        582.28,
+        306.18
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 0.0
+    },
+    {
+      "partId": "STR-UP-PB",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 294.0,
+      "heightMm": 93.002,
+      "areaMm2": 3823.5,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        112.78,
+        193.05,
+        406.78,
+        286.052
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 38.0
+    },
+    {
+      "partId": "STR-UP-SB",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 294.0,
+      "heightMm": 93.002,
+      "areaMm2": 3823.5,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        117.28,
+        211.456,
+        411.28,
+        304.458
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -38.0
+    },
+    {
+      "partId": "STR-LO-SA",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 300.0,
+      "heightMm": 12.0,
+      "areaMm2": 3551.6,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        213.956,
+        308.28,
+        225.956
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -30.0
+    },
+    {
+      "partId": "STR-LO-PB",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 214.0,
+      "heightMm": 12.0,
+      "areaMm2": 2520.2,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        312.55,
+        146.78,
+        526.55,
+        158.78
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 30.0
+    },
+    {
+      "partId": "STR-LO-SB",
+      "category": "stringer",
+      "sheetId": "SHEET-5MM-04",
+      "thicknessMm": 5.0,
+      "material": "birch_aircraft_plywood",
+      "widthMm": 214.0,
+      "heightMm": 12.0,
+      "areaMm2": 2520.2,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        230.226,
+        222.28,
+        242.226
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -30.0
+    },
+    {
+      "partId": "JIG-BASE-A",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 448.0,
+      "heightMm": 248.0,
+      "areaMm2": 107968.0,
+      "innerCutoutCount": 9,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        456.28,
+        256.28
+      ],
+      "assemblyPlane": "XY",
+      "assemblyOffsetMm": -1.5
+    },
+    {
+      "partId": "JIG-GATE-06",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 156.0,
+      "heightMm": 119.0,
+      "areaMm2": 14830.94,
+      "innerCutoutCount": 0,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        460.55,
+        8.28,
+        579.55,
+        164.28
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -311.9
+    },
+    {
+      "partId": "JIG-GATE-05",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 184.753,
+      "heightMm": 119.0,
+      "areaMm2": 13342.72,
+      "innerCutoutCount": 0,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        460.55,
+        168.55,
+        579.55,
+        353.303
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -229.9
+    },
+    {
+      "partId": "JIG-SPINE-LB",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 339.9,
+      "heightMm": 21.0,
+      "areaMm2": 6280.5,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        260.55,
+        348.18,
+        281.55
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 4.05
+    },
+    {
+      "partId": "JIG-SPINE-RB",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 339.9,
+      "heightMm": 21.0,
+      "areaMm2": 6280.5,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        285.82,
+        348.18,
+        306.82
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -4.05
+    },
+    {
+      "partId": "JIG-SPINE-LA",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 295.9,
+      "heightMm": 21.0,
+      "areaMm2": 5534.4,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        311.09,
+        304.18,
+        332.09
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": 4.05
+    },
+    {
+      "partId": "JIG-SPINE-RA",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-01",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 295.9,
+      "heightMm": 21.0,
+      "areaMm2": 5534.4,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        336.36,
+        304.18,
+        357.36
+      ],
+      "assemblyPlane": "XZ",
+      "assemblyOffsetMm": -4.05
+    },
+    {
+      "partId": "JIG-BASE-B",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-02",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 364.0,
+      "heightMm": 248.0,
+      "areaMm2": 89429.99,
+      "innerCutoutCount": 9,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        372.28,
+        256.28
+      ],
+      "assemblyPlane": "XY",
+      "assemblyOffsetMm": -1.5
+    },
+    {
+      "partId": "DK-SUB-MAIN",
+      "category": "subdeck",
+      "sheetId": "SHEET-3MM-02",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 254.0,
+      "heightMm": 176.582,
+      "areaMm2": 44486.86,
+      "innerCutoutCount": 2,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        376.55,
+        8.28,
+        553.132,
+        262.28
+      ],
+      "assemblyPlane": "XY",
+      "assemblyOffsetMm": 146.839
+    },
+    {
+      "partId": "DK-SUB-QD",
+      "category": "subdeck",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 154.0,
+      "heightMm": 159.981,
+      "areaMm2": 23120.97,
+      "innerCutoutCount": 2,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        8.28,
+        8.28,
+        168.261,
+        162.28
+      ],
+      "assemblyPlane": "XY",
+      "assemblyOffsetMm": 173.557
+    },
+    {
+      "partId": "DK-SUB-FC",
+      "category": "subdeck",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 156.0,
+      "heightMm": 157.873,
+      "areaMm2": 18484.41,
+      "innerCutoutCount": 1,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        161.28,
+        8.28,
+        319.153,
+        164.28
+      ],
+      "assemblyPlane": "XY",
+      "assemblyOffsetMm": 179.998
+    },
+    {
+      "partId": "JIG-GATE-04",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 236.434,
+      "heightMm": 119.0,
+      "areaMm2": 13515.36,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        322.923,
+        8.28,
+        559.357,
+        127.28
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": -97.9
+    },
+    {
+      "partId": "JIG-GATE-02",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 235.07,
+      "heightMm": 119.0,
+      "areaMm2": 13381.2,
+      "innerCutoutCount": 0,
+      "rotationDeg": 180,
+      "sheetBboxMm": [
+        172.531,
+        119.05,
+        407.601,
+        238.05
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 166.1
+    },
+    {
+      "partId": "JIG-GATE-01",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 156.0,
+      "heightMm": 119.0,
+      "areaMm2": 12757.62,
+      "innerCutoutCount": 0,
+      "rotationDeg": 90,
+      "sheetBboxMm": [
+        411.871,
+        91.28,
+        530.871,
+        247.28
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 294.1
+    },
+    {
+      "partId": "JIG-GATE-03",
+      "category": "jig",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 240.0,
+      "heightMm": 119.0,
+      "areaMm2": 12565.68,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        8.28,
+        231.82,
+        248.28,
+        350.82
+      ],
+      "assemblyPlane": "YZ",
+      "assemblyOffsetMm": 34.1
+    },
+    {
+      "partId": "DK-SUB-POOP",
+      "category": "subdeck",
+      "sheetId": "SHEET-3MM-03",
+      "thicknessMm": 3.0,
+      "material": "basswood_plywood",
+      "widthMm": 118.0,
+      "heightMm": 116.516,
+      "areaMm2": 11197.14,
+      "innerCutoutCount": 0,
+      "rotationDeg": 0,
+      "sheetBboxMm": [
+        252.55,
+        239.82,
+        370.55,
+        356.336
+      ],
+      "assemblyPlane": "XY",
+      "assemblyOffsetMm": 225.175
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+item_id,category,material,spec_mm,net_qty,recommended_qty_with_spare,unit,notes
+BOM-S1-PLY5,structural_skeleton,Baltic Birch Aircraft Plywood (5-ply),600 x 400 x 5.0,4,5,sheets,"Sheets SHEET-5MM-01, SHEET-5MM-02, SHEET-5MM-03, SHEET-5MM-04; 32 parts (waste factor 1.12)"
+BOM-S1-PLY3,jig_and_subdecks,Basswood / Birch Plywood (3-ply),600 x 400 x 3.0,3,4,sheets,"Sheets SHEET-3MM-01, SHEET-3MM-02, SHEET-3MM-03; 16 parts (waste factor 1.12)"
+BOM-S1-PIN3,scarf_hardware,Brass or Hardwood Dowel Pin,dia 3.0 x 16.0,4,8,pcs,Aligns K-01A + K-01B + K-01D-L/R keel scarf joint
+BOM-S1-GLUE,adhesive,Aliphatic PVA Wood Glue (Titebond II/III),237 ml bottle,1,1,bottle,For birch & basswood POB skeleton and jig assembly
