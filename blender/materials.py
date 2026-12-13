@@ -238,7 +238,7 @@ def _build_black_sail(palette: dict[str, Any]) -> bpy.types.Material:
     nt.links.new(tex_coord.outputs["Object"], weave.inputs["Vector"])
 
     base = tuple(cfg["baseColor"])
-    faded = (base[0] * 2.1, base[1] * 2.0, base[2] * 1.95, 1.0)
+    faded = (base[0] * 1.45, base[1] * 1.42, base[2] * 1.40, 1.0)
     _, fac, _, _, res = _add_mix_rgba(nt, (-200, 140), "MIX", 0.5, base, faded)
     nt.links.new(weather.outputs["Fac"], fac)
     nt.links.new(res, bsdf.inputs["Base Color"])
@@ -246,20 +246,20 @@ def _build_black_sail(palette: dict[str, Any]) -> bpy.types.Material:
     bump_sum = nt.nodes.new("ShaderNodeMath")
     bump_sum.operation = "MULTIPLY_ADD"
     bump_sum.location = (-220, -180)
-    bump_sum.inputs[1].default_value = 0.42
+    bump_sum.inputs[1].default_value = 0.45
     nt.links.new(seams.outputs["Fac"], bump_sum.inputs[0])
     nt.links.new(weave.outputs["Fac"], bump_sum.inputs[2])
 
     bump = nt.nodes.new("ShaderNodeBump")
     bump.location = (0, -160)
-    bump.inputs["Strength"].default_value = 0.25
+    bump.inputs["Strength"].default_value = 0.28
     bump.inputs["Distance"].default_value = 0.002
     nt.links.new(bump_sum.outputs["Value"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
     _set_input(bsdf, "Roughness", float(cfg["roughness"]))
-    _set_input(bsdf, "Sheen Weight", 0.24)
-    _set_input(bsdf, "Sheen Roughness", 0.50)
+    _set_input(bsdf, "Sheen Weight", 0.10)
+    _set_input(bsdf, "Sheen Roughness", 0.58)
     _set_input(bsdf, "Sheen Tint", tuple(cfg["sheenColor"]))
     return mat
 
@@ -279,6 +279,7 @@ def _build_simple_pbr(
     color: tuple[float, float, float, float],
     roughness: float,
     coat: float = 0.0,
+    coat_roughness: float = 0.18,
 ) -> bpy.types.Material:
     """Create a clean solid PBR material."""
     mat, _, bsdf = _new_material(name)
@@ -286,7 +287,7 @@ def _build_simple_pbr(
     _set_input(bsdf, "Roughness", roughness)
     if coat > 0.0:
         _set_input(bsdf, "Coat Weight", coat)
-        _set_input(bsdf, "Coat Roughness", 0.18)
+        _set_input(bsdf, "Coat Roughness", coat_roughness)
     return mat
 
 
@@ -347,7 +348,8 @@ def build_materials(spec: dict[str, Any]) -> dict[str, bpy.types.Material]:
         "Mat_Cradle",
         tuple(cradle["baseColor"]),
         float(cradle["roughness"]),
-        coat=0.45,
+        coat=0.14,
+        coat_roughness=0.28,
     )
     mats["Mat_DarkRecess"] = _build_simple_pbr("Mat_DarkRecess", (0.006, 0.005, 0.005, 1.0), 0.92)
     mats["Mat_StudioBackdrop"] = _build_simple_pbr("Mat_StudioBackdrop", (0.095, 0.110, 0.130, 1.0), 0.88)

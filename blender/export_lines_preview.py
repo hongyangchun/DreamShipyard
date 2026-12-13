@@ -4,8 +4,8 @@ Pure-Python 2D Naval Architecture Lines Plan SVG generator.
 Generates `renders/sprint0/lines_preview.svg` directly from `shared/ship_spec.json`
 and `blender/hull_lines.py` (zero `bpy` dependency), proving 100% SSOT-to-2D alignment:
   - Sheer Plan (side elevation with 17 station lines, gunports, stern castle, masts, yards)
-  - Half-Breadth Plan (waterlines, gunwale & max-beam contours, station ticks)
-  - Body Plan (port/starboard split cross-sections BH-01..BH-17)
+  - Half-Breadth Plan (closed waterlines, gunwale & max-beam contours, waterline/station labels)
+  - Body Plan (C1-smooth port/starboard split cross-sections BH-01..BH-17 with labels)
   - Metric scale bar (0..1000 mm) and architectural title block.
 """
 from __future__ import annotations
@@ -94,45 +94,43 @@ def _render_sheer_plan(spec: dict[str, Any], hull: HullLines, ox: float, oy: flo
         sheer_pts.append((sx(x), sz(p.z_sheer_mm)))
         rabbet_pts.append((sx(x), sz(p.z_rabbet_mm)))
 
-    # External keel & stempost & rudder silhouette
-    ext_keel = [
-        (sx(x_aft), sz(0.0)),
-        (sx(275.0), sz(0.0)),
-        (sx(325.0), sz(34.0)),
-        (sx(365.0), sz(102.0)),
-        (sx(x_fore), sz(176.0)),
-        (sx(x_fore), sz(220.0)),
-    ]
+    # Canonical external keel, stempost, and rudder silhouettes from HullLines (SSOT)
+    ext_keel = [(sx(x), sz(z)) for x, z in hull.external_keel_stem_polyline_xz()]
     elems.append(_polyline(ext_keel, "#1e1a16", 2.2))
     elems.append(_polyline(sheer_pts, "#1e1a16", 2.2))
     elems.append(_polyline(rabbet_pts, "#7a6955", 1.1, dash="4,3"))
 
-    # Sternpost & rudder + raked stern transom
+    # Sternpost & raked stern transom + rudder
     stn = spec["sternCastle"]
     transom = [
         (sx(x_aft), sz(0.0)),
-        (sx(x_aft), sz(138.0)),
+        (sx(float(stn["transomBaseXMm"])), sz(float(stn["transomBaseZMm"]))),
         (sx(float(stn["transomTopXMm"])), sz(float(stn["transomTopZMm"]))),
     ]
     elems.append(_polyline(transom, "#1e1a16", 2.2))
-    rudder = [
-        (sx(x_aft), sz(4.0)),
-        (sx(x_aft - 24.0), sz(6.0)),
-        (sx(x_aft - 16.0), sz(118.0)),
-        (sx(x_aft), sz(124.0)),
-    ]
-    elems.append(_polyline(rudder, "#3c3228", 1.5, fill="#dfd5c5"))
+    rud_pts = [(sx(x), sz(z)) for x, z in hull.rudder_profile_xz()]
+    rud_pts.append(rud_pts[0])
+    elems.append(_polyline(rud_pts, "#3c3228", 1.5, fill="#dfd5c5"))
 
-    # Three brass stern lanterns
-    for lan in stn["lanterns"]:
-        lx = sx(float(lan["xMm"]))
+    # Three brass stern lanterns cleanly differentiated (far port dashed, near stbd & center solid)
+    for lan in sorted(stn["lanterns"], key=lambda item: float(item["yMm"]), reverse=True):
+        ly = float(lan["yMm"])
+        x_off = 3.0 if ly > 1.0 else (-2.0 if ly < -1.0 else 0.0)
+        lx = sx(float(lan["xMm"]) + x_off)
         lz_b = sz(float(lan["zBaseMm"]))
         lz_t = sz(float(lan["zBaseMm"]) + float(lan["heightMm"]))
-        r = float(lan["radiusMm"]) * SCALE * 0.75
-        elems.append(
-            f'<rect x="{lx - r:.1f}" y="{lz_t:.1f}" width="{2 * r:.1f}" height="{lz_b - lz_t:.1f}" '
-            f'fill="#e6b655" fill-opacity="0.45" stroke="#8b5d16" stroke-width="1.2"/>'
-        )
+        r = float(lan["radiusMm"]) * SCALE * 0.72
+        if ly > 1.0:
+            elems.append(
+                f'<rect x="{lx - r:.1f}" y="{lz_t:.1f}" width="{2 * r:.1f}" height="{lz_b - lz_t:.1f}" '
+                f'fill="none" stroke="#8b5d16" stroke-width="0.9" stroke-dasharray="3,2"/>'
+            )
+        else:
+            fill_op = "0.58" if abs(ly) < 1.0 else "0.38"
+            elems.append(
+                f'<rect x="{lx - r:.1f}" y="{lz_t:.1f}" width="{2 * r:.1f}" height="{lz_b - lz_t:.1f}" '
+                f'fill="#e6b655" fill-opacity="{fill_op}" stroke="#8b5d16" stroke-width="1.2"/>'
+            )
 
     # Deck sheer lines (dashed)
     for dk in spec["decksAndOrdnance"]["decks"]:
@@ -159,9 +157,11 @@ def _render_sheer_plan(spec: dict[str, Any], hull: HullLines, ox: float, oy: flo
     ds_z = bowsprit_point_mm(bs, ds_t)[1]
     elems.append(f'<line x1="{sx(ds_x):.1f}" y1="{sz(ds_z):.1f}" x2="{sx(ds_x + 4.0):.1f}" y2="{sz(ds_z - float(bs["dolphinStrikerLengthMm"])):.1f}" stroke="#3c3228" stroke-width="1.4"/>')
 
-    # Three raked masts, fighting tops, yards, and spanker gaff/boom
+    # Three raked masts stopping cleanly at their step above the keel rabbet, plus tops, yards & spanker
+    boom_tip_z = 336.0
     for mast in spec["mastsAndSpars"]["masts"]:
-        z0 = float(mast["stepZMm"])
+        z_rab_step = hull.params_at_x(float(mast["stepXMm"])).z_rabbet_mm
+        z0 = max(float(mast["stepZMm"]), z_rab_step)
         z1 = float(mast["truckZMm"])
         x0 = mast_center_x_mm(mast, z0)
         x1 = mast_center_x_mm(mast, z1)
@@ -180,28 +180,29 @@ def _render_sheer_plan(spec: dict[str, Any], hull: HullLines, ox: float, oy: flo
 
         sp = mast.get("spanker")
         if sp:
-            bx0 = mast_center_x_mm(mast, float(sp["boomJawsZMm"]))
-            gx0 = mast_center_x_mm(mast, float(sp["gaffJawsZMm"]))
+            boom_tip_z = float(sp["boomTipZMm"])
+            bx0 = mast_center_x_mm(mast, float(sp["boomJawsZMm"])) - 5.0
+            gx0 = mast_center_x_mm(mast, float(sp["gaffJawsZMm"])) - 5.0
             elems.append(
                 f'<line x1="{sx(bx0):.1f}" y1="{sz(float(sp["boomJawsZMm"])):.1f}" '
-                f'x2="{sx(float(sp["boomTipXMm"])):.1f}" y2="{sz(float(sp["boomTipZMm"])):.1f}" stroke="#1e1a16" stroke-width="1.9"/>'
+                f'x2="{sx(float(sp["boomTipXMm"])):.1f}" y2="{sz(boom_tip_z):.1f}" stroke="#1e1a16" stroke-width="1.9"/>'
             )
             elems.append(
                 f'<line x1="{sx(gx0):.1f}" y1="{sz(float(sp["gaffJawsZMm"])):.1f}" '
                 f'x2="{sx(float(sp["gaffPeakXMm"])):.1f}" y2="{sz(float(sp["gaffPeakZMm"])):.1f}" stroke="#1e1a16" stroke-width="1.7"/>'
             )
 
-    # Standing stays (light rigging reference lines)
-    fore_m = spec["mastsAndSpars"]["masts"][0]
-    main_m = spec["mastsAndSpars"]["masts"][1]
-    miz_m = spec["mastsAndSpars"]["masts"][2]
+    # Standing stays matching 3D geometry
+    fore_m, main_m, miz_m = spec["mastsAndSpars"]["masts"]
     stays = [
-        (b1, (mast_center_x_mm(fore_m, 700.0), 700.0)),
-        (bowsprit_point_mm(bs, 0.72), (mast_center_x_mm(fore_m, 598.0), 598.0)),
-        ((mast_center_x_mm(fore_m, 408.0), 408.0), (mast_center_x_mm(main_m, 660.0), 660.0)),
-        ((mast_center_x_mm(fore_m, 600.0), 600.0), (mast_center_x_mm(main_m, 780.0), 780.0)),
-        ((mast_center_x_mm(main_m, 446.0), 446.0), (mast_center_x_mm(miz_m, 546.0), 546.0)),
-        ((mast_center_x_mm(miz_m, 675.0), 675.0), (float(stn["transomTopXMm"]), float(stn["transomTopZMm"]))),
+        (bowsprit_point_mm(bs, 0.97), (mast_center_x_mm(fore_m, 710.0) + 8.0, 710.0)),
+        (bowsprit_point_mm(bs, 0.78), (mast_center_x_mm(fore_m, 598.0) + 6.0, 598.0)),
+        (bowsprit_point_mm(bs, 0.54), (mast_center_x_mm(fore_m, 415.0) + 4.0, 415.0)),
+        ((mast_center_x_mm(fore_m, 216.0) - 4.0, 216.0), (mast_center_x_mm(main_m, 444.0) + 2.0, 444.0)),
+        ((mast_center_x_mm(fore_m, 404.0) - 5.0, 404.0), (mast_center_x_mm(main_m, 658.0) + 4.0, 658.0)),
+        ((mast_center_x_mm(fore_m, 594.0) - 4.0, 594.0), (mast_center_x_mm(main_m, 785.0) + 6.0, 785.0)),
+        ((mast_center_x_mm(main_m, 220.0) - 5.0, 220.0), (mast_center_x_mm(miz_m, 384.0) + 2.0, 384.0)),
+        ((mast_center_x_mm(main_m, 444.0) - 5.0, 444.0), (mast_center_x_mm(miz_m, 546.0) + 4.0, 546.0)),
     ]
     for p0, p1 in stays:
         elems.append(
@@ -215,8 +216,8 @@ def _render_sheer_plan(spec: dict[str, Any], hull: HullLines, ox: float, oy: flo
     h_max = float(pr["heightOverall"])
     y_loa = sz(h_max) - 22.0
     elems.append(f'<line x1="{sx(x_min):.1f}" y1="{y_loa:.1f}" x2="{sx(x_max):.1f}" y2="{y_loa:.1f}" stroke="#8b5d16" stroke-width="1.1"/>')
-    elems.append(f'<line x1="{sx(x_min):.1f}" y1="{y_loa - 6:.1f}" x2="{sx(x_min):.1f}" y2="{sz(286):.1f}" stroke="#8b5d16" stroke-width="0.7" stroke-dasharray="3,3"/>')
-    elems.append(f'<line x1="{sx(x_max):.1f}" y1="{y_loa - 6:.1f}" x2="{sx(x_max):.1f}" y2="{sz(312):.1f}" stroke="#8b5d16" stroke-width="0.7" stroke-dasharray="3,3"/>')
+    elems.append(f'<line x1="{sx(x_min):.1f}" y1="{y_loa - 6:.1f}" x2="{sx(x_min):.1f}" y2="{sz(boom_tip_z):.1f}" stroke="#8b5d16" stroke-width="0.7" stroke-dasharray="3,3"/>')
+    elems.append(f'<line x1="{sx(x_max):.1f}" y1="{y_loa - 6:.1f}" x2="{sx(x_max):.1f}" y2="{sz(float(bs["tipZMm"])):.1f}" stroke="#8b5d16" stroke-width="0.7" stroke-dasharray="3,3"/>')
     elems.append(f'<text x="{0.5 * (sx(x_min) + sx(x_max)):.1f}" y="{y_loa - 6:.1f}" text-anchor="middle" font-size="12" font-weight="bold" fill="#8b5d16">LOA = {pr["lengthOverall"]:.1f} mm  (Hull = {pr["hullLength"]:.1f} mm)</text>')
 
     x_dim = sx(x_max) + 28.0
@@ -227,7 +228,7 @@ def _render_sheer_plan(spec: dict[str, Any], hull: HullLines, ox: float, oy: flo
 
 
 def _render_half_breadth_plan(spec: dict[str, Any], hull: HullLines, ox: float, oy: float) -> list[str]:
-    """Render Half-Breadth Plan (centerline at Y=0 -> oy, port/starboard symmetric)."""
+    """Render Half-Breadth Plan with closed aft transom, waterline labels, and station labels."""
     elems: list[str] = []
 
     def sx(x_mm: float) -> float:
@@ -240,31 +241,40 @@ def _render_half_breadth_plan(spec: dict[str, Any], hull: HullLines, ox: float, 
     x_aft = float(pr["xSternpostAft"])
     x_fore = float(pr["xStempostFore"])
 
-    # Centerline
+    # Centerline & header
     elems.append(f'<line x1="{sx(x_aft - 35):.1f}" y1="{oy:.1f}" x2="{sx(x_fore + 40):.1f}" y2="{oy:.1f}" stroke="#6c6256" stroke-width="1.1" stroke-dasharray="10,4,2,4"/>')
-    elems.append(f'<text x="{sx(x_aft - 35):.1f}" y="{oy - 118:.1f}" font-size="13" font-weight="bold" fill="#1e1a16">HALF-BREADTH PLAN (Waterlines &amp; Sheer)</text>')
+    elems.append(f'<text x="{sx(x_aft - 35):.1f}" y="{oy - 118:.1f}" font-size="13" font-weight="bold" fill="#1e1a16">HALF-BREADTH PLAN (Waterlines, Max Beam &amp; Gunwale Sheer)</text>')
 
-    # Station ticks
+    # Station ticks & bottom station numbers
     for st in spec["hullLines"]["stations"]:
         x = float(st["xMm"])
         hb = float(st["halfBeamMm"])
         elems.append(f'<line x1="{sx(x):.2f}" y1="{sy(-hb):.2f}" x2="{sx(x):.2f}" y2="{sy(hb):.2f}" stroke="#d7cebe" stroke-width="0.75"/>')
+        elems.append(f'<text x="{sx(x):.1f}" y="{sy(-114.0):.1f}" text-anchor="middle" font-size="8.0" fill="#6c6256">{st["id"].replace("BH-", "")}</text>')
 
-    # Waterlines (port = upper, starboard = lower mirror)
+    # Waterlines (closed at aft end where waterline reaches transom) + crisp inline legend/labels
     wl_styles = [
-        (35.0, "#7f96a8", 0.9, "4,3"),
-        (65.0, "#4c7591", 1.0, "5,2"),
-        (95.0, "#1d5d82", 1.7, ""),
-        (135.0, "#7a5e44", 1.1, "3,2"),
+        (35.0, "WL 35", "#7f96a8", 0.9, "4,3"),
+        (65.0, "WL 65", "#4c7591", 1.0, "5,2"),
+        (95.0, "LWL 95", "#1d5d82", 1.7, ""),
+        (135.0, "WL 135", "#7a5e44", 1.1, "3,2"),
     ]
-    for z_wl, color, width, dash in wl_styles:
+    for idx, (z_wl, label, color, width, dash) in enumerate(wl_styles):
         curve = hull.waterline_curve(z_wl, num_x=110)
         port_pts = [(sx(x), sy(y)) for x, y in curve]
         stbd_pts = [(sx(x), sy(-y)) for x, y in curve]
         elems.append(_polyline(port_pts, color, width, dash=dash))
         elems.append(_polyline(stbd_pts, color, width, dash=dash))
+        if curve and abs(curve[0][0] - x_aft) < 6.0:
+            elems.append(f'<line x1="{sx(curve[0][0]):.2f}" y1="{sy(curve[0][1]):.2f}" x2="{sx(curve[0][0]):.2f}" y2="{sy(-curve[0][1]):.2f}" stroke="{color}" stroke-width="{width:.2f}"/>')
+        # Clean right-hand waterline legend key
+        lx = sx(x_fore + 52.0)
+        ly = oy - 72.0 + idx * 18.0
+        dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+        elems.append(f'<line x1="{lx:.1f}" y1="{ly - 4:.1f}" x2="{lx + 24:.1f}" y2="{ly - 4:.1f}" stroke="{color}" stroke-width="{width + 0.3:.2f}"{dash_attr}/>')
+        elems.append(f'<text x="{lx + 30:.1f}" y="{ly:.1f}" font-size="9.5" fill="{color}">{label} mm</text>')
 
-    # Max beam envelope & gunwale sheer outline
+    # Max beam envelope & gunwale sheer outline closed cleanly across the aft transom
     max_port, max_stbd, gun_port, gun_stbd = [], [], [], []
     for i in range(120):
         x = x_aft + (x_fore - x_aft) * (i / 119.0)
@@ -274,12 +284,18 @@ def _render_half_breadth_plan(spec: dict[str, Any], hull: HullLines, ox: float, 
         gun_port.append((sx(x), sy(p.gunwale_half_beam_mm)))
         gun_stbd.append((sx(x), sy(-p.gunwale_half_beam_mm)))
 
-    elems.append(_polyline(max_port, "#1e1a16", 2.0))
-    elems.append(_polyline(max_stbd, "#1e1a16", 2.0))
-    elems.append(_polyline(gun_port, "#8c4a2b", 1.3, dash="6,3"))
-    elems.append(_polyline(gun_stbd, "#8c4a2b", 1.3, dash="6,3"))
+    max_closed = max_port + list(reversed(max_stbd)) + [max_port[0]]
+    gun_closed = gun_port + list(reversed(gun_stbd)) + [gun_port[0]]
+    elems.append(_polyline(max_closed, "#1e1a16", 2.0))
+    elems.append(_polyline(gun_closed, "#8c4a2b", 1.3, dash="6,3"))
 
-    # Mast steps on centerline
+    # Add envelope entries to legend
+    lx = sx(x_fore + 52.0)
+    elems.append(f'<line x1="{lx:.1f}" y1="{oy + 10:.1f}" x2="{lx + 24:.1f}" y2="{oy + 10:.1f}" stroke="#1e1a16" stroke-width="2.0"/>')
+    elems.append(f'<text x="{lx + 30:.1f}" y="{oy + 14:.1f}" font-size="9.5" fill="#1e1a16">Max Beam</text>')
+    elems.append(f'<line x1="{lx:.1f}" y1="{oy + 28:.1f}" x2="{lx + 24:.1f}" y2="{oy + 28:.1f}" stroke="#8c4a2b" stroke-width="1.3" stroke-dasharray="6,3"/>')
+    elems.append(f'<text x="{lx + 30:.1f}" y="{oy + 32:.1f}" font-size="9.5" fill="#8c4a2b">Gunwale Sheer</text>')
+
     for mast in spec["mastsAndSpars"]["masts"]:
         mx = sx(float(mast["stepXMm"]))
         elems.append(f'<circle cx="{mx:.1f}" cy="{oy:.1f}" r="4.5" fill="#8b5d16" stroke="#1e1a16" stroke-width="1.0"/>')
@@ -288,7 +304,7 @@ def _render_half_breadth_plan(spec: dict[str, Any], hull: HullLines, ox: float, 
 
 
 def _render_body_plan(spec: dict[str, Any], hull: HullLines, cx: float, by: float) -> list[str]:
-    """Render Body Plan (right = Forebody BH-01..BH-08, left = Afterbody BH-09..BH-17)."""
+    """Render C1-smooth Body Plan (right = Forebody BH-01..08, left = Afterbody BH-09..17) with station labels."""
     elems: list[str] = []
     b_scale = SCALE * 1.15
 
@@ -302,23 +318,31 @@ def _render_body_plan(spec: dict[str, Any], hull: HullLines, cx: float, by: floa
     max_hb = 0.5 * float(spec["principalDimensionsMm"]["beamMax"])
 
     # Axes & reference frame
-    elems.append(f'<text x="{cx:.1f}" y="{bz(295):.1f}" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e1a16">BODY PLAN (17 Stations)</text>')
-    elems.append(f'<text x="{bx(-65):.1f}" y="{bz(278):.1f}" text-anchor="middle" font-size="10" fill="#6c6256">AFT (BH-09..17)</text>')
-    elems.append(f'<text x="{bx(65):.1f}" y="{bz(278):.1f}" text-anchor="middle" font-size="10" fill="#6c6256">FORE (BH-01..08)</text>')
-    elems.append(f'<line x1="{cx:.1f}" y1="{bz(-5):.1f}" x2="{cx:.1f}" y2="{bz(285):.1f}" stroke="#1e1a16" stroke-width="1.2" stroke-dasharray="8,3,2,3"/>')
-    elems.append(f'<line x1="{bx(-122):.1f}" y1="{bz(0):.1f}" x2="{bx(122):.1f}" y2="{bz(0):.1f}" stroke="#6c6256" stroke-width="1.0"/>')
-    elems.append(f'<line x1="{bx(-122):.1f}" y1="{bz(wl_z):.1f}" x2="{bx(122):.1f}" y2="{bz(wl_z):.1f}" stroke="#2d5f7c" stroke-width="1.2" stroke-dasharray="8,3"/>')
+    elems.append(f'<text x="{cx:.1f}" y="{bz(312):.1f}" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e1a16">BODY PLAN (17 Stations, C1 Fair)</text>')
+    elems.append(f'<text x="{bx(-68):.1f}" y="{bz(292):.1f}" text-anchor="middle" font-size="10" fill="#6c6256">AFT (BH-09..17)</text>')
+    elems.append(f'<text x="{bx(68):.1f}" y="{bz(292):.1f}" text-anchor="middle" font-size="10" fill="#6c6256">FORE (BH-01..08)</text>')
+    elems.append(f'<line x1="{cx:.1f}" y1="{bz(-5):.1f}" x2="{cx:.1f}" y2="{bz(288):.1f}" stroke="#1e1a16" stroke-width="1.2" stroke-dasharray="8,3,2,3"/>')
+    elems.append(f'<line x1="{bx(-124):.1f}" y1="{bz(0):.1f}" x2="{bx(124):.1f}" y2="{bz(0):.1f}" stroke="#6c6256" stroke-width="1.0"/>')
+    elems.append(f'<line x1="{bx(-124):.1f}" y1="{bz(wl_z):.1f}" x2="{bx(124):.1f}" y2="{bz(wl_z):.1f}" stroke="#2d5f7c" stroke-width="1.2" stroke-dasharray="8,3"/>')
+    elems.append(f'<text x="{bx(126):.1f}" y="{bz(wl_z) + 3:.1f}" text-anchor="start" font-size="8.5" fill="#2d5f7c">LWL</text>')
 
-    # Draw all 17 bulkhead sections
+    labeled_indices = {0, 2, 4, 7, 8, 11, 14, 16}
     for idx, st in enumerate(spec["hullLines"]["stations"]):
-        prof = hull.section_profile(float(st["xMm"]), num_samples=32, include_centerline_bottom=True)
+        prof = hull.section_profile(float(st["xMm"]), num_samples=34, include_centerline_bottom=True)
         sign = 1.0 if idx < 8 else -1.0
         color = "#1e1a16" if idx in (0, 7, 8, 16) else "#4b4138"
-        width = 1.7 if idx in (7, 8) else 1.1
+        width = 1.7 if idx in (7, 8) else 1.05
         pts = [(bx(sign * y), bz(z)) for y, z in prof]
         elems.append(_polyline(pts, color, width))
+        if idx in labeled_indices:
+            y_tip, z_tip = prof[-1]
+            lx = bx(sign * (y_tip + 6.0))
+            ly = bz(z_tip + 2.0)
+            anchor = "start" if sign > 0 else "end"
+            elems.append(
+                f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-size="8.5" font-weight="bold" fill="#6c4b27">{st["id"].replace("BH-", "")}</text>'
+            )
 
-    # Max beam callout
     y_dim = bz(-22.0)
     elems.append(f'<line x1="{bx(-max_hb):.1f}" y1="{y_dim:.1f}" x2="{bx(max_hb):.1f}" y2="{y_dim:.1f}" stroke="#8b5d16" stroke-width="1.2"/>')
     elems.append(f'<text x="{cx:.1f}" y="{y_dim + 14:.1f}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8b5d16">BEAM MAX = {2.0 * max_hb:.1f} mm</text>')
@@ -332,7 +356,6 @@ def _render_scale_bar_and_title(spec: dict[str, Any]) -> list[str]:
     pr = spec["principalDimensionsMm"]
     ordn = spec["decksAndOrdnance"]["ordnance"]
 
-    # True-to-scale metric scale bar (0..1000 mm) at bottom left
     sx0, sy0 = 60.0, SHEET_H - 64.0
     seg_w = 100.0 * SCALE
     elems.append(f'<text x="{sx0:.1f}" y="{sy0 - 12:.1f}" font-size="11" font-weight="bold" fill="#1e1a16">METRIC SCALE BAR (TRUE SHEET SCALE: 0..1000 mm, 1:50 MODEL)</text>')
@@ -345,7 +368,6 @@ def _render_scale_bar_and_title(spec: dict[str, Any]) -> list[str]:
     x_end = sx0 + 10.0 * seg_w
     elems.append(f'<text x="{x_end:.1f}" y="{sy0 + 24:.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e1a16">1000 mm</text>')
 
-    # Architectural title block at bottom right
     tx, ty, tw, th = SHEET_W - 430.0, SHEET_H - 138.0, 396.0, 108.0
     elems.append(f'<rect x="{tx:.1f}" y="{ty:.1f}" width="{tw:.1f}" height="{th:.1f}" fill="#f1e8d6" stroke="#1e1a16" stroke-width="1.6"/>')
     elems.append(f'<line x1="{tx:.1f}" y1="{ty + 34:.1f}" x2="{tx + tw:.1f}" y2="{ty + 34:.1f}" stroke="#1e1a16" stroke-width="1.0"/>')
@@ -377,13 +399,9 @@ def build_lines_svg(spec: dict[str, Any] | None = None) -> str:
         '<text x="48" y="54" font-size="16" font-weight="bold" fill="#1e1a16">SHEER PLAN — 1:50 OBSIDIAN PEARL (SSOT ORTHOGRAPHIC LINES PREVIEW)</text>',
     ]
 
-    # Sheer Plan placed in top-left/wide band; origin (X=0, Z=0) at (485, 885)
     parts.extend(_render_sheer_plan(data, hull, ox=485.0, oy=885.0))
-    # Half-Breadth Plan below Sheer Plan, aligned vertically at X=0 -> ox=485
     parts.extend(_render_half_breadth_plan(data, hull, ox=485.0, oy=1075.0))
-    # Body Plan at upper right clear of bowsprit
     parts.extend(_render_body_plan(data, hull, cx=1365.0, by=510.0))
-    # Metric scale bar & title block
     parts.extend(_render_scale_bar_and_title(data))
 
     parts.append("</svg>")

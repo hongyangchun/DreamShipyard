@@ -52,7 +52,7 @@
       "estimatedStrips": 45
     }
   },
-  "riggingLineDiametersMm": [0.25, 0.5, 0.8, 1.2],
+  "riggingLineDiametersMm": [0.25, 0.5, 0.8, 0.9, 1.0, 1.2, 1.4],
   "fittingsMultipliers": {
     "cannonBarrels": {
       "sourceField": "decksAndOrdnance.ordnance.totalGuns",

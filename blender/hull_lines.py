@@ -123,18 +123,18 @@ class HullLines:
         ordered = sorted(self.raw_stations, key=lambda s: float(s["xMm"]))
         pts: list[StationParams] = []
 
-        # Aft closure at sternpost / transom junction
+        # Aft closure at sternpost / transom junction — unified directly with SSOT transom widths
         aft_st = ordered[0]
         pts.append(
             StationParams(
                 x_mm=self.x_stern_aft,
                 z_keel_mm=float(aft_st["zKeelMm"]),
-                z_rabbet_mm=138.0,
-                half_beam_mm=float(self.stern_spec["transomBottomHalfWidthMm"]) * 0.72,
+                z_rabbet_mm=float(self.stern_spec["transomBaseZMm"]),
+                half_beam_mm=float(self.stern_spec["transomBottomHalfWidthMm"]),
                 z_max_beam_mm=184.0,
-                gunwale_half_beam_mm=float(self.stern_spec["transomTopHalfWidthMm"]) * 0.88,
+                gunwale_half_beam_mm=float(self.stern_spec["transomTopHalfWidthMm"]),
                 z_sheer_mm=float(self.stern_spec["transomTopZMm"]),
-                bilge_fullness=0.22,
+                bilge_fullness=0.58,
                 camber_mm=1.8,
             )
         )
@@ -154,32 +154,34 @@ class HullLines:
                 )
             )
 
-        # Intermediate bow curve station between BH-01 (+330) and stempost (+380)
+        # Intermediate bow fairing station derived smoothly between BH-01 and stempost
+        fore_st = ordered[-1]
+        x_bow_mid = lerp(float(fore_st["xMm"]), self.x_stem_fore, 0.60)
         pts.append(
             StationParams(
-                x_mm=360.0,
+                x_mm=x_bow_mid,
                 z_keel_mm=104.0,
                 z_rabbet_mm=114.0,
                 half_beam_mm=13.5,
                 z_max_beam_mm=174.0,
-                gunwale_half_beam_mm=14.0,
+                gunwale_half_beam_mm=13.0,
                 z_sheer_mm=218.5,
-                bilge_fullness=0.24,
+                bilge_fullness=0.26,
                 camber_mm=1.0,
             )
         )
 
-        # Forward stem cutwater closure (exact X = +380.0)
+        # Forward stem cutwater closure (exact X = xStempostFore)
         pts.append(
             StationParams(
                 x_mm=self.x_stem_fore,
                 z_keel_mm=176.0,
                 z_rabbet_mm=180.0,
-                half_beam_mm=self.keel_half_thick * 0.6,
+                half_beam_mm=self.keel_half_thick * 0.62,
                 z_max_beam_mm=200.0,
-                gunwale_half_beam_mm=self.keel_half_thick * 0.55,
+                gunwale_half_beam_mm=self.keel_half_thick * 0.56,
                 z_sheer_mm=220.0,
-                bilge_fullness=0.18,
+                bilge_fullness=0.20,
                 camber_mm=0.2,
             )
         )
@@ -206,28 +208,33 @@ class HullLines:
         )
 
     def half_breadth_from_params(self, p: StationParams, z_mm: float) -> float:
-        """Compute starboard/port half-breadth y >= 0 (mm) at elevation `z_mm`."""
+        """Compute starboard/port half-breadth y >= 0 (mm) at elevation `z_mm`.
+
+        Enforces analytical C1 vertical tangent (dy/dz = 0) at `z_max_beam_mm` from both
+        below (bilge shoulder) and above (tumblehome) for kink-free bulkheads and body plan.
+        """
+        y_base = min(self.keel_half_thick, p.half_beam_mm)
         if z_mm <= p.z_rabbet_mm:
-            return min(self.keel_half_thick, p.half_beam_mm)
+            if p.z_rabbet_mm <= p.z_keel_mm + 1e-6:
+                return y_base
+            if z_mm <= p.z_keel_mm:
+                return 0.0
+            t_rab = clamp((z_mm - p.z_keel_mm) / (p.z_rabbet_mm - p.z_keel_mm), 0.0, 1.0)
+            return y_base * t_rab
 
         z_max = max(p.z_rabbet_mm + 4.0, min(p.z_max_beam_mm, p.z_sheer_mm - 6.0))
-        y_base = min(self.keel_half_thick, p.half_beam_mm)
 
         if z_mm <= z_max:
             u = clamp((z_mm - p.z_rabbet_mm) / max(1e-6, z_max - p.z_rabbet_mm), 0.0, 1.0)
-            # Combine hollow garboard deadrise with full rounded bilge shoulder
-            # Higher bilge_fullness -> rounder midship bilge; lower -> wineglass / sharp entry
-            power = lerp(1.55, 0.52, p.bilge_fullness)
-            hollow = 0.16 * (1.0 - p.bilge_fullness) * math.sin(math.pi * u) * (1.0 - u)
-            curve = clamp((u ** power) - hollow, 0.0, 1.0)
-            # Smooth shoulder arriving tangentially at max beam (u=1)
-            smooth_shoulder = math.sin(0.5 * math.pi * curve)
-            shape = lerp(curve, smooth_shoulder, 0.55)
+            # Monotone wineglass-to-full-bilge shape with exact dy/dz = 0 at u = 1:
+            # d/du[sin(0.5*pi * u^p)] = 0.5*pi*p * u^(p-1) * cos(0.5*pi * u^p) -> 0 at u = 1.
+            power = lerp(1.50, 0.58, p.bilge_fullness)
+            shape = math.sin(0.5 * math.pi * (u ** power))
             return y_base + (p.half_beam_mm - y_base) * shape
 
         # Above max beam: authentic galleon tumblehome curving smoothly to gunwale sheer
         v = clamp((z_mm - z_max) / max(1e-6, p.z_sheer_mm - z_max), 0.0, 1.0)
-        # Cosine S-curve keeps vertical tangent at z_max and graceful inward curve to rail
+        # Cosine S-curve keeps vertical tangent (dy/dz = 0) at z_max and graceful inward curve to rail
         tumble = 0.5 * (1.0 - math.cos(math.pi * v))
         return lerp(p.half_beam_mm, p.gunwale_half_beam_mm, tumble)
 
@@ -245,7 +252,9 @@ class HullLines:
         p = self.params_at_x(x_mm)
         pts: list[tuple[float, float]] = []
         if include_centerline_bottom:
-            pts.append((0.0, p.z_rabbet_mm))
+            # Fair smoothly from centerline keel base up into the garboard rabbet (no flat shelf)
+            z_cl = p.z_keel_mm if p.z_keel_mm < p.z_rabbet_mm - 0.5 else max(0.0, p.z_rabbet_mm - 2.0)
+            pts.append((0.0, z_cl))
         for i in range(num_samples):
             t = i / max(1, num_samples - 1)
             # Slightly denser clustering near bilge turn & top sheer
@@ -254,6 +263,64 @@ class HullLines:
             y = self.half_breadth_from_params(p, z)
             pts.append((y, z))
         return pts
+
+    def external_keel_stem_polyline_xz(self) -> list[tuple[float, float]]:
+        """Return canonical outer keel-to-stempost silhouette polyline in (x_mm, z_mm)."""
+        pts: list[tuple[float, float]] = [(self.x_stern_aft, 0.0), (264.0, 0.0)]
+        bow_xs = (290.0, 314.0, 336.0, 354.0, 368.0, self.x_stem_fore)
+        for idx, bx in enumerate(bow_xs):
+            t = idx / max(1, len(bow_xs) - 1)
+            z_keel = self.params_at_x(bx).z_keel_mm
+            # Smoothly taper external stem rabbet depth from 14mm at forefoot to 0mm at stemhead
+            z_outer = max(0.0, z_keel - lerp(13.0, 0.0, t))
+            pts.append((bx, z_outer))
+        pts.append((self.x_stem_fore, self.params_at_x(self.x_stem_fore).z_sheer_mm + 2.0))
+        return pts
+
+    def keel_backbone_profile_xz(self) -> list[tuple[float, float]]:
+        """Return closed canonical (x_mm, z_mm) polygon for the continuous keel, stempost, and deadwood."""
+        outer = self.external_keel_stem_polyline_xz()
+        z_top_fore = outer[-1][1]
+        z_transom_base = float(self.stern_spec["transomBaseZMm"])
+        inner: list[tuple[float, float]] = [
+            (self.x_stem_fore - 13.0, z_top_fore),
+            (358.0, self.params_at_x(358.0).z_rabbet_mm + 40.0),
+            (336.0, self.params_at_x(336.0).z_rabbet_mm + 34.0),
+            (306.0, self.params_at_x(306.0).z_rabbet_mm + 18.0),
+            (258.0, 22.0),
+            (-220.0, 24.0),
+            (-275.0, self.params_at_x(-275.0).z_rabbet_mm + 6.0),
+            (-318.0, self.params_at_x(-318.0).z_rabbet_mm + 8.0),
+            (-352.0, self.params_at_x(-352.0).z_rabbet_mm + 10.0),
+            (self.x_stern_aft + 8.0, z_transom_base + 4.0),
+            (self.x_stern_aft, z_transom_base + 4.0),
+        ]
+        return outer + inner
+
+    def knee_of_head_profile_xz(self) -> list[tuple[float, float]]:
+        """Return closed canonical (x_mm, z_mm) polygon for the curved cutwater knee of the head."""
+        return [
+            (354.0, 108.0),
+            (380.0, 138.0),
+            (404.0, 172.0),
+            (424.0, 206.0),
+            (414.0, 218.0),
+            (394.0, 198.0),
+            (374.0, 184.0),
+            (364.0, 162.0),
+        ]
+
+    def rudder_profile_xz(self) -> list[tuple[float, float]]:
+        """Return canonical 4-point rudder blade (x_mm, z_mm) polygon aft of sternpost."""
+        rh = float(self.keel_spec["rudderHeightMm"])
+        c_bot = float(self.keel_spec["rudderChordBottomMm"])
+        c_top = float(self.keel_spec["rudderChordTopMm"])
+        return [
+            (self.x_stern_aft - 1.5, 5.0),
+            (self.x_stern_aft - c_bot, 8.0),
+            (self.x_stern_aft - c_top, 5.0 + rh),
+            (self.x_stern_aft - 1.5, 10.0 + rh),
+        ]
 
     def waterline_curve(
         self,

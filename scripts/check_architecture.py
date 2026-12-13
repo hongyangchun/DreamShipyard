@@ -5,7 +5,7 @@ Enforces across `blender/*.py` and `scripts/*.py`:
 1. Zero syntax errors (`py_compile`).
 2. Zero circular imports among `blender/*.py`.
 3. Max 220 lines per function.
-4. No unused top-level imports (except explicit `# noqa`).
+4. No unused top-level imports (except explicit `# noqa`), parsing AST annotations accurately.
 5. Pure-Python modules (`ship_spec`, `hull_lines`, `export_lines_preview`) MUST NOT
    import `bpy` or `bmesh`.
 6. Canonical `PROJECT_DIR` definition inside `blender/*.py` belongs exclusively to `ship_spec.py`.
@@ -61,13 +61,44 @@ def _check_cycles(graph: dict[str, set[str]]) -> list[str]:
     return errors
 
 
+def _extract_annotation_names(ann_node: ast.AST | None) -> set[str]:
+    """Collect identifier names referenced inside a type-annotation AST (including string forward refs)."""
+    names: set[str] = set()
+    if ann_node is None:
+        return names
+    for sub in ast.walk(ann_node):
+        if isinstance(sub, ast.Name):
+            names.add(sub.id)
+        elif isinstance(sub, ast.Constant) and isinstance(sub.value, str):
+            try:
+                expr_tree = ast.parse(sub.value, mode="eval")
+            except SyntaxError:
+                continue
+            for expr_node in ast.walk(expr_tree):
+                if isinstance(expr_node, ast.Name):
+                    names.add(expr_node.id)
+    return names
+
+
+def _collect_used_names(tree: ast.Module) -> set[str]:
+    """Collect all identifier references across executable AST nodes and parsed type annotations."""
+    used: set[str] = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.arg) and node.annotation is not None:
+            used.update(_extract_annotation_names(node.annotation))
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.returns is not None:
+            used.update(_extract_annotation_names(node.returns))
+        elif isinstance(node, ast.AnnAssign) and node.annotation is not None:
+            used.update(_extract_annotation_names(node.annotation))
+    return used
+
+
 def _audit_group(parsed: dict[str, tuple[str, str, ast.Module]], is_blender_dir: bool) -> list[str]:
     errors: list[str] = []
     local_mods = set(parsed.keys())
     graph: dict[str, set[str]] = {m: set() for m in local_mods}
 
     for mod_name, (path, source, tree) in parsed.items():
-        # Check canonical PROJECT_DIR ownership inside blender/
         if is_blender_dir and mod_name != "ship_spec":
             for node in tree.body:
                 if isinstance(node, ast.Assign):
@@ -105,14 +136,7 @@ def _audit_group(parsed: dict[str, tuple[str, str, ast.Module]], is_blender_dir:
                         if alias.name != "*":
                             imported_top.append((alias.asname or alias.name, node.lineno))
 
-        used_names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
-        # Include type-annotation string references when `from __future__ import annotations` is used
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and isinstance(node.value, str):
-                for sym, _ in imported_top:
-                    if sym in node.value:
-                        used_names.add(sym)
-
+        used_names = _collect_used_names(tree)
         lines = source.splitlines()
         for sym, lineno in imported_top:
             line_txt = lines[lineno - 1] if 0 < lineno <= len(lines) else ""
