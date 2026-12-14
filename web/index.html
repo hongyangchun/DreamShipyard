@@ -4,6 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="DreamShipyard Obsidian Pearl (1:50) — 1040mm museum-grade buildable wooden tall ship digital twin, 1,020 parts, 4-zone 5V LEDs, moonlight ocean WebGL2 workbench & 60s 1080p showcase film."
+    />
+    <meta property="og:title" content="DreamShipyard · Obsidian Pearl 1:50 Living Blueprint" />
+    <meta
+      property="og:description"
+      content="Explore the 1:50 Obsidian Pearl tall ship in interactive 60 FPS WebGL2: 8 build stages, 1,020 parts, moonlight ocean & 14-gun broadside salute, plus the 60s 1080p showcase film."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ship.qiaclass.com" />
+    <meta property="og:image" content="https://ship.qiaclass.com/media/obsidian-pearl-promo-poster.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DreamShipyard · Obsidian Pearl 1:50 Living Blueprint" />
+    <meta
+      name="twitter:description"
+      content="Interactive 1:50 wooden tall ship Living Blueprint (1,020 parts, moonlight ocean, 14-gun broadside) & 60s showcase film."
+    />
+    <meta name="twitter:image" content="https://ship.qiaclass.com/media/obsidian-pearl-promo-poster.jpg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d4a44e' stroke-width='2.5'/%3E%3Cpath d='M32 14v32M22 24h20M18 36c0 8 6 14 14 14s14-6 14-14' fill='none' stroke='%23f0c874' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='16' r='3.2' fill='%23f0c874'/%3E%3C/svg%3E"
+    />
     <title>DreamShipyard · Obsidian Pearl 1:50 Living Blueprint</title>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
@@ -62,6 +88,7 @@
             <span class="sep">·</span>
             <span id="tri-readout">0k</span>
           </div>
+          <button type="button" id="btn-watch-promo" class="util-btn promo-btn" data-i18n="watchPromo">▶ 宣传片</button>
           <button type="button" id="btn-backdrop" class="util-btn" data-i18n="backdropMuseum">暗夜博物馆</button>
           <button type="button" id="btn-lang" class="util-btn" aria-label="Switch Language">中文 / EN</button>
           <button type="button" id="btn-reset-view" class="util-btn accent-outline" data-i18n="resetView">重置视角 (R)</button>
@@ -334,6 +361,59 @@
           <div id="stage-ticks" class="stage-ticks" role="group" aria-label="Stage Jump Buttons"></div>
         </div>
       </footer>
+
+      <!-- Built-in 60s Showcase Film Theater Modal (native <dialog> + closedby="any") -->
+      <dialog
+        id="promo-theater-dialog"
+        class="promo-dialog"
+        closedby="any"
+        aria-labelledby="promo-dialog-title"
+      >
+        <div class="promo-dialog-header">
+          <div class="promo-title-group">
+            <span class="promo-badge-dot" aria-hidden="true">●</span>
+            <h1 id="promo-dialog-title" class="promo-dialog-title" data-i18n="promoDialogTitle">
+              黑曜珍珠号 · 60 秒 1080p 宣传片
+            </h1>
+          </div>
+          <button
+            type="button"
+            id="btn-close-promo"
+            class="promo-close-btn"
+            autofocus
+            aria-label="关闭宣传片剧场"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="promo-video-frame">
+          <video
+            id="promo-video"
+            class="promo-video"
+            controls
+            preload="metadata"
+            playsinline
+            poster="/media/obsidian-pearl-promo-poster.jpg"
+            src="/media/obsidian-pearl-promo-v5.mp4"
+          ></video>
+        </div>
+
+        <div class="promo-dialog-footer">
+          <span class="promo-caption" data-i18n="promoCaption">
+            60s · 1080p · 原创 6/8 航海交响配乐
+          </span>
+          <a
+            id="promo-download-link"
+            class="promo-download-link"
+            href="/media/obsidian-pearl-promo-v5.mp4"
+            download="DreamShipyard-ObsidianPearl-v5-1080p.mp4"
+            data-i18n="promoDownload"
+          >
+            ↓ 下载 MP4
+          </a>
+        </div>
+      </dialog>
     </div>
 
     <script type="module" src="./src/main.js"></script>

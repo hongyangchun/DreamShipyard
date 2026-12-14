@@ -49,6 +49,10 @@ export class HudController {
       btnToggleLeft: q("btn-toggle-left"),
       btnToggleRight: q("btn-toggle-right"),
       cameraStrip: q("camera-presets"),
+      btnWatchPromo: q("btn-watch-promo"),
+      promoDialog: q("promo-theater-dialog"),
+      btnClosePromo: q("btn-close-promo"),
+      promoVideo: q("promo-video"),
       btnBackdrop: q("btn-backdrop"),
       btnLang: q("btn-lang"),
       btnResetView: q("btn-reset-view"),
@@ -138,14 +142,47 @@ export class HudController {
   }
 
   _bindEvents() {
+    const isNarrowViewport = () =>
+      typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+
     this.dom.btnToggleLeft.addEventListener("click", () => {
       this.state.leftPanelCollapsed = !this.state.leftPanelCollapsed;
+      if (!this.state.leftPanelCollapsed && isNarrowViewport()) {
+        this.state.rightPanelCollapsed = true;
+      }
       this.syncAllUi();
     });
     this.dom.btnToggleRight.addEventListener("click", () => {
       this.state.rightPanelCollapsed = !this.state.rightPanelCollapsed;
+      if (!this.state.rightPanelCollapsed && isNarrowViewport()) {
+        this.state.leftPanelCollapsed = true;
+      }
       this.syncAllUi();
     });
+    if (this.dom.btnWatchPromo) {
+      this.dom.btnWatchPromo.addEventListener("click", () => this.openPromoTheater(true));
+    }
+    if (this.dom.btnClosePromo) {
+      this.dom.btnClosePromo.addEventListener("click", () => this.closePromoTheater());
+    }
+    if (this.dom.promoDialog) {
+      this.dom.promoDialog.addEventListener("close", () => this._onPromoDialogClosed());
+      // Safari fallback for <dialog closedby="any"> light-dismiss
+      if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (ev) => {
+          const r = this.dom.promoDialog.getBoundingClientRect();
+          return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        this.dom.promoDialog.addEventListener("pointerdown", (ev) => {
+          pressedOutside = isOutside(ev);
+        });
+        this.dom.promoDialog.addEventListener("pointerup", (ev) => {
+          if (pressedOutside && isOutside(ev)) this.closePromoTheater();
+          pressedOutside = false;
+        });
+      }
+    }
     this.dom.btnBackdrop.addEventListener("click", () => {
       this.state.backdrop = this.state.backdrop === "museum" ? "workbench" : "museum";
       this.applyAndSync();
@@ -312,8 +349,9 @@ export class HudController {
       this._renderPartsList();
     });
 
-    // Global keyboard shortcuts (ignored while typing inside inputs)
+    // Global keyboard shortcuts (ignored while typing inside inputs or watching promo film)
     window.addEventListener("keydown", (ev) => {
+      if (this.isPromoOpen()) return;
       const tag = ev.target && ev.target.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       const presets = Object.values(this.catalog.cameraPresets);
@@ -349,6 +387,56 @@ export class HudController {
         else this.startPlayback();
       }
     });
+  }
+
+  isPromoOpen() {
+    return Boolean(this.dom.promoDialog && this.dom.promoDialog.open);
+  }
+
+  openPromoTheater(attemptPlay = false) {
+    const dialog = this.dom.promoDialog;
+    if (!dialog) return;
+    this.stopPlayback();
+    this.sceneCtrl.pause?.();
+
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("watch") !== "promo") {
+      url.searchParams.set("watch", "promo");
+      window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    const video = this.dom.promoVideo;
+    if (video) {
+      if (video.readyState === 0) video.load();
+      if (attemptPlay) {
+        video.play().catch(() => {});
+      }
+    }
+  }
+
+  closePromoTheater() {
+    const dialog = this.dom.promoDialog;
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+  }
+
+  _onPromoDialogClosed() {
+    const video = this.dom.promoVideo;
+    if (video && !video.paused) {
+      video.pause();
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("watch") === "promo") {
+      url.searchParams.delete("watch");
+      const search = url.searchParams.toString();
+      const nextUrl = `${url.pathname}${search ? `?${search}` : ""}${url.hash}`;
+      window.history.replaceState(null, "", nextUrl);
+    }
+    this.sceneCtrl.resume?.();
   }
 
   fireBroadside() {
@@ -506,6 +594,9 @@ export class HudController {
     this.dom.btnToggleLeft.setAttribute("aria-label", t(lang, this.state.leftPanelCollapsed ? "expandLeft" : "collapseLeft"));
     this.dom.btnToggleRight.setAttribute("aria-expanded", String(!this.state.rightPanelCollapsed));
     this.dom.btnToggleRight.setAttribute("aria-label", t(lang, this.state.rightPanelCollapsed ? "expandRight" : "collapseRight"));
+    if (this.dom.btnClosePromo) {
+      this.dom.btnClosePromo.setAttribute("aria-label", t(lang, "promoCloseLabel"));
+    }
 
     // Stage mode, Wind, Helm, Paint scheme, LED mode, Sail mode, Captain station & Upgrade Pack A
     for (const btn of this.dom.stageModeBtns) {

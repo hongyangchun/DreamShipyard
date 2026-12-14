@@ -88,6 +88,9 @@ export class ShipSceneController {
     this.fpsAccumTime = performance.now();
     this.currentFps = 60;
     this.lastTime = performance.now();
+    this.paused = false;
+    this._rafId = null;
+    this._tick = null;
     this.disposed = false;
 
     this._initRendererAndScene();
@@ -864,9 +867,14 @@ export class ShipSceneController {
   }
 
   start() {
-    const tick = (now) => {
-      if (this.disposed) return;
-      requestAnimationFrame(tick);
+    if (this._tick) {
+      this.resume();
+      return;
+    }
+    this._tick = (now) => {
+      this._rafId = null;
+      if (this.disposed || this.paused) return;
+      this._rafId = requestAnimationFrame(this._tick);
 
       const rawDtMs = now - this.lastTime;
       const dt = Math.min(0.08, Math.max(0, rawDtMs / 1000));
@@ -941,7 +949,28 @@ export class ShipSceneController {
         }
       }
     };
-    requestAnimationFrame(tick);
+    this.paused = false;
+    this.lastTime = performance.now();
+    this._rafId = requestAnimationFrame(this._tick);
+  }
+
+  pause() {
+    this.paused = true;
+    if (this._rafId !== null) {
+      cancelAnimationFrame(this._rafId);
+      this._rafId = null;
+    }
+  }
+
+  resume() {
+    if (this.disposed || !this._tick) return;
+    this.paused = false;
+    this.lastTime = performance.now();
+    this.frameCount = 0;
+    this.fpsAccumTime = this.lastTime;
+    if (this._rafId === null) {
+      this._rafId = requestAnimationFrame(this._tick);
+    }
   }
 
   renderNow() {
@@ -969,6 +998,7 @@ export class ShipSceneController {
   }
 
   dispose() {
+    this.pause();
     this.disposed = true;
     this.oceanEnv?.dispose();
     this.livingAnimator?.dispose();

@@ -7,4 +7,6 @@ assets/*.blend1
 blueprints/generated/
 web/node_modules/
 web/dist/
+web/.cloudflare/
+.cloudflare/
 .gemini-task/

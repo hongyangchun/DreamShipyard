@@ -21,6 +21,10 @@ async function bootstrap() {
     const catalog = await catResp.json();
 
     const state = createInitialState();
+    if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) {
+      state.leftPanelCollapsed = true;
+      state.rightPanelCollapsed = true;
+    }
     let hud = null;
 
     const sceneCtrl = new ShipSceneController(canvas, catalog, {
@@ -41,6 +45,11 @@ async function bootstrap() {
 
     setProgress(100, "Ready");
     if (overlay) overlay.classList.add("hidden");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("watch") === "promo") {
+      hud.openPromoTheater(true);
+    }
 
     // Expose clean deterministic API for live browser E2E inspection & verification
     window.__DREAMSHIPYARD__ = {
@@ -169,6 +178,10 @@ async function bootstrap() {
         state.lang = lang;
         hud.syncAllUi();
       },
+      openPromoTheater: (attemptPlay = false) => hud.openPromoTheater(attemptPlay),
+      closePromoTheater: () => hud.closePromoTheater(),
+      isPromoOpen: () => hud.isPromoOpen(),
+      isRenderPaused: () => Boolean(sceneCtrl.paused),
     };
   } catch (err) {
     console.error("DreamShipyard initialization failed:", err);
