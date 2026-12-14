@@ -30,8 +30,10 @@
       "thicknessMm": 1.0,
       "widthMm": 300.0,
       "heightMm": 200.0,
-      "estimatedSheets": 2,
-      "usedForPrefixes": ["STN", "FIT"]
+      "borderMarginMm": 6.0,
+      "partSpacingMm": 3.0,
+      "estimatedSheets": 3,
+      "usedForPrefixes": ["ORD", "STN", "DK", "BEAM", "FIT"]
     }
   },
   "stripStockMm": {
@@ -46,6 +48,18 @@
       "widthMm": 4.5,
       "stockLengthMm": 1000.0,
       "estimatedStrips": 72
+    },
+    "secondPlankingCharredOak4mm": {
+      "thicknessMm": 0.6,
+      "widthMm": 4.0,
+      "stockLengthMm": 1000.0,
+      "estimatedStrips": 86
+    },
+    "rubbingWalesCharredOak": {
+      "thicknessMm": 1.2,
+      "widthMm": 4.5,
+      "stockLengthMm": 1000.0,
+      "estimatedStrips": 4
     },
     "deckPlankingTeak": {
       "thicknessMm": 0.5,
@@ -78,6 +92,8 @@
     },
     "belayingPins": {
       "baseCount": 68,
+      "sprint2BulwarkPinrailsCount": 46,
+      "sprint3MastFifeRailsCount": 22,
       "spareRatio": 1.15
     },
     "sternLanternsBrass": {

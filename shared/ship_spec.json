@@ -72,8 +72,11 @@
       "BH",
       "STR",
       "DK",
+      "BEAM",
       "PLK",
+      "WALE",
       "STN",
+      "ORD",
       "FIT",
       "SPR",
       "RIG",
@@ -177,6 +180,168 @@
       "calibrationBarMm": 100.0
     },
     "calibrationBoxMm": [100.0, 20.0]
+  },
+  "sprint2HullAndFittings": {
+    "pearwoodSheet1mm": {
+      "thicknessMm": 1.0,
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "borderMarginMm": 6.0,
+      "usableWidthMm": 288.0,
+      "usableHeightMm": 188.0,
+      "partSpacingMm": 3.0,
+      "laserKerfMm": 0.12,
+      "calibrationBoxMm": [100.0, 20.0],
+      "material": "pearwood_sheet_1mm"
+    },
+    "doubleHullPlankingMm": {
+      "firstPlanking": {
+        "thicknessMm": 1.5,
+        "nominalWidthMm": 5.0,
+        "minWidthMm": 2.2,
+        "innerOffsetMm": -2.10,
+        "outerOffsetMm": -0.60,
+        "midshipsStrakesPerSide": 46,
+        "bowDropStrakesPerSide": 4,
+        "aftStealerStrakesPerSide": 5,
+        "garboardWidthMm": 5.8,
+        "stockLengthMm": 1000.0,
+        "material": "basswood_strip_1.5x5.0mm"
+      },
+      "secondPlanking": {
+        "thicknessMm": 0.6,
+        "nominalWidthMm": 4.0,
+        "minWidthMm": 2.2,
+        "innerOffsetMm": -0.60,
+        "outerOffsetMm": 0.0,
+        "midshipsStrakesPerSide": 57,
+        "bowDropStrakesPerSide": 4,
+        "aftStealerStrakesPerSide": 6,
+        "garboardWidthMm": 4.5,
+        "stockLengthMm": 1000.0,
+        "buttShiftRule": "4-butt-shift",
+        "buttStationPatternIndices": [
+          [2, 8, 14],
+          [5, 11],
+          [3, 9, 15],
+          [6, 12]
+        ],
+        "minAdjacentStaggerStations": 2,
+        "buttToleranceMm": 0.05,
+        "material": "charred_oak_walnut_veneer_0.6x4.0mm"
+      },
+      "rubbingWales": [
+        {
+          "id": "WALE-1",
+          "thicknessMm": 1.2,
+          "widthMm": 4.5,
+          "zMidMm": 98.0,
+          "sheerFactor": 0.32,
+          "minGunportSillClearanceMm": 4.0,
+          "material": "charred_oak_wale_1.2x4.5mm"
+        },
+        {
+          "id": "WALE-2",
+          "thicknessMm": 1.2,
+          "widthMm": 4.5,
+          "zMidMm": 106.5,
+          "sheerFactor": 0.32,
+          "minGunportSillClearanceMm": 4.0,
+          "material": "charred_oak_wale_1.2x4.5mm"
+        }
+      ]
+    },
+    "camberedDecksAndCutawayMm": {
+      "deckPlankThicknessMm": 0.5,
+      "deckPlankWidthMm": 3.5,
+      "caulkWidthMm": 0.25,
+      "kingPlankWidthMm": 5.5,
+      "waterwayWidthMm": 5.0,
+      "buttShiftRule": "4-butt-shift",
+      "minAdjacentStaggerStations": 2,
+      "buttToleranceMm": 0.05,
+      "stockLengthMm": 1000.0,
+      "removableCutaway": {
+        "partId": "DK-CUTAWAY-MAIN",
+        "framePartId": "DK-CUTAWAY-FRAME",
+        "deckId": "DK-02_weather_deck",
+        "foreStationId": "BH-07",
+        "aftStationId": "BH-10",
+        "xMinMm": -54.0,
+        "xMaxMm": 70.0,
+        "yStbdMm": -64.0,
+        "yPortForeMm": 64.0,
+        "yNotchPortMm": -17.0,
+        "xNotchSplitMm": 14.0,
+        "coamingRimWidthMm": 5.0,
+        "rabbetLedgeMm": 2.0,
+        "liftShowcaseZMm": 68.0,
+        "deckBeamXMm": [62.0, 42.0, 22.0, -2.0, -24.0, -44.0],
+        "beamWidthMm": 4.5,
+        "beamDepthMm": 6.5
+      }
+    },
+    "sternAndLanternsMm": {
+      "windowRecessDepthMm": 2.4,
+      "mullionThicknessMm": 1.0,
+      "lanternFrameRibWidthMm": 0.9,
+      "ledWireChannelDiaMm": 3.0,
+      "ledWireEntryZMm": 274.0,
+      "ledWireExitZMm": 92.0,
+      "ledWireRoutePointsXZ": [
+        [-416.0, 274.0],
+        [-404.0, 268.0],
+        [-392.0, 240.0],
+        [-376.0, 168.0],
+        [-366.0, 118.0],
+        [-340.0, 92.0]
+      ]
+    },
+    "ordnanceRefinementMm": {
+      "gunU3ChainplatePolish": {
+        "portId": "GUN-U3",
+        "sprint0XMm": 4.0,
+        "sprint2RefinedXMm": 24.5,
+        "mainmast7thChainplateXMm": 4.571,
+        "mainmast8thChainplateXMm": 14.0,
+        "portHalfWidthMm": 8.0,
+        "lidHalfWidthMm": 8.5,
+        "minClearanceFrom7thChainplateMm": 10.0,
+        "minClearanceFrom8thChainplateMm": 1.5
+      },
+      "lowerCarriageMm": {
+        "lengthMm": 26.0,
+        "widthMm": 13.0,
+        "wheelRadiusMm": 3.2,
+        "cheekThicknessMm": 1.0,
+        "cheekHeightMm": 14.2,
+        "breechingRopeDiaMm": 1.1
+      },
+      "upperCarriageMm": {
+        "lengthMm": 20.0,
+        "widthMm": 10.6,
+        "wheelRadiusMm": 1.65,
+        "cheekThicknessMm": 1.0,
+        "cheekHeightMm": 6.0,
+        "breechingRopeDiaMm": 0.9
+      }
+    },
+    "deckFurnitureMm": {
+      "hatches": [
+        { "id": "FIT-HATCH-MAIN", "deckId": "DK-02_weather_deck", "xCenterMm": 111.0, "yCenterMm": 0.0, "lengthMm": 54.0, "widthMm": 40.0, "coamingHeightMm": 5.2 },
+        { "id": "FIT-HATCH-AFT", "deckId": "DK-02_weather_deck", "xCenterMm": -40.0, "yCenterMm": 30.0, "lengthMm": 22.0, "widthMm": 26.0, "coamingHeightMm": 4.6 },
+        { "id": "FIT-HATCH-QD", "deckId": "DK-04_quarterdeck", "xCenterMm": -152.0, "yCenterMm": 0.0, "lengthMm": 24.0, "widthMm": 24.0, "coamingHeightMm": 4.8 }
+      ],
+      "ladders": [
+        { "id": "FIT-LADDER-FC", "fromDeckId": "DK-02_weather_deck", "toDeckId": "DK-03_forecastle", "xFootMm": 150.0, "xHeadMm": 171.5, "yOffsetsMm": [36.0, -36.0], "widthMm": 12.0, "steps": 6 },
+        { "id": "FIT-LADDER-QD", "fromDeckId": "DK-02_weather_deck", "toDeckId": "DK-04_quarterdeck", "xFootMm": -60.0, "xHeadMm": -81.5, "yOffsetsMm": [36.0, -36.0], "widthMm": 12.0, "steps": 6 },
+        { "id": "FIT-LADDER-POOP", "fromDeckId": "DK-04_quarterdeck", "toDeckId": "DK-05_poop_deck", "xFootMm": -218.0, "xHeadMm": -240.5, "yOffsetsMm": [32.0, -32.0], "widthMm": 11.0, "steps": 7 }
+      ],
+      "bilgePumps": { "xMm": -22.0, "yOffsetsMm": [8.5, -8.5], "heightMm": 15.0, "radiusMm": 2.4 },
+      "capstan": { "deckId": "DK-04_quarterdeck", "xMm": -124.0, "yMm": 0.0, "baseRadiusMm": 9.8, "heightMm": 22.0 },
+      "helmAndBinnacle": { "deckId": "DK-04_quarterdeck", "xWheelMm": -180.0, "xBinnacleMm": -191.0, "wheelRadiusMm": 14.0 },
+      "belfry": { "deckId": "DK-03_forecastle", "xMm": 182.0, "yMm": 0.0, "widthMm": 16.0, "heightMm": 18.0 }
+    }
   },
   "hullLines": {
     "keel": {
@@ -494,7 +659,7 @@
       "upperDeckPorts": [
         { "id": "GUN-U1", "xMm": 112.0, "zMm": 156.5 },
         { "id": "GUN-U2", "xMm": 58.0, "zMm": 155.0 },
-        { "id": "GUN-U3", "xMm": 4.0, "zMm": 154.5 },
+        { "id": "GUN-U3", "xMm": 24.5, "zMm": 154.5 },
         { "id": "GUN-U4", "xMm": -50.0, "zMm": 155.5 },
         { "id": "GUN-U5", "xMm": -118.0, "zMm": 180.0 },
         { "id": "GUN-U6", "xMm": -172.0, "zMm": 184.5 }

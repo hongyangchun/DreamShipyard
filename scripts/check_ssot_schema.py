@@ -165,6 +165,89 @@ def _validate_sprint1_fabrication(spec: dict[str, Any], errors: list[str]) -> No
         errors.append("sprint1Fabrication.tolerancesMm.slotFitClearanceMm must match manufacturing.tolerancesMm.slotFitClearance")
 
 
+def _validate_sprint2_hull_and_fittings(spec: dict[str, Any], hull: HullLines, errors: list[str]) -> None:
+    """Validate Sprint 2 double planking, cutaway, LED wire channel, pearwood sheet, and GUN-U3 polish."""
+    s2 = spec.get("sprint2HullAndFittings")
+    if not isinstance(s2, dict):
+        errors.append("Missing `sprint2HullAndFittings` section in shared/ship_spec.json")
+        return
+
+    pw = s2.get("pearwoodSheet1mm", {})
+    if abs(float(pw.get("widthMm", 0)) - 300.0) > 1e-3 or abs(float(pw.get("heightMm", 0)) - 200.0) > 1e-3:
+        errors.append("sprint2HullAndFittings.pearwoodSheet1mm must be 300.0 x 200.0 mm")
+    if abs(float(pw.get("thicknessMm", 0)) - 1.0) > 1e-4:
+        errors.append("sprint2HullAndFittings.pearwoodSheet1mm.thicknessMm must be 1.0 mm")
+    if float(pw.get("borderMarginMm", 0)) < 5.0 or float(pw.get("partSpacingMm", 0)) < 3.0:
+        errors.append("sprint2HullAndFittings.pearwoodSheet1mm requires margin >= 5mm and spacing >= 3mm")
+    if abs(float(pw.get("laserKerfMm", 0)) - float(spec["manufacturing"]["tolerancesMm"]["laserKerf"])) > 1e-4:
+        errors.append("sprint2HullAndFittings.pearwoodSheet1mm.laserKerfMm must match manufacturing.tolerancesMm.laserKerf")
+
+    plk = s2.get("doubleHullPlankingMm", {})
+    p1 = plk.get("firstPlanking", {})
+    p2 = plk.get("secondPlanking", {})
+    t1, t2 = float(p1.get("thicknessMm", 0)), float(p2.get("thicknessMm", 0))
+    ded = float(spec["sprint1Fabrication"]["tolerancesMm"]["plankingDeductionMm"])
+    if abs((t1 + t2) - ded) > 1e-4:
+        errors.append(f"Sprint 2 first({t1})+second({t2}) planking thickness != Sprint 1 deduction {ded}mm")
+    if float(p1.get("minWidthMm", 0)) < 2.2 or float(p2.get("minWidthMm", 0)) < 2.2:
+        errors.append("Sprint 2 hull planking minWidthMm must be >= 2.2mm")
+    if abs(float(p1.get("innerOffsetMm", 0)) + ded) > 1e-4 or abs(float(p2.get("outerOffsetMm", 1))) > 1e-4:
+        errors.append("Sprint 2 planking offsets must span [-2.10mm, 0.00mm] cleanly")
+
+    # Verify rubbing wales clear every lower gunport sill
+    ordn = spec["decksAndOrdnance"]["ordnance"]
+    port_h = float(ordn["portSizeMm"]["height"])
+    for wale in plk.get("rubbingWales", []):
+        w_half = 0.5 * float(wale["widthMm"])
+        z_mid = float(wale["zMidMm"])
+        sf = float(wale["sheerFactor"])
+        min_clr = float(wale.get("minGunportSillClearanceMm", 4.0))
+        for gp in ordn["lowerDeckPorts"]:
+            px, pz = float(gp["xMm"]), float(gp["zMm"])
+            z_sheer = hull.params_at_x(px).z_sheer_mm
+            z_wale_top = z_mid + sf * (z_sheer - 178.0) + w_half
+            z_sill_bot = pz - 0.5 * port_h - 2.0
+            if z_sill_bot - z_wale_top < min_clr:
+                errors.append(
+                    f"Rubbing wale {wale['id']} (top Z={z_wale_top:.2f}mm) crowds {gp['id']} sill "
+                    f"(bot Z={z_sill_bot:.2f}mm, clearance {z_sill_bot - z_wale_top:.2f}mm < {min_clr}mm)"
+                )
+
+    # Verify removable cutaway strictly inside [BH-10, BH-07]
+    st_by_id = {s["id"]: float(s["xMm"]) for s in spec["hullLines"]["stations"]}
+    cut = s2.get("camberedDecksAndCutawayMm", {}).get("removableCutaway", {})
+    if float(cut.get("xMinMm", -999)) <= st_by_id["BH-10"] or float(cut.get("xMaxMm", 999)) >= st_by_id["BH-07"]:
+        errors.append("DK-CUTAWAY-MAIN X span must lie cleanly between BH-10 and BH-07")
+
+    # Verify 3.0mm stern LED wire channel
+    led = s2.get("sternAndLanternsMm", {})
+    if abs(float(led.get("ledWireChannelDiaMm", 0)) - 3.0) > 1e-4:
+        errors.append("sternAndLanternsMm.ledWireChannelDiaMm must be exactly 3.0mm")
+    route = led.get("ledWireRoutePointsXZ", [])
+    if len(route) < 4 or any(route[i][1] <= route[i + 1][1] for i in range(len(route) - 1)):
+        errors.append("sternAndLanternsMm.ledWireRoutePointsXZ must descend monotonically from taffrail into hull")
+
+    # Verify Sprint 0 P2 Polish: GUN-U3 unified in SSOT and clears mainmast 7th (and 8th) chainplate cleanly
+    u3 = s2.get("ordnanceRefinementMm", {}).get("gunU3ChainplatePolish", {})
+    u3_primary = next((p for p in ordn["upperDeckPorts"] if p["id"] == u3.get("portId", "GUN-U3")), None)
+    if u3_primary is None or abs(float(u3_primary["xMm"]) - float(u3.get("sprint2RefinedXMm", -999))) > 1e-3:
+        errors.append("SSOT split-brain: decksAndOrdnance.ordnance.upperDeckPorts[GUN-U3].xMm must match sprint2RefinedXMm")
+    main_sg = next((g for g in spec["riggingAndSails"]["shroudGroups"] if g["mastId"] == "SPR-MAST-MAIN"), None)
+    if main_sg is not None:
+        n_p = int(main_sg["pairsPerSide"])
+        x0, x1 = float(main_sg["channelXStartMm"]), float(main_sg["channelXEndMm"])
+        cp7_x = lerp(x0, x1, 6.0 / (n_p - 1))
+        cp8_x = lerp(x0, x1, 7.0 / (n_p - 1))
+        u3_x = float(u3_primary["xMm"]) if u3_primary is not None else float(u3.get("sprint2RefinedXMm", 0.0))
+        lid_hw = float(u3.get("lidHalfWidthMm", 8.5))
+        clr7 = (u3_x - lid_hw) - cp7_x
+        clr8 = (u3_x - lid_hw) - cp8_x
+        if clr7 < float(u3.get("minClearanceFrom7thChainplateMm", 10.0)):
+            errors.append(f"GUN-U3 lid aft edge clears mainmast 7th chainplate by only {clr7:.2f}mm")
+        if clr8 < float(u3.get("minClearanceFrom8thChainplateMm", 1.5)):
+            errors.append(f"GUN-U3 lid aft edge clears mainmast 8th chainplate by only {clr8:.2f}mm")
+
+
 def validate_ship_spec() -> list[str]:
     """Validate `shared/ship_spec.json` schema and naval engineering invariants."""
     errors: list[str] = []
@@ -278,6 +361,7 @@ def validate_ship_spec() -> list[str]:
 
     _validate_decks_and_clearances(spec, hull, errors)
     _validate_sprint1_fabrication(spec, errors)
+    _validate_sprint2_hull_and_fittings(spec, hull, errors)
     return errors
 
 

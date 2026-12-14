@@ -1,0 +1,13 @@
+item_id,category,material,spec_mm,net_qty,recommended_qty_with_spare,unit,notes
+BOM-S2-PEAR1,pearwood_laser_1mm,Swiss Pearwood Sheet (1.0mm),300 x 200 x 1.0,3,4,sheets,"Sheets SHEET-1MM-01, SHEET-1MM-02, SHEET-1MM-03; 168 precision laser-cut parts"
+BOM-S2-PLK1,first_planking,Basswood / Limewood Planking Strip,1000 x 5.0 x 1.5,76,88,strips,"First hull planking (75.88m net, 87.26m w/ 1.15x waste)"
+BOM-S2-PLK2,second_planking,Charred-Oak / Dark Walnut Veneer Strip,1000 x 4.0 x 0.6,95,109,strips,"Second hull planking (94.07m net, 4-butt shift on BH-01..17)"
+BOM-S2-WALE,rubbing_wales,Ebonized Charred-Oak Armor Strip,1000 x 4.5 x 1.2,4,4,strips,WALE-1 & WALE-2 proud chamfered rubbing strakes clear of all gunport sills
+BOM-S2-DECK,deck_planking,Weathered Teak / Maple Deck Strip + Black Caulk Thread,1000 x 3.5 x 0.5,80,90,strips,All 5 cambered decks incl. lower gun deck & removable cutaway (79.96m net)
+BOM-S2-OAKTRIM,stern_and_bulwarks,Carved Charred-Oak / Pearwood Timber Stock,assorted 2.0-8.0mm billets,8,10,billets,"Raked stern transom, quarter galleries, inner bulwarks, headrails, figurehead, catheads & furniture"
+BOM-S2-LANTERN,stern_lanterns_led,Pierced Hexagonal Antique-Brass Lantern Kit + 3mm Warm-White Micro-LED Wire,1x H38mm + 2x H32mm + 3.0mm wire harness,3,3,assemblies,STN-LANTERN-PORT/CENTER/STBD + 3.0mm internal sternpost LED conduit & warm gallery glazing
+BOM-S2-BARREL-L,ordnance_barrels,CNC-Turned Blackened Brass Naval Cannon Barrel (Lower 24-pdr),L44.0 x breech dia 7.6 x muzzle 4.8,16,18,pcs,"GUN-L1..L8 Port & Starboard with cascabel, trunnions & muzzle swell"
+BOM-S2-BARREL-U,ordnance_barrels,CNC-Turned Blackened Brass Naval Cannon Barrel (Upper 12-pdr),L38.0 x breech dia 6.6 x muzzle 4.2,12,13,pcs,GUN-U1..U6 Port & Starboard (GUN-U3 refined to X=+24.5mm clear of 7th mainmast chainplate)
+BOM-S2-CARHW,ordnance_hardware,"Turned Carriage Truck Wheels (112), Brass Ringbolts, Hinges & Hemp Breeching Rope",dia 6.4/4.0mm wheels + 1.0mm hemp cord (5m),28,30,gun-sets,"Complete carriage trucks, axles, quoins, gunport brass hinges & curved breeching ropes for all 28 guns"
+BOM-S2-BRASSFIT,brass_fittings,"Burnished Antique-Brass Ship Fittings (Belaying Pins, Bell, Rudder Pintles, Anchors, Binnacle)",68 pins (46 bulwark + 22 Sprint 3 fife rails) + bell + 4 pintles + 2 anchors + helm/compass,80,93,pcs,"46 belaying pins mount on Sprint 2 bulwark pinrails + 22 reserved for Sprint 3 mast fife rails (68 base); plus bell, pintles, anchors & binnacle"
+BOM-S2-CRADLE,display_cradle,Satin Dark Walnut Museum Display Plinth & Engraved Brass Nameplate,540 x 175 x 64mm plinth + 145 x 11mm brass plates,1,1,set,Hull-contoured display cradle seated outside keel & garboard strakes

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300.000mm" height="200.000mm" viewBox="0 0 300.000 200.000">
+<defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>
+<rect width="300.000" height="200.000" fill="#FFFFFF"/>
+<g id="ENGRAVE_LINE" fill="none" stroke="#0000FF" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0.0000" y="0.0000" width="300.0000" height="200.0000" stroke-dasharray="4,2"/>
+  <rect id="CALIBRATION_BOX" x="194.0000" y="7.5000" width="100.0000" height="20.0000"/>
+  <line x1="204.0000" y1="27.5000" x2="204.0000" y2="24.0000"/>
+  <line x1="214.0000" y1="27.5000" x2="214.0000" y2="24.0000"/>
+  <line x1="224.0000" y1="27.5000" x2="224.0000" y2="24.0000"/>
+  <line x1="234.0000" y1="27.5000" x2="234.0000" y2="24.0000"/>
+  <line x1="244.0000" y1="27.5000" x2="244.0000" y2="21.5000"/>
+  <line x1="254.0000" y1="27.5000" x2="254.0000" y2="24.0000"/>
+  <line x1="264.0000" y1="27.5000" x2="264.0000" y2="24.0000"/>
+  <line x1="274.0000" y1="27.5000" x2="274.0000" y2="24.0000"/>
+  <line x1="284.0000" y1="27.5000" x2="284.0000" y2="24.0000"/>
+  <polyline data-part-id="STN-WIN-UP" points="140.2000,37.7000 149.8000,37.7000"/>
+  <polyline data-part-id="STN-WIN-UP" points="152.0000,37.7000 161.6000,37.7000"/>
+  <polyline data-part-id="STN-WIN-UP" points="163.8000,37.7000 173.4000,37.7000"/>
+  <polyline data-part-id="STN-WIN-UP" points="175.6000,37.7000 185.2000,37.7000"/>
+  <polyline data-part-id="STN-WIN-UP" points="187.4000,37.7000 197.0000,37.7000"/>
+  <polyline data-part-id="STN-WIN-LO" points="205.5000,167.0000 215.9000,167.0000"/>
+  <polyline data-part-id="STN-WIN-LO" points="218.1000,167.0000 228.5000,167.0000"/>
+  <polyline data-part-id="STN-WIN-LO" points="230.7000,167.0000 241.1000,167.0000"/>
+  <polyline data-part-id="STN-WIN-LO" points="243.3000,167.0000 253.7000,167.0000"/>
+  <polyline data-part-id="STN-WIN-LO" points="255.9000,167.0000 266.3000,167.0000"/>
+  <polyline data-part-id="STN-WIN-QGP-LO" points="273.4000,191.3000 273.4000,179.7000"/>
+  <polyline data-part-id="STN-WIN-QGP-LO" points="273.4000,177.5000 273.4000,165.9000"/>
+  <polyline data-part-id="STN-WIN-QGP-LO" points="273.4000,163.7000 273.4000,152.1000"/>
+  <polyline data-part-id="STN-WIN-QGS-LO" points="205.3000,142.6000 216.9000,142.6000"/>
+  <polyline data-part-id="STN-WIN-QGS-LO" points="219.1000,142.6000 230.7000,142.6000"/>
+  <polyline data-part-id="STN-WIN-QGS-LO" points="232.9000,142.6000 244.5000,142.6000"/>
+  <polyline data-part-id="STN-WIN-QGP-UP" points="8.7000,130.6000 19.6333,130.6000"/>
+  <polyline data-part-id="STN-WIN-QGP-UP" points="21.8333,130.6000 32.7667,130.6000"/>
+  <polyline data-part-id="STN-WIN-QGP-UP" points="34.9667,130.6000 45.9000,130.6000"/>
+  <polyline data-part-id="STN-WIN-QGS-UP" points="205.3000,118.3000 216.2333,118.3000"/>
+  <polyline data-part-id="STN-WIN-QGS-UP" points="218.4333,118.3000 229.3667,118.3000"/>
+  <polyline data-part-id="STN-WIN-QGS-UP" points="231.5667,118.3000 242.5000,118.3000"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="207.7579,43.1000 207.7579,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="207.7579,39.4500 207.7579,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="212.6157,43.1000 212.6157,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="212.6157,39.4500 212.6157,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="217.4736,43.1000 217.4736,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="217.4736,39.4500 217.4736,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="222.3314,43.1000 222.3314,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="222.3314,39.4500 222.3314,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="227.1893,43.1000 227.1893,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="227.1893,39.4500 227.1893,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="232.0472,43.1000 232.0472,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-FC-PL" points="232.0472,39.4500 232.0472,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="266.0370,43.1000 266.0370,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="266.0370,39.4500 266.0370,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="270.3739,43.1000 270.3739,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="270.3739,39.4500 270.3739,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="274.7109,43.1000 274.7109,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="274.7109,39.4500 274.7109,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="279.0479,43.1000 279.0479,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="279.0479,39.4500 279.0479,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="283.3848,43.1000 283.3848,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="283.3848,39.4500 283.3848,38.5000"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="287.7218,43.1000 287.7218,42.1500"/>
+  <polyline data-part-id="FIT-LADDER-QD-PL" points="287.7218,39.4500 287.7218,38.5000"/>
+</g>
+<g id="ENGRAVE_TEXT" fill="#0000FF" stroke="none">
+  <text x="244.0000" y="16.0000" font-size="3.6" text-anchor="middle">CAL 100.0 x 20.0 mm</text>
+  <text x="8.0000" y="13.5000" font-size="3.8" font-weight="bold">OBSIDIAN PEARL 1:50 | SHEET-1MM-01 (1.0mm PEARWOOD)</text>
+  <text x="8.0000" y="20.5000" font-size="3.1">KERF 0.12mm (+0.06/-0.06) | 30 PARTS | RED=CUT BLUE=ENGRAVE</text>
+  <text x="131.8000" y="131.7000" font-size="2.60" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 131.8000 131.7000)">DK-CUTAWAY-FRAME (BH-07..10)</text>
+  <text x="33.3000" y="192.1000" font-size="1.65" text-anchor="middle" dominant-baseline="central">H-MAIN</text>
+  <text x="168.6000" y="65.1000" font-size="1.80" text-anchor="middle" dominant-baseline="central">STN-WIN-UP</text>
+  <text x="235.9000" y="192.4000" font-size="1.80" text-anchor="middle" dominant-baseline="central">STN-WIN-LO</text>
+  <text x="292.0000" y="171.7000" font-size="1.80" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 292.0000 171.7000)">STN-WIN-QGP-LO</text>
+  <text x="224.9000" y="161.2000" font-size="1.80" text-anchor="middle" dominant-baseline="central">STN-WIN-QGS-LO</text>
+  <text x="27.3000" y="149.2000" font-size="1.80" text-anchor="middle" dominant-baseline="central">STN-WIN-QGP-UP</text>
+  <text x="223.9000" y="136.9000" font-size="1.80" text-anchor="middle" dominant-baseline="central">STN-WIN-QGS-UP</text>
+  <text x="253.4520" y="98.4000" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 253.4520 98.4000)">BEAM-02</text>
+  <text x="273.7000" y="144.8000" font-size="1.65" text-anchor="middle" dominant-baseline="central">H-QD</text>
+  <text x="286.1000" y="108.1000" font-size="1.65" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 286.1000 108.1000)">H-AFT</text>
+  <text x="73.6000" y="192.7000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL01P</text>
+  <text x="73.6000" y="170.4000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL01S</text>
+  <text x="61.6000" y="148.1000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL02P</text>
+  <text x="212.9000" y="112.8000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL02S</text>
+  <text x="236.2000" y="92.8000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL03P</text>
+  <text x="271.7000" y="92.8000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL03S</text>
+  <text x="220.9000" y="81.5000" font-size="1.50" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 220.9000 81.5000)">PL04P</text>
+  <text x="236.2000" y="70.5000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL04S</text>
+  <text x="271.7000" y="70.5000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL05P</text>
+  <text x="220.9000" y="58.2000" font-size="1.50" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 220.9000 58.2000)">PL05S</text>
+  <text x="29.8000" y="44.9100" font-size="2.00" text-anchor="middle" dominant-baseline="central">BEAM-06</text>
+  <text x="80.1000" y="44.9300" font-size="2.00" text-anchor="middle" dominant-baseline="central">BEAM-05</text>
+  <text x="288.8110" y="70.3000" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 288.8110 70.3000)">BEAM-04</text>
+  <text x="119.3800" y="44.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L01PA</text>
+  <text x="219.9025" y="40.8000" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-FC-PL</text>
+  <text x="276.8794" y="40.8000" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-QD-PL</text>
+  <text x="78.8600" y="139.5000" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 78.8600 139.5000)">U01PA</text>
+  <text x="242.9600" y="109.5000" font-size="1.45" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 242.9600 109.5000)">TU01P</text>
+  <text x="242.9600" y="44.9000" font-size="1.45" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 242.9600 44.9000)">TU01S</text>
+</g>
+<g id="CUT_INNER" fill="none" stroke="#FF0000" stroke-width="0.20" stroke-linejoin="round">
+  <polygon data-part-id="DK-CUTAWAY-FRAME" data-hole="0" points="129.2400,188.6400 129.2400,74.7600 11.3600,74.7600 11.3600,120.6400 92.3600,120.6400 92.3600,188.6400"/>
+  <polygon data-part-id="FIT-HATCH-MAIN" data-hole="0" points="9.5600,190.4400 57.0400,190.4400 57.0400,156.9600 9.5600,156.9600"/>
+  <polygon data-part-id="STN-WIN-UP" data-hole="0" points="140.2600,63.7400 149.7400,63.7400 149.7400,39.0600 140.2600,39.0600"/>
+  <polygon data-part-id="STN-WIN-UP" data-hole="1" points="152.0600,63.7400 161.5400,63.7400 161.5400,39.0600 152.0600,39.0600"/>
+  <polygon data-part-id="STN-WIN-UP" data-hole="2" points="163.8600,63.7400 173.3400,63.7400 173.3400,39.0600 163.8600,39.0600"/>
+  <polygon data-part-id="STN-WIN-UP" data-hole="3" points="175.6600,63.7400 185.1400,63.7400 185.1400,39.0600 175.6600,39.0600"/>
+  <polygon data-part-id="STN-WIN-UP" data-hole="4" points="187.4600,63.7400 196.9400,63.7400 196.9400,39.0600 187.4600,39.0600"/>
+  <polygon data-part-id="STN-WIN-LO" data-hole="0" points="205.5600,191.0400 215.8400,191.0400 215.8400,168.3600 205.5600,168.3600"/>
+  <polygon data-part-id="STN-WIN-LO" data-hole="1" points="218.1600,191.0400 228.4400,191.0400 228.4400,168.3600 218.1600,168.3600"/>
+  <polygon data-part-id="STN-WIN-LO" data-hole="2" points="230.7600,191.0400 241.0400,191.0400 241.0400,168.3600 230.7600,168.3600"/>
+  <polygon data-part-id="STN-WIN-LO" data-hole="3" points="243.3600,191.0400 253.6400,191.0400 253.6400,168.3600 243.3600,168.3600"/>
+  <polygon data-part-id="STN-WIN-LO" data-hole="4" points="255.9600,191.0400 266.2400,191.0400 266.2400,168.3600 255.9600,168.3600"/>
+  <polygon data-part-id="STN-WIN-QGP-LO" data-hole="0" points="290.7400,191.2400 290.7400,179.7600 274.6600,179.7600 274.6600,191.2400"/>
+  <polygon data-part-id="STN-WIN-QGP-LO" data-hole="1" points="290.7400,177.4400 290.7400,165.9600 274.6600,165.9600 274.6600,177.4400"/>
+  <polygon data-part-id="STN-WIN-QGP-LO" data-hole="2" points="290.7400,163.6400 290.7400,152.1600 274.6600,152.1600 274.6600,163.6400"/>
+  <polygon data-part-id="STN-WIN-QGS-LO" data-hole="0" points="205.3600,159.9400 216.8400,159.9400 216.8400,143.8600 205.3600,143.8600"/>
+  <polygon data-part-id="STN-WIN-QGS-LO" data-hole="1" points="219.1600,159.9400 230.6400,159.9400 230.6400,143.8600 219.1600,143.8600"/>
+  <polygon data-part-id="STN-WIN-QGS-LO" data-hole="2" points="232.9600,159.9400 244.4400,159.9400 244.4400,143.8600 232.9600,143.8600"/>
+  <polygon data-part-id="STN-WIN-QGP-UP" data-hole="0" points="8.7600,147.9400 19.5733,147.9400 19.5733,131.8600 8.7600,131.8600"/>
+  <polygon data-part-id="STN-WIN-QGP-UP" data-hole="1" points="21.8933,147.9400 32.7067,147.9400 32.7067,131.8600 21.8933,131.8600"/>
+  <polygon data-part-id="STN-WIN-QGP-UP" data-hole="2" points="35.0267,147.9400 45.8400,147.9400 45.8400,131.8600 35.0267,131.8600"/>
+  <polygon data-part-id="STN-WIN-QGS-UP" data-hole="0" points="205.3600,135.6400 216.1733,135.6400 216.1733,119.5600 205.3600,119.5600"/>
+  <polygon data-part-id="STN-WIN-QGS-UP" data-hole="1" points="218.4933,135.6400 229.3067,135.6400 229.3067,119.5600 218.4933,119.5600"/>
+  <polygon data-part-id="STN-WIN-QGS-UP" data-hole="2" points="231.6267,135.6400 242.4400,135.6400 242.4400,119.5600 231.6267,119.5600"/>
+  <polygon data-part-id="FIT-HATCH-QD" data-hole="0" points="264.9600,143.1400 282.4400,143.1400 282.4400,125.6600 264.9600,125.6600"/>
+  <polygon data-part-id="FIT-HATCH-AFT" data-hole="0" points="284.4400,115.8400 284.4400,100.3600 264.9600,100.3600 264.9600,115.8400"/>
+  <polygon data-part-id="ORD-PORT-L01P" data-hole="0" points="65.6600,191.6400 81.5400,191.6400 81.5400,176.7600 65.6600,176.7600"/>
+  <polygon data-part-id="ORD-PORT-L01S" data-hole="0" points="65.6600,169.3400 81.5400,169.3400 81.5400,154.4600 65.6600,154.4600"/>
+  <polygon data-part-id="ORD-PORT-L02P" data-hole="0" points="53.6600,147.0400 69.5400,147.0400 69.5400,132.1600 53.6600,132.1600"/>
+  <polygon data-part-id="ORD-PORT-L02S" data-hole="0" points="204.9600,111.7400 220.8400,111.7400 220.8400,96.8600 204.9600,96.8600"/>
+  <polygon data-part-id="ORD-PORT-L03P" data-hole="0" points="228.2600,91.7400 244.1400,91.7400 244.1400,76.8600 228.2600,76.8600"/>
+  <polygon data-part-id="ORD-PORT-L03S" data-hole="0" points="263.7600,91.7400 279.6400,91.7400 279.6400,76.8600 263.7600,76.8600"/>
+  <polygon data-part-id="ORD-PORT-L04P" data-hole="0" points="219.8400,89.4400 219.8400,73.5600 204.9600,73.5600 204.9600,89.4400"/>
+  <polygon data-part-id="ORD-PORT-L04S" data-hole="0" points="228.2600,69.4400 244.1400,69.4400 244.1400,54.5600 228.2600,54.5600"/>
+  <polygon data-part-id="ORD-PORT-L05P" data-hole="0" points="263.7600,69.4400 279.6400,69.4400 279.6400,54.5600 263.7600,54.5600"/>
+  <polygon data-part-id="ORD-PORT-L05S" data-hole="0" points="219.8400,66.1400 219.8400,50.2600 204.9600,50.2600 204.9600,66.1400"/>
+</g>
+<g id="CUT_OUTER" fill="none" stroke="#FF0000" stroke-width="0.22" stroke-linejoin="round">
+  <polygon data-part-id="DK-CUTAWAY-FRAME" points="134.3600,193.7600 134.3600,69.6400 6.2400,69.6400 6.2400,125.7600 87.2400,125.7600 87.2400,193.7600"/>
+  <polygon data-part-id="FIT-HATCH-MAIN" points="6.2400,193.7600 60.3600,193.7600 60.3600,153.6400 6.2400,153.6400"/>
+  <polygon data-part-id="STN-WIN-UP" points="137.5400,66.4600 199.6600,66.4600 199.6600,36.3400 137.5400,36.3400"/>
+  <polygon data-part-id="STN-WIN-LO" points="202.8400,193.7600 268.9600,193.7600 268.9600,165.6400 202.8400,165.6400"/>
+  <polygon data-part-id="STN-WIN-QGP-LO" points="293.2600,193.7600 293.2600,149.6400 272.1400,149.6400 272.1400,193.7600"/>
+  <polygon data-part-id="STN-WIN-QGS-LO" points="202.8400,162.4600 246.9600,162.4600 246.9600,141.3400 202.8400,141.3400"/>
+  <polygon data-part-id="STN-WIN-QGP-UP" points="6.2400,150.4600 48.3600,150.4600 48.3600,129.3400 6.2400,129.3400"/>
+  <polygon data-part-id="STN-WIN-QGS-UP" points="202.8400,138.1600 244.9600,138.1600 244.9600,117.0400 202.8400,117.0400"/>
+  <polygon data-part-id="BEAM-02" points="258.4650,162.4600 257.9419,151.7303 257.5160,141.0649 257.1850,130.3984 256.9490,119.7319 256.8070,109.0665 256.7600,98.4000 256.8070,87.7335 256.9490,77.0681 257.1850,66.4016 257.5160,55.7351 257.9419,45.0697 258.4650,34.3400 251.8449,34.3400 251.3221,45.0643 250.8960,55.7309 250.5650,66.3984 250.3290,77.0659 250.1870,87.7325 250.1400,98.4000 250.1870,109.0675 250.3290,119.7341 250.5650,130.4016 250.8960,141.0691 251.3221,151.7357 251.8449,162.4600"/>
+  <polygon data-part-id="FIT-HATCH-QD" points="261.6400,146.4600 285.7600,146.4600 285.7600,122.3400 261.6400,122.3400"/>
+  <polygon data-part-id="FIT-HATCH-AFT" points="287.7600,119.1600 287.7600,97.0400 261.6400,97.0400 261.6400,119.1600"/>
+  <polygon data-part-id="ORD-PORT-L01P" points="63.5400,193.7600 83.6600,193.7600 83.6600,174.6400 63.5400,174.6400"/>
+  <polygon data-part-id="ORD-PORT-L01S" points="63.5400,171.4600 83.6600,171.4600 83.6600,152.3400 63.5400,152.3400"/>
+  <polygon data-part-id="ORD-PORT-L02P" points="51.5400,149.1600 71.6600,149.1600 71.6600,130.0400 51.5400,130.0400"/>
+  <polygon data-part-id="ORD-PORT-L02S" points="202.8400,113.8600 222.9600,113.8600 222.9600,94.7400 202.8400,94.7400"/>
+  <polygon data-part-id="ORD-PORT-L03P" points="226.1400,93.8600 246.2600,93.8600 246.2600,74.7400 226.1400,74.7400"/>
+  <polygon data-part-id="ORD-PORT-L03S" points="261.6400,93.8600 281.7600,93.8600 281.7600,74.7400 261.6400,74.7400"/>
+  <polygon data-part-id="ORD-PORT-L04P" points="221.9600,91.5600 221.9600,71.4400 202.8400,71.4400 202.8400,91.5600"/>
+  <polygon data-part-id="ORD-PORT-L04S" points="226.1400,71.5600 246.2600,71.5600 246.2600,52.4400 226.1400,52.4400"/>
+  <polygon data-part-id="ORD-PORT-L05P" points="261.6400,71.5600 281.7600,71.5600 281.7600,52.4400 261.6400,52.4400"/>
+  <polygon data-part-id="ORD-PORT-L05S" points="221.9600,68.2600 221.9600,48.1400 202.8400,48.1400 202.8400,68.2600"/>
+  <polygon data-part-id="BEAM-06" points="6.2400,49.2632 10.2200,49.0549 14.1358,48.8629 18.0526,48.6839 21.9694,48.5170 25.8852,48.3640 29.8021,48.2240 33.7189,48.0960 37.6347,47.9820 41.5515,47.8800 45.4683,47.7920 49.3841,47.7160 53.3600,47.6531 53.3600,41.0330 49.3819,41.0960 45.4657,41.1720 41.5485,41.2600 37.6313,41.3620 33.7151,41.4760 29.7979,41.6040 25.8808,41.7440 21.9646,41.8970 18.0474,42.0641 14.1302,42.2431 10.2140,42.4351 6.2400,42.6431"/>
+  <polygon data-part-id="BEAM-05" points="56.5400,49.2632 60.5200,49.0579 64.4358,48.8679 68.3526,48.6909 72.2694,48.5270 76.1852,48.3760 80.1020,48.2380 84.0188,48.1120 87.9346,47.9990 91.8514,47.8990 95.7682,47.8120 99.6840,47.7370 103.6600,47.6741 103.6600,41.0540 99.6820,41.1170 95.7658,41.1920 91.8486,41.2790 87.9314,41.3790 84.0152,41.4920 80.0980,41.6180 76.1808,41.7560 72.2646,41.9070 68.3474,42.0711 64.4302,42.2481 60.5140,42.4381 56.5400,42.6430"/>
+  <polygon data-part-id="BEAM-04" points="293.1442,93.8600 292.9389,89.8800 292.7499,85.9642 292.5739,82.0474 292.4100,78.1306 292.2590,74.2148 292.1210,70.2980 291.9960,66.3812 291.8830,62.4654 291.7830,58.5486 291.6960,54.6318 291.6210,50.7160 291.5591,46.7400 284.9391,46.7400 285.0010,50.7180 285.0760,54.6342 285.1630,58.5514 285.2630,62.4686 285.3760,66.3848 285.5010,70.3020 285.6390,74.2192 285.7900,78.1354 285.9541,82.0526 286.1301,85.9698 286.3191,89.8860 286.5240,93.8600"/>
+  <polygon data-part-id="ORD-CHK-L01P-A" points="106.8400,49.2600 111.6142,49.2600 112.6542,47.5000 127.1458,47.5000 128.1858,49.2600 132.9600,49.2600 132.9600,41.1880 126.2000,41.1880 126.2000,38.0640 119.4400,38.0640 119.4400,34.9400 114.1200,34.9400 114.1200,37.1400 110.6000,37.1400 110.6000,34.9400 106.8400,34.9400"/>
+  <polygon data-part-id="FIT-LADDER-FC-PL" points="202.8400,43.5600 236.9700,43.5600 236.9700,38.0400 202.8400,38.0400"/>
+  <polygon data-part-id="FIT-LADDER-QD-PL" points="261.6400,43.5600 292.1200,43.5600 292.1200,38.0400 261.6400,38.0400"/>
+  <polygon data-part-id="ORD-CHK-U01P-A" points="80.9600,149.1600 80.9600,145.4729 80.0530,144.6729 80.0530,133.5271 80.9600,132.7271 80.9600,129.0400 77.4800,129.0400 77.4800,134.2400 76.1600,134.2400 76.1600,139.4400 74.8400,139.4400 74.8400,143.5600 76.0400,143.5600 76.0400,146.2400 74.8400,146.2400 74.8400,149.1600"/>
+  <polygon data-part-id="ORD-TRN-U01P" points="245.7700,113.8600 245.7700,105.1400 240.1500,105.1400 240.1500,113.8600"/>
+  <polygon data-part-id="ORD-TRN-U01S" points="245.7700,49.2600 245.7700,40.5400 240.1500,40.5400 240.1500,49.2600"/>
+</g>
+</svg>

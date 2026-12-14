@@ -1,0 +1,2452 @@
+{
+  "schemaVersion": "1.0.0",
+  "sprint": 2,
+  "project": "DreamShipyard",
+  "codename": "Obsidian Pearl",
+  "scale": "1:50",
+  "units": "mm",
+  "pearwoodKerfMm": 0.12,
+  "pearwoodSheetCount": 3,
+  "pearwoodLaserPartCount": 168,
+  "totalRegisteredPartIds": 240,
+  "totalBomItems": 12,
+  "gunU3Polish": {
+    "portId": "GUN-U3",
+    "sprint0XMm": 4.0,
+    "sprint2RefinedXMm": 24.5,
+    "mainmast7thChainplateXMm": 4.571,
+    "mainmast8thChainplateXMm": 14.0,
+    "portHalfWidthMm": 8.0,
+    "lidHalfWidthMm": 8.5,
+    "minClearanceFrom7thChainplateMm": 10.0,
+    "minClearanceFrom8thChainplateMm": 1.5
+  },
+  "plankingSummary": {
+    "firstPlankingNetMeters": 75.88,
+    "firstPlankingMinWidthMm": 3.749,
+    "secondPlankingNetMeters": 94.07,
+    "secondPlankingMinWidthMm": 3.0,
+    "secondPlankingButtShift": "4-butt-shift",
+    "deckPlankingNetMeters": 79.96,
+    "deckPlankingButtShift": "4-butt-shift"
+  },
+  "sheets": [
+    {
+      "sheetId": "SHEET-1MM-01",
+      "thicknessMm": 1.0,
+      "material": "pearwood_sheet_1mm",
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "marginMm": 6.0,
+      "partSpacingMm": 3.0,
+      "partCount": 30,
+      "utilizationPct": 45.56,
+      "calibrationBoxMm": [
+        194.0,
+        172.5,
+        294.0,
+        192.5
+      ],
+      "dxfFile": "laser/SHEET-1MM-01.dxf",
+      "svgFile": "laser/SHEET-1MM-01.svg",
+      "partIds": [
+        "DK-CUTAWAY-FRAME",
+        "FIT-HATCH-MAIN",
+        "STN-WIN-UP",
+        "STN-WIN-LO",
+        "STN-WIN-QGP-LO",
+        "STN-WIN-QGS-LO",
+        "STN-WIN-QGP-UP",
+        "STN-WIN-QGS-UP",
+        "BEAM-02",
+        "FIT-HATCH-QD",
+        "FIT-HATCH-AFT",
+        "ORD-PORT-L01P",
+        "ORD-PORT-L01S",
+        "ORD-PORT-L02P",
+        "ORD-PORT-L02S",
+        "ORD-PORT-L03P",
+        "ORD-PORT-L03S",
+        "ORD-PORT-L04P",
+        "ORD-PORT-L04S",
+        "ORD-PORT-L05P",
+        "ORD-PORT-L05S",
+        "BEAM-06",
+        "BEAM-05",
+        "BEAM-04",
+        "ORD-CHK-L01P-A",
+        "FIT-LADDER-FC-PL",
+        "FIT-LADDER-QD-PL",
+        "ORD-CHK-U01P-A",
+        "ORD-TRN-U01P",
+        "ORD-TRN-U01S"
+      ]
+    },
+    {
+      "sheetId": "SHEET-1MM-02",
+      "thicknessMm": 1.0,
+      "material": "pearwood_sheet_1mm",
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "marginMm": 6.0,
+      "partSpacingMm": 3.0,
+      "partCount": 94,
+      "utilizationPct": 43.42,
+      "calibrationBoxMm": [
+        194.0,
+        172.5,
+        294.0,
+        192.5
+      ],
+      "dxfFile": "laser/SHEET-1MM-02.dxf",
+      "svgFile": "laser/SHEET-1MM-02.svg",
+      "partIds": [
+        "BEAM-01",
+        "BEAM-03",
+        "ORD-PORT-L06P",
+        "ORD-PORT-L06S",
+        "ORD-PORT-L07P",
+        "ORD-PORT-L07S",
+        "ORD-PORT-L08P",
+        "ORD-PORT-L08S",
+        "ORD-PORT-U01P",
+        "ORD-PORT-U01S",
+        "ORD-PORT-U02P",
+        "ORD-PORT-U02S",
+        "ORD-PORT-U03P",
+        "ORD-PORT-U03S",
+        "ORD-PORT-U04P",
+        "ORD-PORT-U04S",
+        "ORD-PORT-U05P",
+        "ORD-PORT-U05S",
+        "ORD-PORT-U06P",
+        "ORD-PORT-U06S",
+        "ORD-CHK-L01P-B",
+        "ORD-CHK-L01S-A",
+        "ORD-CHK-L01S-B",
+        "ORD-CHK-L02P-A",
+        "ORD-CHK-L02P-B",
+        "ORD-CHK-L02S-A",
+        "ORD-CHK-L02S-B",
+        "ORD-CHK-L03P-A",
+        "ORD-CHK-L03P-B",
+        "ORD-CHK-L03S-A",
+        "ORD-CHK-L03S-B",
+        "ORD-CHK-L04P-A",
+        "ORD-CHK-L04P-B",
+        "ORD-CHK-L04S-A",
+        "ORD-CHK-L04S-B",
+        "ORD-CHK-L05P-A",
+        "ORD-CHK-L05P-B",
+        "ORD-CHK-L05S-A",
+        "ORD-CHK-L05S-B",
+        "ORD-CHK-L06P-A",
+        "ORD-CHK-L06P-B",
+        "ORD-CHK-L06S-A",
+        "ORD-CHK-L06S-B",
+        "ORD-CHK-L07P-A",
+        "ORD-CHK-L07P-B",
+        "ORD-CHK-L07S-A",
+        "ORD-CHK-L07S-B",
+        "ORD-CHK-L08P-A",
+        "ORD-CHK-L08P-B",
+        "ORD-CHK-L08S-A",
+        "ORD-CHK-L08S-B",
+        "FIT-LADDER-POOP-PL",
+        "FIT-LADDER-POOP-PR",
+        "FIT-LADDER-POOP-SL",
+        "FIT-LADDER-POOP-SR",
+        "ORD-LID-L01P",
+        "ORD-LID-L01S",
+        "ORD-LID-L02P",
+        "ORD-LID-L02S",
+        "ORD-LID-L03P",
+        "ORD-LID-L03S",
+        "ORD-LID-L04P",
+        "ORD-LID-L04S",
+        "ORD-LID-L05P",
+        "ORD-LID-L05S",
+        "ORD-LID-L06P",
+        "ORD-LID-L06S",
+        "ORD-LID-L07P",
+        "ORD-LID-L07S",
+        "ORD-LID-L08P",
+        "ORD-LID-L08S",
+        "ORD-LID-U01P",
+        "ORD-LID-U01S",
+        "ORD-LID-U02P",
+        "ORD-LID-U02S",
+        "ORD-LID-U03P",
+        "ORD-LID-U03S",
+        "ORD-LID-U04P",
+        "ORD-LID-U04S",
+        "ORD-LID-U05P",
+        "ORD-LID-U05S",
+        "FIT-LADDER-FC-PR",
+        "FIT-LADDER-FC-SL",
+        "FIT-LADDER-FC-SR",
+        "FIT-LADDER-QD-PR",
+        "FIT-LADDER-QD-SL",
+        "FIT-LADDER-QD-SR",
+        "ORD-TRN-L01P",
+        "ORD-TRN-L01S",
+        "ORD-TRN-L02P",
+        "ORD-TRN-U02P",
+        "ORD-TRN-U02S",
+        "ORD-TRN-U03P",
+        "ORD-TRN-U03S"
+      ]
+    },
+    {
+      "sheetId": "SHEET-1MM-03",
+      "thicknessMm": 1.0,
+      "material": "pearwood_sheet_1mm",
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "marginMm": 6.0,
+      "partSpacingMm": 3.0,
+      "partCount": 44,
+      "utilizationPct": 7.02,
+      "calibrationBoxMm": [
+        194.0,
+        172.5,
+        294.0,
+        192.5
+      ],
+      "dxfFile": "laser/SHEET-1MM-03.dxf",
+      "svgFile": "laser/SHEET-1MM-03.svg",
+      "partIds": [
+        "ORD-LID-U06P",
+        "ORD-LID-U06S",
+        "ORD-TRN-L02S",
+        "ORD-TRN-L03P",
+        "ORD-TRN-L03S",
+        "ORD-TRN-L04P",
+        "ORD-TRN-L04S",
+        "ORD-TRN-L05P",
+        "ORD-TRN-L05S",
+        "ORD-TRN-L06P",
+        "ORD-TRN-L06S",
+        "ORD-TRN-L07P",
+        "ORD-TRN-L07S",
+        "ORD-TRN-L08P",
+        "ORD-TRN-L08S",
+        "ORD-CHK-U01P-B",
+        "ORD-CHK-U01S-A",
+        "ORD-CHK-U01S-B",
+        "ORD-CHK-U02P-A",
+        "ORD-CHK-U02P-B",
+        "ORD-CHK-U02S-A",
+        "ORD-CHK-U02S-B",
+        "ORD-CHK-U03P-A",
+        "ORD-CHK-U03P-B",
+        "ORD-CHK-U03S-A",
+        "ORD-CHK-U03S-B",
+        "ORD-CHK-U04P-A",
+        "ORD-CHK-U04P-B",
+        "ORD-CHK-U04S-A",
+        "ORD-CHK-U04S-B",
+        "ORD-CHK-U05P-A",
+        "ORD-CHK-U05P-B",
+        "ORD-CHK-U05S-A",
+        "ORD-CHK-U05S-B",
+        "ORD-CHK-U06P-A",
+        "ORD-CHK-U06P-B",
+        "ORD-CHK-U06S-A",
+        "ORD-CHK-U06S-B",
+        "ORD-TRN-U04P",
+        "ORD-TRN-U04S",
+        "ORD-TRN-U05P",
+        "ORD-TRN-U05S",
+        "ORD-TRN-U06P",
+        "ORD-TRN-U06S"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "DK-CUTAWAY-FRAME",
+      "category": "deck_cutaway",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 124.0,
+      "heightMm": 128.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-HATCH-MAIN",
+      "category": "deck_hatches",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 54.0,
+      "heightMm": 40.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "STN-WIN-UP",
+      "category": "stern_windows",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 62.0,
+      "heightMm": 30.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "STN-WIN-LO",
+      "category": "stern_windows",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 66.0,
+      "heightMm": 28.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "STN-WIN-QGP-LO",
+      "category": "stern_windows",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 44.0,
+      "heightMm": 21.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "STN-WIN-QGS-LO",
+      "category": "stern_windows",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 44.0,
+      "heightMm": 21.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "STN-WIN-QGP-UP",
+      "category": "stern_windows",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 42.0,
+      "heightMm": 21.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "STN-WIN-QGS-UP",
+      "category": "stern_windows",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 42.0,
+      "heightMm": 21.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "BEAM-02",
+      "category": "deck_beams",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 128.0,
+      "heightMm": 8.202,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-HATCH-QD",
+      "category": "deck_hatches",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 24.0,
+      "heightMm": 24.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-HATCH-AFT",
+      "category": "deck_hatches",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 22.0,
+      "heightMm": 26.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L01P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L01S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L02P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L02S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L03P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L03S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L04P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L04S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L05P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L05S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "BEAM-06",
+      "category": "deck_beams",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.0,
+      "heightMm": 8.106,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "BEAM-05",
+      "category": "deck_beams",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.0,
+      "heightMm": 8.085,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "BEAM-04",
+      "category": "deck_beams",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.0,
+      "heightMm": 8.081,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L01P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-FC-PL",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 34.01,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-QD-PL",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 30.36,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U01P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U01P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U01S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-01",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "BEAM-01",
+      "category": "deck_beams",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 128.0,
+      "heightMm": 8.207,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "BEAM-03",
+      "category": "deck_beams",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 128.0,
+      "heightMm": 8.201,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L06P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L06S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L07P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L07S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L08P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-L08S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U01P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U01S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U02P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U02S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U03P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U03S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U04P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U04S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U05P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U05S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U06P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-PORT-U06S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 19.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L01P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L01S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L01S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L02P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L02P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L02S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L02S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L03P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L03P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L03S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L03S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L04P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L04P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L04S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L04S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L05P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L05P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L05S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L05S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L06P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L06P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L06S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L06S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L07P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L07P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L07S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L07S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L08P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L08P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L08S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-L08S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 26.0,
+      "heightMm": 14.2,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-POOP-PL",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.79,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-POOP-PR",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.79,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-POOP-SL",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.79,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-POOP-SR",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 47.79,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L01P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L01S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L02P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L02S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L03P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L03S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L04P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L04S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L05P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L05S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L06P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L06S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L07P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L07S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L08P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-L08S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U01P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U01S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U02P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U02S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U03P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U03S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U04P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U04S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U05P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U05S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-FC-PR",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 34.01,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-FC-SL",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 34.01,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-FC-SR",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 34.01,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-QD-PR",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 30.36,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-QD-SL",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 30.36,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "FIT-LADDER-QD-SR",
+      "category": "deck_ladders",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 30.36,
+      "heightMm": 5.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L01P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L01S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L02P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U02P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U02S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U03P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U03S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-02",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U06P",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-LID-U06S",
+      "category": "ordnance_gunport",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 16.4,
+      "heightMm": 15.4,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L02S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L03P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L03S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L04P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L04S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L05P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L05S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L06P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L06S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L07P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L07S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L08P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-L08S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 11.0,
+      "heightMm": 10.224,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U01P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U01S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U01S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U02P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U02P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U02S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U02S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U03P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U03P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U03S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U03S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U04P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U04P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U04S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U04S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U05P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U05P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U05S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U05S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U06P-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U06P-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U06S-A",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-CHK-U06S-B",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 20.0,
+      "heightMm": 6.0,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U04P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U04S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U05P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U05S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U06P",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "ORD-TRN-U06S",
+      "category": "ordnance_carriage",
+      "source": "pearwood_laser_1mm",
+      "sheetId": "SHEET-1MM-03",
+      "bomItemId": "BOM-S2-PEAR1",
+      "widthMm": 8.6,
+      "heightMm": 5.5,
+      "thicknessMm": 1.0
+    },
+    {
+      "partId": "PLK-1-GARBOARD",
+      "category": "first_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-PLK1"
+    },
+    {
+      "partId": "PLK-1-LOWER",
+      "category": "first_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-PLK1"
+    },
+    {
+      "partId": "PLK-1-UPPER",
+      "category": "first_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-PLK1"
+    },
+    {
+      "partId": "PLK-2-GARBOARD",
+      "category": "second_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-PLK2"
+    },
+    {
+      "partId": "PLK-2-LOWER",
+      "category": "second_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-PLK2"
+    },
+    {
+      "partId": "PLK-2-UPPER",
+      "category": "second_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-PLK2"
+    },
+    {
+      "partId": "WALE-1",
+      "category": "rubbing_wales",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-WALE"
+    },
+    {
+      "partId": "WALE-2",
+      "category": "rubbing_wales",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-WALE"
+    },
+    {
+      "partId": "DK-PLK-LOWER",
+      "category": "deck_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-DECK"
+    },
+    {
+      "partId": "DK-PLK-MAIN",
+      "category": "deck_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-DECK"
+    },
+    {
+      "partId": "DK-PLK-FC",
+      "category": "deck_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-DECK"
+    },
+    {
+      "partId": "DK-PLK-QD",
+      "category": "deck_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-DECK"
+    },
+    {
+      "partId": "DK-PLK-POOP",
+      "category": "deck_planking",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-DECK"
+    },
+    {
+      "partId": "DK-CUTAWAY-MAIN",
+      "category": "deck_cutaway",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-DECK"
+    },
+    {
+      "partId": "STN-TRANSOM-MAIN",
+      "category": "stern_castle",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "STN-TAFFRAIL",
+      "category": "stern_castle",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "STN-QGAL-P",
+      "category": "stern_castle",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "STN-QGAL-S",
+      "category": "stern_castle",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "STN-LANTERN-PORT",
+      "category": "stern_lanterns",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-LANTERN"
+    },
+    {
+      "partId": "STN-LANTERN-CENTER",
+      "category": "stern_lanterns",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-LANTERN"
+    },
+    {
+      "partId": "STN-LANTERN-STBD",
+      "category": "stern_lanterns",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-LANTERN"
+    },
+    {
+      "partId": "STN-LED-CHANNEL",
+      "category": "stern_lanterns",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-LANTERN"
+    },
+    {
+      "partId": "ORD-TRUCKS-28",
+      "category": "ordnance_hardware",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-CARHW"
+    },
+    {
+      "partId": "ORD-BREECHING-28",
+      "category": "ordnance_hardware",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-CARHW"
+    },
+    {
+      "partId": "ORD-HINGES-28",
+      "category": "ordnance_hardware",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-CARHW"
+    },
+    {
+      "partId": "FIT-BULWARK-INNER",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-PINRAIL-MAIN",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BRASSFIT"
+    },
+    {
+      "partId": "FIT-CATHEAD-P",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-CATHEAD-S",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-ANCHOR-P",
+      "category": "deck_fittings_brass",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BRASSFIT"
+    },
+    {
+      "partId": "FIT-ANCHOR-S",
+      "category": "deck_fittings_brass",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BRASSFIT"
+    },
+    {
+      "partId": "FIT-FIGUREHEAD",
+      "category": "hull_carvings",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-HEADRAILS",
+      "category": "hull_carvings",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-BELFRY",
+      "category": "deck_fittings_brass",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BRASSFIT"
+    },
+    {
+      "partId": "FIT-PUMP-P",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-PUMP-S",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-CAPSTAN",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-HELM",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-BINNACLE",
+      "category": "deck_fittings_brass",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BRASSFIT"
+    },
+    {
+      "partId": "FIT-PARTNER-FORE",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-PARTNER-MAIN",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-PARTNER-MIZZEN",
+      "category": "deck_furniture",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-OAKTRIM"
+    },
+    {
+      "partId": "FIT-RUDDER-PINTLES",
+      "category": "hull_hardware",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BRASSFIT"
+    },
+    {
+      "partId": "FIT-CRADLE",
+      "category": "display_cradle",
+      "source": "fabricated_or_hardware",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-CRADLE"
+    },
+    {
+      "partId": "ORD-BARREL-L01P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L01S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L02P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L02S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L03P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L03S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L04P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L04S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L05P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L05S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L06P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L06S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L07P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L07S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L08P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-L08S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-L"
+    },
+    {
+      "partId": "ORD-BARREL-U01P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U01S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U02P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U02S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U03P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U03S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U04P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U04S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U05P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U05S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U06P",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    },
+    {
+      "partId": "ORD-BARREL-U06S",
+      "category": "ordnance_barrel",
+      "source": "turned_brass",
+      "sheetId": null,
+      "bomItemId": "BOM-S2-BARREL-U"
+    }
+  ]
+}
