@@ -320,9 +320,9 @@
       "upperCarriageMm": {
         "lengthMm": 20.0,
         "widthMm": 10.6,
-        "wheelRadiusMm": 2.0,
+        "wheelRadiusMm": 1.65,
         "cheekThicknessMm": 1.0,
-        "cheekHeightMm": 6.4,
+        "cheekHeightMm": 6.0,
         "breechingRopeDiaMm": 0.9
       }
     },
@@ -659,7 +659,7 @@
       "upperDeckPorts": [
         { "id": "GUN-U1", "xMm": 112.0, "zMm": 156.5 },
         { "id": "GUN-U2", "xMm": 58.0, "zMm": 155.0 },
-        { "id": "GUN-U3", "xMm": 4.0, "zMm": 154.5 },
+        { "id": "GUN-U3", "xMm": 24.5, "zMm": 154.5 },
         { "id": "GUN-U4", "xMm": -50.0, "zMm": 155.5 },
         { "id": "GUN-U5", "xMm": -118.0, "zMm": 180.0 },
         { "id": "GUN-U6", "xMm": -172.0, "zMm": 184.5 }

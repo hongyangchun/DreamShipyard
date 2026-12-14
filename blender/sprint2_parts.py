@@ -377,7 +377,7 @@ def _build_carriage_and_gunport_pearwood_parts(spec: dict[str, Any]) -> list[Par
                         thickness_mm=thick,
                         material=mat,
                         outer_loop=transom_poly,
-                        engrave_labels=[EngraveLabel(f"T{tag}", 0.5 * tr_w, 0.5 * tr_h, 2.0)],
+                        engrave_labels=[EngraveLabel(f"T{tag}", 0.5 * tr_w, 0.5 * tr_h, 1.45)],
                         metadata={"gunId": gp["id"], "side": side, "tier": tier, "bomItemId": "BOM-S2-PEAR1"},
                     )
                 )
@@ -537,6 +537,7 @@ def _build_stern_cutaway_and_furniture_pearwood_parts(spec: dict[str, Any], hull
             top_pts.append((round(u, 3), round(beam_d + dz, 3)))
             bot_pts.append((round(u, 3), round(dz, 3)))
         beam_poly = ensure_ccw(bot_pts + list(reversed(top_pts)))
+        dz_mid = deck_z_at_mm(dk_w, bx_f, 0.5 * (y_a + y_b), p_h.half_beam_mm) - z_ref
         parts.append(
             Part2D(
                 part_id=f"BEAM-{idx:02d}",
@@ -544,12 +545,12 @@ def _build_stern_cutaway_and_furniture_pearwood_parts(spec: dict[str, Any], hull
                 thickness_mm=thick,
                 material=mat,
                 outer_loop=beam_poly,
-                engrave_labels=[EngraveLabel(f"BEAM-{idx:02d} X={bx_f:+.0f}", 0.5 * span, 0.5 * beam_d + 1.0, 2.4)],
+                engrave_labels=[EngraveLabel(f"BEAM-{idx:02d}", 0.5 * span, round(dz_mid + 0.5 * beam_d, 2), 2.0)],
                 metadata={"xMm": bx_f, "yMinMm": y_a, "yMaxMm": y_b, "bomItemId": "BOM-S2-PEAR1"},
             )
         )
 
-    # 4. Twelve companionway ladder side stringers (FIT-LADDER-*)
+    # 4. Twelve companionway ladder side stringers (short edge step ticks leave clear center label strip!)
     for lad in furn["ladders"]:
         dk_from = decks[lad["fromDeckId"]]
         dk_to = decks[lad["toDeckId"]]
@@ -559,7 +560,11 @@ def _build_stern_cutaway_and_furniture_pearwood_parts(spec: dict[str, Any], hull
         run_len = math.hypot(xh - xf, zt - zf)
         str_w = 5.4
         steps = int(lad["steps"])
-        step_lines = [[(run_len * (k / (steps + 1)), 0.8), (run_len * (k / (steps + 1)), str_w - 0.8)] for k in range(1, steps + 1)]
+        step_lines: list[list[Point2D]] = []
+        for k in range(1, steps + 1):
+            tx = run_len * (k / (steps + 1))
+            step_lines.append([(tx, 0.4), (tx, 1.35)])
+            step_lines.append([(tx, str_w - 1.35), (tx, str_w - 0.4)])
         for side_tag in ("PL", "PR", "SL", "SR"):
             pid = f"{lad['id']}-{side_tag}"
             parts.append(
@@ -570,16 +575,17 @@ def _build_stern_cutaway_and_furniture_pearwood_parts(spec: dict[str, Any], hull
                     material=mat,
                     outer_loop=rect_loop(0.0, 0.0, round(run_len, 2), str_w),
                     engrave_lines=step_lines,
-                    engrave_labels=[EngraveLabel(pid.replace("FIT-LADDER-", "LD-"), 0.5 * run_len, 0.5 * str_w, 2.0)],
+                    engrave_labels=[EngraveLabel(pid.replace("FIT-LADDER-", "LD-"), 0.5 * run_len, 0.5 * str_w, 1.65)],
                     metadata={"ladderId": lad["id"], "bomItemId": "BOM-S2-PEAR1"},
                 )
             )
 
-    # 5. Three hatch coaming frames (FIT-HATCH-*)
+    # 5. Three hatch coaming frames (compact labels strictly inside solid 3.2mm coaming walls)
     for hatch in furn["hatches"]:
         hl_mm = float(hatch["lengthMm"])
         hw_mm = float(hatch["widthMm"])
         wall = 3.2
+        short_lbl = str(hatch["id"]).replace("FIT-HATCH-", "H-")
         parts.append(
             Part2D(
                 part_id=str(hatch["id"]),
@@ -588,7 +594,7 @@ def _build_stern_cutaway_and_furniture_pearwood_parts(spec: dict[str, Any], hull
                 material=mat,
                 outer_loop=rect_loop(0.0, 0.0, hl_mm, hw_mm),
                 inner_loops=[rect_loop(wall, wall, hl_mm - wall, hw_mm - wall)],
-                engrave_labels=[EngraveLabel(str(hatch["id"]), 0.5 * hl_mm, 0.5 * wall, 2.0)],
+                engrave_labels=[EngraveLabel(short_lbl, 0.5 * hl_mm, 0.5 * wall, 1.65)],
                 metadata={"deckId": hatch["deckId"], "bomItemId": "BOM-S2-PEAR1"},
             )
         )
@@ -880,11 +886,11 @@ def _build_sprint2_bom_rows(
             "item_id": "BOM-S2-BRASSFIT",
             "category": "brass_fittings",
             "material": "Burnished Antique-Brass Ship Fittings (Belaying Pins, Bell, Rudder Pintles, Anchors, Binnacle)",
-            "spec_mm": f"{belay_base} pins + bell + 4 pintles + 2 anchors + helm/compass",
+            "spec_mm": f"{belay_base} pins (46 bulwark + 22 Sprint 3 fife rails) + bell + 4 pintles + 2 anchors + helm/compass",
             "net_qty": belay_base + 12,
             "recommended_qty_with_spare": int(math.ceil(belay_base * belay_spare)) + 14,
             "unit": "pcs",
-            "notes": "Forecastle bell, rudder pintle straps, bower anchors, fife/pinrail belaying pins & helm binnacle",
+            "notes": "46 belaying pins mount on Sprint 2 bulwark pinrails + 22 reserved for Sprint 3 mast fife rails (68 base); plus bell, pintles, anchors & binnacle",
         },
         {
             "item_id": "BOM-S2-CRADLE",

@@ -92,6 +92,8 @@
     },
     "belayingPins": {
       "baseCount": 68,
+      "sprint2BulwarkPinrailsCount": 46,
+      "sprint3MastFifeRailsCount": 22,
       "spareRatio": 1.15
     },
     "sternLanternsBrass": {

@@ -7,28 +7,34 @@
 <text x="42" y="50" font-size="21" font-weight="bold" fill="#f2dfc0">DREAMSHIPYARD OBSIDIAN PEARL (1:50) — DECK PLANKING, REMOVABLE CUTAWAY &amp; STERN LED ROUTING</text>
 <text x="42" y="71" font-size="12.5" fill="#b8c8d8">Weathered Teak 0.5x3.5mm (90 strips, 0.25mm caulk, 5.5mm king plank)  |  Lift-Off Cutaway: BH-07..BH-10  |  3.0mm Internal Lantern LED Conduit</text>
 <text x="42" y="108" font-size="13.5" font-weight="bold" fill="#1e1a16">1. UPPER DECKS PLAN — STAGGERED 4-BUTT PLANKING, REMOVABLE CUTAWAY (DK-CUTAWAY-MAIN) &amp; DECK FURNITURE</text>
+<clipPath id="hullPlanClip"><polygon points="88.8,239.8 101.9,238.1 115.0,236.1 128.1,233.8 141.2,231.1 154.3,228.0 167.5,225.1 180.6,222.2 193.7,219.4 206.8,216.7 219.9,214.1 233.0,211.6 246.1,209.2 259.2,206.9 272.3,204.6 285.4,202.4 298.5,200.3 311.6,198.2 324.8,196.3 337.9,194.6 351.0,192.9 364.1,191.3 377.2,189.8 390.3,188.3 403.4,186.9 416.5,185.5 429.6,184.3 442.7,183.2 455.8,182.2 468.9,181.3 482.1,180.6 495.2,179.9 508.3,179.4 521.4,178.9 534.5,178.6 547.6,178.3 560.7,178.1 573.8,177.9 586.9,177.8 600.0,177.8 613.1,177.8 626.3,177.8 639.4,177.8 652.5,177.8 665.6,177.8 678.7,178.0 691.8,178.2 704.9,178.4 718.0,178.6 731.1,179.0 744.2,179.5 757.3,180.1 770.4,180.8 783.6,181.8 796.7,183.1 809.8,184.7 822.9,186.5 836.0,188.8 849.1,191.7 862.2,195.0 875.3,198.7 888.4,203.2 901.5,208.4 914.6,214.4 927.7,221.4 940.9,230.1 954.0,239.6 967.1,248.9 980.2,257.5 993.3,265.9 1006.4,273.9 1006.4,306.1 993.3,314.1 980.2,322.5 967.1,331.1 954.0,340.4 940.9,349.9 927.7,358.6 914.6,365.6 901.5,371.6 888.4,376.8 875.3,381.3 862.2,385.0 849.1,388.3 836.0,391.2 822.9,393.5 809.8,395.3 796.7,396.9 783.6,398.2 770.4,399.2 757.3,399.9 744.2,400.5 731.1,401.0 718.0,401.4 704.9,401.6 691.8,401.8 678.7,402.0 665.6,402.2 652.5,402.2 639.4,402.2 626.3,402.2 613.1,402.2 600.0,402.2 586.9,402.2 573.8,402.1 560.7,401.9 547.6,401.7 534.5,401.4 521.4,401.1 508.3,400.6 495.2,400.1 482.1,399.4 468.9,398.7 455.8,397.8 442.7,396.8 429.6,395.7 416.5,394.5 403.4,393.1 390.3,391.7 377.2,390.2 364.1,388.7 351.0,387.1 337.9,385.4 324.8,383.7 311.6,381.8 298.5,379.7 285.4,377.6 272.3,375.4 259.2,373.1 246.1,370.8 233.0,368.4 219.9,365.9 206.8,363.3 193.7,360.6 180.6,357.8 167.5,354.9 154.3,352.0 141.2,348.9 128.1,346.2 115.0,343.9 101.9,341.9 88.8,340.2"/></clipPath>
 <polygon points="88.8,239.8 101.9,238.1 115.0,236.1 128.1,233.8 141.2,231.1 154.3,228.0 167.5,225.1 180.6,222.2 193.7,219.4 206.8,216.7 219.9,214.1 233.0,211.6 246.1,209.2 259.2,206.9 272.3,204.6 285.4,202.4 298.5,200.3 311.6,198.2 324.8,196.3 337.9,194.6 351.0,192.9 364.1,191.3 377.2,189.8 390.3,188.3 403.4,186.9 416.5,185.5 429.6,184.3 442.7,183.2 455.8,182.2 468.9,181.3 482.1,180.6 495.2,179.9 508.3,179.4 521.4,178.9 534.5,178.6 547.6,178.3 560.7,178.1 573.8,177.9 586.9,177.8 600.0,177.8 613.1,177.8 626.3,177.8 639.4,177.8 652.5,177.8 665.6,177.8 678.7,178.0 691.8,178.2 704.9,178.4 718.0,178.6 731.1,179.0 744.2,179.5 757.3,180.1 770.4,180.8 783.6,181.8 796.7,183.1 809.8,184.7 822.9,186.5 836.0,188.8 849.1,191.7 862.2,195.0 875.3,198.7 888.4,203.2 901.5,208.4 914.6,214.4 927.7,221.4 940.9,230.1 954.0,239.6 967.1,248.9 980.2,257.5 993.3,265.9 1006.4,273.9 1006.4,306.1 993.3,314.1 980.2,322.5 967.1,331.1 954.0,340.4 940.9,349.9 927.7,358.6 914.6,365.6 901.5,371.6 888.4,376.8 875.3,381.3 862.2,385.0 849.1,388.3 836.0,391.2 822.9,393.5 809.8,395.3 796.7,396.9 783.6,398.2 770.4,399.2 757.3,399.9 744.2,400.5 731.1,401.0 718.0,401.4 704.9,401.6 691.8,401.8 678.7,402.0 665.6,402.2 652.5,402.2 639.4,402.2 626.3,402.2 613.1,402.2 600.0,402.2 586.9,402.2 573.8,402.1 560.7,401.9 547.6,401.7 534.5,401.4 521.4,401.1 508.3,400.6 495.2,400.1 482.1,399.4 468.9,398.7 455.8,397.8 442.7,396.8 429.6,395.7 416.5,394.5 403.4,393.1 390.3,391.7 377.2,390.2 364.1,388.7 351.0,387.1 337.9,385.4 324.8,383.7 311.6,381.8 298.5,379.7 285.4,377.6 272.3,375.4 259.2,373.1 246.1,370.8 233.0,368.4 219.9,365.9 206.8,363.3 193.7,360.6 180.6,357.8 167.5,354.9 154.3,352.0 141.2,348.9 128.1,346.2 115.0,343.9 101.9,341.9 88.8,340.2" fill="#e6d3b3" stroke="#2c241c" stroke-width="2.0"/>
-<line x1="113.6" y1="384.2" x2="969.2" y2="384.2" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="374.3" x2="969.2" y2="374.3" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="364.4" x2="969.2" y2="364.4" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="354.5" x2="969.2" y2="354.5" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="344.6" x2="969.2" y2="344.6" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="334.6" x2="969.2" y2="334.6" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="324.7" x2="969.2" y2="324.7" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="314.8" x2="969.2" y2="314.8" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="304.9" x2="969.2" y2="304.9" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="295.0" x2="969.2" y2="295.0" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="285.0" x2="969.2" y2="285.0" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="275.1" x2="969.2" y2="275.1" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="265.2" x2="969.2" y2="265.2" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="255.3" x2="969.2" y2="255.3" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="245.4" x2="969.2" y2="245.4" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="235.4" x2="969.2" y2="235.4" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="225.5" x2="969.2" y2="225.5" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="215.6" x2="969.2" y2="215.6" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="205.7" x2="969.2" y2="205.7" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<line x1="113.6" y1="195.8" x2="969.2" y2="195.8" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>
-<rect x="107.4" y="286.6" width="880.4" height="6.8" fill="#c9a574" stroke="#5a4228" stroke-width="0.9"/>
+<g clip-path="url(#hullPlanClip)">
+<line x1="82.6" y1="394.2" x2="1012.6" y2="394.2" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="384.2" x2="1012.6" y2="384.2" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="374.3" x2="1012.6" y2="374.3" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="364.4" x2="1012.6" y2="364.4" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="354.5" x2="1012.6" y2="354.5" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="344.6" x2="1012.6" y2="344.6" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="334.6" x2="1012.6" y2="334.6" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="324.7" x2="1012.6" y2="324.7" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="314.8" x2="1012.6" y2="314.8" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="304.9" x2="1012.6" y2="304.9" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="295.0" x2="1012.6" y2="295.0" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="285.0" x2="1012.6" y2="285.0" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="275.1" x2="1012.6" y2="275.1" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="265.2" x2="1012.6" y2="265.2" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="255.3" x2="1012.6" y2="255.3" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="245.4" x2="1012.6" y2="245.4" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="235.4" x2="1012.6" y2="235.4" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="225.5" x2="1012.6" y2="225.5" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="215.6" x2="1012.6" y2="215.6" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="205.7" x2="1012.6" y2="205.7" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="195.8" x2="1012.6" y2="195.8" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<line x1="82.6" y1="185.8" x2="1012.6" y2="185.8" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>
+<rect x="82.6" y="286.6" width="930.0" height="6.8" fill="#c9a574" stroke="#5a4228" stroke-width="0.9"/>
+</g>
+<polygon points="88.8,239.8 101.9,238.1 115.0,236.1 128.1,233.8 141.2,231.1 154.3,228.0 167.5,225.1 180.6,222.2 193.7,219.4 206.8,216.7 219.9,214.1 233.0,211.6 246.1,209.2 259.2,206.9 272.3,204.6 285.4,202.4 298.5,200.3 311.6,198.2 324.8,196.3 337.9,194.6 351.0,192.9 364.1,191.3 377.2,189.8 390.3,188.3 403.4,186.9 416.5,185.5 429.6,184.3 442.7,183.2 455.8,182.2 468.9,181.3 482.1,180.6 495.2,179.9 508.3,179.4 521.4,178.9 534.5,178.6 547.6,178.3 560.7,178.1 573.8,177.9 586.9,177.8 600.0,177.8 613.1,177.8 626.3,177.8 639.4,177.8 652.5,177.8 665.6,177.8 678.7,178.0 691.8,178.2 704.9,178.4 718.0,178.6 731.1,179.0 744.2,179.5 757.3,180.1 770.4,180.8 783.6,181.8 796.7,183.1 809.8,184.7 822.9,186.5 836.0,188.8 849.1,191.7 862.2,195.0 875.3,198.7 888.4,203.2 901.5,208.4 914.6,214.4 927.7,221.4 940.9,230.1 954.0,239.6 967.1,248.9 980.2,257.5 993.3,265.9 1006.4,273.9 1006.4,306.1 993.3,314.1 980.2,322.5 967.1,331.1 954.0,340.4 940.9,349.9 927.7,358.6 914.6,365.6 901.5,371.6 888.4,376.8 875.3,381.3 862.2,385.0 849.1,388.3 836.0,391.2 822.9,393.5 809.8,395.3 796.7,396.9 783.6,398.2 770.4,399.2 757.3,399.9 744.2,400.5 731.1,401.0 718.0,401.4 704.9,401.6 691.8,401.8 678.7,402.0 665.6,402.2 652.5,402.2 639.4,402.2 626.3,402.2 613.1,402.2 600.0,402.2 586.9,402.2 573.8,402.1 560.7,401.9 547.6,401.7 534.5,401.4 521.4,401.1 508.3,400.6 495.2,400.1 482.1,399.4 468.9,398.7 455.8,397.8 442.7,396.8 429.6,395.7 416.5,394.5 403.4,393.1 390.3,391.7 377.2,390.2 364.1,388.7 351.0,387.1 337.9,385.4 324.8,383.7 311.6,381.8 298.5,379.7 285.4,377.6 272.3,375.4 259.2,373.1 246.1,370.8 233.0,368.4 219.9,365.9 206.8,363.3 193.7,360.6 180.6,357.8 167.5,354.9 154.3,352.0 141.2,348.9 128.1,346.2 115.0,343.9 101.9,341.9 88.8,340.2" fill="none" stroke="#2c241c" stroke-width="2.0"/>
 <line x1="777.0" y1="180.3" x2="777.0" y2="399.7" stroke="#2c241c" stroke-width="2.2"/>
 <text x="777.0" y="174.3" text-anchor="middle" font-size="9" font-weight="bold" fill="#2c241c">FC BREAK</text>
 <line x1="454.6" y1="181.9" x2="454.6" y2="398.1" stroke="#2c241c" stroke-width="2.2"/>
@@ -194,31 +200,35 @@
 <rect x="321.3" y="833.8" width="16.1" height="32.2" fill="#6e3f1d" stroke="#1e1a16" stroke-width="1.1"/>
 <line x1="329.4" y1="841.2" x2="329.4" y2="895.8" stroke="#222222" stroke-width="3.2"/>
 <text x="329.4" y="616.8" text-anchor="middle" font-size="9" font-weight="bold" fill="#2c241c">GUN-L8</text>
-<rect x="1105.0" y="104.0" width="465" height="946" fill="#fcfaf5" stroke="#5a4e40" stroke-width="1.4"/>
-<text x="1125.0" y="126.0" font-size="13.5" font-weight="bold" fill="#1e1a16">3. STERN CASTLE &amp; 3-LANTERN LED WIRE ROUTING</text>
-<text x="1125.0" y="144.0" font-size="11" fill="#5a4e40">3.0 mm Internal Warm-LED Conduit (Taffrail -&gt; Sternpost -&gt; Hull)</text>
-<polygon points="1264.8,940.0 1264.8,643.3 1204.5,342.3 1329.2,359.5 1447.5,402.5 1447.5,940.0" fill="#e8dfd0" stroke="#1e1a16" stroke-width="2.0"/>
-<polygon points="1261.5,929.2 1213.2,922.8 1234.7,682.0 1261.5,671.2" fill="#c6b59d" stroke="#2c241c" stroke-width="1.5"/>
-<rect x="1244.1" y="535.8" width="17.2" height="51.6" fill="#f6c453" stroke="#8b5d16" stroke-width="1.4"/>
-<rect x="1223.5" y="430.5" width="17.2" height="55.9" fill="#f6c453" stroke="#8b5d16" stroke-width="1.4"/>
-<rect x="1170.2" y="282.1" width="34.4" height="68.8" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>
-<rect x="1154.0" y="256.3" width="40.9" height="81.7" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>
-<rect x="1170.2" y="282.1" width="34.4" height="68.8" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>
-<text x="1174.5" y="243.4" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#8b5d16">3x Pierced Hex Brass Lanterns</text>
-<polyline points="1187.3,350.9 1213.2,363.8 1239.0,424.0 1273.3,578.8 1294.8,686.3 1350.8,742.2" fill="none" stroke="#d9480f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
-<polyline points="1187.3,350.9 1213.2,363.8 1239.0,424.0 1273.3,578.8 1294.8,686.3 1350.8,742.2" fill="none" stroke="#d9480f" stroke-width="2.4" stroke-dasharray="6,3"/>
-<circle cx="1187.3" cy="350.9" r="4.0" fill="#d9480f"/>
-<text x="1199.3" y="354.9" font-size="10" font-weight="bold" fill="#b03200">Lantern Feed (Z=274)</text>
-<circle cx="1213.2" cy="363.8" r="4.0" fill="#d9480f"/>
-<circle cx="1239.0" cy="424.0" r="4.0" fill="#d9480f"/>
-<text x="1251.0" y="428.0" font-size="10" font-weight="bold" fill="#b03200">Taffrail/Gallery Drop</text>
-<circle cx="1273.3" cy="578.8" r="4.0" fill="#d9480f"/>
-<circle cx="1294.8" cy="686.3" r="4.0" fill="#d9480f"/>
-<circle cx="1350.8" cy="742.2" r="4.0" fill="#d9480f"/>
-<text x="1362.8" y="746.2" font-size="10" font-weight="bold" fill="#b03200">3mm Cavity Exit (Z=92)</text>
-<rect x="1346.5" y="733.6" width="110" height="46" rx="4" fill="#fff3e0" stroke="#d9480f" stroke-width="1.4"/>
-<text x="1401.5" y="752.6" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f2900">LOWER HULL CAVITY</text>
-<text x="1401.5" y="768.6" text-anchor="middle" font-size="9.5" fill="#8f2900">3V Coin/AAA LED Feed</text>
+<rect x="1112.0" y="104.0" width="458" height="946" fill="#fcfaf5" stroke="#5a4e40" stroke-width="1.4"/>
+<text x="1130.0" y="126.0" font-size="13.5" font-weight="bold" fill="#1e1a16">3. STERN CASTLE &amp; 3-LANTERN LED WIRE ROUTING</text>
+<text x="1130.0" y="144.0" font-size="11" fill="#5a4e40">3.0 mm Internal Warm-LED Conduit (Taffrail -&gt; Sternpost -&gt; Hull)</text>
+<polygon points="1310.5,930.0 1310.5,665.0 1256.7,396.2 1368.1,411.6 1473.7,450.0 1473.7,930.0" fill="#e8dfd0" stroke="#1e1a16" stroke-width="2.0"/>
+<polygon points="1307.6,920.4 1264.4,914.6 1283.6,699.6 1307.6,690.0" fill="#c6b59d" stroke="#2c241c" stroke-width="1.5"/>
+<rect x="1292.0" y="569.0" width="15.4" height="46.1" fill="#f6c453" stroke="#8b5d16" stroke-width="1.4"/>
+<rect x="1273.6" y="475.0" width="15.4" height="49.9" fill="#f6c453" stroke="#8b5d16" stroke-width="1.4"/>
+<rect x="1226.0" y="342.5" width="30.7" height="61.4" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>
+<rect x="1211.6" y="319.4" width="36.5" height="73.0" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>
+<rect x="1226.0" y="342.5" width="30.7" height="61.4" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>
+<text x="1262.5" y="292.6" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#8b5d16">3x Pierced Hex Brass Lanterns</text>
+<polyline points="1241.4,403.9 1264.4,415.4 1287.4,469.2 1318.2,607.4 1337.4,703.4 1387.3,753.4" fill="none" stroke="#d9480f" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>
+<polyline points="1241.4,403.9 1264.4,415.4 1287.4,469.2 1318.2,607.4 1337.4,703.4 1387.3,753.4" fill="none" stroke="#d9480f" stroke-width="2.4" stroke-dasharray="6,3"/>
+<circle cx="1241.4" cy="403.9" r="3.8" fill="#d9480f"/>
+<circle cx="1264.4" cy="415.4" r="3.8" fill="#d9480f"/>
+<circle cx="1287.4" cy="469.2" r="3.8" fill="#d9480f"/>
+<circle cx="1318.2" cy="607.4" r="3.8" fill="#d9480f"/>
+<circle cx="1337.4" cy="703.4" r="3.8" fill="#d9480f"/>
+<circle cx="1387.3" cy="753.4" r="3.8" fill="#d9480f"/>
+<line x1="1241.4" y1="403.9" x2="1339.3" y2="361.7" stroke="#b03200" stroke-width="1.0"/>
+<text x="1345.0" y="364.7" font-size="10" font-weight="bold" fill="#b03200">Lantern Feed (Z=274)</text>
+<line x1="1287.4" y1="469.2" x2="1339.3" y2="469.2" stroke="#b03200" stroke-width="1.0"/>
+<text x="1345.0" y="472.2" font-size="10" font-weight="bold" fill="#b03200">Taffrail/Gallery Drop</text>
+<line x1="1387.3" y1="753.4" x2="1383.4" y2="695.8" stroke="#b03200" stroke-width="1.0"/>
+<rect x="1364.2" y="672.7" width="128" height="17" rx="3" fill="#fcfbf7" stroke="#d9480f" stroke-width="0.9"/>
+<text x="1428.2" y="684.7" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#b03200">3mm Cavity Exit (Z=92)</text>
+<rect x="1368.1" y="787.9" width="124" height="44" rx="4" fill="#fff3e0" stroke="#d9480f" stroke-width="1.4"/>
+<text x="1430.1" y="805.9" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f2900">LOWER HULL CAVITY</text>
+<text x="1430.1" y="820.9" text-anchor="middle" font-size="9.5" fill="#8f2900">3V Coin/AAA LED Feed</text>
 <rect x="42" y="1058" width="1516" height="30" fill="#242a32"/>
 <text x="56" y="1078" font-size="12" font-weight="bold" fill="#f2dfc0">Deck Planking Total: 299857 mm^2  |  Net 80.0 m (90x 1000mm strips)  |  Cutaway Beams: BEAM-01..06  |  LED Channel: dia 3.0 mm</text>
 </svg>

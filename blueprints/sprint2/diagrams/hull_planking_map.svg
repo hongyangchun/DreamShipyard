@@ -7,8 +7,8 @@
 <text x="42" y="50" font-size="21" font-weight="bold" fill="#f2dfc0">DREAMSHIPYARD OBSIDIAN PEARL (1:50) — SPRINT 2 HULL DOUBLE-PLANKING &amp; 4-BUTT SHIFT MAP</text>
 <text x="42" y="71" font-size="12.5" fill="#b8c8d8">1st Planking: 1.5x5.0mm Basswood (88 strips)  |  2nd Planking: 0.6x4.0mm Charred-Oak (109 strips)  |  Rubbing Wales: 1.2x4.5mm  |  100% Butts on BH-01..17</text>
 <text x="42" y="108" font-size="14" font-weight="bold" fill="#1e1a16">1. SHEER ELEVATION — PLANKING BELTS, RUBBING WALES (WALE-1/2), BOW DROPS, AFT STEALERS &amp; 28 GUNPORTS</text>
-<line x1="345.4" y1="327.3" x2="1214.6" y2="327.3" stroke="#2c6788" stroke-width="1.2" stroke-dasharray="8,4"/>
-<text x="1212.5" y="322.3" text-anchor="end" font-size="10.5" fill="#2c6788">LWL Z=95mm</text>
+<line x1="345.4" y1="327.3" x2="1294.1" y2="327.3" stroke="#2c6788" stroke-width="1.2" stroke-dasharray="8,4"/>
+<text x="1292.0" y="321.3" text-anchor="end" font-size="10.5" font-weight="bold" fill="#2c6788">LWL Z=95mm</text>
 <line x1="1129.8" y1="428.0" x2="1129.8" y2="199.0" stroke="#d5cbb8" stroke-width="0.9"/>
 <text x="1129.8" y="442.0" text-anchor="middle" font-size="9" fill="#5e5448">01</text>
 <line x1="1087.4" y1="428.0" x2="1087.4" y2="203.3" stroke="#d5cbb8" stroke-width="0.9"/>
@@ -72,7 +72,9 @@
 <rect x="718.5" y="255.2" width="17.0" height="15.9" fill="#1a1a1a" stroke="#1e1a16" stroke-width="1.1"/>
 <rect x="646.4" y="229.2" width="17.0" height="15.9" fill="#1a1a1a" stroke="#1e1a16" stroke-width="1.1"/>
 <rect x="589.2" y="224.5" width="17.0" height="15.9" fill="#1a1a1a" stroke="#1e1a16" stroke-width="1.1"/>
-<text x="806.0" y="247.8" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a5c08">GUN-U3 X=+24.5mm (clears 7th/8th chainplates)</text>
+<rect x="686.0" y="186.0" width="240" height="17" rx="3" fill="#fffdf5" fill-opacity="0.92" stroke="#d48814" stroke-width="0.9"/>
+<text x="806.0" y="199.0" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a5c08">GUN-U3 X=+24.5mm (clears 7th/8th chainplates)</text>
+<line x1="806.0" y1="203.0" x2="806.0" y2="255.2" stroke="#d48814" stroke-width="1.1" stroke-dasharray="3,2"/>
 <rect x="1095.9" y="154.5" width="150" height="34" rx="4" fill="#fff7e2" stroke="#9e6b20" stroke-width="1.2"/>
 <text x="1170.9" y="168.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b440c">BOW DROP ZONE</text>
 <text x="1170.9" y="181.5" text-anchor="middle" font-size="9.5" fill="#6b440c">4 drops/side (BH-01..02)</text>

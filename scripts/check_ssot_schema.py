@@ -227,15 +227,18 @@ def _validate_sprint2_hull_and_fittings(spec: dict[str, Any], hull: HullLines, e
     if len(route) < 4 or any(route[i][1] <= route[i + 1][1] for i in range(len(route) - 1)):
         errors.append("sternAndLanternsMm.ledWireRoutePointsXZ must descend monotonically from taffrail into hull")
 
-    # Verify Sprint 0 P2 Polish: GUN-U3 clears Sprint 3 mainmast 7th (and 8th) chainplate cleanly
+    # Verify Sprint 0 P2 Polish: GUN-U3 unified in SSOT and clears mainmast 7th (and 8th) chainplate cleanly
     u3 = s2.get("ordnanceRefinementMm", {}).get("gunU3ChainplatePolish", {})
+    u3_primary = next((p for p in ordn["upperDeckPorts"] if p["id"] == u3.get("portId", "GUN-U3")), None)
+    if u3_primary is None or abs(float(u3_primary["xMm"]) - float(u3.get("sprint2RefinedXMm", -999))) > 1e-3:
+        errors.append("SSOT split-brain: decksAndOrdnance.ordnance.upperDeckPorts[GUN-U3].xMm must match sprint2RefinedXMm")
     main_sg = next((g for g in spec["riggingAndSails"]["shroudGroups"] if g["mastId"] == "SPR-MAST-MAIN"), None)
     if main_sg is not None:
         n_p = int(main_sg["pairsPerSide"])
         x0, x1 = float(main_sg["channelXStartMm"]), float(main_sg["channelXEndMm"])
         cp7_x = lerp(x0, x1, 6.0 / (n_p - 1))
         cp8_x = lerp(x0, x1, 7.0 / (n_p - 1))
-        u3_x = float(u3.get("sprint2RefinedXMm", 0.0))
+        u3_x = float(u3_primary["xMm"]) if u3_primary is not None else float(u3.get("sprint2RefinedXMm", 0.0))
         lid_hw = float(u3.get("lidHalfWidthMm", 8.5))
         clr7 = (u3_x - lid_hw) - cp7_x
         clr8 = (u3_x - lid_hw) - cp8_x

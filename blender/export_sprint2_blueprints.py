@@ -185,8 +185,8 @@ def build_hull_planking_map_svg(spec: dict[str, Any], hull: HullLines, hull_plk:
     sx = lambda xm: ox + xm * sc
     sz = lambda zm: oy - zm * sc
     els.append('<text x="42" y="108" font-size="14" font-weight="bold" fill="#1e1a16">1. SHEER ELEVATION — PLANKING BELTS, RUBBING WALES (WALE-1/2), BOW DROPS, AFT STEALERS &amp; 28 GUNPORTS</text>')
-    els.append(f'<line x1="{sx(-410):.1f}" y1="{sz(95):.1f}" x2="{sx(410):.1f}" y2="{sz(95):.1f}" stroke="#2c6788" stroke-width="1.2" stroke-dasharray="8,4"/>')
-    els.append(f'<text x="{sx(408):.1f}" y="{sz(95) - 5:.1f}" text-anchor="end" font-size="10.5" fill="#2c6788">LWL Z=95mm</text>')
+    els.append(f'<line x1="{sx(-410):.1f}" y1="{sz(95):.1f}" x2="{sx(485):.1f}" y2="{sz(95):.1f}" stroke="#2c6788" stroke-width="1.2" stroke-dasharray="8,4"/>')
+    els.append(f'<text x="{sx(483):.1f}" y="{sz(95) - 6:.1f}" text-anchor="end" font-size="10.5" font-weight="bold" fill="#2c6788">LWL Z=95mm</text>')
 
     stations = spec["hullLines"]["stations"]
     for st in stations:
@@ -230,7 +230,9 @@ def build_hull_planking_map_svg(spec: dict[str, Any], hull: HullLines, hull_plk:
         stroke_c = "#d48814" if gp["id"] == "GUN-U3" else "#1e1a16"
         sw_p = "2.2" if gp["id"] == "GUN-U3" else "1.1"
         els.append(f'<rect x="{px:.1f}" y="{pz:.1f}" width="{pw:.1f}" height="{ph:.1f}" fill="#1a1a1a" stroke="{stroke_c}" stroke-width="{sw_p}"/>')
-    els.append(f'<text x="{sx(24.5):.1f}" y="{sz(170):.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a5c08">GUN-U3 X=+24.5mm (clears 7th/8th chainplates)</text>')
+    els.append(f'<rect x="{sx(24.5) - 120:.1f}" y="{sz(216) - 13:.1f}" width="240" height="17" rx="3" fill="#fffdf5" fill-opacity="0.92" stroke="#d48814" stroke-width="0.9"/>')
+    els.append(f'<text x="{sx(24.5):.1f}" y="{sz(216):.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#9a5c08">GUN-U3 X=+24.5mm (clears 7th/8th chainplates)</text>')
+    els.append(f'<line x1="{sx(24.5):.1f}" y1="{sz(216) + 4:.1f}" x2="{sx(24.5):.1f}" y2="{sz(163):.1f}" stroke="#d48814" stroke-width="1.1" stroke-dasharray="3,2"/>')
 
     # Callout boxes for Bow Drop Strakes & Aft Stealers
     els.append(f'<rect x="{sx(298):.1f}" y="{sz(258):.1f}" width="150" height="34" rx="4" fill="#fff7e2" stroke="#9e6b20" stroke-width="1.2"/>')
@@ -334,17 +336,21 @@ def build_deck_cutaway_and_led_svg(spec: dict[str, Any], hull: HullLines, deck_p
     sy1 = lambda ym: oy1 - ym * sc
     els.append('<text x="42" y="108" font-size="13.5" font-weight="bold" fill="#1e1a16">1. UPPER DECKS PLAN — STAGGERED 4-BUTT PLANKING, REMOVABLE CUTAWAY (DK-CUTAWAY-MAIN) &amp; DECK FURNITURE</text>')
 
-    # Hull gunwale plan outline
+    # Hull gunwale plan outline + SVG clipPath so deck plank lines NEVER overshoot bow/stern taper!
     xs_u = [lerp(-380.0, 360.0, i / 70.0) for i in range(71)]
     port_pts = [(sx(x), sy1(hull.half_breadth_at(x, hull.params_at_x(x).z_sheer_mm))) for x in xs_u]
     stbd_pts = [(sx(x), sy1(-hull.half_breadth_at(x, hull.params_at_x(x).z_sheer_mm))) for x in reversed(xs_u)]
     poly_hull = " ".join(f"{px:.1f},{py:.1f}" for px, py in port_pts + stbd_pts)
+    els.append(f'<clipPath id="hullPlanClip"><polygon points="{poly_hull}"/></clipPath>')
     els.append(f'<polygon points="{poly_hull}" fill="#e6d3b3" stroke="#2c241c" stroke-width="2.0"/>')
 
-    # Deck plank lines + king plank
-    for dy_mm in range(-76, 77, 8):
-        els.append(f'<line x1="{sx(-360):.1f}" y1="{sy1(dy_mm):.1f}" x2="{sx(330):.1f}" y2="{sy1(dy_mm):.1f}" stroke="#9a7d58" stroke-width="0.6" opacity="0.55"/>')
-    els.append(f'<rect x="{sx(-365):.1f}" y="{sy1(2.75):.1f}" width="{(345 + 365) * sc:.1f}" height="{5.5 * sc:.1f}" fill="#c9a574" stroke="#5a4228" stroke-width="0.9"/>')
+    # Deck plank lines + king plank cleanly clipped inside hull outline
+    els.append('<g clip-path="url(#hullPlanClip)">')
+    for dy_mm in range(-84, 85, 8):
+        els.append(f'<line x1="{sx(-385):.1f}" y1="{sy1(dy_mm):.1f}" x2="{sx(365):.1f}" y2="{sy1(dy_mm):.1f}" stroke="#9a7d58" stroke-width="0.65" opacity="0.58"/>')
+    els.append(f'<rect x="{sx(-385):.1f}" y="{sy1(2.75):.1f}" width="{750.0 * sc:.1f}" height="{5.5 * sc:.1f}" fill="#c9a574" stroke="#5a4228" stroke-width="0.9"/>')
+    els.append('</g>')
+    els.append(f'<polygon points="{poly_hull}" fill="none" stroke="#2c241c" stroke-width="2.0"/>')
 
     # Deck break lines
     for bx, lbl in ((175.0, "FC BREAK"), (-85.0, "QD BREAK"), (-244.0, "POOP BREAK")):
@@ -419,16 +425,15 @@ def build_deck_cutaway_and_led_svg(spec: dict[str, Any], hull: HullLines, deck_p
         els.append(f'<text x="{sx(gx):.1f}" y="{sy2(yh + 24):.1f}" text-anchor="middle" font-size="9" font-weight="bold" fill="#2c241c">{gp["id"]}</text>')
 
     # --- Right Panel: Stern Castle & 3-Lantern 3.0mm LED Wire Routing Section ---
-    rx0, ry0, rsc = 1125.0, 120.0, 2.15
-    els.append(f'<rect x="{rx0 - 20:.1f}" y="{ry0 - 16:.1f}" width="465" height="946" fill="#fcfaf5" stroke="#5a4e40" stroke-width="1.4"/>')
+    rx0, ry0, rsc = 1130.0, 120.0, 1.92
+    els.append(f'<rect x="{rx0 - 18:.1f}" y="{ry0 - 16:.1f}" width="458" height="946" fill="#fcfaf5" stroke="#5a4e40" stroke-width="1.4"/>')
     els.append(f'<text x="{rx0:.1f}" y="{ry0 + 6:.1f}" font-size="13.5" font-weight="bold" fill="#1e1a16">3. STERN CASTLE &amp; 3-LANTERN LED WIRE ROUTING</text>')
     els.append(f'<text x="{rx0:.1f}" y="{ry0 + 24:.1f}" font-size="11" fill="#5a4e40">3.0 mm Internal Warm-LED Conduit (Taffrail -&gt; Sternpost -&gt; Hull)</text>')
 
-    # Section coordinate mapper: X in [-440..-280] -> right panel, Z in [0..330]
-    lx_m = lambda xm: rx0 + (xm + 445.0) * rsc
-    lz_m = lambda zm: 940.0 - zm * rsc
+    # Shifted section mapper so all lantern & conduit labels stay strictly inside Panel 3 with zero overlap
+    lx_m = lambda xm: rx0 + (xm + 474.0) * rsc
+    lz_m = lambda zm: 930.0 - zm * rsc
     stn = spec["sternCastle"]
-    # Sternpost & transom contour
     stern_poly = " ".join(
         f"{lx_m(px):.1f},{lz_m(pz):.1f}"
         for px, pz in (
@@ -441,35 +446,38 @@ def build_deck_cutaway_and_led_svg(spec: dict[str, Any], hull: HullLines, deck_p
         )
     )
     els.append(f'<polygon points="{stern_poly}" fill="#e8dfd0" stroke="#1e1a16" stroke-width="2.0"/>')
-    # Rudder outline
     rud = " ".join(f"{lx_m(x):.1f},{lz_m(z):.1f}" for x, z in hull.rudder_profile_xz())
     els.append(f'<polygon points="{rud}" fill="#c6b59d" stroke="#2c241c" stroke-width="1.5"/>')
-    # Two-tier gallery windows
     for tier in stn["galleryTiers"]:
         zc = float(tier["zCenterMm"])
         wh = float(tier["windowHeightMm"])
         tx = lerp(float(stn["transomBaseXMm"]), float(stn["transomTopXMm"]), (zc - 138.0) / 140.0)
         els.append(f'<rect x="{lx_m(tx - 2.0):.1f}" y="{lz_m(zc + 0.5 * wh):.1f}" width="{8.0 * rsc:.1f}" height="{wh * rsc:.1f}" fill="#f6c453" stroke="#8b5d16" stroke-width="1.4"/>')
-    # Three brass stern lanterns
     for lan in stn["lanterns"]:
         lx, zb, lh, lr = float(lan["xMm"]), float(lan["zBaseMm"]), float(lan["heightMm"]), float(lan["radiusMm"])
         els.append(f'<rect x="{lx_m(lx - lr):.1f}" y="{lz_m(zb + lh):.1f}" width="{2.0 * lr * rsc:.1f}" height="{lh * rsc:.1f}" fill="#f5b83d" fill-opacity="0.65" stroke="#8b5d16" stroke-width="1.8"/>')
-    els.append(f'<text x="{lx_m(-422):.1f}" y="{lz_m(324):.1f}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#8b5d16">3x Pierced Hex Brass Lanterns</text>')
+    els.append(f'<text x="{lx_m(-405):.1f}" y="{lz_m(332):.1f}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#8b5d16">3x Pierced Hex Brass Lanterns</text>')
 
-    # 3.0mm LED wire routing channel (highlighted orange-red conduit)
+    # 3.0mm LED wire routing channel (highlighted orange-red conduit) with cleanly spaced callout pills
     route_pts = " ".join(f"{lx_m(px):.1f},{lz_m(pz):.1f}" for px, pz in led["ledWireRoutePointsXZ"])
-    els.append(f'<polyline points="{route_pts}" fill="none" stroke="#d9480f" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>')
+    els.append(f'<polyline points="{route_pts}" fill="none" stroke="#d9480f" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>')
     els.append(f'<polyline points="{route_pts}" fill="none" stroke="#d9480f" stroke-width="2.4" stroke-dasharray="6,3"/>')
-    for idx, (px, pz) in enumerate(led["ledWireRoutePointsXZ"]):
-        els.append(f'<circle cx="{lx_m(px):.1f}" cy="{lz_m(pz):.1f}" r="4.0" fill="#d9480f"/>')
-        if idx in (0, 2, 5):
-            lbl_pt = ("Lantern Feed (Z=274)", "Taffrail/Gallery Drop", "3mm Cavity Exit (Z=92)")[{0: 0, 2: 1, 5: 2}[idx]]
-            els.append(f'<text x="{lx_m(px) + 12:.1f}" y="{lz_m(pz) + 4:.1f}" font-size="10" font-weight="bold" fill="#b03200">{lbl_pt}</text>')
+    for px, pz in led["ledWireRoutePointsXZ"]:
+        els.append(f'<circle cx="{lx_m(px):.1f}" cy="{lz_m(pz):.1f}" r="3.8" fill="#d9480f"/>')
 
-    # Battery/Switch cavity callout
-    els.append(f'<rect x="{lx_m(-342):.1f}" y="{lz_m(96):.1f}" width="110" height="46" rx="4" fill="#fff3e0" stroke="#d9480f" stroke-width="1.4"/>')
-    els.append(f'<text x="{lx_m(-342) + 55:.1f}" y="{lz_m(96) + 19:.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f2900">LOWER HULL CAVITY</text>')
-    els.append(f'<text x="{lx_m(-342) + 55:.1f}" y="{lz_m(96) + 35:.1f}" text-anchor="middle" font-size="9.5" fill="#8f2900">3V Coin/AAA LED Feed</text>')
+    # Clean non-overlapping leader callouts
+    els.append(f'<line x1="{lx_m(-416):.1f}" y1="{lz_m(274):.1f}" x2="{lx_m(-365):.1f}" y2="{lz_m(296):.1f}" stroke="#b03200" stroke-width="1.0"/>')
+    els.append(f'<text x="{lx_m(-362):.1f}" y="{lz_m(296) + 3:.1f}" font-size="10" font-weight="bold" fill="#b03200">Lantern Feed (Z=274)</text>')
+    els.append(f'<line x1="{lx_m(-392):.1f}" y1="{lz_m(240):.1f}" x2="{lx_m(-365):.1f}" y2="{lz_m(240):.1f}" stroke="#b03200" stroke-width="1.0"/>')
+    els.append(f'<text x="{lx_m(-362):.1f}" y="{lz_m(240) + 3:.1f}" font-size="10" font-weight="bold" fill="#b03200">Taffrail/Gallery Drop</text>')
+    els.append(f'<line x1="{lx_m(-340):.1f}" y1="{lz_m(92):.1f}" x2="{lx_m(-342):.1f}" y2="{lz_m(122):.1f}" stroke="#b03200" stroke-width="1.0"/>')
+    els.append(f'<rect x="{lx_m(-352):.1f}" y="{lz_m(134):.1f}" width="128" height="17" rx="3" fill="#fcfbf7" stroke="#d9480f" stroke-width="0.9"/>')
+    els.append(f'<text x="{lx_m(-352) + 64:.1f}" y="{lz_m(134) + 12:.1f}" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#b03200">3mm Cavity Exit (Z=92)</text>')
+
+    # Battery/Switch cavity callout placed cleanly below exit node (0 overlap!)
+    els.append(f'<rect x="{lx_m(-350):.1f}" y="{lz_m(74):.1f}" width="124" height="44" rx="4" fill="#fff3e0" stroke="#d9480f" stroke-width="1.4"/>')
+    els.append(f'<text x="{lx_m(-350) + 62:.1f}" y="{lz_m(74) + 18:.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f2900">LOWER HULL CAVITY</text>')
+    els.append(f'<text x="{lx_m(-350) + 62:.1f}" y="{lz_m(74) + 33:.1f}" text-anchor="middle" font-size="9.5" fill="#8f2900">3V Coin/AAA LED Feed</text>')
 
     els.append('<rect x="42" y="1058" width="1516" height="30" fill="#242a32"/>')
     els.append(f'<text x="56" y="1078" font-size="12" font-weight="bold" fill="#f2dfc0">Deck Planking Total: {deck_plk["totalAreaMm2"]:.0f} mm^2  |  Net {deck_plk["netLinearMeters"]:.1f} m ({deck_plk["recommendedStrips1000mm"]}x 1000mm strips)  |  Cutaway Beams: BEAM-01..06  |  LED Channel: dia {led["ledWireChannelDiaMm"]:.1f} mm</text>')
@@ -576,7 +584,8 @@ def build_sprint2_readme(
   - Two-tier recessed leaded-glass gallery windows (`STN-WIN-*`), contoured quarter galleries (`STN-QGAL-P/S`), 3 pierced hexagonal brass lanterns (`STN-LANTERN-*`), and a **`3.0 mm` internal warm-LED wire channel (`STN-LED-CHANNEL`)** routed cleanly from the taffrail (`Z=274mm`) through the sternpost into the lower hull cavity (`Z=92mm`).
 - **28-Gun Dual-Deck Ordnance / 28门双层舰炮**:
   - `16` lower-deck 24-pdr + `12` upper-deck 12-pdr cannons with stepped 1mm pearwood carriages, 4 trucks, elevation quoins, curved hemp breeching ropes, gunport frames & brass-hinged lids.
-  - **Sprint 0 P2 Polish**: Upper-deck `GUN-U3` refined to `X = +24.5 mm` (lid aft edge `+16.0 mm`), clearing Sprint 3's mainmast 7th chainplate (`+4.57 mm`) by `11.43 mm` and 8th chainplate (`+14.0 mm`) by `2.00 mm`.
+  - **Belaying Pin Allocation / 系索栓分配 (`68` base total)**: `46` antique-brass belaying pins mount on Sprint 2 bulwark pinrails (`(7 + 10 + 6) × 2`); `22` pins reserve for Sprint 3 mast fife rails.
+  - **Sprint 0 P2 Polish**: Upper-deck `GUN-U3` unified at `X = +24.5 mm` in SSOT (lid aft edge `+16.0 mm`), clearing Sprint 3's mainmast 7th chainplate (`+4.57 mm`) by `11.43 mm` and 8th chainplate (`+14.0 mm`) by `2.00 mm` (note: trim `BH-08` temporary bulwark horn flush with `DK-02` per standard POB practice).
 
 ## 2. 1.0 mm Pearwood Laser-Cut Sheets (300 × 200 mm) / 1mm 梨木激光切割板材清单
 

@@ -219,7 +219,17 @@ for idx, sh in enumerate(sheets):
         if pt["labels"]:
             lb = pt["labels"][0]
             lx, ly = to_px((lb["x"], lb["y"]))
-            draw.text((lx - 14, ly - 5), lb["t"][:10], fill=(15, 52, 190), font=font_lbl)
+            ang = float(lb.get("a", 0.0))
+            txt = lb["t"][:14]
+            bbox = font_lbl.getbbox(txt)
+            tw, th = max(1, bbox[2] - bbox[0] + 4), max(1, bbox[3] - bbox[1] + 4)
+            if abs(ang) < 1.0:
+                draw.text((lx - tw * 0.5, ly - th * 0.5), txt, fill=(15, 52, 190), font=font_lbl)
+            else:
+                stamp = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+                ImageDraw.Draw(stamp).text((2, 1), txt, fill=(15, 52, 190, 255), font=font_lbl)
+                rot_s = stamp.rotate(ang, expand=True, resample=Image.Resampling.BICUBIC)
+                img.paste(rot_s, (int(lx - rot_s.width * 0.5), int(ly - rot_s.height * 0.5)), rot_s)
 
     draw.rectangle([ox, oy + cell_h, ox + cell_w, oy + cell_h + cap_h], fill=(26, 31, 39))
     cap = f"{sh['id']}  |  1.0mm Swiss Pearwood (300×200mm)  |  {len(sh['parts'])} parts  |  Utilization: {sh['util']:.1f}%"

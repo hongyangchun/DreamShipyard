@@ -14,7 +14,8 @@
   - Two-tier recessed leaded-glass gallery windows (`STN-WIN-*`), contoured quarter galleries (`STN-QGAL-P/S`), 3 pierced hexagonal brass lanterns (`STN-LANTERN-*`), and a **`3.0 mm` internal warm-LED wire channel (`STN-LED-CHANNEL`)** routed cleanly from the taffrail (`Z=274mm`) through the sternpost into the lower hull cavity (`Z=92mm`).
 - **28-Gun Dual-Deck Ordnance / 28门双层舰炮**:
   - `16` lower-deck 24-pdr + `12` upper-deck 12-pdr cannons with stepped 1mm pearwood carriages, 4 trucks, elevation quoins, curved hemp breeching ropes, gunport frames & brass-hinged lids.
-  - **Sprint 0 P2 Polish**: Upper-deck `GUN-U3` refined to `X = +24.5 mm` (lid aft edge `+16.0 mm`), clearing Sprint 3's mainmast 7th chainplate (`+4.57 mm`) by `11.43 mm` and 8th chainplate (`+14.0 mm`) by `2.00 mm`.
+  - **Belaying Pin Allocation / 系索栓分配 (`68` base total)**: `46` antique-brass belaying pins mount on Sprint 2 bulwark pinrails (`(7 + 10 + 6) × 2`); `22` pins reserve for Sprint 3 mast fife rails.
+  - **Sprint 0 P2 Polish**: Upper-deck `GUN-U3` unified at `X = +24.5 mm` in SSOT (lid aft edge `+16.0 mm`), clearing Sprint 3's mainmast 7th chainplate (`+4.57 mm`) by `11.43 mm` and 8th chainplate (`+14.0 mm`) by `2.00 mm` (note: trim `BH-08` temporary bulwark horn flush with `DK-02` per standard POB practice).
 
 ## 2. 1.0 mm Pearwood Laser-Cut Sheets (300 × 200 mm) / 1mm 梨木激光切割板材清单
 
@@ -22,7 +23,7 @@
 | :--- | :---: | :--- | :---: | :---: | :--- |
 | `SHEET-1MM-01` | `1.0 mm` | `Swiss Pearwood` | 30 | 45.6% | `laser/SHEET-1MM-01.dxf` / `.svg` |
 | `SHEET-1MM-02` | `1.0 mm` | `Swiss Pearwood` | 94 | 43.4% | `laser/SHEET-1MM-02.dxf` / `.svg` |
-| `SHEET-1MM-03` | `1.0 mm` | `Swiss Pearwood` | 44 | 7.2% | `laser/SHEET-1MM-03.dxf` / `.svg` |
+| `SHEET-1MM-03` | `1.0 mm` | `Swiss Pearwood` | 44 | 7.0% | `laser/SHEET-1MM-03.dxf` / `.svg` |
 
 ## 3. Track A: Taobao Laser Cutting Rules / 淘宝激光切割下单说明
 1. Send `laser/SHEET-1MM-01..03.dxf` (DXF R12, units = **mm**, exact `300.0 × 200.0 mm`).
@@ -50,5 +51,5 @@
 | `BOM-S2-BARREL-L` | CNC-Turned Blackened Brass Naval Cannon Barrel (Lower 24-pdr) | `L44.0 x breech dia 7.6 x muzzle 4.8` | 16 | **18 pcs** |
 | `BOM-S2-BARREL-U` | CNC-Turned Blackened Brass Naval Cannon Barrel (Upper 12-pdr) | `L38.0 x breech dia 6.6 x muzzle 4.2` | 12 | **13 pcs** |
 | `BOM-S2-CARHW` | Turned Carriage Truck Wheels (112), Brass Ringbolts, Hinges & Hemp Breeching Rope | `dia 6.4/4.0mm wheels + 1.0mm hemp cord (5m)` | 28 | **30 gun-sets** |
-| `BOM-S2-BRASSFIT` | Burnished Antique-Brass Ship Fittings (Belaying Pins, Bell, Rudder Pintles, Anchors, Binnacle) | `68 pins + bell + 4 pintles + 2 anchors + helm/compass` | 80 | **93 pcs** |
+| `BOM-S2-BRASSFIT` | Burnished Antique-Brass Ship Fittings (Belaying Pins, Bell, Rudder Pintles, Anchors, Binnacle) | `68 pins (46 bulwark + 22 Sprint 3 fife rails) + bell + 4 pintles + 2 anchors + helm/compass` | 80 | **93 pcs** |
 | `BOM-S2-CRADLE` | Satin Dark Walnut Museum Display Plinth & Engraved Brass Nameplate | `540 x 175 x 64mm plinth + 145 x 11mm brass plates` | 1 | **1 set** |

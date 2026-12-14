@@ -14,34 +14,62 @@
   <line x1="264.0000" y1="27.5000" x2="264.0000" y2="24.0000"/>
   <line x1="274.0000" y1="27.5000" x2="274.0000" y2="24.0000"/>
   <line x1="284.0000" y1="27.5000" x2="284.0000" y2="24.0000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="111.4741,90.2900 111.4741,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="117.4483,90.2900 117.4483,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="123.4224,90.2900 123.4224,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="129.3965,90.2900 129.3965,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="135.3706,90.2900 135.3706,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="141.3448,90.2900 141.3448,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PL" points="147.3189,90.2900 147.3189,86.4900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="162.5641,87.9000 162.5641,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="168.5383,87.9000 168.5383,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="174.5124,87.9000 174.5124,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="180.4865,87.9000 180.4865,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="186.4606,87.9000 186.4606,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="192.4348,87.9000 192.4348,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-PR" points="198.4089,87.9000 198.4089,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="213.6541,87.9000 213.6541,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="219.6283,87.9000 219.6283,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="225.6024,87.9000 225.6024,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="231.5765,87.9000 231.5765,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="237.5506,87.9000 237.5506,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="243.5248,87.9000 243.5248,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SL" points="249.4989,87.9000 249.4989,84.1000"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="12.2741,85.4900 12.2741,81.6900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="18.2483,85.4900 18.2483,81.6900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="24.2224,85.4900 24.2224,81.6900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="30.1965,85.4900 30.1965,81.6900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="36.1706,85.4900 36.1706,81.6900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="42.1448,85.4900 42.1448,81.6900"/>
-  <polyline data-part-id="FIT-LADDER-POOP-SR" points="48.1189,85.4900 48.1189,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="111.4741,90.6900 111.4741,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="111.4741,87.0400 111.4741,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="117.4483,90.6900 117.4483,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="117.4483,87.0400 117.4483,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="123.4224,90.6900 123.4224,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="123.4224,87.0400 123.4224,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="129.3965,90.6900 129.3965,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="129.3965,87.0400 129.3965,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="135.3706,90.6900 135.3706,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="135.3706,87.0400 135.3706,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="141.3448,90.6900 141.3448,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="141.3448,87.0400 141.3448,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="147.3189,90.6900 147.3189,89.7400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="147.3189,87.0400 147.3189,86.0900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="162.5641,88.3000 162.5641,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="162.5641,84.6500 162.5641,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="168.5383,88.3000 168.5383,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="168.5383,84.6500 168.5383,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="174.5124,88.3000 174.5124,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="174.5124,84.6500 174.5124,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="180.4865,88.3000 180.4865,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="180.4865,84.6500 180.4865,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="186.4606,88.3000 186.4606,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="186.4606,84.6500 186.4606,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="192.4348,88.3000 192.4348,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="192.4348,84.6500 192.4348,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="198.4089,88.3000 198.4089,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="198.4089,84.6500 198.4089,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="213.6541,88.3000 213.6541,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="213.6541,84.6500 213.6541,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="219.6283,88.3000 219.6283,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="219.6283,84.6500 219.6283,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="225.6024,88.3000 225.6024,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="225.6024,84.6500 225.6024,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="231.5765,88.3000 231.5765,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="231.5765,84.6500 231.5765,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="237.5506,88.3000 237.5506,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="237.5506,84.6500 237.5506,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="243.5248,88.3000 243.5248,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="243.5248,84.6500 243.5248,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="249.4989,88.3000 249.4989,87.3500"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="249.4989,84.6500 249.4989,83.7000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="12.2741,85.8900 12.2741,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="12.2741,82.2400 12.2741,81.2900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="18.2483,85.8900 18.2483,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="18.2483,82.2400 18.2483,81.2900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="24.2224,85.8900 24.2224,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="24.2224,82.2400 24.2224,81.2900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="30.1965,85.8900 30.1965,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="30.1965,82.2400 30.1965,81.2900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="36.1706,85.8900 36.1706,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="36.1706,82.2400 36.1706,81.2900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="42.1448,85.8900 42.1448,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="42.1448,82.2400 42.1448,81.2900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="48.1189,85.8900 48.1189,84.9400"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="48.1189,82.2400 48.1189,81.2900"/>
   <polyline data-part-id="ORD-LID-L01P" points="57.4920,168.6900 57.4920,156.7900"/>
   <polyline data-part-id="ORD-LID-L01P" points="64.7080,168.6900 64.7080,156.7900"/>
   <polyline data-part-id="ORD-LID-L01S" points="291.5000,101.2080 279.6000,101.2080"/>
@@ -94,49 +122,85 @@
   <polyline data-part-id="ORD-LID-U05P" points="77.2080,52.8900 77.2080,40.9900"/>
   <polyline data-part-id="ORD-LID-U05S" points="217.4000,54.2980 205.5000,54.2980"/>
   <polyline data-part-id="ORD-LID-U05S" points="217.4000,47.0820 205.5000,47.0820"/>
-  <polyline data-part-id="FIT-LADDER-FC-PR" points="11.1579,39.3900 11.1579,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-PR" points="16.0157,39.3900 16.0157,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-PR" points="20.8736,39.3900 20.8736,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-PR" points="25.7314,39.3900 25.7314,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-PR" points="30.5893,39.3900 30.5893,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-PR" points="35.4472,39.3900 35.4472,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SL" points="89.9579,39.3900 89.9579,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SL" points="94.8157,39.3900 94.8157,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SL" points="99.6736,39.3900 99.6736,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SL" points="104.5314,39.3900 104.5314,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SL" points="109.3893,39.3900 109.3893,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SL" points="114.2472,39.3900 114.2472,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SR" points="127.2679,39.3900 127.2679,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SR" points="132.1257,39.3900 132.1257,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SR" points="136.9836,39.3900 136.9836,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SR" points="141.8414,39.3900 141.8414,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SR" points="146.6993,39.3900 146.6993,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-FC-SR" points="151.5572,39.3900 151.5572,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-PR" points="164.0570,39.3900 164.0570,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-PR" points="168.3939,39.3900 168.3939,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-PR" points="172.7309,39.3900 172.7309,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-PR" points="177.0679,39.3900 177.0679,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-PR" points="181.4048,39.3900 181.4048,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-PR" points="185.7418,39.3900 185.7418,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SL" points="227.0370,39.3900 227.0370,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SL" points="231.3739,39.3900 231.3739,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SL" points="235.7109,39.3900 235.7109,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SL" points="240.0479,39.3900 240.0479,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SL" points="244.3848,39.3900 244.3848,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SL" points="248.7218,39.3900 248.7218,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SR" points="260.6970,39.3900 260.6970,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SR" points="265.0339,39.3900 265.0339,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SR" points="269.3709,39.3900 269.3709,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SR" points="273.7079,39.3900 273.7079,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SR" points="278.0448,39.3900 278.0448,35.5900"/>
-  <polyline data-part-id="FIT-LADDER-QD-SR" points="282.3818,39.3900 282.3818,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="11.1579,39.7900 11.1579,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="11.1579,36.1400 11.1579,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="16.0157,39.7900 16.0157,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="16.0157,36.1400 16.0157,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="20.8736,39.7900 20.8736,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="20.8736,36.1400 20.8736,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="25.7314,39.7900 25.7314,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="25.7314,36.1400 25.7314,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="30.5893,39.7900 30.5893,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="30.5893,36.1400 30.5893,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="35.4472,39.7900 35.4472,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="35.4472,36.1400 35.4472,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="89.9579,39.7900 89.9579,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="89.9579,36.1400 89.9579,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="94.8157,39.7900 94.8157,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="94.8157,36.1400 94.8157,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="99.6736,39.7900 99.6736,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="99.6736,36.1400 99.6736,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="104.5314,39.7900 104.5314,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="104.5314,36.1400 104.5314,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="109.3893,39.7900 109.3893,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="109.3893,36.1400 109.3893,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="114.2472,39.7900 114.2472,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="114.2472,36.1400 114.2472,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="127.2679,39.7900 127.2679,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="127.2679,36.1400 127.2679,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="132.1257,39.7900 132.1257,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="132.1257,36.1400 132.1257,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="136.9836,39.7900 136.9836,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="136.9836,36.1400 136.9836,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="141.8414,39.7900 141.8414,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="141.8414,36.1400 141.8414,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="146.6993,39.7900 146.6993,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="146.6993,36.1400 146.6993,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="151.5572,39.7900 151.5572,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="151.5572,36.1400 151.5572,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="164.0570,39.7900 164.0570,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="164.0570,36.1400 164.0570,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="168.3939,39.7900 168.3939,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="168.3939,36.1400 168.3939,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="172.7309,39.7900 172.7309,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="172.7309,36.1400 172.7309,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="177.0679,39.7900 177.0679,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="177.0679,36.1400 177.0679,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="181.4048,39.7900 181.4048,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="181.4048,36.1400 181.4048,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="185.7418,39.7900 185.7418,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="185.7418,36.1400 185.7418,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="227.0370,39.7900 227.0370,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="227.0370,36.1400 227.0370,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="231.3739,39.7900 231.3739,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="231.3739,36.1400 231.3739,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="235.7109,39.7900 235.7109,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="235.7109,36.1400 235.7109,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="240.0479,39.7900 240.0479,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="240.0479,36.1400 240.0479,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="244.3848,39.7900 244.3848,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="244.3848,36.1400 244.3848,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="248.7218,39.7900 248.7218,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="248.7218,36.1400 248.7218,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="260.6970,39.7900 260.6970,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="260.6970,36.1400 260.6970,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="265.0339,39.7900 265.0339,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="265.0339,36.1400 265.0339,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="269.3709,39.7900 269.3709,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="269.3709,36.1400 269.3709,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="273.7079,39.7900 273.7079,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="273.7079,36.1400 273.7079,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="278.0448,39.7900 278.0448,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="278.0448,36.1400 278.0448,35.1900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="282.3818,39.7900 282.3818,38.8400"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="282.3818,36.1400 282.3818,35.1900"/>
 </g>
 <g id="ENGRAVE_TEXT" fill="#0000FF" stroke="none">
   <text x="244.0000" y="16.0000" font-size="3.6" text-anchor="middle">CAL 100.0 x 20.0 mm</text>
   <text x="8.0000" y="13.5000" font-size="3.8" font-weight="bold">OBSIDIAN PEARL 1:50 | SHEET-1MM-02 (1.0mm PEARWOOD)</text>
   <text x="8.0000" y="20.5000" font-size="3.1">KERF 0.12mm (+0.06/-0.06) | 94 PARTS | RED=CUT BLUE=ENGRAVE</text>
-  <text x="70.3000" y="189.4500" font-size="2.40" text-anchor="middle" dominant-baseline="central">BEAM-01 X=+62</text>
-  <text x="70.3000" y="177.9400" font-size="2.40" text-anchor="middle" dominant-baseline="central">BEAM-03 X=+22</text>
+  <text x="70.3000" y="188.7400" font-size="2.00" text-anchor="middle" dominant-baseline="central">BEAM-01</text>
+  <text x="70.3000" y="177.2400" font-size="2.00" text-anchor="middle" dominant-baseline="central">BEAM-03</text>
   <text x="16.3000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL06P</text>
   <text x="39.6000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL06S</text>
   <text x="147.6000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL07P</text>
@@ -186,10 +250,10 @@
   <text x="48.0800" y="98.9620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08PB</text>
   <text x="77.3800" y="98.9620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08SA</text>
   <text x="89.7200" y="81.7180" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08SB</text>
-  <text x="129.3965" y="88.3900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-PL</text>
-  <text x="180.4865" y="86.0000" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-PR</text>
-  <text x="231.5765" y="86.0000" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-SL</text>
-  <text x="30.1965" y="83.5900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-SR</text>
+  <text x="129.3965" y="88.3900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-POOP-PL</text>
+  <text x="180.4865" y="86.0000" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-POOP-PR</text>
+  <text x="231.5765" y="86.0000" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-POOP-SL</text>
+  <text x="30.1965" y="83.5900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-POOP-SR</text>
   <text x="61.1000" y="162.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL01P</text>
   <text x="285.8000" y="97.6000" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 285.8000 97.6000)">LL01S</text>
   <text x="266.4700" y="80.5000" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 266.4700 80.5000)">LL02P</text>
@@ -216,19 +280,19 @@
   <text x="192.5000" y="51.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU04S</text>
   <text x="73.6000" y="47.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU05P</text>
   <text x="211.7000" y="50.6900" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 211.7000 50.6900)">LU05S</text>
-  <text x="23.3025" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-FC-PR</text>
-  <text x="102.1025" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-FC-SL</text>
-  <text x="139.4125" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-FC-SR</text>
-  <text x="174.8994" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-QD-PR</text>
-  <text x="237.8794" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-QD-SL</text>
-  <text x="271.5394" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-QD-SR</text>
-  <text x="150.4000" y="188.5880" font-size="2.00" text-anchor="middle" dominant-baseline="central">TL01P</text>
-  <text x="128.3000" y="166.2880" font-size="2.00" text-anchor="middle" dominant-baseline="central">TL01S</text>
-  <text x="51.2000" y="42.5880" font-size="2.00" text-anchor="middle" dominant-baseline="central">TL02P</text>
-  <text x="247.6000" y="77.2500" font-size="2.00" text-anchor="middle" dominant-baseline="central">TU02P</text>
-  <text x="290.9500" y="59.3900" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 290.9500 59.3900)">TU02S</text>
-  <text x="87.8500" y="50.5900" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 87.8500 50.5900)">TU03P</text>
-  <text x="290.9500" y="47.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 290.9500 47.4900)">TU03S</text>
+  <text x="23.3025" y="37.4900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-FC-PR</text>
+  <text x="102.1025" y="37.4900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-FC-SL</text>
+  <text x="139.4125" y="37.4900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-FC-SR</text>
+  <text x="174.8994" y="37.4900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-QD-PR</text>
+  <text x="237.8794" y="37.4900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-QD-SL</text>
+  <text x="271.5394" y="37.4900" font-size="1.65" text-anchor="middle" dominant-baseline="central">LD-QD-SR</text>
+  <text x="150.4000" y="188.5880" font-size="1.45" text-anchor="middle" dominant-baseline="central">TL01P</text>
+  <text x="128.3000" y="166.2880" font-size="1.45" text-anchor="middle" dominant-baseline="central">TL01S</text>
+  <text x="51.2000" y="42.5880" font-size="1.45" text-anchor="middle" dominant-baseline="central">TL02P</text>
+  <text x="247.6000" y="77.2500" font-size="1.45" text-anchor="middle" dominant-baseline="central">TU02P</text>
+  <text x="290.9500" y="59.3900" font-size="1.45" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 290.9500 59.3900)">TU02S</text>
+  <text x="87.8500" y="50.5900" font-size="1.45" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 87.8500 50.5900)">TU03P</text>
+  <text x="290.9500" y="47.4900" font-size="1.45" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 290.9500 47.4900)">TU03S</text>
 </g>
 <g id="CUT_INNER" fill="none" stroke="#FF0000" stroke-width="0.20" stroke-linejoin="round">
   <polygon data-part-id="ORD-PORT-L06P" data-hole="0" points="8.3600,168.6300 24.2400,168.6300 24.2400,153.7500 8.3600,153.7500"/>

@@ -100,12 +100,15 @@ def _build_internal_sprint1_skeleton(
         if part.category == "bulkhead":
             use_part = _trim_bulkhead_for_sprint2(part, decks_by_id, hull, is_cutaway=(part.part_id in lower_deck_bhs))
         elif part.part_id in ("K-01A", "K-01B"):
-            # Clip false keel spine below lower gun deck in midships cutaway so lower deck sits flush above it
+            # Clip false keel spine cleanly below lower gun deck in midships & below bow beakhead grating
             dk_lo = decks_by_id["DK-01_lower_gundeck"]
-            clipped = [
-                (x, min(z, deck_z_at_mm(dk_lo, x, 0.0, 90.0) - 4.0) if -220.0 <= x <= 220.0 else z)
-                for x, z in part.outer_loop
-            ]
+            clipped = []
+            for x, z in part.outer_loop:
+                if -220.0 <= x <= 220.0:
+                    z = min(z, deck_z_at_mm(dk_lo, x, 0.0, 90.0) - 4.0)
+                elif x > 340.0:
+                    z = min(z, 196.0)
+                clipped.append((x, z))
             inners = [h for h in part.inner_loops if max(pt[1] for pt in h) < 102.0]
             use_part = Part2D(
                 part_id=part.part_id,
@@ -125,18 +128,43 @@ def _build_internal_sprint1_skeleton(
         obj.name = f"Skel_{part.part_id}"
         _tag_part_ids(obj, ["PLK-1-LOWER"])
 
-        # Add visible upper cutaway birch rib collar on BH-07 & BH-10 flanking the cutaway bay
-        if part.part_id in ("BH-07", "BH-10"):
-            x_mm = float(part.metadata["stationXMm"])
-            p = hull.params_at_x(x_mm)
-            z0 = deck_z_at_mm(decks_by_id["DK-01_lower_gundeck"], x_mm, 65.0, p.half_beam_mm) + 0.6
-            z1 = deck_z_at_mm(decks_by_id["DK-02_weather_deck"], x_mm, 65.0, p.half_beam_mm) - 4.0
-            bm_rib = bmesh.new()
-            for sign in (1.0, -1.0):
-                y_out = min(hull.half_breadth_at(x_mm, z0), hull.half_breadth_at(x_mm, z1)) - 5.2
-                append_box_bm(bm_rib, pt_mm_to_m(x_mm, sign * (y_out - 4.0), 0.5 * (z0 + z1)), (mm_to_m(4.8), mm_to_m(7.6), mm_to_m(z1 - z0)))
-            rib_obj = finish_bmesh_object(bm_rib, f"Skel_Rib_{part.part_id}", col, mats["Mat_BirchFace5mm"], smooth=False)
-            _tag_part_ids(rib_obj, ["PLK-1-LOWER"])
+    # Visible Sprint 1 5mm Baltic birch cutaway bulkhead frames & knees inside BH-07..BH-10 bay (clear of cannons & ropes!)
+    dk_lo = decks_by_id["DK-01_lower_gundeck"]
+    dk_w = decks_by_id["DK-02_weather_deck"]
+    # 1. Fore & aft cutaway bay birch frame bulkheads (X=+67.5 & X=-51.5) with wide central passage arch
+    for tag, x_fr, y_lo_f, y_hi_f in (
+        ("Skel_Rib_CutFore", 67.2, -62.5, 62.5),
+        ("Skel_Rib_CutAft", -51.2, -62.5, -18.5),
+    ):
+        p = hull.params_at_x(x_fr)
+        bm_f = bmesh.new()
+        z_bot = deck_z_at_mm(dk_lo, x_fr, 40.0, p.half_beam_mm) + 0.35
+        z_top = deck_z_at_mm(dk_w, x_fr, 62.5, p.half_beam_mm) - 3.6
+        if tag == "Skel_Rib_CutFore":
+            for yc in (-53.5, 53.5):
+                append_box_bm(bm_f, pt_mm_to_m(x_fr, yc, 0.5 * (z_bot + z_top)), (mm_to_m(5.0), mm_to_m(16.0), mm_to_m(z_top - z_bot)))
+            append_box_bm(bm_f, pt_mm_to_m(x_fr, 0.0, z_top - 3.6), (mm_to_m(5.0), mm_to_m(91.0), mm_to_m(7.2)))
+        else:
+            append_box_bm(bm_f, pt_mm_to_m(x_fr, 0.5 * (y_lo_f + y_hi_f), 0.5 * (z_bot + z_top)), (mm_to_m(5.0), mm_to_m(y_hi_f - y_lo_f - 1.5), mm_to_m(z_top - z_bot)))
+        ob_f = finish_bmesh_object(bm_f, tag, col, mats["Mat_BirchFace5mm"], smooth=False)
+        _tag_part_ids(ob_f, ["PLK-1-LOWER"])
+
+    # 2. Midships BH-08 (X=+30) & BH-09 (X=-14) birch cutaway wall ribs & knees (strictly clear of GUN-L4/L5 at |Y|>=68)
+    for tag, x_st, ys_ribs in (
+        ("Skel_Rib_BH-08", 30.0, (-60.5, 60.5)),
+        ("Skel_Rib_BH-09", -14.0, (-60.5, -21.5)),
+    ):
+        p = hull.params_at_x(x_st)
+        bm_r = bmesh.new()
+        for yr in ys_ribs:
+            zb = deck_z_at_mm(dk_lo, x_st, yr, p.half_beam_mm) + 0.35
+            zt = deck_z_at_mm(dk_w, x_st, yr, p.half_beam_mm) - 4.0
+            append_box_bm(bm_r, pt_mm_to_m(x_st, yr, 0.5 * (zb + zt)), (mm_to_m(5.0), mm_to_m(6.4), mm_to_m(zt - zb)))
+            # Lower floor knee gusset resting cleanly on DK-01
+            inward = 1.0 if yr < 0 else -1.0
+            append_box_bm(bm_r, pt_mm_to_m(x_st, yr + inward * 6.0, zb + 3.2), (mm_to_m(5.0), mm_to_m(5.4), mm_to_m(6.4)))
+        ob_r = finish_bmesh_object(bm_r, tag, col, mats["Mat_BirchFace5mm"], smooth=False)
+        _tag_part_ids(ob_r, ["PLK-1-LOWER"])
     _ = cutaway_bhs
     return col
 
@@ -234,7 +262,7 @@ def _build_wales_keel_rudder_and_figurehead(
     x_aft, x_fore = float(pr["xSternpostAft"]), float(pr["xStempostFore"])
     half_k = 0.5 * float(ks["thicknessMm"])
 
-    # 1. Rubbing Wales WALE-1 & WALE-2 (watertight chamfered hexagonal swept beams clear of gunport sills)
+    # 1. Rubbing Wales WALE-1 & WALE-2 (flush-embedded chamfered beams tapering cleanly into stem/sternpost)
     for wale in spec["sprint2HullAndFittings"]["doubleHullPlankingMm"]["rubbingWales"]:
         bm_w = bmesh.new()
         uv_l = bm_w.loops.layers.uv.new("UVMap")
@@ -242,27 +270,27 @@ def _build_wales_keel_rudder_and_figurehead(
         z_mid, sf = float(wale["zMidMm"]), float(wale["sheerFactor"])
         for sign in (1.0, -1.0):
             rings: list[list[bmesh.types.BMVert]] = []
-            # Span cleanly from aft sternpost to forward bow cutwater clear of stem rabbet convergence
-            xs_w = [lerp(x_aft + 6.0, 336.0, i / 71.0) for i in range(72)]
-            for x in xs_w:
+            n_w = 72
+            xs_w = [lerp(x_aft + 6.0, 336.0, i / (n_w - 1)) for i in range(n_w)]
+            for idx_w, x in enumerate(xs_w):
                 p = hull.params_at_x(x)
                 zc = z_mid + sf * (p.z_sheer_mm - 178.0)
-                # Evaluate max half-breadth across wale height +/-0.5*w_mm so curved bilge never clips inner face
                 yh = max(
                     hull.half_breadth_from_params(p, zc - 0.5 * w_mm),
                     hull.half_breadth_from_params(p, zc),
                     hull.half_breadth_from_params(p, zc + 0.5 * w_mm),
                 )
-                # Outward normal compensation along curved bow/stern slope
                 dydx = abs(hull.half_breadth_at(min(x + 2.0, x_fore), zc) - hull.half_breadth_at(max(x - 2.0, x_aft), zc)) / 4.0
-                off_y = 0.35 + 0.55 * dydx
-                # 6-point chamfered armor strake cross-section seated cleanly outside outer hull planking
+                # Keep uniform dark-walnut section along stern (no bright aft bevel ramp); gently fair bow nose
+                fade_bow = min(1.0, (n_w - 1 - idx_w) / 6.0)
+                t_eff = lerp(0.35, t_mm, fade_bow)
+                off_y = -0.15 + 0.45 * dydx
                 prof = [
                     (off_y, -0.50 * w_mm),
-                    (off_y + t_mm * 0.72, -0.50 * w_mm),
-                    (off_y + t_mm, -0.32 * w_mm),
-                    (off_y + t_mm, +0.32 * w_mm),
-                    (off_y + t_mm * 0.72, +0.50 * w_mm),
+                    (off_y + t_eff * 0.72 + 0.15, -0.50 * w_mm),
+                    (off_y + t_eff + 0.15, -0.32 * w_mm),
+                    (off_y + t_eff + 0.15, +0.32 * w_mm),
+                    (off_y + t_eff * 0.72 + 0.15, +0.50 * w_mm),
                     (off_y, +0.50 * w_mm),
                 ]
                 ring = [bm_w.verts.new(pt_mm_to_m(x, sign * (yh + dy), zc + dz)) for dy, dz in prof]
@@ -396,7 +424,7 @@ def _build_cambered_decks_and_cutaway(
         bm = bmesh.new()
         uv_l = bm.loops.layers.uv.new("UVMap")
         _append_cambered_deck_slab_bm(bm, uv_l, dk, hull, x0_ov, x1_ov, lambda x, d=dk: -half_w(d, x), lambda x, d=dk: half_w(d, x), thick_mm=3.0, nx=24, ny=12)
-        obj = finish_bmesh_object(bm, pid, col, mats["Mat_S2_TeakDeck"], smooth=True)
+        obj = finish_bmesh_object(bm, pid, col, mats["Mat_S2_TeakDeck"], smooth=False)
         _tag_part_ids(obj, [pid])
 
     # 2. Main Weather Deck (DK-02) partitioned cleanly around the L-shaped cutaway bay opening!
@@ -411,10 +439,10 @@ def _build_cambered_decks_and_cutaway(
     _append_cambered_deck_slab_bm(bm_m, uv_m, dk_w, hull, cx0 - 0.1, cx1 + 0.1, lambda x: -half_w(dk_w, x), lambda x: cys - 0.3, 3.0, 14, 6)
     _append_cambered_deck_slab_bm(bm_m, uv_m, dk_w, hull, cxsp + 0.3, cx1 + 0.1, lambda x: cypf + 0.3, lambda x: half_w(dk_w, x), 3.0, 10, 6)
     _append_cambered_deck_slab_bm(bm_m, uv_m, dk_w, hull, cx0 - 0.1, cxsp - 0.3, lambda x: cynp + 0.3, lambda x: half_w(dk_w, x), 3.0, 12, 10)
-    obj_m = finish_bmesh_object(bm_m, "DK-PLK-MAIN", col, mats["Mat_S2_TeakDeck"], smooth=True)
+    obj_m = finish_bmesh_object(bm_m, "DK-PLK-MAIN", col, mats["Mat_S2_TeakDeck"], smooth=False)
     _tag_part_ids(obj_m, ["DK-PLK-MAIN"])
 
-    # 3. Removable Lift-Off Cutaway Panel (DK-CUTAWAY-MAIN) seated cleanly inside the L-bay (+0.4mm clearance)
+    # 3. Removable Lift-Off Cutaway Panel (DK-CUTAWAY-MAIN) seated cleanly inside the L-bay (+0.45mm clearance)
     bm_cut = bmesh.new()
     uv_c = bm_cut.loops.layers.uv.new("UVMap")
     gap = 0.45
@@ -424,7 +452,7 @@ def _build_cambered_decks_and_cutaway(
     for rx, ry in ((44.0, 0.0), (-20.0, -40.0)):
         rz = deck_z_at_mm(dk_w, rx, ry, hull.params_at_x(rx).half_beam_mm) + 0.6
         append_box_bm(bm_cut, pt_mm_to_m(rx, ry, rz), (mm_to_m(4.2), mm_to_m(4.2), mm_to_m(0.8)))
-    obj_cut = finish_bmesh_object(bm_cut, str(cut["partId"]), col, mats["Mat_S2_TeakDeck"], smooth=True)
+    obj_cut = finish_bmesh_object(bm_cut, str(cut["partId"]), col, mats["Mat_S2_TeakDeck"], smooth=False)
     _tag_part_ids(obj_cut, [str(cut["partId"]), str(cut["framePartId"])])
 
     # 4. Six Cambered Oak Deck Beams (BEAM-01..06), Carlings & Hanging Knees strictly under cutaway panel!
@@ -508,14 +536,16 @@ def _build_stern_castle_lanterns_and_led(
     obj_tr = finish_bmesh_object(bm_tr, "STN-TRANSOM-MAIN", col, mats["Mat_CharredOak"], smooth=True)
     _tag_part_ids(obj_tr, ["STN-TRANSOM-MAIN"])
 
-    # Ornate arched taffrail crown & molded horizontal balcony ledges
+    # Ornate arched taffrail crown seated forward atop transom top clear of all 3 lanterns (+0 glass hit!)
     bm_taf = bmesh.new()
     hw_top = _transom_half_w_at_z(hull, z1)
-    arch_pts = [
-        pt_mm_to_m(_transom_x_at_z(stn, z1 + 10.0 * math.cos(0.5 * math.pi * (-1.0 + 2.0 * k / 16.0))) - 4.4 * (1.0 - (-1.0 + 2.0 * k / 16.0) ** 2), (-1.0 + 2.0 * k / 16.0) * (hw_top + 2.6), z1 + 10.0 * math.cos(0.5 * math.pi * (-1.0 + 2.0 * k / 16.0)))
-        for k in range(17)
-    ]
-    append_tube_along_points_bm(bm_taf, arch_pts, mm_to_m(3.4), mm_to_m(3.4), segments=10)
+    arch_pts = []
+    for k in range(17):
+        ty = -1.0 + 2.0 * (k / 16.0)
+        az = z1 + 4.2 * math.cos(0.5 * math.pi * ty)
+        ax = _transom_x_at_z(stn, z1) + 4.2 - 1.4 * (1.0 - ty * ty)
+        arch_pts.append(pt_mm_to_m(ax, ty * (hw_top + 2.2), az))
+    append_tube_along_points_bm(bm_taf, arch_pts, mm_to_m(2.4), mm_to_m(2.4), segments=10)
     for zl in (156.0, 198.0, 246.0):
         hwl = _transom_half_w_at_z(hull, zl) + 2.6
         tzl = (zl - z0) / max(1.0, z1 - z0)
@@ -560,15 +590,20 @@ def _build_stern_castle_lanterns_and_led(
                 yh = hull.half_breadth_at(min(x, hull.x_stem_fore), z)
                 bay = pmax * math.sin(math.pi * tx) * (1.0 - 0.14 * tz)
                 ro.append(pt_mm_to_m(x, sign * (yh + 0.8 + bay), z))
-                ri.append(pt_mm_to_m(x, sign * (yh + 0.25), z))
+                ri.append(pt_mm_to_m(x, sign * (yh + 0.45), z))
             og.append(ro)
             ig.append(ri)
         _append_closed_grid_slab_bm(bm_q, og if sign > 0 else ig, ig if sign > 0 else og)
         xm_t, xm_b = 0.5 * (xq0 + xq1) - 7.0, 0.5 * (xq0 + xq1)
         yt_h, yb_h = hull.half_breadth_at(xm_t, zq1), hull.half_breadth_at(xm_b, zq0)
-        append_tapered_cylinder_bm(bm_q, Vector(pt_mm_to_m(xm_t, sign * (yt_h + 4.0), zq1 + 0.2)), Vector(pt_mm_to_m(xm_t - 4.0, sign * (yt_h + 1.0), zq1 + cup_h)), mm_to_m(14.0), mm_to_m(2.4), segments=10)
-        append_tapered_cylinder_bm(bm_q, Vector(pt_mm_to_m(xm_b, sign * (yb_h + 4.0), zq0 - 0.2)), Vector(pt_mm_to_m(xm_b + 7.0, sign * (yb_h + 0.5), zq0 - 22.0)), mm_to_m(13.5), mm_to_m(2.0), segments=10)
-        obj_q = finish_bmesh_object(bm_q, f"STN-QGAL-{s_tag}", col, mats["Mat_S2_WalnutWale"], smooth=True)
+        append_tapered_cylinder_bm(bm_q, Vector(pt_mm_to_m(xm_t, sign * (yt_h + 8.5), zq1 + 0.2)), Vector(pt_mm_to_m(xm_t - 4.0, sign * (yt_h + 3.5), zq1 + cup_h)), mm_to_m(7.6), mm_to_m(2.2), segments=10)
+        append_tapered_cylinder_bm(bm_q, Vector(pt_mm_to_m(xm_b, sign * (yb_h + 8.5), zq0 - 0.2)), Vector(pt_mm_to_m(xm_b + 7.0, sign * (yb_h + 3.2), zq0 - 22.0)), mm_to_m(7.6), mm_to_m(1.8), segments=10)
+        obj_q = finish_bmesh_object(bm_q, f"STN-QGAL-{s_tag}", col, mats["Mat_S2_WalnutWale"], smooth=False)
+        # Smooth only the curved outboard hull-bay side quads so top/bottom rims stay crisp with zero pillowing
+        for poly in obj_q.data.polygons:
+            if abs(poly.normal.z) < 0.55 and abs(poly.normal.y) > 0.35:
+                poly.use_smooth = True
+        obj_q.data.update()
         _tag_part_ids(obj_q, [f"STN-QGAL-{s_tag}"])
 
         for zw in (188.0, 224.0):
@@ -590,20 +625,28 @@ def _build_stern_castle_lanterns_and_led(
     obj_mul = finish_bmesh_object(bm_mul, "STN-WIN-MULLIONS", col, mats["Mat_AntiqueBrass"], smooth=False)
     _tag_part_ids(obj_mul, ["STN-WIN-LO", "STN-WIN-UP", "STN-WIN-QGP-LO", "STN-WIN-QGP-UP", "STN-WIN-QGS-LO", "STN-WIN-QGS-UP"])
 
-    # 4. Three Pierced Hexagonal Antique-Brass Stern Lanterns (individual watertight meshes)
+    # 4. Three Pierced Hexagonal Antique-Brass Stern Lanterns seated cleanly aft/clear of STN-TAFFRAIL (0 hits!)
     for lan in stn["lanterns"]:
         lid = str(lan["id"])
         lx, ly, zb, h, r, sides = float(lan["xMm"]), float(lan["yMm"]), float(lan["zBaseMm"]), float(lan["heightMm"]), float(lan["radiusMm"]), int(lan["sides"])
+        # Shift flanking brackets cleanly 2.5mm aft so all 3 lantern housings & glass clear STN-TAFFRAIL cleanly
+        lx_m = lx - (2.5 if abs(ly) > 1.0 else 1.5)
         bm_lb, bm_lg = bmesh.new(), bmesh.new()
-        append_tube_along_points_bm(bm_lb, [pt_mm_to_m(lx + 11.0, ly, zb - 6.0), pt_mm_to_m(lx + 5.0, ly, zb - 5.5), pt_mm_to_m(lx, ly, zb - 1.5)], mm_to_m(1.9), mm_to_m(1.5), segments=8)
-        append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx, ly, zb - 2.0)), Vector(pt_mm_to_m(lx, ly, zb + 0.16 * h)), mm_to_m(0.55 * r), mm_to_m(0.95 * r), segments=sides)
+        append_tube_along_points_bm(
+            bm_lb,
+            [pt_mm_to_m(lx_m + 10.5, ly, zb - 8.0), pt_mm_to_m(lx_m + 4.5, ly, zb - 6.0), pt_mm_to_m(lx_m, ly, zb - 1.5)],
+            mm_to_m(1.8),
+            mm_to_m(1.4),
+            segments=8,
+        )
+        append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx_m, ly, zb - 1.8)), Vector(pt_mm_to_m(lx_m, ly, zb + 0.16 * h)), mm_to_m(0.55 * r), mm_to_m(0.95 * r), segments=sides)
         zg0, zg1, zcap = zb + 0.16 * h, zb + 0.72 * h, zb + 0.89 * h
-        append_tapered_cylinder_bm(bm_lg, Vector(pt_mm_to_m(lx, ly, zg0 + 0.3)), Vector(pt_mm_to_m(lx, ly, zg1 - 0.3)), mm_to_m(0.76 * r), mm_to_m(0.92 * r), segments=sides)
+        append_tapered_cylinder_bm(bm_lg, Vector(pt_mm_to_m(lx_m, ly, zg0 + 0.3)), Vector(pt_mm_to_m(lx_m, ly, zg1 - 0.3)), mm_to_m(0.76 * r), mm_to_m(0.92 * r), segments=sides)
         for s in range(sides):
             ang = 2.0 * math.pi * s / sides
-            append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx + 0.90 * r * math.cos(ang), ly + 0.90 * r * math.sin(ang), zg0)), Vector(pt_mm_to_m(lx + 1.06 * r * math.cos(ang), ly + 1.06 * r * math.sin(ang), zg1)), mm_to_m(0.85), mm_to_m(0.95), segments=6)
-        append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx, ly, zg1)), Vector(pt_mm_to_m(lx, ly, zcap)), mm_to_m(1.16 * r), mm_to_m(0.45 * r), segments=sides)
-        append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx, ly, zcap)), Vector(pt_mm_to_m(lx, ly, zb + h)), mm_to_m(0.32 * r), mm_to_m(0.45), segments=sides)
+            append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx_m + 0.90 * r * math.cos(ang), ly + 0.90 * r * math.sin(ang), zg0)), Vector(pt_mm_to_m(lx_m + 1.06 * r * math.cos(ang), ly + 1.06 * r * math.sin(ang), zg1)), mm_to_m(0.85), mm_to_m(0.95), segments=6)
+        append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx_m, ly, zg1)), Vector(pt_mm_to_m(lx_m, ly, zcap)), mm_to_m(1.16 * r), mm_to_m(0.45 * r), segments=sides)
+        append_tapered_cylinder_bm(bm_lb, Vector(pt_mm_to_m(lx_m, ly, zcap)), Vector(pt_mm_to_m(lx_m, ly, zb + h)), mm_to_m(0.32 * r), mm_to_m(0.45), segments=sides)
         ob_b = finish_bmesh_object(bm_lb, lid, col, mats["Mat_AntiqueBrass"], smooth=False)
         ob_g = finish_bmesh_object(bm_lg, f"{lid}-GLOW", col, mats["Mat_LanternGlow"], smooth=False)
         _tag_part_ids(ob_b, [lid])
@@ -646,15 +689,15 @@ def _setup_sprint2_studio_and_cameras(mats: dict[str, bpy.types.Material]) -> bp
     _add_area_light("S2_SternAccent", (-1.15, -0.65, 0.58), (-0.38, 0.0, 0.21), 58.0, (1.0, 0.91, 0.78), 0.70, 0.60, col)
     _add_area_light("S2_TopSoft", (0.0, -0.15, 1.35), (0.0, 0.0, 0.14), 40.0, (0.94, 0.96, 1.0), 1.4, 0.85, col)
 
-    # Warm candlelit lantern glow inside lower gun deck cutaway bay to showcase GUN-L4 & GUN-L5 carriages!
+    # Balanced warm interior lantern glow centered cleanly between birch cutaway frames (zero blowout!)
     for l_name, lx, ly, lz, energy in (
-        ("S2_LowerDeckGlowA", 28.0, 38.0, 134.0, 2.8),
-        ("S2_LowerDeckGlowB", -22.0, 28.0, 134.0, 2.2),
+        ("S2_LowerDeckGlowA", 48.0, 2.0, 136.0, 0.36),
+        ("S2_LowerDeckGlowB", -32.0, -24.0, 136.0, 0.30),
     ):
         ldata = bpy.data.lights.new(l_name, type="POINT")
         ldata.energy = energy
-        ldata.color = (1.0, 0.78, 0.44)
-        ldata.shadow_soft_size = 0.022
+        ldata.color = (1.0, 0.80, 0.48)
+        ldata.shadow_soft_size = 0.035
         lobj = bpy.data.objects.new(l_name, ldata)
         lobj.location = pt_mm_to_m(lx, ly, lz)
         link_object(lobj, col)
@@ -662,7 +705,7 @@ def _setup_sprint2_studio_and_cameras(mats: dict[str, bpy.types.Material]) -> bp
     # 4 Museum Showcase Cameras
     cam1 = _add_camera("Cam_S2_01_Hero3Q", (0.86, -0.82, 0.36), (0.02, 0.0, 0.12), col, lens_mm=48.0)
     _add_camera("Cam_S2_02_SternMacro", (-0.90, -0.45, 0.25), (-0.37, 0.0, 0.205), col, lens_mm=48.0)
-    _add_camera("Cam_S2_03_Cutaway", (0.04, -0.36, 0.39), (0.015, 0.032, 0.125), col, lens_mm=42.0)
+    _add_camera("Cam_S2_03_Cutaway", (0.03, -0.45, 0.47), (0.01, 0.02, 0.175), col, lens_mm=37.0)
     _add_camera("Cam_S2_04_UpperDeck", (-0.28, -0.44, 0.42), (-0.06, 0.0, 0.17), col, lens_mm=48.0)
     scene.camera = cam1
 
@@ -676,15 +719,15 @@ def _setup_sprint2_studio_and_cameras(mats: dict[str, bpy.types.Material]) -> bp
 
 
 def set_sprint2_cutaway_mode(lifted: bool = False) -> None:
-    """Toggle lift-off position of `DK-CUTAWAY-MAIN` cleanly for Shot 03 cutaway reveal."""
+    """Toggle lift-off position of `DK-CUTAWAY-MAIN` cleanly above the port gunwale clear of upper guns."""
     spec = load_ship_spec()
     cut_cfg = spec["sprint2HullAndFittings"]["camberedDecksAndCutawayMm"]["removableCutaway"]
     panel = bpy.data.objects.get(str(cut_cfg["partId"]))
     if panel is not None:
         if lifted:
-            # Suspend panel cleanly above & forward-starboard clear of sightline into lower gun deck cannons!
-            panel.location = Vector((mm_to_m(18.0), mm_to_m(-56.0), mm_to_m(float(cut_cfg["liftShowcaseZMm"]) + 30.0)))
-            panel.rotation_euler = (math.radians(-14.0), math.radians(-4.0), 0.0)
+            # Float cleanly above the port gunwale fully inside Shot 03 frame with zero upper-gun occlusion!
+            panel.location = Vector((mm_to_m(0.0), mm_to_m(20.0), mm_to_m(float(cut_cfg["liftShowcaseZMm"]) + 8.0)))
+            panel.rotation_euler = (math.radians(-6.0), 0.0, 0.0)
         else:
             panel.location = Vector((0.0, 0.0, 0.0))
             panel.rotation_euler = (0.0, 0.0, 0.0)
