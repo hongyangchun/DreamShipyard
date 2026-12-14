@@ -248,6 +248,37 @@ def _validate_sprint2_hull_and_fittings(spec: dict[str, Any], hull: HullLines, e
             errors.append(f"GUN-U3 lid aft edge clears mainmast 8th chainplate by only {clr8:.2f}mm")
 
 
+def _validate_sprint3_rigging_and_sails(spec: dict[str, Any], errors: list[str]) -> None:
+    """Validate Sprint 3 rigging sheet, hardware bore matching, 68-pin split, and stay corridors."""
+    s3 = spec.get("sprint3RiggingAndSails")
+    if not isinstance(s3, dict):
+        errors.append("Missing `sprint3RiggingAndSails` section in shared/ship_spec.json")
+        return
+
+    sh = s3.get("riggingSheet3mm", {})
+    if abs(float(sh.get("widthMm", 0)) - 300.0) > 1e-3 or abs(float(sh.get("heightMm", 0)) - 200.0) > 1e-3:
+        errors.append("sprint3RiggingAndSails.riggingSheet3mm must be 300.0 x 200.0 mm")
+    if abs(float(sh.get("thicknessMm", 0)) - 3.0) > 1e-4:
+        errors.append("sprint3RiggingAndSails.riggingSheet3mm.thicknessMm must be 3.0 mm")
+    if float(sh.get("partSpacingMm", 0)) < 3.0 or float(sh.get("minBridgeMm", 0)) < 1.5:
+        errors.append("sprint3RiggingAndSails.riggingSheet3mm requires partSpacingMm >= 3.0 and minBridgeMm >= 1.5")
+
+    bp = s3.get("belayingPins", {})
+    bul_cnt = sum(2 * int(r["pinsPerSide"]) for r in bp.get("bulwarkPinrails", []))
+    fife_cnt = sum(int(r["pinCount"]) for r in bp.get("mastFifeRails", []))
+    if bul_cnt != 46 or fife_cnt != 22 or (bul_cnt + fife_cnt) != int(bp.get("totalBaseCount", 0)):
+        errors.append(f"Belaying pin split mismatch: bulwark={bul_cnt} (exp 46), fife={fife_cnt} (exp 22)")
+
+    hw = s3.get("hardwareLibraryMm", {})
+    ratio = float(hw.get("minBoreToLineRatio", 1.15))
+    for did, d in hw.get("deadeyes", {}).items():
+        if float(d["boreMm"]) < float(d["lanyardDiaMm"]) * ratio - 1e-6:
+            errors.append(f"Deadeye {did} bore {d['boreMm']}mm < {ratio}x lanyard {d['lanyardDiaMm']}mm")
+    for bid, b in hw.get("blocks", {}).items():
+        if float(b["boreMm"]) < float(b["maxLineDiaMm"]) * ratio - 1e-6:
+            errors.append(f"Block {bid} bore {b['boreMm']}mm < {ratio}x maxLine {b['maxLineDiaMm']}mm")
+
+
 def validate_ship_spec() -> list[str]:
     """Validate `shared/ship_spec.json` schema and naval engineering invariants."""
     errors: list[str] = []
@@ -362,6 +393,7 @@ def validate_ship_spec() -> list[str]:
     _validate_decks_and_clearances(spec, hull, errors)
     _validate_sprint1_fabrication(spec, errors)
     _validate_sprint2_hull_and_fittings(spec, hull, errors)
+    _validate_sprint3_rigging_and_sails(spec, errors)
     return errors
 
 

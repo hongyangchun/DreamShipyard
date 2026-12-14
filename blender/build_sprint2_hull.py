@@ -271,7 +271,7 @@ def _build_wales_keel_rudder_and_figurehead(
         for sign in (1.0, -1.0):
             rings: list[list[bmesh.types.BMVert]] = []
             n_w = 72
-            xs_w = [lerp(x_aft + 6.0, 336.0, i / (n_w - 1)) for i in range(n_w)]
+            xs_w = [lerp(x_aft + 5.0, 336.0, i / (n_w - 1)) for i in range(n_w)]
             for idx_w, x in enumerate(xs_w):
                 p = hull.params_at_x(x)
                 zc = z_mid + sf * (p.z_sheer_mm - 178.0)
@@ -281,9 +281,10 @@ def _build_wales_keel_rudder_and_figurehead(
                     hull.half_breadth_from_params(p, zc + 0.5 * w_mm),
                 )
                 dydx = abs(hull.half_breadth_at(min(x + 2.0, x_fore), zc) - hull.half_breadth_at(max(x - 2.0, x_aft), zc)) / 4.0
-                # Keep uniform dark-walnut section along stern (no bright aft bevel ramp); gently fair bow nose
+                # Fair both aft sternpost seating & bow nose smoothly into the hull planking
+                fade_aft = min(1.0, idx_w / 4.0)
                 fade_bow = min(1.0, (n_w - 1 - idx_w) / 6.0)
-                t_eff = lerp(0.35, t_mm, fade_bow)
+                t_eff = lerp(0.28, t_mm, min(fade_aft, fade_bow))
                 off_y = -0.15 + 0.45 * dydx
                 prof = [
                     (off_y, -0.50 * w_mm),
@@ -303,8 +304,11 @@ def _build_wales_keel_rudder_and_figurehead(
                     f = bm_w.faces.new((r0[s], r0[sn], r1[sn], r1[s]))
                     for lp, uv in zip(f.loops, ((u0, s / 6.0), (u0, sn / 6.0), (u1, sn / 6.0), (u1, s / 6.0))):
                         lp[uv_l].uv = uv
-            bm_w.faces.new(list(reversed(rings[0])))
-            bm_w.faces.new(rings[-1])
+            f_aft = bm_w.faces.new(list(reversed(rings[0])))
+            f_fore = bm_w.faces.new(rings[-1])
+            for f_cap, u_cap in ((f_aft, 0.04), (f_fore, 0.72)):
+                for lp in f_cap.loops:
+                    lp[uv_l].uv = (u_cap, 0.50)
         obj_w = finish_bmesh_object(bm_w, str(wale["id"]), col, mats["Mat_S2_WalnutWale"], smooth=False)
         _tag_part_ids(obj_w, [str(wale["id"])])
 

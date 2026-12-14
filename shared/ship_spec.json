@@ -80,6 +80,9 @@
       "FIT",
       "SPR",
       "RIG",
+      "BLK",
+      "DE",
+      "PIN",
       "SAIL"
     ]
   },
@@ -341,6 +344,175 @@
       "capstan": { "deckId": "DK-04_quarterdeck", "xMm": -124.0, "yMm": 0.0, "baseRadiusMm": 9.8, "heightMm": 22.0 },
       "helmAndBinnacle": { "deckId": "DK-04_quarterdeck", "xWheelMm": -180.0, "xBinnacleMm": -191.0, "wheelRadiusMm": 14.0 },
       "belfry": { "deckId": "DK-03_forecastle", "xMm": 182.0, "yMm": 0.0, "widthMm": 16.0, "heightMm": 18.0 }
+    }
+  },
+  "sprint3RiggingAndSails": {
+    "riggingSheet3mm": {
+      "sheetId": "SHEET-RIG-01",
+      "thicknessMm": 3.0,
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "borderMarginMm": 6.0,
+      "usableWidthMm": 288.0,
+      "usableHeightMm": 188.0,
+      "partSpacingMm": 3.0,
+      "minBridgeMm": 1.5,
+      "laserKerfMm": 0.12,
+      "calibrationBoxMm": [100.0, 20.0],
+      "material": "birch_basswood_plywood_3mm"
+    },
+    "dowelStockDiametersMm": [18.0, 16.0, 14.0, 12.0, 10.0, 8.0, 6.0, 5.0, 4.0, 3.0],
+    "sparDowelStockDiametersMm": [12.0, 10.0, 8.0, 6.0, 5.0, 4.0, 3.0],
+    "navalTaperProfiles": {
+      "mastLowerRatios": [
+        { "station": "step", "t": 0.0, "diaRatio": 1.00 },
+        { "station": "partners", "t": 0.35, "diaRatio": 0.96 },
+        { "station": "mid_shaft", "t": 0.65, "diaRatio": 0.88 },
+        { "station": "hounds", "t": 0.88, "diaRatio": 0.81 },
+        { "station": "masthead", "t": 1.0, "diaRatio": 0.78 }
+      ],
+      "mastUpperRatios": [
+        { "station": "heel", "t": 0.0, "diaRatio": 1.00 },
+        { "station": "quarter", "t": 0.25, "diaRatio": 0.94 },
+        { "station": "mid", "t": 0.50, "diaRatio": 0.85 },
+        { "station": "three_quarter", "t": 0.75, "diaRatio": 0.72 },
+        { "station": "head", "t": 1.0, "diaRatio": 0.58 }
+      ],
+      "yardHalfSpanRatios": [
+        { "station": "slings", "s": 0.0, "diaRatio": 1.00 },
+        { "station": "first_quarter", "s": 0.25, "diaRatio": 0.96 },
+        { "station": "second_quarter", "s": 0.50, "diaRatio": 0.86 },
+        { "station": "third_quarter", "s": 0.75, "diaRatio": 0.68 },
+        { "station": "yardarm", "s": 1.0, "diaRatio": 0.44 }
+      ],
+      "bowspritRatios": [
+        { "station": "heel", "t": 0.0, "diaRatio": 1.00 },
+        { "station": "gammoning", "t": 0.35, "diaRatio": 0.94 },
+        { "station": "cap", "t": 0.54, "diaRatio": 0.68 },
+        { "station": "jibboom_mid", "t": 0.78, "diaRatio": 0.48 },
+        { "station": "flying_tip", "t": 1.0, "diaRatio": 0.30 }
+      ]
+    },
+    "hardwareLibraryMm": {
+      "minBoreToLineRatio": 1.15,
+      "deadeyes": {
+        "DE-5MM": { "outerDiaMm": 5.0, "thicknessMm": 2.2, "holes": 3, "boreMm": 0.70, "lanyardDiaMm": 0.50, "material": "walnut_boxwood" },
+        "DE-3.5MM": { "outerDiaMm": 3.5, "thicknessMm": 1.7, "holes": 3, "boreMm": 0.45, "lanyardDiaMm": 0.25, "material": "walnut_boxwood" }
+      },
+      "blocks": {
+        "BLK-5MM-S": { "lengthMm": 5.0, "widthMm": 3.6, "thicknessMm": 2.2, "sheaves": 1, "boreMm": 1.10, "maxLineDiaMm": 0.80, "material": "walnut_boxwood" },
+        "BLK-5MM-D": { "lengthMm": 5.0, "widthMm": 3.8, "thicknessMm": 3.2, "sheaves": 2, "boreMm": 1.10, "maxLineDiaMm": 0.80, "material": "walnut_boxwood" },
+        "BLK-3.5MM-S": { "lengthMm": 3.5, "widthMm": 2.6, "thicknessMm": 1.7, "sheaves": 1, "boreMm": 0.75, "maxLineDiaMm": 0.50, "material": "walnut_boxwood" },
+        "BLK-3.5MM-D": { "lengthMm": 3.5, "widthMm": 2.8, "thicknessMm": 2.4, "sheaves": 2, "boreMm": 0.75, "maxLineDiaMm": 0.50, "material": "walnut_boxwood" }
+      }
+    },
+    "belayingPins": {
+      "totalBaseCount": 68,
+      "bulwarkCount": 46,
+      "fifeRailCount": 22,
+      "bulwarkPinrails": [
+        { "id": "RAIL-BUL-FORE", "group": "fore", "xStartMm": 68.0, "xEndMm": 100.0, "pinsPerSide": 7, "pinPrefix": "PIN-BUL-F" },
+        { "id": "RAIL-BUL-MAIN", "group": "main", "xStartMm": -36.0, "xEndMm": 12.0, "pinsPerSide": 10, "pinPrefix": "PIN-BUL-M" },
+        { "id": "RAIL-BUL-MIZZEN", "group": "mizzen", "xStartMm": -158.0, "xEndMm": -130.0, "pinsPerSide": 6, "pinPrefix": "PIN-BUL-Z" }
+      ],
+      "mastFifeRails": [
+        { "id": "SPR-FIFE-FORE", "mastId": "SPR-MAST-FORE", "deckId": "DK-03_forecastle", "pinCount": 8, "pinPrefix": "PIN-FIFE-F", "railLengthXMm": 22.0, "railHalfYMm": 14.5, "railHeightMm": 9.5, "railBarWidthMm": 4.2 },
+        { "id": "SPR-FIFE-MAIN", "mastId": "SPR-MAST-MAIN", "deckId": "DK-02_weather_deck", "pinCount": 8, "pinPrefix": "PIN-FIFE-M", "railLengthXMm": 24.0, "railHalfYMm": 14.6, "railHeightMm": 9.5, "railBarWidthMm": 4.2 },
+        { "id": "SPR-FIFE-MIZZEN", "mastId": "SPR-MAST-MIZZEN", "deckId": "DK-04_quarterdeck", "pinCount": 6, "pinPrefix": "PIN-FIFE-Z", "railLengthXMm": 20.0, "railHalfYMm": 13.0, "railHeightMm": 9.0, "railBarWidthMm": 4.0 }
+      ]
+    },
+    "chainplateLayoutMm": {
+      "lanyardSpanLowerMm": 8.8,
+      "lanyardSpanUpperMm": 7.0,
+      "chainplateDropMm": 17.5,
+      "minGunportClearanceMm": 1.8,
+      "groups": [
+        {
+          "mastId": "SPR-MAST-FORE",
+          "channelIdPrefix": "SPR-CHAN-FORE",
+          "channelXStartMm": 144.0,
+          "channelXEndMm": 208.0,
+          "channelWidthMm": 13.0,
+          "channelThicknessMm": 3.0,
+          "channelZBelowSheerMm": 4.0,
+          "shroudLineDiaMm": 1.2,
+          "lanyardDiaMm": 0.5,
+          "deadeyeType": "DE-5MM",
+          "topmastDeadeyeType": "DE-3.5MM",
+          "topmastShroudPairs": 3,
+          "topmastShroudDiaMm": 0.8,
+          "shroudChainplateXMm": [156.0, 164.0, 172.0, 180.0, 188.0, 196.0, 204.0],
+          "backstayChainplateXMm": [148.0]
+        },
+        {
+          "mastId": "SPR-MAST-MAIN",
+          "channelIdPrefix": "SPR-CHAN-MAIN",
+          "channelXStartMm": -79.0,
+          "channelXEndMm": -1.0,
+          "channelWidthMm": 13.0,
+          "channelThicknessMm": 3.0,
+          "channelZBelowSheerMm": 4.0,
+          "shroudLineDiaMm": 1.2,
+          "lanyardDiaMm": 0.5,
+          "deadeyeType": "DE-5MM",
+          "topmastDeadeyeType": "DE-3.5MM",
+          "topmastShroudPairs": 4,
+          "topmastShroudDiaMm": 0.8,
+          "shroudChainplateXMm": [-68.0, -60.5, -39.0, -32.1, -25.2, -18.3, -11.4, -4.5],
+          "backstayChainplateXMm": [-75.5]
+        },
+        {
+          "mastId": "SPR-MAST-MIZZEN",
+          "channelIdPrefix": "SPR-CHAN-MIZZEN",
+          "channelXStartMm": -274.0,
+          "channelXEndMm": -218.0,
+          "channelWidthMm": 11.5,
+          "channelThicknessMm": 3.0,
+          "channelZBelowSheerMm": 4.0,
+          "shroudLineDiaMm": 0.9,
+          "lanyardDiaMm": 0.5,
+          "deadeyeType": "DE-5MM",
+          "topmastDeadeyeType": "DE-3.5MM",
+          "topmastShroudPairs": 3,
+          "topmastShroudDiaMm": 0.5,
+          "shroudChainplateXMm": [-262.0, -252.0, -242.0, -232.0, -222.0],
+          "backstayChainplateXMm": [-270.0]
+        }
+      ]
+    },
+    "stayCorridorsMm": {
+      "foreStays": [
+        { "id": "RIG-ST-FORESTAY", "bowspritT": 0.54, "foreMastZMm": 399.0, "diameterMm": 1.4, "catenarySagMm": 2.4, "sailId": "SAIL-FORE-STAYSAIL", "footLengthMm": 108.0 },
+        { "id": "RIG-ST-FORETOPSTAY", "bowspritT": 0.78, "foreMastZMm": 529.0, "diameterMm": 1.0, "catenarySagMm": 2.8, "sailId": "SAIL-OUTER-JIB", "footLengthMm": 116.0 },
+        { "id": "RIG-ST-FORETOPGALSTAY", "bowspritT": 0.88, "foreMastZMm": 638.0, "diameterMm": 0.8, "catenarySagMm": 2.6, "sailId": null, "footLengthMm": 0.0 },
+        { "id": "RIG-ST-FLYINGJIBSTAY", "bowspritT": 0.97, "foreMastZMm": 728.0, "diameterMm": 0.8, "catenarySagMm": 3.0, "sailId": "SAIL-FLYING-JIB", "footLengthMm": 104.0 }
+      ],
+      "interMastStays": [
+        { "id": "RIG-ST-MAINSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 439.0, "toMastId": "SPR-MAST-FORE", "toZMm": 222.0, "diameterMm": 1.4, "catenarySagMm": 2.4 },
+        { "id": "RIG-ST-MAINTOPSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 577.0, "toMastId": "SPR-MAST-FORE", "toZMm": 402.0, "diameterMm": 1.0, "catenarySagMm": 3.0 },
+        { "id": "RIG-ST-MAINTOPGALSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 700.0, "toMastId": "SPR-MAST-FORE", "toZMm": 528.0, "diameterMm": 0.8, "catenarySagMm": 2.6 },
+        { "id": "RIG-ST-MAINROYALSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 796.0, "toMastId": "SPR-MAST-FORE", "toZMm": 602.0, "diameterMm": 0.5, "catenarySagMm": 2.4 },
+        { "id": "RIG-ST-MIZZENSTAY", "fromMastId": "SPR-MAST-MIZZEN", "fromZMm": 376.0, "toMastId": "SPR-MAST-MAIN", "toZMm": 224.0, "diameterMm": 1.0, "catenarySagMm": 2.8 },
+        { "id": "RIG-ST-MIZZENTOPSTAY", "fromMastId": "SPR-MAST-MIZZEN", "fromZMm": 487.0, "toMastId": "SPR-MAST-MAIN", "toZMm": 442.0, "diameterMm": 0.8, "catenarySagMm": 2.5 },
+        { "id": "RIG-ST-MIZZENROYALSTAY", "fromMastId": "SPR-MAST-MIZZEN", "fromZMm": 592.0, "toMastId": "SPR-MAST-MAIN", "toZMm": 568.0, "diameterMm": 0.5, "catenarySagMm": 2.2 }
+      ],
+      "bobstays": [
+        { "id": "RIG-ST-BOBSTAY", "fromStemXZ": [364.0, 130.0], "bowspritT": 0.54, "diameterMm": 1.4, "catenarySagMm": 1.2 },
+        { "id": "RIG-ST-MARTINGALE-BACK", "fromStemXZ": [372.0, 152.0], "toDolphinTip": true, "diameterMm": 1.0, "catenarySagMm": 0.8 },
+        { "id": "RIG-ST-MARTINGALE-FORE", "fromDolphinTip": true, "bowspritT": 0.97, "diameterMm": 0.8, "catenarySagMm": 1.0 }
+      ]
+    },
+    "sailsCraftMm": {
+      "hemAllowanceMm": 5.0,
+      "clothPanelWidthMm": 18.0,
+      "boltRopeDiaMm": 0.5,
+      "reefPointSpacingMm": 11.0,
+      "linenThicknessMm": 0.18,
+      "yardBraceDeg": 3.0,
+      "furledBundleRadiusFactor": 0.048,
+      "gasketSpacingMm": 26.0,
+      "minStayToSailClearanceMm": 1.5,
+      "mizzenTopsailDropOverrideMm": 78.0
     }
   },
   "hullLines": {

@@ -149,6 +149,7 @@ def _render_tile_page_stream(
     n_cols: int,
     page_num: int,
     total_pages: int,
+    center_rotated_labels: bool = False,
 ) -> str:
     """Build exact PDF 1.4 vector content stream for one A4 tile page."""
     # Map sheet window [sx0..sx0+WIN_W_MM] x [sy0..sy0+WIN_H_MM] onto page [WIN_X0..WIN_X1] x [WIN_Y0..WIN_Y1]
@@ -209,7 +210,17 @@ def _render_tile_page_stream(
             px = WIN_X0_MM + (lbl.x_mm - sx0)
             py = WIN_Y0_MM + (lbl.y_mm - sy0)
             if WIN_X0_MM - 20.0 <= px <= WIN_X1_MM + 20.0 and WIN_Y0_MM - 10.0 <= py <= WIN_Y1_MM + 10.0:
-                _pdf_text(cmds, lbl.text, px - 0.22 * len(lbl.text) * lbl.height_mm, py - 0.35 * lbl.height_mm, lbl.height_mm * PT_PER_MM * 0.85, angle_deg=lbl.angle_deg)
+                if center_rotated_labels and abs(lbl.angle_deg) > 1.0:
+                    half_w = 0.24 * len(lbl.text) * lbl.height_mm
+                    half_h = 0.32 * lbl.height_mm
+                    rad_l = math.radians(lbl.angle_deg)
+                    ca_l, sa_l = math.cos(rad_l), math.sin(rad_l)
+                    tx_l = px - half_w * ca_l + half_h * sa_l
+                    ty_l = py - half_w * sa_l - half_h * ca_l
+                else:
+                    tx_l = px - 0.22 * len(lbl.text) * lbl.height_mm
+                    ty_l = py - 0.35 * lbl.height_mm
+                _pdf_text(cmds, lbl.text, tx_l, ty_l, lbl.height_mm * PT_PER_MM * 0.85, angle_deg=lbl.angle_deg)
 
     # Cut contours (red, kerf = 0.0mm nominal!)
     cmds.append("1.0 0.0 0.0 RG 0.55 w")

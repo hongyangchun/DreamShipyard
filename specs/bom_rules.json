@@ -34,7 +34,22 @@
       "partSpacingMm": 3.0,
       "estimatedSheets": 3,
       "usedForPrefixes": ["ORD", "STN", "DK", "BEAM", "FIT"]
+    },
+    "riggingFittings3mm": {
+      "thicknessMm": 3.0,
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "borderMarginMm": 6.0,
+      "partSpacingMm": 3.0,
+      "estimatedSheets": 1,
+      "usedForPrefixes": ["SPR"]
     }
+  },
+  "dowelStockMm": {
+    "stockLengthMm": 500.0,
+    "standardDiametersMm": [18.0, 16.0, 14.0, 12.0, 10.0, 8.0, 6.0, 5.0, 4.0, 3.0],
+    "sparDowelDiametersMm": [12.0, 10.0, 8.0, 6.0, 5.0, 4.0, 3.0],
+    "material": "kiln_dried_beech_birch_dowel"
   },
   "stripStockMm": {
     "firstPlankingLimewood": {
@@ -100,5 +115,40 @@
       "sourceField": "sternCastle.lanterns",
       "spareRatio": 1.0
     }
+  },
+  "taobaoEstimatedUnitPricesCny": {
+    "BOM-S1-PLY5": 13.0,
+    "BOM-S1-PLY3": 9.0,
+    "BOM-S1-PIN3": 0.8,
+    "BOM-S1-GLUE": 22.0,
+    "BOM-S2-PEAR1": 14.0,
+    "BOM-S2-PLK1": 0.35,
+    "BOM-S2-PLK2": 0.48,
+    "BOM-S2-WALE": 1.4,
+    "BOM-S2-DECK": 0.42,
+    "BOM-S2-OAKTRIM": 3.5,
+    "BOM-S2-LANTERN": 14.0,
+    "BOM-S2-BARREL-L": 1.8,
+    "BOM-S2-BARREL-U": 1.6,
+    "BOM-S2-CARHW": 0.9,
+    "BOM-S2-BRASSFIT": 0.40,
+    "BOM-S2-CRADLE": 32.0,
+    "BOM-S3-SHEET-RIG": 9.5,
+    "BOM-S3-DOWELS-LOWER": 4.8,
+    "BOM-S3-DOWELS-SPARS": 1.8,
+    "BOM-S3-CORD-1.4": 5.0,
+    "BOM-S3-CORD-1.2": 5.0,
+    "BOM-S3-CORD-1.0": 4.5,
+    "BOM-S3-CORD-0.9": 4.5,
+    "BOM-S3-CORD-0.8": 4.0,
+    "BOM-S3-CORD-0.5": 3.5,
+    "BOM-S3-CORD-0.25": 3.5,
+    "BOM-S3-DEADEYES-5MM": 0.25,
+    "BOM-S3-DEADEYES-3.5MM": 0.22,
+    "BOM-S3-BLOCKS-5MM": 0.32,
+    "BOM-S3-BLOCKS-3.5MM": 0.28,
+    "BOM-S3-CHAINPLATES": 0.20,
+    "BOM-S3-SAILCLOTH": 20.0,
+    "BOM-S3-FINISH": 28.0
   }
 }

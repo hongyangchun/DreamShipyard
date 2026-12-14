@@ -1,0 +1,7216 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "DreamShipyard",
+  "codename": "Obsidian Pearl",
+  "scale": "1:50",
+  "units": "mm",
+  "summary": {
+    "sprint1Parts": 48,
+    "sprint1Sheets": 7,
+    "sprint2Parts": 240,
+    "sprint2Sheets": 3,
+    "sprint3Parts": 677,
+    "sprint3Sheets": 1,
+    "totalParts": 965,
+    "totalLaserSheets": 11,
+    "totalBomItems": 33,
+    "estimatedTotalCostCny": 789.8
+  },
+  "bomRows": [
+    {
+      "sprint": 1,
+      "item_id": "BOM-S1-PLY5",
+      "category": "structural_skeleton",
+      "material": "Baltic Birch Aircraft Plywood (5-ply)",
+      "spec_mm": "600 x 400 x 5.0",
+      "net_qty": "4",
+      "recommended_qty_with_spare": "5",
+      "unit": "sheets",
+      "est_unit_cny": "13.00",
+      "est_subtotal_cny": "65.00",
+      "notes": "Sheets SHEET-5MM-01, SHEET-5MM-02, SHEET-5MM-03, SHEET-5MM-04; 32 parts (waste factor 1.12)"
+    },
+    {
+      "sprint": 1,
+      "item_id": "BOM-S1-PLY3",
+      "category": "jig_and_subdecks",
+      "material": "Basswood / Birch Plywood (3-ply)",
+      "spec_mm": "600 x 400 x 3.0",
+      "net_qty": "3",
+      "recommended_qty_with_spare": "4",
+      "unit": "sheets",
+      "est_unit_cny": "9.00",
+      "est_subtotal_cny": "36.00",
+      "notes": "Sheets SHEET-3MM-01, SHEET-3MM-02, SHEET-3MM-03; 16 parts (waste factor 1.12)"
+    },
+    {
+      "sprint": 1,
+      "item_id": "BOM-S1-PIN3",
+      "category": "scarf_hardware",
+      "material": "Brass or Hardwood Dowel Pin",
+      "spec_mm": "dia 3.0 x 16.0",
+      "net_qty": "4",
+      "recommended_qty_with_spare": "8",
+      "unit": "pcs",
+      "est_unit_cny": "0.80",
+      "est_subtotal_cny": "6.40",
+      "notes": "Aligns K-01A + K-01B + K-01D-L/R keel scarf joint"
+    },
+    {
+      "sprint": 1,
+      "item_id": "BOM-S1-GLUE",
+      "category": "adhesive",
+      "material": "Aliphatic PVA Wood Glue (Titebond II/III)",
+      "spec_mm": "237 ml bottle",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "bottle",
+      "est_unit_cny": "22.00",
+      "est_subtotal_cny": "22.00",
+      "notes": "For birch & basswood POB skeleton and jig assembly"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-PEAR1",
+      "category": "pearwood_laser_1mm",
+      "material": "Swiss Pearwood Sheet (1.0mm)",
+      "spec_mm": "300 x 200 x 1.0",
+      "net_qty": "3",
+      "recommended_qty_with_spare": "4",
+      "unit": "sheets",
+      "est_unit_cny": "14.00",
+      "est_subtotal_cny": "56.00",
+      "notes": "Sheets SHEET-1MM-01, SHEET-1MM-02, SHEET-1MM-03; 168 precision laser-cut parts"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-PLK1",
+      "category": "first_planking",
+      "material": "Basswood / Limewood Planking Strip",
+      "spec_mm": "1000 x 5.0 x 1.5",
+      "net_qty": "76",
+      "recommended_qty_with_spare": "88",
+      "unit": "strips",
+      "est_unit_cny": "0.35",
+      "est_subtotal_cny": "30.80",
+      "notes": "First hull planking (75.88m net, 87.26m w/ 1.15x waste)"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-PLK2",
+      "category": "second_planking",
+      "material": "Charred-Oak / Dark Walnut Veneer Strip",
+      "spec_mm": "1000 x 4.0 x 0.6",
+      "net_qty": "95",
+      "recommended_qty_with_spare": "109",
+      "unit": "strips",
+      "est_unit_cny": "0.48",
+      "est_subtotal_cny": "52.32",
+      "notes": "Second hull planking (94.07m net, 4-butt shift on BH-01..17)"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-WALE",
+      "category": "rubbing_wales",
+      "material": "Ebonized Charred-Oak Armor Strip",
+      "spec_mm": "1000 x 4.5 x 1.2",
+      "net_qty": "4",
+      "recommended_qty_with_spare": "4",
+      "unit": "strips",
+      "est_unit_cny": "1.40",
+      "est_subtotal_cny": "5.60",
+      "notes": "WALE-1 & WALE-2 proud chamfered rubbing strakes clear of all gunport sills"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-DECK",
+      "category": "deck_planking",
+      "material": "Weathered Teak / Maple Deck Strip + Black Caulk Thread",
+      "spec_mm": "1000 x 3.5 x 0.5",
+      "net_qty": "80",
+      "recommended_qty_with_spare": "90",
+      "unit": "strips",
+      "est_unit_cny": "0.42",
+      "est_subtotal_cny": "37.80",
+      "notes": "All 5 cambered decks incl. lower gun deck & removable cutaway (79.96m net)"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-OAKTRIM",
+      "category": "stern_and_bulwarks",
+      "material": "Carved Charred-Oak / Pearwood Timber Stock",
+      "spec_mm": "assorted 2.0-8.0mm billets",
+      "net_qty": "8",
+      "recommended_qty_with_spare": "10",
+      "unit": "billets",
+      "est_unit_cny": "3.50",
+      "est_subtotal_cny": "35.00",
+      "notes": "Raked stern transom, quarter galleries, inner bulwarks, headrails, figurehead, catheads & furniture"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-LANTERN",
+      "category": "stern_lanterns_led",
+      "material": "Pierced Hexagonal Antique-Brass Lantern Kit + 3mm Warm-White Micro-LED Wire",
+      "spec_mm": "1x H38mm + 2x H32mm + 3.0mm wire harness",
+      "net_qty": "3",
+      "recommended_qty_with_spare": "3",
+      "unit": "assemblies",
+      "est_unit_cny": "14.00",
+      "est_subtotal_cny": "42.00",
+      "notes": "STN-LANTERN-PORT/CENTER/STBD + 3.0mm internal sternpost LED conduit & warm gallery glazing"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-BARREL-L",
+      "category": "ordnance_barrels",
+      "material": "CNC-Turned Blackened Brass Naval Cannon Barrel (Lower 24-pdr)",
+      "spec_mm": "L44.0 x breech dia 7.6 x muzzle 4.8",
+      "net_qty": "16",
+      "recommended_qty_with_spare": "18",
+      "unit": "pcs",
+      "est_unit_cny": "1.80",
+      "est_subtotal_cny": "32.40",
+      "notes": "GUN-L1..L8 Port & Starboard with cascabel, trunnions & muzzle swell"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-BARREL-U",
+      "category": "ordnance_barrels",
+      "material": "CNC-Turned Blackened Brass Naval Cannon Barrel (Upper 12-pdr)",
+      "spec_mm": "L38.0 x breech dia 6.6 x muzzle 4.2",
+      "net_qty": "12",
+      "recommended_qty_with_spare": "13",
+      "unit": "pcs",
+      "est_unit_cny": "1.60",
+      "est_subtotal_cny": "20.80",
+      "notes": "GUN-U1..U6 Port & Starboard (GUN-U3 refined to X=+24.5mm clear of 7th mainmast chainplate)"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-CARHW",
+      "category": "ordnance_hardware",
+      "material": "Turned Carriage Truck Wheels (112), Brass Ringbolts, Hinges & Hemp Breeching Rope",
+      "spec_mm": "dia 6.4/4.0mm wheels + 1.0mm hemp cord (5m)",
+      "net_qty": "28",
+      "recommended_qty_with_spare": "30",
+      "unit": "gun-sets",
+      "est_unit_cny": "0.90",
+      "est_subtotal_cny": "27.00",
+      "notes": "Complete carriage trucks, axles, quoins, gunport brass hinges & curved breeching ropes for all 28 guns"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-BRASSFIT",
+      "category": "brass_fittings",
+      "material": "Burnished Antique-Brass Ship Fittings (Belaying Pins, Bell, Rudder Pintles, Anchors, Binnacle)",
+      "spec_mm": "68 pins (46 bulwark + 22 Sprint 3 fife rails) + bell + 4 pintles + 2 anchors + helm/compass",
+      "net_qty": "80",
+      "recommended_qty_with_spare": "93",
+      "unit": "pcs",
+      "est_unit_cny": "0.40",
+      "est_subtotal_cny": "37.20",
+      "notes": "46 belaying pins mount on Sprint 2 bulwark pinrails + 22 reserved for Sprint 3 mast fife rails (68 base); plus bell, pintles, anchors & binnacle"
+    },
+    {
+      "sprint": 2,
+      "item_id": "BOM-S2-CRADLE",
+      "category": "display_cradle",
+      "material": "Satin Dark Walnut Museum Display Plinth & Engraved Brass Nameplate",
+      "spec_mm": "540 x 175 x 64mm plinth + 145 x 11mm brass plates",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "32.00",
+      "est_subtotal_cny": "32.00",
+      "notes": "Hull-contoured display cradle seated outside keel & garboard strakes"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-SHEET-RIG",
+      "category": "rigging_laser_3mm",
+      "material": "Baltic Birch / Basswood Plywood (3.0mm)",
+      "spec_mm": "300 x 200 x 3.0",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "2",
+      "unit": "sheets",
+      "est_unit_cny": "9.50",
+      "est_subtotal_cny": "19.00",
+      "notes": "Sheet SHEET-RIG-01; 28 parts (D-tops, caps, crosstrees, channels, 3 fife rails, jigs)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-DOWELS-LOWER",
+      "category": "mast_dowels_heavy",
+      "material": "Kiln-Dried Beechwood Dowel Rods (Lower Masts & Bowsprit)",
+      "spec_mm": "dia 18, 16, 14 x 500mm",
+      "net_qty": "5",
+      "recommended_qty_with_spare": "7",
+      "unit": "rods",
+      "est_unit_cny": "4.80",
+      "est_subtotal_cny": "33.60",
+      "notes": "Fore/Main/Mizzen lower masts, bowsprit & main topmast (500mm stock)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-DOWELS-SPARS",
+      "category": "spar_dowels_standard",
+      "material": "Kiln-Dried Beech/Birch Dowel Rods (Topmasts, Yards, Boom & Gaff)",
+      "spec_mm": "dia 12, 10, 8, 6, 5, 4 x 500mm (opt. 3mm fids)",
+      "net_qty": "14",
+      "recommended_qty_with_spare": "16",
+      "unit": "rods",
+      "est_unit_cny": "1.80",
+      "est_subtotal_cny": "28.80",
+      "notes": "All upper masts, jibboom, 10 square yards, 2 spritsail yards, dolphin striker, boom & gaff (3mm optional for fids)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-1.4",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 1.4 mm)",
+      "spec_mm": "dia 1.4 mm x 10m spool",
+      "net_qty": "0.75",
+      "recommended_qty_with_spare": "1",
+      "unit": "spools(10m)",
+      "est_unit_cny": "5.00",
+      "est_subtotal_cny": "5.00",
+      "notes": "Tarred black standing stays/shrouds; net 0.75m, w/ 1.25x waste = 0.94m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-1.2",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 1.2 mm)",
+      "spec_mm": "dia 1.2 mm x 10m spool",
+      "net_qty": "7.48",
+      "recommended_qty_with_spare": "1",
+      "unit": "spools(10m)",
+      "est_unit_cny": "5.00",
+      "est_subtotal_cny": "5.00",
+      "notes": "Tarred black standing stays/shrouds; net 7.48m, w/ 1.25x waste = 9.35m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-1.0",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 1.0 mm)",
+      "spec_mm": "dia 1.0 mm x 10m spool",
+      "net_qty": "1.08",
+      "recommended_qty_with_spare": "1",
+      "unit": "spools(10m)",
+      "est_unit_cny": "4.50",
+      "est_subtotal_cny": "4.50",
+      "notes": "Tarred black standing stays/shrouds; net 1.08m, w/ 1.25x waste = 1.35m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-0.9",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.9 mm)",
+      "spec_mm": "dia 0.9 mm x 10m spool",
+      "net_qty": "1.55",
+      "recommended_qty_with_spare": "1",
+      "unit": "spools(10m)",
+      "est_unit_cny": "4.50",
+      "est_subtotal_cny": "4.50",
+      "notes": "Tarred black standing stays/shrouds; net 1.55m, w/ 1.25x waste = 1.94m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-0.8",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.8 mm)",
+      "spec_mm": "dia 0.8 mm x 10m spool",
+      "net_qty": "6.89",
+      "recommended_qty_with_spare": "1",
+      "unit": "spools(10m)",
+      "est_unit_cny": "4.00",
+      "est_subtotal_cny": "4.00",
+      "notes": "Tarred black standing stays/shrouds; net 6.89m, w/ 1.25x waste = 8.61m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-0.5",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.5 mm)",
+      "spec_mm": "dia 0.5 mm x 10m spool",
+      "net_qty": "25.7",
+      "recommended_qty_with_spare": "4",
+      "unit": "spools(10m)",
+      "est_unit_cny": "3.50",
+      "est_subtotal_cny": "14.00",
+      "notes": "Tarred black & tan hemp lanyards/ratlines/running rigging; net 25.70m, w/ 1.25x waste = 32.12m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CORD-0.25",
+      "category": "rigging_cordage",
+      "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.25 mm)",
+      "spec_mm": "dia 0.25 mm x 10m spool",
+      "net_qty": "31.59",
+      "recommended_qty_with_spare": "4",
+      "unit": "spools(10m)",
+      "est_unit_cny": "3.50",
+      "est_subtotal_cny": "14.00",
+      "notes": "Tarred black & tan hemp lanyards/ratlines/running rigging; net 31.59m, w/ 1.25x waste = 39.49m"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-DEADEYES-5MM",
+      "category": "rigging_hardware",
+      "material": "3-Hole Walnut/Boxwood Deadeyes (5.0 mm, bore 0.70 mm)",
+      "spec_mm": "dia 5.0 x 2.2 (bore 0.70)",
+      "net_qty": "80",
+      "recommended_qty_with_spare": "92",
+      "unit": "pcs",
+      "est_unit_cny": "0.25",
+      "est_subtotal_cny": "23.00",
+      "notes": "Lower shroud upper & lower deadeyes (0.5mm lanyards, bore/line = 1.40x)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-DEADEYES-3.5MM",
+      "category": "rigging_hardware",
+      "material": "3-Hole Walnut/Boxwood Deadeyes (3.5 mm, bore 0.45 mm)",
+      "spec_mm": "dia 3.5 x 1.7 (bore 0.45)",
+      "net_qty": "26",
+      "recommended_qty_with_spare": "30",
+      "unit": "pcs",
+      "est_unit_cny": "0.22",
+      "est_subtotal_cny": "6.60",
+      "notes": "Topmast shrouds & backstay deadeyes (0.25mm lanyards, bore/line = 1.80x)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-BLOCKS-5MM",
+      "category": "rigging_hardware",
+      "material": "Walnut/Boxwood Single & Double Pulley Blocks (5.0 mm, bore 1.10 mm)",
+      "spec_mm": "5.0 x 3.6 (bore 1.10)",
+      "net_qty": "26",
+      "recommended_qty_with_spare": "30",
+      "unit": "pcs",
+      "est_unit_cny": "0.32",
+      "est_subtotal_cny": "9.60",
+      "notes": "Heavy halyard, course/topsail brace, sheet & spanker tackle blocks"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-BLOCKS-3.5MM",
+      "category": "rigging_hardware",
+      "material": "Walnut/Boxwood Single & Double Pulley Blocks (3.5 mm, bore 0.75 mm)",
+      "spec_mm": "3.5 x 2.6 (bore 0.75)",
+      "net_qty": "66",
+      "recommended_qty_with_spare": "76",
+      "unit": "pcs",
+      "est_unit_cny": "0.28",
+      "est_subtotal_cny": "21.28",
+      "notes": "Upper yard lifts, topgallant/royal braces, jib halyards & spanker vangs"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-CHAINPLATES",
+      "category": "rigging_metalwork",
+      "material": "Blackened Brass Chainplates, Mast Hoops, Eyebolts & Yard Slings",
+      "spec_mm": "0.5mm etched/wire (chainplates, hoops & slings)",
+      "net_qty": "46",
+      "recommended_qty_with_spare": "53",
+      "unit": "pcs",
+      "est_unit_cny": "0.20",
+      "est_subtotal_cny": "10.60",
+      "notes": "46 gunport-clearing chainplates + mast iron bands/parrels (22 fife-rail pins billed once in Sprint 2 BOM-S2-BRASSFIT)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-SAILCLOTH",
+      "category": "sails_fabric",
+      "material": "Fine-Weave Weathered Charcoal-Black Linen / Cotton Batiste + Black Thread",
+      "spec_mm": "0.18mm thick, 1000 x 600mm sheet",
+      "net_qty": "0.289",
+      "recommended_qty_with_spare": "0.347",
+      "unit": "m2",
+      "est_unit_cny": "20.00",
+      "est_subtotal_cny": "20.00",
+      "notes": "All 14 sails w/ +5.0mm hem allowance (0.289 m2 net, 0.347 m2 w/ 1.20x waste)"
+    },
+    {
+      "sprint": 3,
+      "item_id": "BOM-S3-FINISH",
+      "category": "finishing_patina",
+      "material": "Charred-Oak Ebony Wood Dye, Matte Tung Oil, Beeswax & Medium CA Glue",
+      "spec_mm": "100ml stain + 100ml oil + wax block",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "kit",
+      "est_unit_cny": "28.00",
+      "est_subtotal_cny": "28.00",
+      "notes": "Museum obsidian charred-oak patina, spar oil rub & fuzz-free beeswax rigging seal"
+    }
+  ],
+  "parts": [
+    {
+      "sprint": 1,
+      "partId": "K-01B",
+      "category": "backbone",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": [
+        "BOM-S1-PIN3"
+      ]
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-11",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-04",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-12",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-01",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "K-01D-L",
+      "category": "backbone",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": [
+        "BOM-S1-PIN3"
+      ]
+    },
+    {
+      "sprint": 1,
+      "partId": "K-01D-R",
+      "category": "backbone",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": [
+        "BOM-S1-PIN3"
+      ]
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-LO-PB",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "K-01A",
+      "category": "backbone",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": [
+        "BOM-S1-PIN3",
+        "BOM-S1-GLUE"
+      ]
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-07",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-06",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-08",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "K-02A",
+      "category": "keel_external",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-LO-SB",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-09",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-05",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-10",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-13",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-03",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-16",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-UP-PA",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-15",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-14",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-02",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "BH-17",
+      "category": "bulkhead",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-UP-SA",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "K-02C",
+      "category": "keel_external",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "K-02B",
+      "category": "keel_external",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-UP-PB",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-UP-SB",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-LO-PA",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "STR-LO-SA",
+      "category": "stringer",
+      "bomItemId": "BOM-S1-PLY5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-BASE-A",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-GATE-06",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-GATE-05",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-SPINE-LB",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-SPINE-RB",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-SPINE-LA",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-SPINE-RA",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-BASE-B",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "DK-SUB-MAIN",
+      "category": "subdeck",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "DK-SUB-QD",
+      "category": "subdeck",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "DK-SUB-FC",
+      "category": "subdeck",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-GATE-04",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-GATE-02",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-GATE-01",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "JIG-GATE-03",
+      "category": "jig",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 1,
+      "partId": "DK-SUB-POOP",
+      "category": "subdeck",
+      "bomItemId": "BOM-S1-PLY3",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-CUTAWAY-FRAME",
+      "category": "deck_cutaway",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-HATCH-MAIN",
+      "category": "deck_hatches",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-WIN-UP",
+      "category": "stern_windows",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-WIN-LO",
+      "category": "stern_windows",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-WIN-QGP-LO",
+      "category": "stern_windows",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-WIN-QGS-LO",
+      "category": "stern_windows",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-WIN-QGP-UP",
+      "category": "stern_windows",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-WIN-QGS-UP",
+      "category": "stern_windows",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "BEAM-02",
+      "category": "deck_beams",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-HATCH-QD",
+      "category": "deck_hatches",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-HATCH-AFT",
+      "category": "deck_hatches",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L01P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L01S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L02P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L02S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L03P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L03S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L04P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L04S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L05P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L05S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "BEAM-06",
+      "category": "deck_beams",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "BEAM-05",
+      "category": "deck_beams",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "BEAM-04",
+      "category": "deck_beams",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L01P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-FC-PL",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-QD-PL",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U01P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U01P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U01S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "BEAM-01",
+      "category": "deck_beams",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "BEAM-03",
+      "category": "deck_beams",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L06P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L06S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L07P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L07S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L08P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-L08S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U01P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U01S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U02P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U02S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U03P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U03S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U04P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U04S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U05P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U05S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U06P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-PORT-U06S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L01P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L01S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L01S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L02P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L02P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L02S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L02S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L03P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L03P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L03S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L03S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L04P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L04P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L04S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L04S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L05P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L05P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L05S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L05S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L06P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L06P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L06S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L06S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L07P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L07P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L07S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L07S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L08P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L08P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L08S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-L08S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-POOP-PL",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-POOP-PR",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-POOP-SL",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-POOP-SR",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L01P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L01S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L02P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L02S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L03P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L03S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L04P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L04S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L05P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L05S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L06P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L06S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L07P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L07S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L08P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-L08S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U01P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U01S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U02P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U02S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U03P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U03S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U04P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U04S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U05P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U05S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-FC-PR",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-FC-SL",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-FC-SR",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-QD-PR",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-QD-SL",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-LADDER-QD-SR",
+      "category": "deck_ladders",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L01P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L01S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L02P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U02P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U02S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U03P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U03S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U06P",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-LID-U06S",
+      "category": "ordnance_gunport",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L02S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L03P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L03S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L04P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L04S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L05P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L05S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L06P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L06S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L07P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L07S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L08P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-L08S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U01P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U01S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U01S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U02P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U02P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U02S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U02S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U03P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U03P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U03S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U03S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U04P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U04P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U04S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U04S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U05P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U05P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U05S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U05S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U06P-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U06P-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U06S-A",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-CHK-U06S-B",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U04P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U04S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U05P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U05S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U06P",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRN-U06S",
+      "category": "ordnance_carriage",
+      "bomItemId": "BOM-S2-PEAR1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "PLK-1-GARBOARD",
+      "category": "first_planking",
+      "bomItemId": "BOM-S2-PLK1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "PLK-1-LOWER",
+      "category": "first_planking",
+      "bomItemId": "BOM-S2-PLK1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "PLK-1-UPPER",
+      "category": "first_planking",
+      "bomItemId": "BOM-S2-PLK1",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "PLK-2-GARBOARD",
+      "category": "second_planking",
+      "bomItemId": "BOM-S2-PLK2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "PLK-2-LOWER",
+      "category": "second_planking",
+      "bomItemId": "BOM-S2-PLK2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "PLK-2-UPPER",
+      "category": "second_planking",
+      "bomItemId": "BOM-S2-PLK2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "WALE-1",
+      "category": "rubbing_wales",
+      "bomItemId": "BOM-S2-WALE",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "WALE-2",
+      "category": "rubbing_wales",
+      "bomItemId": "BOM-S2-WALE",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-PLK-LOWER",
+      "category": "deck_planking",
+      "bomItemId": "BOM-S2-DECK",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-PLK-MAIN",
+      "category": "deck_planking",
+      "bomItemId": "BOM-S2-DECK",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-PLK-FC",
+      "category": "deck_planking",
+      "bomItemId": "BOM-S2-DECK",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-PLK-QD",
+      "category": "deck_planking",
+      "bomItemId": "BOM-S2-DECK",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-PLK-POOP",
+      "category": "deck_planking",
+      "bomItemId": "BOM-S2-DECK",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "DK-CUTAWAY-MAIN",
+      "category": "deck_cutaway",
+      "bomItemId": "BOM-S2-DECK",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-TRANSOM-MAIN",
+      "category": "stern_castle",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-TAFFRAIL",
+      "category": "stern_castle",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-QGAL-P",
+      "category": "stern_castle",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-QGAL-S",
+      "category": "stern_castle",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-LANTERN-PORT",
+      "category": "stern_lanterns",
+      "bomItemId": "BOM-S2-LANTERN",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-LANTERN-CENTER",
+      "category": "stern_lanterns",
+      "bomItemId": "BOM-S2-LANTERN",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-LANTERN-STBD",
+      "category": "stern_lanterns",
+      "bomItemId": "BOM-S2-LANTERN",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "STN-LED-CHANNEL",
+      "category": "stern_lanterns",
+      "bomItemId": "BOM-S2-LANTERN",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-TRUCKS-28",
+      "category": "ordnance_hardware",
+      "bomItemId": "BOM-S2-CARHW",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BREECHING-28",
+      "category": "ordnance_hardware",
+      "bomItemId": "BOM-S2-CARHW",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-HINGES-28",
+      "category": "ordnance_hardware",
+      "bomItemId": "BOM-S2-CARHW",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-BULWARK-INNER",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-PINRAIL-MAIN",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-CATHEAD-P",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-CATHEAD-S",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-ANCHOR-P",
+      "category": "deck_fittings_brass",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-ANCHOR-S",
+      "category": "deck_fittings_brass",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-FIGUREHEAD",
+      "category": "hull_carvings",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-HEADRAILS",
+      "category": "hull_carvings",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-BELFRY",
+      "category": "deck_fittings_brass",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-PUMP-P",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-PUMP-S",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-CAPSTAN",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-HELM",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-BINNACLE",
+      "category": "deck_fittings_brass",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-PARTNER-FORE",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-PARTNER-MAIN",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-PARTNER-MIZZEN",
+      "category": "deck_furniture",
+      "bomItemId": "BOM-S2-OAKTRIM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-RUDDER-PINTLES",
+      "category": "hull_hardware",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "FIT-CRADLE",
+      "category": "display_cradle",
+      "bomItemId": "BOM-S2-CRADLE",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L01P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L01S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L02P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L02S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L03P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L03S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L04P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L04S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L05P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L05S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L06P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L06S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L07P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L07S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L08P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-L08S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-L",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U01P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U01S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U02P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U02S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U03P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U03S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U04P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U04S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U05P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U05S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U06P",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 2,
+      "partId": "ORD-BARREL-U06S",
+      "category": "ordnance_barrel",
+      "bomItemId": "BOM-S2-BARREL-U",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TOP-MAIN",
+      "category": "fighting_top",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TOP-FORE",
+      "category": "fighting_top",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TOP-MIZZEN",
+      "category": "fighting_top",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAN-MAIN-P",
+      "category": "shroud_channel",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAN-MAIN-S",
+      "category": "shroud_channel",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAN-FORE-P",
+      "category": "shroud_channel",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAN-FORE-S",
+      "category": "shroud_channel",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAN-MIZZEN-P",
+      "category": "shroud_channel",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAN-MIZZEN-S",
+      "category": "shroud_channel",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CAP-MAIN",
+      "category": "mast_cap",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-JIG-RATLINE",
+      "category": "rigging_jig",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-JIG-DE-5MM",
+      "category": "rigging_jig",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CAP-FORE",
+      "category": "mast_cap",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CAP-BOWSPRIT",
+      "category": "mast_cap",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-JIG-DE-3.5MM",
+      "category": "rigging_jig",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CAP-MIZZEN",
+      "category": "mast_cap",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-FIFE-MAIN",
+      "category": "fife_rail",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CTREE-MAIN",
+      "category": "crosstree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-FIFE-FORE",
+      "category": "fife_rail",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CTREE-FORE",
+      "category": "crosstree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-FIFE-MIZZEN",
+      "category": "fife_rail",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TTREE-MAIN-P",
+      "category": "trestletree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TTREE-MAIN-S",
+      "category": "trestletree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CTREE-MIZZEN",
+      "category": "crosstree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TTREE-FORE-P",
+      "category": "trestletree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TTREE-FORE-S",
+      "category": "trestletree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TTREE-MIZZEN-P",
+      "category": "trestletree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-TTREE-MIZZEN-S",
+      "category": "trestletree",
+      "bomItemId": "BOM-S3-SHEET-RIG",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-FORE-LO",
+      "category": "mast_lower",
+      "bomItemId": "BOM-S3-DOWELS-LOWER",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-FORE-TM",
+      "category": "mast_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-FORE-TG",
+      "category": "mast_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-F1",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-F2",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-F3",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-F4",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-MAIN-LO",
+      "category": "mast_lower",
+      "bomItemId": "BOM-S3-DOWELS-LOWER",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-MAIN-TM",
+      "category": "mast_upper",
+      "bomItemId": "BOM-S3-DOWELS-LOWER",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-MAIN-TG",
+      "category": "mast_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-M1",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-M2",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-M3",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-M4",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-MIZZEN-LO",
+      "category": "mast_lower",
+      "bomItemId": "BOM-S3-DOWELS-LOWER",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-MIZZEN-TM",
+      "category": "mast_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-MAST-MIZZEN-TG",
+      "category": "mast_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-Z1",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-Z2",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-Z3",
+      "category": "square_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-SPANKER-BOOM",
+      "category": "spanker_spar",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-SPANKER-GAFF",
+      "category": "spanker_spar",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-BOWSPRIT",
+      "category": "bowsprit",
+      "bomItemId": "BOM-S3-DOWELS-LOWER",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-JIBBOOM",
+      "category": "bowsprit_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-DOLPHIN-STRIKER",
+      "category": "bowsprit_upper",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-SPRITSAIL",
+      "category": "spritsail_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-YARD-SPRITTOP",
+      "category": "spritsail_yard",
+      "bomItemId": "BOM-S3-DOWELS-SPARS",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F01P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F01P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F02P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F02P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F03P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F03P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F04P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F04P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F05P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F05P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F06P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F06P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F07P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F07P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-F1P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-F2P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-F3P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-BK-F1P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F01S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F01S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F02S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F02S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F03S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F03S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F04S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F04S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F05S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F05S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F06S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F06S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F07S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-F07S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-F1S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-F2S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-F3S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-BK-F1S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M01P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M01P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M02P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M02P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M03P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M03P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M04P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M04P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M05P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M05P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M06P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M06P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M07P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M07P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M08P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M08P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M1P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M2P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M3P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M4P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-BK-M1P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M01S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M01S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M02S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M02S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M03S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M03S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M04S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M04S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M05S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M05S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M06S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M06S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M07S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M07S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M08S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-M08S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M1S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M2S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M3S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-M4S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-BK-M1S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z01P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z01P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z02P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z02P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z03P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z03P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z04P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z04P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z05P-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z05P-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-Z1P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-Z2P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-Z3P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-BK-Z1P",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z01S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z01S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z02S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z02S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z03S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z03S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z04S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z04S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z05S-LO",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-Z05S-UP",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-Z1S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-Z2S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-TM-Z3S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "DE-BK-Z1S",
+      "category": "deadeye",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-F1",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-F2",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-F3",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-F4",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F4-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F4-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-F4-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-F4-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-M1",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-M2",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-M3",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-M4",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M4-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M4-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-M4-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-M4-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-Z1",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-Z1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-Z1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-Z1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-Z1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-Z2",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-Z2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-Z2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-Z2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-Z2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-HAL-SPR-YARD-Z3",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-Z3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-Z3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-LIFT-SPR-YARD-Z3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-BRACE-SPR-YARD-Z3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-F2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F4-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-F4-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M1-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M1-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M4-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-M4-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-Z2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-Z2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-Z2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-Z2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-Z3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SHEET-SAIL-Z3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-Z3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-JHAL-SAIL-FORE-STAYSAIL",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-JHAL-SAIL-OUTER-JIB",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-JHAL-SAIL-FLYING-JIB",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SPANKER-PEAK",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SPANKER-THROAT",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SPANKER-VANG-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SPANKER-SHEET-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SPANKER-VANG-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-SPANKER-SHEET-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-01",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-02",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-03",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-04",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-05",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-06",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-07",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-08",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-09",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-10",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-11",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-12",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-13",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-14",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-15",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-16",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-17",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-18",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-19",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-20",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-21",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-22",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-23",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-24",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-25",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-26",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-27",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-28",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-29",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-30",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-31",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-32",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-33",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-34",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-35",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-36",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-37",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-38",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-39",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-40",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-41",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-42",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-43",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-44",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-45",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-CHAINPLATE-46",
+      "category": "chainplate",
+      "bomItemId": "BOM-S3-CHAINPLATES",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F01P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F01P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F02P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F02P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F03P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F03P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F04P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F04P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F05P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F05P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F06P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F06P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F07P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F07P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-01",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-02",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-03",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-04",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-05",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-06",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-07",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-08",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-09",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-10",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-11",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-12",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-13",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FP-14",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-F1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-F1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-F2P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-F2P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-F3P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-F3P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BACKSTAY-F1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F01S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F01S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F02S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F02S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F03S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F03S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F04S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F04S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F05S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F05S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F06S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F06S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-F07S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-F07S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-01",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-02",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-03",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-04",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-05",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-06",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-07",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-08",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-09",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-10",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-11",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-12",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-13",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-FS-14",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-F1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-F1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-F2S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-F2S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-F3S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-F3S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BACKSTAY-F1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M01P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M01P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M02P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M02P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M03P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M03P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M04P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M04P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M05P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M05P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M06P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M06P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M07P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M07P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M08P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M08P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-01",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-02",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-03",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-04",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-05",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-06",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-07",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-08",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-09",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-10",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-11",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-12",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-13",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MP-14",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M2P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M2P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M3P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M3P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M4P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M4P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BACKSTAY-M1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M01S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M01S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M02S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M02S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M03S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M03S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M04S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M04S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M05S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M05S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M06S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M06S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M07S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M07S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-M08S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-M08S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.2",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-01",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-02",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-03",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-04",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-05",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-06",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-07",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-08",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-09",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-10",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-11",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-12",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-13",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-MS-14",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M2S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M2S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M3S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M3S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-M4S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-M4S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BACKSTAY-M1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z01P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z01P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z02P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z02P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z03P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z03P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z04P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z04P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z05P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z05P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-01",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-02",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-03",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-04",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-05",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-06",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-07",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-08",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-09",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-10",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-11",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-12",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-13",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZP-14",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-Z1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-Z1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-Z2P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-Z2P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-Z3P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-Z3P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BACKSTAY-Z1P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z01S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z01S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z02S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z02S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z03S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z03S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z04S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z04S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-LANYARD-Z05S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-SHROUD-Z05S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.9",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-01",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-02",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-03",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-04",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-05",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-06",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-07",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-08",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-09",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-10",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-11",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-12",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-13",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-RAT-ZS-14",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-Z1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-Z1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-Z2S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-Z2S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMLAN-Z3S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-TMSHROUD-Z3S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BACKSTAY-Z1S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-BOBSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.4",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MARTINGALE-BACK",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.0",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MARTINGALE-FORE",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FORESTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.4",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FORETOPSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.0",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FORETOPGALSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FLYINGJIBSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MAINSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.4",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MAINTOPSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.0",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MAINTOPGALSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MAINROYALSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MIZZENSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-1.0",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MIZZENTOPSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.8",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-MIZZENROYALSTAY",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F1-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F1-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F2-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F2-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F3-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F3-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F4-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F4-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M1-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M1-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M2-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M2-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M3-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M3-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M4-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M4-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z1-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z1-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z2-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z2-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z3-P",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z3-S",
+      "category": "rigging_standing",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-F1",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-F2",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-F3",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-F4",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F4-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F4-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-F4-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-F4-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-M1",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-M2",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-M3",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-M4",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M4-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M4-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-M4-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-M4-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-Z1",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-Z2",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SPR-YARD-Z3",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-F2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F4-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-F4-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M1-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M1-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M4-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-M4-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-Z2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-Z2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-Z2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-Z2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-Z3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-Z3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-Z3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SAIL-FORE-STAYSAIL",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-FORE-STAYSAIL",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SAIL-OUTER-JIB",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-OUTER-JIB",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-HAL-SAIL-FLYING-JIB",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-FLYING-JIB",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SPANKER-PEAKHAL",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SPANKER-THROATHAL",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SPANKER-VANG-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SPANKER-SHEET-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SPANKER-VANG-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SPANKER-SHEET-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-F1",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-F2",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-F3",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-F4",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-M1",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-M2",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-M3",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-M4",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-Z2",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-Z3",
+      "category": "sail_square",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-FORE-STAYSAIL",
+      "category": "sail_jib",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-OUTER-JIB",
+      "category": "sail_jib",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-FLYING-JIB",
+      "category": "sail_jib",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SAIL-SPANKER",
+      "category": "sail_spanker",
+      "bomItemId": "BOM-S3-SAILCLOTH",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F1",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F2",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F3",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F4",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F5",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F6",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F7",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-F8",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M1",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M2",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M3",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M4",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M5",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M6",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M7",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-M8",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-Z1",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-Z2",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-Z3",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-Z4",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-Z5",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "PIN-FIFE-Z6",
+      "category": "belaying_pin_fife",
+      "bomItemId": "BOM-S2-BRASSFIT",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "SPR-PATINA-KIT",
+      "category": "finish",
+      "bomItemId": "BOM-S3-FINISH",
+      "auxiliaryBomIds": []
+    }
+  ]
+}
