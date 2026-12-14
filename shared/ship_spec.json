@@ -1647,5 +1647,158 @@
       "baseColor": [0.085, 0.046, 0.024, 1.0],
       "roughness": 0.38
     }
+  },
+  "sprint7LivingAnimations": {
+    "packName": "Extension Pack C — WebGL2 Living Ship Animations & Moonlight Ocean Mode",
+    "packageTier": "upgrade_pack_c",
+    "windSimulation": {
+      "defaultKnots": 12.0,
+      "minKnots": 0.0,
+      "maxKnots": 28.0,
+      "sailBillowAmplitudeMm": 6.8,
+      "sailWaveFreqX": 2.6,
+      "sailWaveFreqY": 1.85,
+      "sailTimeSpeed": 2.35,
+      "luffToLeechPhaseRad": 1.85,
+      "ensign": {
+        "partId": "FLAG-BLACK-ENSIGN",
+        "bomId": "BOM-S3-SAILCLOTH",
+        "extraCostCny": 0.0,
+        "emblemDescription": "Original Obsidian Pearl crossed naval cutlasses, 8-point mariner compass rose & raven wing silhouette in weathered silver-grey on charcoal-black linen",
+        "materialSlot": "sails",
+        "gridCols": 18,
+        "gridRows": 8,
+        "flutterAmplitudeMm": 5.6,
+        "flutterFreqX": 3.4,
+        "flutterTimeSpeed": 5.2,
+        "mounts": [
+          {
+            "nodeName": "FLAG-BLACK-ENSIGN",
+            "location": "main_topgallant_truck",
+            "anchorType": "spar_raked",
+            "hoistXMm": -43.964,
+            "hoistXBottomMm": -42.905,
+            "hoistXTopMm": -44.905,
+            "hoistYMm": 0.0,
+            "hoistZBottomMm": 802.0,
+            "hoistZTopMm": 836.0,
+            "flyLengthMm": 96.0,
+            "taperTipRatio": 0.72
+          },
+          {
+            "nodeName": "FLAG-STERN-ENSIGN",
+            "location": "mizzen_gaff_peak",
+            "anchorType": "gaff_halyard",
+            "halyardNodeName": "FLAG-GAFF-HALYARD",
+            "halyardTopMm": [-405.05, 0.0, 470.6],
+            "halyardBottomMm": [-437.5, 0.0, 338.0],
+            "halyardDiaMm": 0.70,
+            "hoistXMm": -409.42,
+            "hoistXBottomMm": -412.84,
+            "hoistXTopMm": -406.00,
+            "hoistYMm": 0.0,
+            "hoistZBottomMm": 441.2,
+            "hoistZTopMm": 469.2,
+            "flyLengthMm": 54.0,
+            "taperTipRatio": 0.84
+          }
+        ]
+      }
+    },
+    "helmRudderLinkage": {
+      "maxRudderAngleDeg": 30.0,
+      "wheelTurnsLockToLock": 2.5,
+      "gearRatio": 15.0,
+      "rudderNodeName": "HULL-RUDDER",
+      "rudderPivotMm": [-380.0, 0.0, 66.0],
+      "rudderAxisBlender": "Z",
+      "rudderAxisThree": "Y",
+      "helmWheelNodeName": "FIT-HELM-WHEEL",
+      "helmAxlePivotMm": [-175.6, 0.0, 196.033],
+      "helmAxisBlender": "X",
+      "helmAxisThree": "X",
+      "oceanAutoHelmAmpDeg": 5.5,
+      "oceanAutoHelmFreqHz": 0.11
+    },
+    "sailTransition": {
+      "durationSec": 1.6,
+      "easing": "cubic-in-out"
+    },
+    "broadsideSalute": {
+      "side": "starboard",
+      "gunCount": 14,
+      "rippleDelayMs": 95,
+      "recoilDistanceMm": 10.5,
+      "recoilOutSec": 0.14,
+      "recoilReturnSec": 0.65,
+      "recoilDirectionBlender": [0.0, 1.0, 0.0],
+      "recoilDirectionThree": [0.0, 0.0, -1.0],
+      "muzzleFlashDurationSec": 0.16,
+      "muzzleFlashIntensity": 3.2,
+      "muzzleFlashColorHex": "#ff9d3b",
+      "smokeDurationSec": 2.6,
+      "smokeRiseSpeedMs": 0.13,
+      "hullRollImpulseDeg": 1.45,
+      "hullRollDamping": 2.6,
+      "restToleranceMm": 0.001
+    },
+    "stageDropAssembly": {
+      "dropHeightMm": 75.0,
+      "durationSec": 0.55,
+      "staggerMaxSec": 0.24,
+      "dampingRatio": 0.78,
+      "springOmega": 14.0,
+      "restToleranceMm": 0.001
+    },
+    "captainLivingMotion": {
+      "pinSocketDiaMm": 1.0,
+      "pinLocalOffsetMm": [-0.8, -1.75, 0.0],
+      "breathFreqHz": 0.26,
+      "swayPitchMaxDeg": 1.8,
+      "swayRollMaxDeg": 2.2,
+      "helmTurnInfluenceDeg": 6.5,
+      "maxBootLiftMm": 0.0
+    },
+    "stageEnvironmentModes": {
+      "defaultMode": "plinth",
+      "designedWaterlineMm": 95.0,
+      "modes": {
+        "plinth": {
+          "id": "plinth",
+          "labelZh": "胡桃木展台",
+          "labelEn": "Walnut Plinth",
+          "showPlinth": true,
+          "showJigAuto": true,
+          "pitchMaxDeg": 0.0,
+          "rollMaxDeg": 0.0,
+          "heaveMaxMm": 0.0,
+          "ledContrastBoost": 1.0
+        },
+        "ocean": {
+          "id": "ocean",
+          "labelZh": "月夜出海",
+          "labelEn": "Moonlight Ocean",
+          "showPlinth": false,
+          "showJigAuto": false,
+          "waterlineZMm": 95.0,
+          "pitchMaxDeg": 2.2,
+          "rollMaxDeg": 3.2,
+          "heaveMaxMm": 6.5,
+          "ledContrastBoost": 1.38,
+          "skyZenithHex": "#030712",
+          "skyHorizonHex": "#0a1930",
+          "moonColorHex": "#dcecff",
+          "deepWaterHex": "#030d1c",
+          "shallowWaterHex": "#0b2847",
+          "foamColorHex": "#cfe2f5",
+          "gerstnerWaves": [
+            { "dir": [0.92, 0.39], "amplitudeMm": 5.4, "wavelengthMm": 640.0, "steepness": 0.28, "speed": 1.15 },
+            { "dir": [0.76, -0.65], "amplitudeMm": 3.6, "wavelengthMm": 410.0, "steepness": 0.24, "speed": 1.45 },
+            { "dir": [-0.34, 0.94], "amplitudeMm": 2.1, "wavelengthMm": 230.0, "steepness": 0.20, "speed": 1.85 },
+            { "dir": [0.98, -0.18], "amplitudeMm": 1.1, "wavelengthMm": 125.0, "steepness": 0.16, "speed": 2.35 }
+          ]
+        }
+      }
+    }
   }
 }

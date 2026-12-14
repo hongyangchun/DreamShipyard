@@ -110,6 +110,61 @@ async function bootstrap() {
         hud.applyAndSync(true);
         sceneCtrl.renderNow();
       },
+      setStageMode: (mode) => {
+        state.stageMode = mode === "ocean" ? "ocean" : "plinth";
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setWindKnots: (knots) => {
+        state.windKnots = Number(knots);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setWindPaused: (paused) => {
+        state.windPaused = Boolean(paused);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setHelmRudderDeg: (deg) => {
+        state.helmRudderDeg = Number(deg);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      fireBroadside: () => {
+        hud.fireBroadside();
+        sceneCtrl.renderNow();
+      },
+      setCameraCustom: (pos, target, fov = 38) => {
+        sceneCtrl.setCameraCustom(pos, target, fov);
+        sceneCtrl.renderNow();
+      },
+      setPanelsCollapsed: (left, right) => {
+        state.leftPanelCollapsed = Boolean(left);
+        state.rightPanelCollapsed = Boolean(right);
+        hud.syncAllUi();
+      },
+      setStageAnimated: (s) => {
+        hud.stopPlayback();
+        hud.setStage(s, false, false);
+      },
+      getAnimationDiagnostics: () => {
+        sceneCtrl.scene.updateMatrixWorld(true);
+        const cap = sceneCtrl.captainRoot;
+        const pinMm = catalog.sprint7LivingAnimations?.captainLivingMotion?.pinLocalOffsetMm || [-0.8, -1.75, 0.0];
+        let capPinWorld = null;
+        if (cap) {
+          const p = cap.localToWorld(
+            cap.position.clone().set(pinMm[0] * 0.001, pinMm[2] * 0.001, -pinMm[1] * 0.001)
+          );
+          capPinWorld = [p.x, p.y, p.z];
+        }
+        return {
+          shipPivotRot: [sceneCtrl.shipPivot.rotation.x, sceneCtrl.shipPivot.rotation.y, sceneCtrl.shipPivot.rotation.z],
+          shipPivotPos: [sceneCtrl.shipPivot.position.x, sceneCtrl.shipPivot.position.y, sceneCtrl.shipPivot.position.z],
+          captainPinWorld: capPinWorld,
+          isPlaying: state.isPlaying,
+        };
+      },
       setLang: (lang) => {
         state.lang = lang;
         hud.syncAllUi();

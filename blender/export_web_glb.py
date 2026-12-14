@@ -33,6 +33,7 @@ from build_skeleton import extrude_part2d_to_object
 from build_sprint3_rigging import build_sprint3_scene
 from build_sprint5_sculpts import add_sprint5_to_scene
 from build_sprint6_lighting import CYCLES_MAT_TO_SLOT, add_sprint6_lighting_to_scene
+from build_sprint7_animations import add_sprint7_animations_to_scene
 from export_web_catalog import DEFAULT_CATALOG_PATH
 from hull_lines import HullLines
 from mesh_utils import create_tapered_cylinder, ensure_collection
@@ -208,6 +209,107 @@ def _build_sail_textures(size: int = 256) -> tuple[bpy.types.Image, bpy.types.Im
     )
 
 
+def _build_ensign_textures(width: int = 256, height: int = 128) -> tuple[bpy.types.Image, bpy.types.Image]:
+    """Generate 100% original Obsidian Pearl ensign texture (crossed cutlasses + compass rose + raven wings)."""
+    albedo = [0.0] * (width * height * 4)
+    heights = [0.5] * (width * height)
+
+    for py in range(height):
+        v = py / float(height - 1)
+        wy = math.sin(py * 1.6) * 0.5 + 0.5
+        for px in range(width):
+            u = px / float(width - 1)
+            wx = math.sin(px * 1.6) * 0.5 + 0.5
+            weave = 0.5 * (wx + wy)
+            weather = _smooth_noise(px * 0.06, py * 0.06, 137)
+
+            # Deep weathered charcoal-linen base (high-contrast silver emblem on dark field)
+            cloth = 0.22 + 0.08 * weather + 0.04 * weave
+            # Double stitched hem border near perimeter
+            edge = min(u, 1.0 - u, v * 0.65, (1.0 - v) * 0.65)
+            is_border = 0.025 < edge < 0.040
+            if is_border:
+                cloth += 0.14
+
+            # Centered emblem coordinates in normalized aspect-corrected space around (0.44, 0.50)
+            cx = (u - 0.44) * 2.0
+            cy = (v - 0.50) * 1.0
+            r = math.hypot(cx, cy)
+            ang = math.atan2(cy, cx)
+
+            emblem = 0.0
+            # 1. Twin crossed curved naval cutlasses (diagonal X blades + guards)
+            for sgn in (-1.0, 1.0):
+                # Rotate by +/- 36 deg
+                ca, sa = math.cos(sgn * 0.62), math.sin(sgn * 0.62)
+                rx = cx * ca - cy * sa
+                ry = cx * sa + cy * ca
+                # Gentle curved saber arc along rx in [-0.46, +0.46]
+                curve = 0.055 * (rx * rx) - 0.012
+                blade_w = 0.028 * max(0.0, 1.0 - max(0.0, (rx - 0.15) / 0.34))
+                if -0.34 <= rx <= 0.44 and abs(ry - curve) <= blade_w:
+                    emblem = max(emblem, 0.94)
+                # Curved handguard & grip at rx in [-0.44, -0.30]
+                if -0.36 <= rx <= -0.29 and abs(ry) <= 0.085:
+                    emblem = max(emblem, 0.96)
+                if -0.46 <= rx <= -0.33 and abs(ry) <= 0.022:
+                    emblem = max(emblem, 0.90)
+
+            # 2. Central 8-point mariner's compass rose & ring
+            if 0.135 <= r <= 0.165:
+                emblem = max(emblem, 0.92)
+            star_4 = 0.23 * (0.28 + 0.72 * (abs(math.cos(2.0 * ang)) ** 3.2))
+            star_diag = 0.17 * (0.28 + 0.72 * (abs(math.sin(2.0 * ang)) ** 3.5))
+            if r <= max(star_4, star_diag):
+                emblem = max(emblem, 0.98)
+            if r <= 0.042:
+                emblem = 0.18  # Dark obsidian pearl core inside compass rose!
+
+            # 3. Swept stylized twin raven-wing chevrons flanking the compass rose
+            ax = abs(cx)
+            if 0.18 <= ax <= 0.56:
+                t_w = (ax - 0.18) / 0.38
+                wing_top = 0.08 + 0.18 * math.sin(t_w * math.pi * 0.85)
+                wing_bot = wing_top - 0.095 * (1.0 - 0.65 * t_w)
+                feather = 0.022 * math.sin(t_w * math.pi * 6.0)
+                if (wing_bot + feather) <= cy <= wing_top:
+                    emblem = max(emblem, 0.88)
+
+            # Blend silver-bone weathered ink with dark linen cloth
+            if emblem > 0.5:
+                val = emblem * (0.86 + 0.14 * weather)
+                h_val = 0.78 + 0.12 * weave
+            else:
+                val = cloth
+                h_val = 0.40 + 0.25 * weave + 0.12 * weather
+
+            idx4 = (py * width + px) * 4
+            albedo[idx4] = min(1.0, val * 0.98)
+            albedo[idx4 + 1] = min(1.0, val * 0.99)
+            albedo[idx4 + 2] = min(1.0, val * 1.02)
+            albedo[idx4 + 3] = 1.0
+            heights[py * width + px] = h_val
+
+    normals = [0.0] * (width * height * 4)
+    for py in range(height):
+        ym, yp = max(0, py - 1), min(height - 1, py + 1)
+        for px in range(width):
+            xm, xp = max(0, px - 1), min(width - 1, px + 1)
+            dx = (heights[py * width + xp] - heights[py * width + xm]) * 0.55
+            dy = (heights[yp * width + px] - heights[ym * width + px]) * 0.55
+            inv = 1.0 / math.sqrt(dx * dx + dy * dy + 1.0)
+            idx4 = (py * width + px) * 4
+            normals[idx4] = 0.5 - 0.5 * dx * inv
+            normals[idx4 + 1] = 0.5 - 0.5 * dy * inv
+            normals[idx4 + 2] = 0.5 + 0.5 * inv
+            normals[idx4 + 3] = 1.0
+
+    return (
+        _make_packed_image("Tex_Ensign_Albedo", width, height, albedo, is_data=False),
+        _make_packed_image("Tex_Ensign_Normal", width, height, normals, is_data=True),
+    )
+
+
 def _configure_gltf_pbr_mat(
     mat: bpy.types.Material,
     base_color: tuple[float, float, float, float],
@@ -290,6 +392,7 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
     edge_c, _ = _build_plank_textures("LaserEdge", 64, (0.28, 0.17, 0.09), (0.52, 0.34, 0.18), (0.16, 0.09, 0.05), rows=6, cols_butt=1, caulk_px=1, seed=53, bump_strength=0.22)
     spar_c, spar_n = _build_plank_textures("SparWood", 128, (0.80, 0.78, 0.76), (0.98, 0.96, 0.94), (0.66, 0.64, 0.62), rows=2, cols_butt=1, caulk_px=0, seed=67, bump_strength=0.35)
     sail_c, sail_n = _build_sail_textures(256)
+    ensign_c, ensign_n = _build_ensign_textures(256, 128)
 
     obs = spec["sprint6PaintingAndLighting"]["paintSchemes"]["obsidian_weathered"]["materialSlots"]
     c_slot = lambda k: hex_to_linear_rgba(str(obs[k]["baseColorHex"]), 1.0)
@@ -329,6 +432,7 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
         "Mat_S3_RunningRope": dict(base_color=c_slot("running_rigging"), roughness=0.84),
         "Mat_S3_BlackIron": dict(base_color=c_slot("iron_guns"), roughness=0.38, metallic=0.84),
         "Mat_S3_BlackLinenSail": dict(base_color=c_slot("sails"), roughness=0.88, albedo_img=sail_c, normal_img=sail_n, uv_scale=(1.0, 1.0), normal_strength=0.58, multiply_base_color=True),
+        "Mat_S7_BlackEnsign": dict(base_color=(0.88, 0.90, 0.94, 1.0), roughness=0.84, albedo_img=ensign_c, normal_img=ensign_n, uv_scale=(1.0, 1.0), normal_strength=0.52, multiply_base_color=True),
         "Mat_S5_CapCoat": dict(base_color=c_slot("captain_coat"), roughness=0.72),
         "Mat_S5_CapLeather": dict(base_color=(0.14, 0.078, 0.042, 1.0), roughness=0.46),
         "Mat_S5_CapBandana": dict(base_color=c_slot("captain_accent"), roughness=0.68),
@@ -349,7 +453,7 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
     }
     # Ensure dedicated Mat_S2_KeelRudder material for keel/stem/rudder & Mat_S5_CarvedEbony for S2 figurehead placeholder
     keel_mat = bpy.data.materials.get("Mat_S2_KeelRudder") or bpy.data.materials.new("Mat_S2_KeelRudder")
-    for obj_name in ("Hull_KeelAndStem", "Hull_Rudder"):
+    for obj_name in ("Hull_KeelAndStem", "Hull_Rudder", "HULL-RUDDER"):
         kobj = bpy.data.objects.get(obj_name)
         if kobj is not None and isinstance(kobj.data, bpy.types.Mesh):
             kobj.data.materials.clear()
@@ -366,6 +470,8 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
             _configure_gltf_pbr_mat(mat, **cfg)
         if mat.name in CYCLES_MAT_TO_SLOT:
             mat["materialSlot"] = CYCLES_MAT_TO_SLOT[mat.name]
+        elif mat.name == "Mat_S7_BlackEnsign":
+            mat["materialSlot"] = "sails"
         if mat.name in led_mat_zone:
             mat["ledZone"] = led_mat_zone[mat.name]
 
@@ -544,6 +650,12 @@ def _resolve_object_contract(obj: bpy.types.Object, catalog_by_id: dict[str, dic
     if "Sprint6_LedLighting" in col_names or cat_entry.get("isUpgradePackB"):
         extras["isUpgradePackB"] = True
 
+    if "Sprint7_LivingAnimations" in col_names or cat_entry.get("isUpgradePackC"):
+        extras["isUpgradePackC"] = True
+
+    # Deterministic Sprint 7 animRole & physical pivot metadata for WebGL2 living ship engine
+    _attach_sprint7_anim_extras(obj, extras, col_names)
+
     # Deterministic Sprint 6 semantic materialSlot & ledZone tags for live WebGL2 switching
     led_zone = _resolve_led_zone(obj)
     if led_zone:
@@ -556,6 +668,37 @@ def _resolve_object_contract(obj: bpy.types.Object, catalog_by_id: dict[str, dic
     if valid_related:
         extras["relatedPartIds"] = valid_related
     return extras
+
+
+def _attach_sprint7_anim_extras(obj: bpy.types.Object, extras: dict[str, Any], col_names: set[str]) -> None:
+    """Attach explicit Sprint 7 `animRole` and physical pivot metadata to glTF node extras."""
+    explicit_role = str(obj.get("anim_role", "") or "")
+    if explicit_role:
+        extras["animRole"] = explicit_role
+    elif "Sprint3_Sails_Full" in col_names and obj.name.startswith("Full_SAIL-"):
+        extras["animRole"] = "sail"
+    elif extras.get("isCaptain"):
+        extras["animRole"] = "captain"
+    elif extras.get("isDisplayPlinth"):
+        extras["animRole"] = "plinth"
+    elif extras.get("isJig"):
+        extras["animRole"] = "jig"
+
+    if "anim_pivot_mm" in obj:
+        extras["animPivotMm"] = [round(float(v), 3) for v in obj["anim_pivot_mm"]]
+    if "anim_pivot_three_m" in obj:
+        extras["animPivotThreeM"] = [round(float(v), 6) for v in obj["anim_pivot_three_m"]]
+    if "anim_axis" in obj:
+        extras["animAxis"] = str(obj["anim_axis"])
+    if "gun_tag" in obj:
+        extras["gunTag"] = str(obj["gun_tag"])
+        extras["gunTier"] = str(obj.get("gun_tier", ""))
+        extras["gunRippleIndex"] = int(obj.get("gun_ripple_index", 0))
+    if "muzzle_pos_three_m" in obj:
+        extras["muzzlePosThreeM"] = [round(float(v), 6) for v in obj["muzzle_pos_three_m"]]
+    if "ensign_fly_mm" in obj:
+        extras["ensignFlyMm"] = round(float(obj["ensign_fly_mm"]), 3)
+        extras["ensignMount"] = str(obj.get("ensign_mount", ""))
 
 
 def _resolve_led_zone(obj: bpy.types.Object) -> str | None:
@@ -583,8 +726,16 @@ def _resolve_material_slot(obj: bpy.types.Object, pid: str, col_names: set[str])
     if explicit:
         return explicit
     nm = obj.name
-    if nm in ("Hull_KeelAndStem", "Hull_Rudder"):
+    if nm in ("Hull_KeelAndStem", "Hull_Rudder", "HULL-RUDDER"):
         return "keel_rudder"
+    if nm in ("FIT-RUDDER-PINTLES-BLADE",):
+        return "brass_pe"
+    if nm in ("FIT-HELM-WHEEL",):
+        return "bulwark_inner"
+    if nm in ("FLAG-BLACK-ENSIGN", "FLAG-STERN-ENSIGN"):
+        return "sails"
+    if nm == "FLAG-GAFF-HALYARD":
+        return "running_rigging"
     if nm == "FIG-CAPTAIN-JACKDAW" or pid == "FIG-CAPTAIN-JACKDAW":
         return "captain_coat"
     if nm == "FIG-MONKEY-COMPANION" or pid == "FIG-MONKEY-COMPANION":
@@ -668,6 +819,7 @@ def export_unified_glb(out_glb: str = DEFAULT_GLB_PATH) -> dict[str, Any]:
     _add_sprint1_full_stage_meshes(spec, hull)
     add_sprint5_to_scene(spec, hull, captain_station="helm", hide_s2_figurehead_placeholder=False)
     add_sprint6_lighting_to_scene(spec, hull, replace_s2_binnacle_glow=True)
+    add_sprint7_animations_to_scene(spec, hull)
     _convert_all_materials_for_gltf(spec)
     stats = _cleanup_and_tag_scene(catalog_by_id)
 
