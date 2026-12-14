@@ -779,13 +779,13 @@
       "sprint": 5,
       "category": "upgrade_pack_a_resin",
       "material": "12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials",
-      "specMm": "7 sculpted baroque relief pieces, 0.03mm layer",
+      "specMm": "9 physical resin pieces (7 assemblies), 0.03mm layer",
       "netQty": "1",
       "recommendedQtyWithSpare": "1",
       "unit": "set",
       "estUnitCny": 38.0,
       "estSubtotalCny": 38.0,
-      "notes": "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (clears lanterns & spanker boom)"
+      "notes": "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (9 pcs / 7 assemblies; clears windows, lanterns & spanker boom)"
     },
     {
       "bomId": "BOM-S5-RESIN-PROPS",
@@ -30772,7 +30772,7 @@
       "isUpgradePackA": true,
       "materialZh": "12K 光固化高韧灰树脂尾楼浮雕七件套",
       "materialEn": "12K MSLA Resin Stern Relief Suite (7 pcs)",
-      "thicknessOrSize": "5.4 x 3.4 x 79.0 mm",
+      "thicknessOrSize": "5.0 x 3.4 x 79.0 mm",
       "laserSheet": null,
       "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
       "peRef": null,
@@ -30806,7 +30806,7 @@
       "isUpgradePackA": true,
       "materialZh": "12K 光固化高韧灰树脂尾楼浮雕七件套",
       "materialEn": "12K MSLA Resin Stern Relief Suite (7 pcs)",
-      "thicknessOrSize": "5.4 x 3.4 x 79.0 mm",
+      "thicknessOrSize": "5.0 x 3.4 x 79.0 mm",
       "laserSheet": null,
       "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
       "peRef": null,

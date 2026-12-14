@@ -565,10 +565,17 @@ export class ShipSceneController {
       this.controls.object = this.perspCamera;
     }
 
-    const viewDir = isTinySculpt
-      ? new THREE.Vector3(0.45, 0.34, 0.88).normalize()
-      : new THREE.Vector3(0.55, 0.42, 0.85).normalize();
-    const dist = isTinySculpt ? Math.max(0.19, radius * 4.4) : Math.max(0.32, radius * 3.1);
+    const isMaintopCaptain = partId === "FIG-CAPTAIN-JACKDAW" && state.captainStation === "maintop";
+    const viewDir = isMaintopCaptain
+      ? new THREE.Vector3(-0.62, 0.38, 0.68).normalize()
+      : isTinySculpt
+        ? new THREE.Vector3(0.45, 0.34, 0.88).normalize()
+        : new THREE.Vector3(0.55, 0.42, 0.85).normalize();
+    const dist = isMaintopCaptain
+      ? Math.max(0.16, radius * 4.2)
+      : isTinySculpt
+        ? Math.max(0.19, radius * 4.4)
+        : Math.max(0.32, radius * 3.1);
     const toPos = center.clone().addScaledVector(viewDir, dist);
     toPos.y = Math.max(0.05, toPos.y);
 

@@ -44,10 +44,19 @@ class TestSprint5SculptsAndPhotoEtch(unittest.TestCase):
         self.assertGreaterEqual(boat_loa, 108.0)
         self.assertLessEqual(boat_loa, 112.0)
 
+        for fname, exp_groups in s5_audit.EXPECTED_STL_UNION_GROUPS.items():
+            self.assertEqual(
+                stl["files"][fname]["physicalUnionGroups"],
+                exp_groups,
+                f"{fname} physical-union shell group mismatch",
+            )
+
     def test_pe_brass_bridges_and_base_kit_bom_preservation(self) -> None:
         errors, stats = s5_audit.run_sprint5_audit(check_exports=False)
         self.assertEqual(errors, [])
         self.assertGreaterEqual(stats["pe"]["minBridgeMm"], 0.35)
+        self.assertEqual(stats["pe"]["connectedParts"], 83)
+        self.assertEqual(stats["pe"]["connectedBars"], stats["pe"]["carrierBars"])
         self.assertEqual(stats["contract"]["baseKitBomCount"], 33)
         self.assertAlmostEqual(stats["contract"]["baseKitCostCny"], 789.80, places=2)
         self.assertEqual(stats["contract"]["sprint5PartCount"], 43)

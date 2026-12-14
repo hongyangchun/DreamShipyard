@@ -12,7 +12,7 @@
 | `stl/FIG-CAPTAIN-JACKDAW_1to50_36mm.stl` | 身高 `35.6 mm`（鞋底内置 `φ1.0 × 2.5 mm` 铜钉插孔） | 12K 灰树脂 `0.03 mm`；后仰 `45°` 支撑置于鞋底与衣摆背面 | `BOM-S5-RESIN-CAPTAIN` |
 | `stl/FIG-MONKEY-COMPANION_1to50.stl` | 坐姿高 `8.5 mm`（落座于 `PROP-BARREL-01` 桶顶） | 与船长同版 12K 打印，底部轻支撑 | `BOM-S5-RESIN-CAPTAIN` |
 | `stl/SCULPT-FIGUREHEAD_1to50.stl` | 长 `~56 mm`；内置 **`5.15 mm`** 艏膝卡槽（适配 `5.0 mm` `K-02C` + `0.15 mm` 滑配合） | 45° 斜向打印，支撑避开面庞与羽翼正面 | `BOM-S5-RESIN-FIGUREHEAD` |
-| `stl/SCULPT-STERN-RELIEF-SET_1to50.stl` | 7 件套：左右女像柱 + 尾楼海怪卷草额枋 + 侧廊穹顶/莲瓣垂饰 | 背面贴底斜置 `35°–45°`，保留浮雕正面极致锐度 | `BOM-S5-RESIN-STERN` |
+| `stl/SCULPT-STERN-RELIEF-SET_1to50.stl` | 9 件实体树脂件（7 组尾楼雕刻：上下双层左右女像柱 4 件 + 海怪卷草额枋 1 件 + 侧廊穹顶/莲瓣垂饰 4 件） | 背面贴底斜置 `35°–45°`，保留浮雕正面极致锐度 | `BOM-S5-RESIN-STERN` |
 | `stl/PROP-DECK-LIFE-SET_1to50.stl` | 20 件套：6 橡木朗姆酒桶 + 8 佛兰德盘绳 + 6 三角炮弹架 | 底面抬高 `3 mm` 轻支撑，固化后用 `1000#` 水砂修平底面 | `BOM-S5-RESIN-PROPS` |
 | `stl/BOAT-JOLLY-01_1to50_110mm.stl` | `110.0 × 36.0 × 18.0 mm`（壳壁 `>= 1.4 mm`、7 肋骨、4 坐板、4 船桨 + 2 甲板艇座） | 船底朝下抬高 `45°` 倾角，内部免支撑（零破坏肋骨与坐板） | `BOM-S5-RESIN-BOAT` |
 
@@ -33,7 +33,7 @@
 | --- | --- | --- | --- | ---: | ---: |
 | `BOM-S5-RESIN-CAPTAIN` | 12K MSLA Grey Resin Print: Captain Jackdaw (35.6mm) + Ship's Monkey (8.5mm) | 0.03mm layer, 2 watertight STLs | 1 set | ¥26.00 | ¥26.00 |
 | `BOM-S5-RESIN-FIGUREHEAD` | 12K MSLA Resin Print: Baroque Winged-Maiden Figurehead w/ 5.15mm Stem Slot | L56mm, 5.15mm K-02C slot, 0.03mm layer | 1 pc | ¥28.00 | ¥28.00 |
-| `BOM-S5-RESIN-STERN` | 12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials | 7 sculpted baroque relief pieces, 0.03mm layer | 1 set | ¥38.00 | ¥38.00 |
+| `BOM-S5-RESIN-STERN` | 12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials | 9 physical resin pieces (7 assemblies), 0.03mm layer | 1 set | ¥38.00 | ¥38.00 |
 | `BOM-S5-RESIN-PROPS` | 12K MSLA Resin Print: Deck Life Props Set (6 Rum Barrels, 8 Rope Coils, 6 Shot Garlands) | 20 micro-props, 0.03mm layer | 1 set | ¥28.00 | ¥28.00 |
 | `BOM-S5-RESIN-BOAT` | 12K MSLA Resin Print: 1:50 Ship's Jolly Boat (110x36x18mm) + 4 Oars + 2 Deck Chocks | wall >= 1.4mm, 7 ribs, 4 thwarts, 0.03mm layer | 1 set | ¥42.00 | ¥42.00 |
 | `BOM-S5-PE-BRASS` | 0.30mm Half-Hard C260 Brass Photo-Etch Fret (PE-BRASS-01, 83 Etched Details) | 120 x 80 x 0.30mm (0.15mm half-etch) | 2 sheets | ¥24.00 | ¥48.00 |

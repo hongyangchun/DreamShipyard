@@ -88,13 +88,13 @@ def _render_ship_closeup_shots(out_dir: str, tmpdir: str, samples: int, device: 
     # Subtle balanced museum macro accent lights (respecting inverse-square law so charred oak stays obsidian!)
     _add_area_light("S5_CapKey", (-0.06, -0.15, 0.32), (-0.172, 0.022, 0.195), 0.75, (1.0, 0.90, 0.76), 0.24, 0.20, col_cam)
     _add_area_light("S5_BoatKey", (0.14, -0.22, 0.34), (0.111, 0.0, 0.165), 1.15, (1.0, 0.92, 0.80), 0.32, 0.26, col_cam)
-    _add_area_light("S5_BowSculptKey", (0.56, -0.22, 0.32), (0.425, 0.0, 0.218), 1.35, (1.0, 0.90, 0.76), 0.30, 0.24, col_cam)
+    _add_area_light("S5_BowSculptKey", (0.58, -0.22, 0.31), (0.440, 0.0, 0.214), 1.35, (1.0, 0.90, 0.76), 0.30, 0.24, col_cam)
     _add_area_light("S5_SternSculptKey", (-0.64, -0.24, 0.28), (-0.40, 0.0, 0.225), 1.85, (1.0, 0.88, 0.72), 0.34, 0.28, col_cam)
 
     # Shot 01: Captain Jackdaw at Helm + Spoked Wheel + Rum Barrels + Monkey!
     cam01 = _add_camera("Cam_S5_01_CaptainHelm", (-0.095, -0.068, 0.240), (-0.172, 0.022, 0.193), col_cam, lens_mm=56.0)
     # Shot 02a: Upgraded Baroque Winged-Maiden Figurehead cleanly below bowsprit cap (800x900)
-    cam02a = _add_camera("Cam_S5_02a_Figurehead", (0.535, -0.135, 0.252), (0.425, 0.002, 0.218), col_cam, lens_mm=52.0)
+    cam02a = _add_camera("Cam_S5_02a_Figurehead", (0.555, -0.140, 0.244), (0.440, 0.002, 0.214), col_cam, lens_mm=50.0)
     # Shot 02b: Baroque Stern Castle Caryatids + Kraken Crest + Q-Gallery Cupolas + 3 Glowing Lanterns (800x900)
     cam02b = _add_camera("Cam_S5_02b_SternReliefs", (-0.665, -0.165, 0.245), (-0.398, 0.0, 0.226), col_cam, lens_mm=50.0)
     # Shot 03: 110mm Clinker Jolly Boat on Chocks + Oars + Barrels + Rope Coils + Shot Garlands (unobstructed!)
@@ -229,11 +229,17 @@ def _render_resin_stl_and_pe_catalog(out_dir: str, tmpdir: str, samples: int, de
     pe_png = os.path.join(tmpdir, "s5_04_pe_brass.png")
     _rasterize_svg_to_png(pe_svg, pe_png, width_px=960)
 
+    total_stl_mib = sum(
+        os.path.getsize(os.path.join(stl_dir, fn))
+        for fn, *_ in placements
+        if os.path.exists(os.path.join(stl_dir, fn))
+    ) / (1024 * 1024)
+
     compose_04 = r"""
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-stl_p, pe_p, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
+stl_p, pe_p, out_path, mib_txt = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 canvas = Image.new("RGB", (1600, 900), (15, 19, 26))
 im_stl = Image.open(stl_p).convert("RGB").resize((1020, 840), Image.Resampling.LANCZOS)
 canvas.paste(im_stl, (16, 48))
@@ -247,7 +253,7 @@ def load_font(sz):
             pass
     return ImageFont.load_default()
 
-draw.text((20, 12), "DreamShipyard Sprint 5 | 6 Watertight 12K Resin STLs (1.25 MiB, 0 Boundary/Non-Manifold) + PE-BRASS-01 (0.30mm Brass)", fill=(242, 222, 184), font=load_font(21))
+draw.text((20, 12), f"DreamShipyard Sprint 5 | 6 Watertight 12K Resin STLs ({mib_txt} MiB, 0 Floating/Non-Manifold) + PE-BRASS-01 (0.30mm Brass)", fill=(242, 222, 184), font=load_font(20))
 draw.rectangle([16, 48, 1036, 888], outline=(146, 114, 68), width=2)
 
 # Right panel: PE-BRASS-01 120x80mm preview + STL summary table
@@ -257,19 +263,19 @@ im_pe = Image.open(pe_p).convert("RGB")
 im_pe.thumbnail((rw - 16, 360), Image.Resampling.LANCZOS)
 canvas.paste(im_pe, (rx + (rw - im_pe.width) // 2, 56 + (360 - im_pe.height) // 2))
 draw.rectangle([rx, 412, rx + rw, 442], fill=(32, 27, 20))
-draw.text((rx + 12, 418), "PE-BRASS-01 (120x80x0.30mm) | 83 Etched Brass Parts", fill=(242, 212, 144), font=load_font(15))
+draw.text((rx + 12, 418), "PE-BRASS-01 (120x80x0.30mm) | 83/83 Linked Brass Parts", fill=(242, 212, 144), font=load_font(15))
 
 # Spec card below PE preview
 draw.rectangle([rx, 458, rx + rw, 888], fill=(22, 28, 38), outline=(112, 92, 62), width=2)
 draw.text((rx + 16, 472), "12K MSLA RESIN PRINT MANIFEST (0.03mm Layer)", fill=(238, 208, 144), font=load_font(17))
 rows = [
-    ("1. FIG-CAPTAIN-JACKDAW_1to50_36mm.stl", "H35.6mm | dia 1.0x2.5mm brass pin socket"),
-    ("2. FIG-MONKEY-COMPANION_1to50.stl", "H8.5mm | seats atop PROP-BARREL-01"),
-    ("3. SCULPT-FIGUREHEAD_1to50.stl", "L56mm | exact 5.15mm K-02C stem slot"),
-    ("4. SCULPT-STERN-RELIEF-SET_1to50.stl", "7 pcs | Caryatids, Kraken Crest, Cupolas"),
+    ("1. FIG-CAPTAIN-JACKDAW_1to50_36mm.stl", "H35.6mm (1 union) | dia 1.0x2.5mm pin socket"),
+    ("2. FIG-MONKEY-COMPANION_1to50.stl", "H8.5mm (1 union) | seats atop PROP-BARREL-01"),
+    ("3. SCULPT-FIGUREHEAD_1to50.stl", "L56mm (1 union) | exact 5.15mm K-02C slot"),
+    ("4. SCULPT-STERN-RELIEF-SET_1to50.stl", "9 pcs (7 assemblies) | Caryatids, Crest, Cupolas"),
     ("5. PROP-DECK-LIFE-SET_1to50.stl", "20 pcs | 6 Barrels, 8 Coils, 6 Shot Garlands"),
-    ("6. BOAT-JOLLY-01_1to50_110mm.stl", "110x36x18mm | wall>=1.4mm, 7 ribs, 4 oars"),
-    ("7. PE-BRASS-01.dxf / .svg (0.30mm)", "18 Grilles, 3 Crowns, 56 Hinges, Nameplate"),
+    ("6. BOAT-JOLLY-01_1to50_110mm.stl", "110x36x18mm (7 pcs) | closed hull+rudder, 4 oars"),
+    ("7. PE-BRASS-01.dxf / .svg (0.30mm)", "83/83 tabbed to brass runner grid + 100mm ruler"),
 ]
 y_cur = 508
 for title, desc in rows:
@@ -281,22 +287,28 @@ draw.text((rx + 16, 862), "Optional Upgrade Pack A: 43 Part IDs | Est. ¥238.00 
 canvas.save(out_path, "PNG", optimize=True)
 print(f"Saved {out_path}")
 """
-    print(_run_pillow_script(compose_04, [stl_png, pe_png, os.path.join(out_dir, "04_resin_stl_and_pe_catalog.png")]))
+    print(_run_pillow_script(compose_04, [stl_png, pe_png, os.path.join(out_dir, "04_resin_stl_and_pe_catalog.png"), f"{total_stl_mib:.2f}"]))
 
 
 def generate_sprint5_overview_sheet(out_dir: str = RENDERS_SPRINT5_DIR) -> str:
     """Stitch the 4 Sprint 5 renders into a clean 2x2 annotated museum presentation board."""
+    stl_dir = os.path.join(BLUEPRINTS_SPRINT5_DIR, "stl")
+    total_stl_mib = sum(
+        os.path.getsize(os.path.join(stl_dir, fn))
+        for fn in os.listdir(stl_dir)
+        if fn.endswith(".stl")
+    ) / (1024 * 1024)
     items = [
         (os.path.join(out_dir, "01_captain_at_helm_closeup.png"), "01 | 1:50 Captain Jackdaw (35.6mm) at Helm Wheel, Rum Barrels & Ship's Monkey"),
         (os.path.join(out_dir, "02_figurehead_and_stern_sculpts.png"), "02 | Baroque Winged-Maiden Figurehead (5.15mm Slot) & Stern Castle Relief Suite"),
         (os.path.join(out_dir, "03_jolly_boat_and_deck_props.png"), "03 | 110mm Clinker Jolly Boat on Chocks (Clears Cutaway), Oars, Coils & Shot Garlands"),
-        (os.path.join(out_dir, "04_resin_stl_and_pe_catalog.png"), "04 | All 6 Watertight 12K Resin STLs (1.25 MiB) & 0.30mm Brass Photo-Etch Fret (83 Parts)"),
+        (os.path.join(out_dir, "04_resin_stl_and_pe_catalog.png"), f"04 | All 6 Watertight 12K Resin STLs ({total_stl_mib:.2f} MiB) & 0.30mm Brass Photo-Etch Fret (83/83 Linked)"),
     ]
     out_path = os.path.join(out_dir, "sprint5_overview_sheet.png")
     subtitle = (
-        "Optional Museum Upgrade Pack A  |  43 Part IDs (Base 965 + 43 = 1,008)  |  "
-        "6 Watertight 12K Resin STLs (0 Boundary, 0 Non-Manifold, 1.25 MiB)  |  "
-        "PE-BRASS-01 (120x80x0.30mm, 83 Parts)  |  Est. +¥238.00 RMB"
+        f"Optional Museum Upgrade Pack A  |  43 Part IDs (Base 965 + 43 = 1,008)  |  "
+        f"6 Watertight 12K Resin STLs (0 Floating, 0 Non-Manifold, {total_stl_mib:.2f} MiB)  |  "
+        f"PE-BRASS-01 (120x80x0.30mm, 83/83 Linked)  |  Est. +¥238.00 RMB"
     )
     script = r"""
 import json, sys

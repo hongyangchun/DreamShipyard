@@ -44,6 +44,168 @@ from skeleton_parts import Point2D, bbox_of_points, point_to_segment_dist
 
 MAX_TOTAL_STL_BYTES = 12 * 1024 * 1024
 
+EXPECTED_STL_UNION_GROUPS: dict[str, int] = {
+    "FIG-CAPTAIN-JACKDAW_1to50_36mm.stl": 1,
+    "FIG-MONKEY-COMPANION_1to50.stl": 1,
+    "SCULPT-FIGUREHEAD_1to50.stl": 1,
+    "SCULPT-STERN-RELIEF-SET_1to50.stl": 9,   # 9 physical resin pieces (7 assemblies: 4 pilaster tiers + 1 crest + 2 cupolas + 2 finials)
+    "PROP-DECK-LIFE-SET_1to50.stl": 20,       # 6 barrels + 8 rope coils + 6 shot garlands
+    "BOAT-JOLLY-01_1to50_110mm.stl": 7,       # 1 unified boat+transom+stempost+rudder+tiller + 4 oars + 2 chocks
+}
+
+
+def _seg_tri_intersect(
+    p0: tuple[float, float, float],
+    p1: tuple[float, float, float],
+    tri: tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]],
+) -> bool:
+    """Exact Moller-Trumbore segment [p0, p1] vs triangle intersection test."""
+    a, b, c = tri
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    e1x, e1y, e1z = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    e2x, e2y, e2z = c[0] - a[0], c[1] - a[1], c[2] - a[2]
+    px, py, pz = dy * e2z - dz * e2y, dz * e2x - dx * e2z, dx * e2y - dy * e2x
+    det = e1x * px + e1y * py + e1z * pz
+    if abs(det) < 1e-10:
+        return False
+    inv_det = 1.0 / det
+    tx, ty, tz = p0[0] - a[0], p0[1] - a[1], p0[2] - a[2]
+    u = (tx * px + ty * py + tz * pz) * inv_det
+    if u < -1e-6 or u > 1.0 + 1e-6:
+        return False
+    qx, qy, qz = ty * e1z - tz * e1y, tz * e1x - tx * e1z, tx * e1y - ty * e1x
+    v = (dx * qx + dy * qy + dz * qz) * inv_det
+    if v < -1e-6 or u + v > 1.0 + 1e-6:
+        return False
+    t = (e2x * qx + e2y * qy + e2z * qz) * inv_det
+    return -1e-6 <= t <= 1.0 + 1e-6
+
+
+def _tri_bbox(tri: tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]) -> tuple[float, float, float, float, float, float]:
+    a, b, c = tri
+    return (
+        min(a[0], b[0], c[0]), min(a[1], b[1], c[1]), min(a[2], b[2], c[2]),
+        max(a[0], b[0], c[0]), max(a[1], b[1], c[1]), max(a[2], b[2], c[2]),
+    )
+
+
+def _aabbs_overlap(b1: tuple[float, float, float, float, float, float], b2: tuple[float, float, float, float, float, float], tol: float = 1e-4) -> bool:
+    return (
+        b1[0] <= b2[3] + tol and b2[0] <= b1[3] + tol
+        and b1[1] <= b2[4] + tol and b2[1] <= b1[4] + tol
+        and b1[2] <= b2[5] + tol and b2[2] <= b1[5] + tol
+    )
+
+
+def _tris_intersect(
+    t1: tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]],
+    t2: tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]],
+) -> bool:
+    a1, b1, c1 = t1
+    a2, b2, c2 = t2
+    for p0, p1 in ((a1, b1), (b1, c1), (c1, a1)):
+        if _seg_tri_intersect(p0, p1, t2):
+            return True
+    for p0, p1 in ((a2, b2), (b2, c2), (c2, a2)):
+        if _seg_tri_intersect(p0, p1, t1):
+            return True
+    return False
+
+
+def _point_inside_shell(
+    pt: tuple[float, float, float],
+    tris: list[tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]],
+    tri_bbs: list[tuple[float, float, float, float, float, float]],
+) -> bool:
+    """Odd-even +X ray-cast test (perturbed slightly in Y/Z to avoid grazing vertices/edges)."""
+    ox, oy, oz = pt[0], pt[1] + 1.37e-5, pt[2] + 2.11e-5
+    far = (ox + 1e5, oy, oz)
+    hits = 0
+    for tri, bb in zip(tris, tri_bbs):
+        if bb[3] < ox or oy < bb[1] or oy > bb[4] or oz < bb[2] or oz > bb[5]:
+            continue
+        if _seg_tri_intersect((ox, oy, oz), far, tri):
+            hits += 1
+    return (hits % 2) == 1
+
+
+def _count_physical_union_groups(
+    tris: list[tuple[tuple[float, float, float], tuple[float, float, float], tuple[float, float, float]]],
+) -> tuple[int, int]:
+    """Return `(raw_shell_count, physical_union_group_count)` for a binary STL triangle list."""
+    # 1. Connected components via shared vertices
+    v2t: dict[tuple[float, float, float], list[int]] = {}
+    for ti, (a, b, c) in enumerate(tris):
+        v2t.setdefault(a, []).append(ti)
+        v2t.setdefault(b, []).append(ti)
+        v2t.setdefault(c, []).append(ti)
+    seen = [False] * len(tris)
+    shells: list[list[int]] = []
+    for ti in range(len(tris)):
+        if seen[ti]:
+            continue
+        stack = [ti]
+        seen[ti] = True
+        comp: list[int] = []
+        while stack:
+            cur = stack.pop()
+            comp.append(cur)
+            for v in tris[cur]:
+                for nb in v2t[v]:
+                    if not seen[nb]:
+                        seen[nb] = True
+                        stack.append(nb)
+        shells.append(comp)
+
+    n_sh = len(shells)
+    if n_sh <= 1:
+        return n_sh, n_sh
+
+    shell_tris = [[tris[i] for i in comp] for comp in shells]
+    shell_tbbs = [[_tri_bbox(t) for t in st] for st in shell_tris]
+    shell_bbs = [
+        (
+            min(b[0] for b in bbs), min(b[1] for b in bbs), min(b[2] for b in bbs),
+            max(b[3] for b in bbs), max(b[4] for b in bbs), max(b[5] for b in bbs),
+        )
+        for bbs in shell_tbbs
+    ]
+
+    parent = list(range(n_sh))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def shells_touch(i: int, j: int) -> bool:
+        bi, bj = shell_bbs[i], shell_bbs[j]
+        if not _aabbs_overlap(bi, bj):
+            return False
+        ov = (max(bi[0], bj[0]), max(bi[1], bj[1]), max(bi[2], bj[2]), min(bi[3], bj[3]), min(bi[4], bj[4]), min(bi[5], bj[5]))
+        cand_i = [(t, b) for t, b in zip(shell_tris[i], shell_tbbs[i]) if _aabbs_overlap(b, ov)]
+        cand_j = [(t, b) for t, b in zip(shell_tris[j], shell_tbbs[j]) if _aabbs_overlap(b, ov)]
+        for ti_g, b_ti in cand_i:
+            for tj_g, b_tj in cand_j:
+                if _aabbs_overlap(b_ti, b_tj) and _tris_intersect(ti_g, tj_g):
+                    return True
+        # Check complete containment (one closed shell wholly inside another)
+        if _point_inside_shell(shell_tris[i][0][0], shell_tris[j], shell_tbbs[j]):
+            return True
+        if _point_inside_shell(shell_tris[j][0][0], shell_tris[i], shell_tbbs[i]):
+            return True
+        return False
+
+    for i in range(n_sh):
+        for j in range(i + 1, n_sh):
+            ri, rj = find(i), find(j)
+            if ri != rj and shells_touch(i, j):
+                parent[ri] = rj
+
+    groups = len({find(i) for i in range(n_sh)})
+    return n_sh, groups
+
 
 def parse_and_audit_binary_stl(path: str) -> dict[str, Any]:
     """Parse a binary STL file directly from disk and compute full manifold, volume & extent metrics."""
@@ -195,7 +357,11 @@ def _audit_stls(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]:
             continue
         total_bytes += st["bytes"]
         total_tris += st["triangles"]
-        per_file[fname] = {k: v for k, v in st.items() if k != "tris"}
+        raw_shells, union_groups = _count_physical_union_groups(st["tris"])
+        file_rec = {k: v for k, v in st.items() if k != "tris"}
+        file_rec["rawShells"] = raw_shells
+        file_rec["physicalUnionGroups"] = union_groups
+        per_file[fname] = file_rec
         if st["boundaryEdges"] != 0 or st["nonManifoldEdges"] != 0 or st["zeroAreaTriangles"] != 0 or st["nanVerts"] != 0:
             errors.append(
                 f"STL `{fname}` non-watertight: boundary={st['boundaryEdges']}, "
@@ -203,6 +369,12 @@ def _audit_stls(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]:
             )
         if st["volumeMm3"] <= 0.0:
             errors.append(f"STL `{fname}` has non-positive signed volume {st['volumeMm3']} mm³")
+        exp_groups = EXPECTED_STL_UNION_GROUPS.get(fname)
+        if exp_groups is not None and union_groups != exp_groups:
+            errors.append(
+                f"STL `{fname}` physical-union shell group count = {union_groups} "
+                f"(expected exact {exp_groups}; rawShells={raw_shells}) — detached/floating shell detected!"
+            )
 
         ex = st["extentsMm"]
         if fname == "FIG-CAPTAIN-JACKDAW_1to50_36mm.stl":
@@ -234,6 +406,82 @@ def _audit_stls(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]:
         "captainPinDiaMm": cap_pin_dia,
         "files": per_file,
     }
+
+
+def _point_to_poly_boundary_dist(pt: Point2D, poly: list[Point2D]) -> float:
+    best = 1e9
+    n = len(poly)
+    for i in range(n):
+        a, b = poly[i], poly[(i + 1) % n]
+        best = min(best, point_to_segment_dist(pt[0], pt[1], a[0], a[1], b[0], b[1]))
+    return best
+
+
+def _point_to_rect_dist(pt: Point2D, rect: tuple[float, float, float, float]) -> float:
+    x0, y0, x1, y1 = rect
+    dx = max(x0 - pt[0], 0.0, pt[0] - x1)
+    dy = max(y0 - pt[1], 0.0, pt[1] - y1)
+    return math.hypot(dx, dy)
+
+
+def _audit_pe_carrier_connectivity(layout: dict[str, Any], errors: list[str]) -> dict[str, Any]:
+    """Verify contiguous brass carrier runner graph connected to 120x80 outer border & 83/83 part tab connectivity."""
+    bars = layout.get("carrierBars", [])
+    parts = layout["parts"]
+    tab_w = float(layout["supportTabWidthMm"])
+    if tab_w < 0.40:
+        errors.append(f"PE-BRASS-01 supportTabWidthMm={tab_w:.2f}mm < 0.40mm minimum")
+    if not bars:
+        errors.append("PE-BRASS-01 missing carrierBars brass runner grid")
+        return {"carrierBars": 0, "connectedBars": 0, "connectedParts": 0}
+
+    # 1. Every carrier bar must be >= 2.0 mm wide and form 1 single graph connected to the outer border
+    rects = [tuple(float(v) for v in b["rect"]) for b in bars]
+    for b, (x0, y0, x1, y1) in zip(bars, rects):
+        if min(x1 - x0, y1 - y0) < 2.0 - 1e-4:
+            errors.append(f"PE-BRASS-01 carrier bar `{b['id']}` thinner than 2.0mm")
+
+    seeds = [i for i, b in enumerate(bars) if b.get("kind") == "border"]
+    visited = set(seeds)
+    queue = list(seeds)
+    while queue:
+        cur = queue.pop(0)
+        a0, b0, a1, b1 = rects[cur]
+        for nxt in range(len(bars)):
+            if nxt in visited:
+                continue
+            c0, d0, c1, d1 = rects[nxt]
+            if a0 <= c1 + 0.05 and c0 <= a1 + 0.05 and b0 <= d1 + 0.05 and d0 <= b1 + 0.05:
+                visited.add(nxt)
+                queue.append(nxt)
+
+    if len(visited) != len(bars):
+        errors.append(f"PE-BRASS-01 carrier skeleton disconnected: {len(visited)}/{len(bars)} bars reach outer border")
+
+    # 2. Zero overlap between carrier bars and part interiors (excluding cal apron which holds calibration ruler only)
+    bar_polys = [[(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])] for r in rects]
+    for p in parts:
+        for b, bpoly in zip(bars, bar_polys):
+            if polygons_overlap(p.outer_loop, bpoly):
+                errors.append(f"PE-BRASS-01/{p.part_id}: overlaps brass carrier bar `{b['id']}`")
+
+    # 3. Topological tab connectivity: every part MUST have >= 1 tab bridging its outer_loop to a connected carrier bar!
+    connected_rects = [rects[i] for i in visited]
+    connected_parts = 0
+    for p in parts:
+        part_linked = False
+        for p0, p1 in p.tabs:
+            tab_len = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+            d_part = _point_to_poly_boundary_dist(p0, p.outer_loop)
+            d_bar = min(_point_to_rect_dist(p1, r) for r in connected_rects) if connected_rects else 999.0
+            if d_part <= 0.05 and d_bar <= 0.05 and tab_len >= 0.40:
+                part_linked = True
+        if part_linked:
+            connected_parts += 1
+        else:
+            errors.append(f"PE-BRASS-01/{p.part_id}: floating part — no micro-tab bridges part contour to connected brass carrier bar!")
+
+    return {"carrierBars": len(bars), "connectedBars": len(visited), "connectedParts": connected_parts}
 
 
 def _audit_photo_etch(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]:
@@ -272,6 +520,8 @@ def _audit_photo_etch(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]
             if polygons_overlap(parts[i].outer_loop, parts[j].outer_loop):
                 errors.append(f"PE-BRASS-01 overlap between {parts[i].part_id} and {parts[j].part_id}")
 
+    conn = _audit_pe_carrier_connectivity(layout, errors)
+
     # Independent DXF & SVG parse
     dxf_p = os.path.join(BLUEPRINTS_SPRINT5_DIR, "photo_etch", "PE-BRASS-01.dxf")
     svg_p = os.path.join(BLUEPRINTS_SPRINT5_DIR, "photo_etch", "PE-BRASS-01.svg")
@@ -279,8 +529,10 @@ def _audit_photo_etch(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]
         errors.append("Missing PE-BRASS-01.dxf or PE-BRASS-01.svg")
     else:
         lyrs = _parse_dxf_polylines(dxf_p)
-        if "FULL_ETCH" not in lyrs or "HALF_ETCH" not in lyrs:
-            errors.append("PE-BRASS-01.dxf missing FULL_ETCH or HALF_ETCH layers")
+        if "FULL_ETCH" not in lyrs or "HALF_ETCH" not in lyrs or "FRAME_REF" not in lyrs:
+            errors.append("PE-BRASS-01.dxf missing FULL_ETCH, HALF_ETCH, or FRAME_REF layers")
+        elif len(lyrs["FRAME_REF"]) < len(layout.get("carrierBars", [])):
+            errors.append("PE-BRASS-01.dxf missing carrier runner bar polylines on FRAME_REF")
         root = ET.parse(svg_p).getroot()
         if root.attrib.get("width") != "120.000mm" or root.attrib.get("height") != "80.000mm":
             errors.append(f"PE-BRASS-01.svg root dimensions mismatch: {root.attrib.get('width')} x {root.attrib.get('height')}")
@@ -288,8 +540,17 @@ def _audit_photo_etch(spec: dict[str, Any], errors: list[str]) -> dict[str, Any]
         cal_el = root.find(".//s:rect[@id='CALIBRATION_RULER']", ns)
         if cal_el is None or abs(float(cal_el.attrib["width"]) - 100.0) > 1e-3 or abs(float(cal_el.attrib["height"]) - 10.0) > 1e-3:
             errors.append("PE-BRASS-01.svg missing or mis-sized 100.0 x 10.0 mm CALIBRATION_RULER")
+        if root.find(".//s:g[@id='CARRIER_FRAME']", ns) is None:
+            errors.append("PE-BRASS-01.svg missing CARRIER_FRAME brass runner skeleton group")
 
-    return {"etchedParts": len(parts), "minBridgeMm": round(min_bridge, 3), "sheetSizeMm": [120.0, 80.0]}
+    return {
+        "etchedParts": len(parts),
+        "connectedParts": conn["connectedParts"],
+        "carrierBars": conn["carrierBars"],
+        "connectedBars": conn["connectedBars"],
+        "minBridgeMm": round(min_bridge, 3),
+        "sheetSizeMm": [120.0, 80.0],
+    }
 
 
 def _audit_cross_end_consistency(errors: list[str]) -> dict[str, Any]:
@@ -374,8 +635,9 @@ def main() -> int:
     print(
         f"OK: Sprint 5 STL, PE-BRASS-01 & Upgrade Pack A audit passed "
         f"({st['fileCount']} watertight STLs, {st['totalTriangles']:,} tris, {st['totalSizeMiB']:.2f} MiB <= 12 MiB, "
-        f"captainPin={st['captainPinDiaMm']:.2f}mm, figureheadSlot={st['figureheadSlotMm']:.3f}mm; "
-        f"PE-BRASS-01=120x80mm {pe['etchedParts']} parts minBridge={pe['minBridgeMm']:.2f}mm 0 overlaps; "
+        f"unionGroups=1/1/1/9/20/7, captainPin={st['captainPinDiaMm']:.2f}mm, figureheadSlot={st['figureheadSlotMm']:.3f}mm; "
+        f"PE-BRASS-01=120x80mm {pe['connectedParts']}/{pe['etchedParts']} parts linked to {pe['connectedBars']}/{pe['carrierBars']} carrier bars "
+        f"minBridge={pe['minBridgeMm']:.2f}mm 0 overlaps; "
         f"Contract={ct['sprint5PartCount']} S5 parts / {ct['sprint5BomCount']} Pack A BOM + {ct['baseKitBomCount']} base ¥{ct['baseKitCostCny']:.2f} RMB; "
         f"{ct['glbSprint5PartIds']} S5 GLB partIds verified)."
     )

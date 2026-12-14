@@ -344,16 +344,67 @@ def build_captain_mesh_local(spec: dict[str, Any], col: bpy.types.Collection, ma
     _append_lathe_closed_bm(bm, [(2.62, 16.9), (2.82, 17.5), (2.62, 18.1)], center_mm=(0.0, 0.0, 0.0), segments=16, mat_idx=1, scale_xy=(1.04, 1.24))
     _append_box_mat(bm, (2.78, 0.0, 17.5), (0.45, 1.15, 1.15), (0.0, 0.0, 0.0), mat_idx=6)
 
-    # 3. Right arm raised holding open antique brass compass!
-    _append_tube_mat(bm, [(0.2, -3.9, 25.8), (1.4, -5.1, 22.6), (3.8, -4.3, 24.4)], 1.25, 1.02, segments=10, mat_idx=0)
-    _append_lathe_closed_bm(bm, [(1.18, 0.0), (1.36, 1.2), (1.15, 1.5)], center_mm=(3.5, -4.4, 23.8), segments=10, mat_idx=0)
-    _append_sphere_mat(bm, (4.4, -3.9, 24.8), (0.78, 0.68, 0.68), subdiv=2, mat_idx=4)
+    # 3. Right arm raised in a smooth 6-point curved spline holding open antique brass compass (forearm-aligned cuff!)
+    _append_tube_mat(
+        bm,
+        [
+            (0.1, -3.5, 25.8),
+            (0.65, -4.55, 24.35),
+            (1.35, -5.05, 23.05),
+            (2.25, -4.85, 23.15),
+            (3.15, -4.42, 23.85),
+            (4.05, -4.05, 24.55),
+        ],
+        1.22,
+        0.92,
+        segments=12,
+        mat_idx=0,
+    )
+    # Turned-back flared coat cuff strictly aligned along the forearm tangent + peeking linen sleeve
+    _append_tube_mat(
+        bm,
+        [(2.68, -4.64, 23.48), (3.18, -4.41, 23.87), (3.72, -4.18, 24.29)],
+        1.24,
+        1.42,
+        segments=12,
+        mat_idx=0,
+    )
+    _append_tube_mat(
+        bm,
+        [(3.60, -4.23, 24.20), (4.22, -3.96, 24.68)],
+        0.88,
+        0.78,
+        segments=10,
+        mat_idx=3,
+    )
+    _append_sphere_mat(bm, (4.45, -3.88, 24.85), (0.78, 0.68, 0.68), subdiv=2, mat_idx=4)
     # Open antique brass pocket compass in right palm
     _append_lathe_closed_bm(bm, [(1.10, 0.0), (1.15, 0.55), (0.95, 0.72)], center_mm=(5.1, -3.6, 25.3), segments=12, mat_idx=6)
     _append_box_mat(bm, (4.3, -3.6, 26.2), (0.28, 1.85, 1.75), (0.0, -28.0, 0.0), mat_idx=6)
 
     # 4. Left arm resting swaggeringly on curved steel cutlass hilt + tucked flintlock pistol
-    _append_tube_mat(bm, [(0.1, 3.9, 25.8), (-0.4, 5.1, 22.0), (0.8, 4.3, 18.8)], 1.25, 1.02, segments=10, mat_idx=0)
+    _append_tube_mat(
+        bm,
+        [
+            (0.1, 3.5, 25.8),
+            (-0.25, 4.65, 24.0),
+            (-0.35, 5.05, 22.1),
+            (0.18, 4.72, 20.3),
+            (0.85, 4.22, 18.8),
+        ],
+        1.22,
+        0.94,
+        segments=12,
+        mat_idx=0,
+    )
+    _append_tube_mat(
+        bm,
+        [(0.15, 4.74, 20.4), (0.68, 4.35, 19.15)],
+        1.22,
+        1.36,
+        segments=10,
+        mat_idx=0,
+    )
     _append_sphere_mat(bm, (1.1, 4.0, 18.3), (0.76, 0.68, 0.68), subdiv=2, mat_idx=4)
     # Cutlass basket hilt & curved blade sweeping aft-downward cleanly outside coat
     _append_sphere_mat(bm, (1.1, 4.1, 17.6), (0.95, 0.75, 1.15), subdiv=1, mat_idx=6)
@@ -444,11 +495,25 @@ def build_monkey_mesh_local(col: bpy.types.Collection, mats: dict[str, bpy.types
         _append_tube_mat(bm, [(0.0, sy, 1.2), (1.8, sy * 1.1, 1.8), (2.2, sy * 0.9, 0.55)], 0.65, 0.52, segments=8, mat_idx=0)
         _append_tube_mat(bm, [(0.6, sy * 0.9, 4.7), (2.1, sy * 0.85, 4.4), (2.5, sy * 0.35, 5.2)], 0.52, 0.42, segments=8, mat_idx=0)
     _append_lathe_closed_bm(bm, [(0.75, 0.0), (0.75, 0.35)], center_mm=(2.8, 0.0, 5.25), segments=12, mat_idx=2)
-    # Expressive S-curled prehensile tail arching up behind
+    # Expressive smooth 10-point S-curled prehensile tail arching organically up behind
     _append_tube_mat(
         bm,
-        [(-1.6, 0.0, 0.9), (-3.2, 0.4, 2.2), (-3.6, 0.8, 4.8), (-2.6, 0.9, 7.0), (-1.4, 0.7, 7.6), (-1.1, 0.5, 6.8)],
-        0.48, 0.28, segments=8, mat_idx=0,
+        [
+            (-1.35, 0.0, 1.05),
+            (-2.25, 0.18, 1.45),
+            (-3.05, 0.42, 2.35),
+            (-3.55, 0.65, 3.60),
+            (-3.62, 0.80, 4.95),
+            (-3.28, 0.86, 6.18),
+            (-2.62, 0.84, 7.08),
+            (-1.88, 0.74, 7.52),
+            (-1.32, 0.60, 7.34),
+            (-1.12, 0.48, 6.78),
+        ],
+        0.48,
+        0.26,
+        segments=10,
+        mat_idx=0,
     )
 
     obj = _finalize_multimat_object(bm, "FIG-MONKEY-COMPANION", col, mat_list, smooth=True)
@@ -496,7 +561,7 @@ def _append_wing_feather_blade(
 
 
 def build_figurehead_mesh(spec: dict[str, Any], col: bpy.types.Collection, mats: dict[str, bpy.types.Material]) -> bpy.types.Object:
-    """Build upgraded baroque Winged-Maiden Figurehead (~56mm long) with exact 5.15mm stem knee slot."""
+    """Build upgraded baroque Winged-Maiden Figurehead (~56mm span) with exact 5.15mm stem slot & 0 bow collisions."""
     fh = spec["sprint5MicroCarvingAndFigures"]["figurehead"]
     slot_w = float(fh["mountingSlotWidthMm"])  # exact 5.15 mm!
     half_slot = 0.5 * slot_w                   # exact 2.575 mm!
@@ -506,32 +571,28 @@ def build_figurehead_mesh(spec: dict[str, Any], col: bpy.types.Collection, mats:
     bm = bmesh.new()
 
     # 1. Exact U-channel stem mounting saddle gripping K-02C (5.0mm + 0.15mm slip = 5.150mm exact!)
-    # Oriented along the knee-of-the-head slope near X=[399..421], Z=[192..212], Y_inner = +/- 2.575 mm!
-    # Built as a single manifold U-channel extrusion along local X so inner cheeks sit at EXACT Y = +/- 2.575 mm
+    # Positioned strictly in the collision-free prow corridor ahead of Hull_KeelAndStem (X >= 424.8),
+    # strictly above RIG-ST-MARTINGALE-BACK (Z >= Z_mart + 2mm) and below RIG-ST-BOBSTAY (Z <= Z_bob - 2mm).
     u_prof_yz = [
-        (-5.6, -slot_depth),
+        (-5.2, -slot_depth),
         (-half_slot, -slot_depth),
         (-half_slot, 0.0),
         (half_slot, 0.0),
         (half_slot, -slot_depth),
-        (5.6, -slot_depth),
-        (6.4, 2.2),
-        (0.0, 5.2),
-        (-6.4, 2.2),
+        (5.2, -slot_depth),
+        (5.8, 1.8),
+        (0.0, 4.6),
+        (-5.8, 1.8),
     ]
     x_stations = [
-        (398.0, 189.0, 0.92),
-        (408.0, 197.0, 1.00),
-        (417.0, 204.5, 1.00),
-        (424.0, 210.5, 0.90),
+        (425.0, 198.2, 0.86),
+        (430.5, 202.0, 0.94),
+        (436.0, 205.8, 0.96),
+        (441.5, 209.6, 0.88),
     ]
     u_rings: list[list[bmesh.types.BMVert]] = []
     for xs, zs, z_sc in x_stations:
-        ring = []
-        for yp, zp in u_prof_yz:
-            # Keep inner slot walls strictly at +/- half_slot (5.150mm exact!)
-            y_val = yp if abs(abs(yp) - half_slot) < 1e-4 else yp
-            ring.append(bm.verts.new(pt_mm_to_m(xs, y_val, zs + zp * z_sc)))
+        ring = [bm.verts.new(pt_mm_to_m(xs, yp, zs + zp * z_sc)) for yp, zp in u_prof_yz]
         u_rings.append(ring)
     m_u = len(u_prof_yz)
     for k in range(len(u_rings) - 1):
@@ -545,40 +606,66 @@ def build_figurehead_mesh(spec: dict[str, Any], col: bpy.types.Collection, mats:
     f0.material_index = 0
     f1.material_index = 0
 
-    # 2. Flowing fluted baroque gown & sculpted bodice soaring cleanly BELOW bowsprit cap & spritsail yard!
+    # 2. Flowing fluted baroque gown & sculpted bodice soaring cleanly between bobstay & martingale stays
     _append_elliptical_loft_mat(
         bm,
         [
-            ((410.0, 0.0, 198.0), 7.6, 5.2, -38.0),
-            ((421.0, 0.0, 208.5), 7.0, 5.8, -40.0),
-            ((431.0, 0.0, 219.0), 6.0, 5.4, -36.0),
-            ((439.0, 0.0, 228.0), 5.0, 4.4, -28.0),
-            ((443.5, 0.0, 233.5), 3.3, 3.1, -18.0),
+            ((429.5, 0.0, 202.0), 6.2, 4.8, -36.0),
+            ((436.5, 0.0, 207.2), 6.2, 5.2, -38.0),
+            ((443.5, 0.0, 213.2), 5.6, 4.9, -35.0),
+            ((449.5, 0.0, 219.2), 4.8, 4.2, -28.0),
+            ((453.0, 0.0, 223.2), 3.4, 3.1, -18.0),
         ],
         segments=16,
         mat_idx=0,
     )
-    # Sculpted gown drapery scroll folds along flanks
+    # Sculpted gown drapery scroll folds along flanks (deeply overlapped into saddle & bodice)
     for sy in (-1.0, 1.0):
-        _append_tube_mat(bm, [(402.0, sy * 4.2, 194.0), (416.0, sy * 5.2, 205.5), (430.0, sy * 4.4, 218.5)], 2.1, 1.3, segments=8, mat_idx=0)
-        _append_tube_mat(bm, [(406.0, sy * 3.8, 189.0), (420.0, sy * 4.8, 201.0), (432.0, sy * 3.8, 212.5)], 1.7, 1.0, segments=8, mat_idx=0)
+        _append_tube_mat(bm, [(426.5, sy * 3.8, 199.5), (436.0, sy * 4.7, 207.0), (446.0, sy * 4.0, 215.8)], 2.0, 1.25, segments=8, mat_idx=0)
+        _append_tube_mat(bm, [(428.5, sy * 3.5, 195.5), (438.5, sy * 4.3, 203.0), (447.5, sy * 3.5, 211.0)], 1.65, 1.0, segments=8, mat_idx=0)
 
-    # 3. Sculpted maiden head, crown diadem & sweeping windblown hair tresses (cleanly below bowsprit!)
-    _append_sphere_mat(bm, (446.5, 0.0, 238.5), (4.4, 3.9, 4.7), (0.0, -16.0, 0.0), subdiv=2, mat_idx=0)
-    _append_lathe_closed_bm(bm, [(4.2, 0.0), (4.4, 1.3), (3.5, 2.1)], center_mm=(446.2, 0.0, 241.5), segments=14, mat_idx=1)
-    for dy_h in (-2.2, 0.0, 2.2):
+    # 3. Continuous sculpted neck (>= 2.0mm overlap into BOTH bodice & skull!), head, crown & windblown hair
+    _append_tube_mat(
+        bm,
+        [(450.2, 0.0, 220.2), (452.8, 0.0, 223.6), (455.2, 0.0, 227.6)],
+        2.35,
+        2.05,
+        segments=12,
+        mat_idx=0,
+    )
+    _append_sphere_mat(bm, (456.0, 0.0, 229.0), (3.8, 3.4, 4.1), (0.0, -16.0, 0.0), subdiv=2, mat_idx=0)
+    _append_lathe_closed_bm(bm, [(3.5, 0.0), (3.7, 1.1), (2.9, 1.8)], center_mm=(455.8, 0.0, 231.8), segments=14, mat_idx=1)
+    # Windblown hair tresses rooted deep inside skull & flowing outboard of bobstay (|Y| >= 2.2mm) into upper back/wings!
+    for sy in (-1.0, 1.0):
         _append_tube_mat(
             bm,
-            [(445.0, dy_h, 241.0), (436.0, dy_h * 1.4, 239.0), (425.0, dy_h * 1.7, 232.5), (415.0, dy_h * 1.6, 224.0)],
-            2.3, 0.9, segments=8, mat_idx=0,
+            [
+                (455.2, sy * 1.4, 229.8),
+                (450.0, sy * 3.3, 227.5),
+                (443.0, sy * 4.6, 222.5),
+                (435.5, sy * 5.0, 216.2),
+            ],
+            2.15,
+            1.15,
+            segments=8,
+            mat_idx=0,
         )
+    # Center dorsal hair lock tucked cleanly underneath bobstay into upper shoulders
+    _append_tube_mat(
+        bm,
+        [(454.5, 0.0, 227.6), (449.5, 0.0, 223.2), (444.5, 0.0, 217.5)],
+        1.9,
+        1.1,
+        segments=8,
+        mat_idx=0,
+    )
 
-    # 4. Four-tier sculpted baroque feathered wings sweeping majestically aft below bowsprit
+    # 4. Four-tier sculpted baroque feathered wings sweeping aft outboard of bobstay/stem & ahead of headrails (X >= 420.5)
     wing_tiers = [
-        ((435.0, 4.4, 227.5), (416.0, 13.6, 241.0), (398.0, 15.6, 234.5), 11.2, 2.5, 3.1),
-        ((433.0, 4.8, 221.5), (412.5, 14.5, 231.5), (396.0, 14.5, 222.5), 9.8, 2.2, 2.8),
-        ((430.5, 4.6, 215.5), (411.0, 13.0, 221.0), (397.5, 12.4, 212.0), 8.4, 1.9, 2.5),
-        ((427.0, 4.2, 210.0), (410.5, 10.6, 211.5), (399.5, 9.6, 203.5), 6.6, 1.6, 2.1),
+        ((447.0, 3.4, 218.2), (433.0, 12.2, 231.2), (420.5, 14.5, 226.5), 9.6, 2.4, 2.9),
+        ((444.5, 3.8, 213.2), (430.5, 13.0, 222.5), (420.5, 13.8, 216.5), 8.6, 2.1, 2.6),
+        ((441.5, 3.8, 208.2), (429.0, 11.8, 213.2), (421.0, 11.8, 207.2), 7.5, 1.9, 2.3),
+        ((438.0, 3.6, 203.2), (428.0, 9.6, 204.2), (422.5, 9.2, 199.0), 6.2, 1.6, 2.0),
     ]
     for sign in (1.0, -1.0):
         for p0, p1, p2, c0, c1, th in wing_tiers:
@@ -589,24 +676,32 @@ def build_figurehead_mesh(spec: dict[str, Any], col: bpy.types.Collection, mats:
                 (p2[0], sign * p2[1], p2[2]),
                 c0, c1, th, mat_idx=0,
             )
-        # Outstretched sculpted arms holding antique brass seabird lantern emblem
+        # Outstretched sculpted arms extending deep (>= 1.8mm overlap) into the antique brass seabird lantern core!
         _append_tube_mat(
             bm,
-            [(436.0, sign * 4.4, 227.0), (446.5, sign * 3.4, 231.5), (455.0, sign * 1.9, 234.5)],
-            2.10, 1.30, segments=8, mat_idx=0,
+            [
+                (448.2, sign * 3.6, 218.8),
+                (453.5, sign * 3.1, 220.6),
+                (458.6, sign * 2.0, 222.2),
+                (462.5, sign * 0.5, 223.4),
+            ],
+            1.95,
+            1.28,
+            segments=8,
+            mat_idx=0,
         )
 
-    # 5. Antique brass seabird-lantern emblem held aloft cleanly clear of bowsprit cap (total L~56mm)
+    # 5. Antique brass seabird-lantern emblem held aloft cleanly aft of dolphin striker (X <= 465.6) & below spritsail yard
     _append_lathe_closed_bm(
         bm,
-        [(1.8, -3.2), (3.4, -1.2), (3.6, 1.4), (2.2, 3.2), (0.8, 4.4)],
-        center_mm=(458.0, 0.0, 235.5),
+        [(1.7, -2.8), (3.1, -1.0), (3.2, 1.2), (2.0, 2.8), (0.8, 3.9)],
+        center_mm=(462.4, 0.0, 223.6),
         segments=8,
         mat_idx=1,
     )
     for sign in (1.0, -1.0):
         _append_wing_feather_blade(
-            bm, sign, (458.0, sign * 2.4, 235.5), (454.5, sign * 6.5, 239.0), (450.0, sign * 7.8, 237.0), 4.2, 1.2, 1.5, mat_idx=1
+            bm, sign, (462.2, sign * 1.8, 223.8), (458.5, sign * 5.8, 227.0), (454.0, sign * 7.2, 225.4), 3.8, 1.1, 1.4, mat_idx=1
         )
 
     obj = _finalize_multimat_object(bm, "SCULPT-FIGUREHEAD", col, mat_list, smooth=True)
@@ -635,26 +730,28 @@ def build_stern_relief_suite(
         return _transom_x_at_z(stn, z_mm) - 4.0 * (1.0 - ty * ty) * (0.25 + 0.75 * tz)
 
     # 1. Port & Starboard Baroque Two-Tier Caryatid Pilasters (SCULPT-STERN-PILASTER-P/S)
-    # Split cleanly around the z=198.0mm mid-balcony ledge (radius 2.4mm) so pilasters rest flush between ledges (0 hits!)
+    # Split cleanly around the z=198.0mm mid-balcony ledge and positioned outboard (|Y| >= 37.8mm)
+    # so pilasters cleanly flank STN-WIN-MULLIONS (|Y| <= 33.98mm) & STN-WIN-GLASS with 0 hits!
     for pil in s5_st["pilasters"]:
         pid = str(pil["partId"])
         y_ratio = float(pil["yRatio"])
+        sgn_y = 1.0 if y_ratio >= 0.0 else -1.0
         bm = bmesh.new()
-        for za, zb, is_upper in ((161.5, 194.2, False), (201.8, 241.5, True)):
+        for za, zb, is_upper in ((162.0, 194.2, False), (201.8, 241.5, True)):
             pts_spine = []
             for k in range(7):
                 zk = lerp(za, zb, k / 6.0)
-                yk = y_ratio * _transom_half_w_at_z(hull, zk)
-                xk = transom_aft_x(yk, zk) - 1.5
+                yk = sgn_y * max(37.8, abs(y_ratio) * _transom_half_w_at_z(hull, zk))
+                xk = transom_aft_x(yk, zk) - 1.9
                 pts_spine.append((xk, yk, zk))
-            _append_tube_mat(bm, pts_spine, 2.25, 2.65, segments=10, mat_idx=0)
+            _append_tube_mat(bm, pts_spine, 2.05, 2.40, segments=10, mat_idx=0)
             # Carved caryatid plinth, draped bust & scrolled capital within each gallery tier
-            tier_accents = ((0.14, 2.8, 0), (0.68, 3.1, 0), (0.90, 3.0, 1)) if is_upper else ((0.14, 2.8, 0), (0.85, 2.9, 1))
+            tier_accents = ((0.14, 2.55, 0), (0.68, 2.80, 0), (0.90, 2.65, 1)) if is_upper else ((0.14, 2.50, 0), (0.85, 2.60, 1))
             for f_t, rad_c, mi in tier_accents:
                 zf = lerp(za, zb, f_t)
-                yf = y_ratio * _transom_half_w_at_z(hull, zf)
-                xf = transom_aft_x(yf, zf) - 2.3
-                _append_sphere_mat(bm, (xf, yf, zf), (1.7, rad_c, 2.2), (0.0, -rake_deg, 0.0), subdiv=2, mat_idx=mi)
+                yf = sgn_y * max(37.8, abs(y_ratio) * _transom_half_w_at_z(hull, zf))
+                xf = transom_aft_x(yf, zf) - 2.6
+                _append_sphere_mat(bm, (xf, yf, zf), (1.6, rad_c, 2.1), (0.0, -rake_deg, 0.0), subdiv=2, mat_idx=mi)
         ob = _finalize_multimat_object(bm, pid, col, mat_list, smooth=True)
         _tag_part_ids(ob, [pid])
         objs.append(ob)
@@ -939,10 +1036,66 @@ def build_jolly_boat_assembly(
         f = bm.faces.new(tuple(reversed(qf)) if flip else qf)
         f.material_index = 0
 
-    # External keel bar, stem knee & hung stern rudder + tiller (strictly inside X in [-55.0, +55.0] = 110.0mm LOA!)
-    _append_box_mat(bm, (1.5, 0.0, -0.6), (loa * 0.80, 2.2, 1.8), mat_idx=0)
-    _append_box_mat(bm, (-half_l + 1.6, 0.0, 6.8), (3.0, 1.5, 10.2), (0.0, 6.0, 0.0), mat_idx=1)
-    _append_tube_mat(bm, [(-half_l + 1.8, 0.0, 13.6), (-half_l + 12.0, 0.0, 14.8)], 0.85, 0.55, segments=6, mat_idx=1)
+    # Solid watertight stern transom closure bulkhead & bow stempost apron bridging across Y=0
+    # and overlapping BOTH port & starboard hull planking by >= 0.9 mm (eliminating bow cleft & transom void!)
+    hull_half_l = half_l - 1.5
+    transom_rings: list[list[bmesh.types.BMVert]] = []
+    for tx in (-half_l + 2.7, -half_l + 5.8):
+        tr_ring: list[bmesh.types.BMVert] = []
+        # Walk up starboard edge (-Y), across gunwale, down port edge (+Y) matching transom cross-section
+        for v in vs:
+            hb_t = max(1.0, _jolly_boat_half_beam(-1.0, v, half_b) - 0.35)
+            zt = _jolly_boat_z(-1.0, v, depth - 2.6)
+            tr_ring.append(bm.verts.new(pt_mm_to_m(tx, -hb_t, zt)))
+        for v in reversed(vs):
+            hb_t = max(1.0, _jolly_boat_half_beam(-1.0, v, half_b) - 0.35)
+            zt = _jolly_boat_z(-1.0, v, depth - 2.6)
+            tr_ring.append(bm.verts.new(pt_mm_to_m(tx, hb_t, zt)))
+        transom_rings.append(tr_ring)
+    m_tr = len(transom_rings[0])
+    for k in range(m_tr):
+        kn = (k + 1) % m_tr
+        ft = bm.faces.new((transom_rings[0][k], transom_rings[1][k], transom_rings[1][kn], transom_rings[0][kn]))
+        ft.material_index = 0
+    ft0 = bm.faces.new(list(reversed(transom_rings[0])))
+    ft1 = bm.faces.new(transom_rings[1])
+    ft0.material_index = 0
+    ft1.material_index = 0
+
+    # Solid bow stempost/apron closure bridging across Y=0 from keel to sheer inside X=[+50.2, +54.9]
+    stem_rings: list[list[bmesh.types.BMVert]] = []
+    for sx in (hull_half_l - 3.3, hull_half_l + 1.45):
+        st_ring: list[bmesh.types.BMVert] = []
+        for v in vs:
+            hb_s = max(1.35, _jolly_boat_half_beam(1.0, v, half_b) + 0.10)
+            zs = _jolly_boat_z(1.0, v, depth - 2.6)
+            st_ring.append(bm.verts.new(pt_mm_to_m(sx, -hb_s, zs)))
+        for v in reversed(vs):
+            hb_s = max(1.35, _jolly_boat_half_beam(1.0, v, half_b) + 0.10)
+            zs = _jolly_boat_z(1.0, v, depth - 2.6)
+            st_ring.append(bm.verts.new(pt_mm_to_m(sx, hb_s, zs)))
+        stem_rings.append(st_ring)
+    m_st = len(stem_rings[0])
+    for k in range(m_st):
+        kn = (k + 1) % m_st
+        fs = bm.faces.new((stem_rings[0][k], stem_rings[1][k], stem_rings[1][kn], stem_rings[0][kn]))
+        fs.material_index = 0
+    fs0 = bm.faces.new(list(reversed(stem_rings[0])))
+    fs1 = bm.faces.new(stem_rings[1])
+    fs0.material_index = 0
+    fs1.material_index = 0
+
+    # External keel bar, hung stern rudder overlapping transom & tiller rooted >= 1.8mm deep inside rudder head!
+    _append_box_mat(bm, (1.5, 0.0, -0.6), (loa * 0.88, 2.2, 1.8), mat_idx=0)
+    _append_box_mat(bm, (-half_l + 1.7, 0.0, 7.6), (3.4, 1.6, 12.2), (0.0, 5.0, 0.0), mat_idx=1)
+    _append_tube_mat(
+        bm,
+        [(-half_l + 2.1, 0.0, 11.4), (-half_l + 3.2, 0.0, 13.4), (-half_l + 12.6, 0.0, 14.5)],
+        0.92,
+        0.55,
+        segments=8,
+        mat_idx=1,
+    )
 
     # 7 curved interior ribs + longitudinal floorboards + 4 thwarts (benches) + stern sheets bench
     for rib_i in range(int(jb["ribCount"])):

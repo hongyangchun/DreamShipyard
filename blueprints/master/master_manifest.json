@@ -486,13 +486,13 @@
       "item_id": "BOM-S5-RESIN-STERN",
       "category": "upgrade_pack_a_resin",
       "material": "12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials",
-      "spec_mm": "7 sculpted baroque relief pieces, 0.03mm layer",
+      "spec_mm": "9 physical resin pieces (7 assemblies), 0.03mm layer",
       "net_qty": "1",
       "recommended_qty_with_spare": "1",
       "unit": "set",
       "est_unit_cny": "38.00",
       "est_subtotal_cny": "38.00",
-      "notes": "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (clears lanterns & spanker boom)"
+      "notes": "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (9 pcs / 7 assemblies; clears windows, lanterns & spanker boom)"
     },
     {
       "sprint": 5,

@@ -583,14 +583,14 @@
       "mountingSlotWidthMm": 5.15,
       "mountingSlotToleranceMm": 0.05,
       "mountingSlotDepthMm": 10.5,
-      "anchorXMm": 420.0,
-      "anchorZMm": 218.0
+      "anchorXMm": 438.0,
+      "anchorZMm": 212.0
     },
     "sternReliefs": {
       "stlFile": "SCULPT-STERN-RELIEF-SET_1to50.stl",
       "pilasters": [
-        { "partId": "SCULPT-STERN-PILASTER-P", "side": "P", "zMinMm": 162.0, "zMaxMm": 241.0, "yRatio": 0.87, "widthMm": 5.4, "depthMm": 3.4 },
-        { "partId": "SCULPT-STERN-PILASTER-S", "side": "S", "zMinMm": 162.0, "zMaxMm": 241.0, "yRatio": -0.87, "widthMm": 5.4, "depthMm": 3.4 }
+        { "partId": "SCULPT-STERN-PILASTER-P", "side": "P", "zMinMm": 162.0, "zMaxMm": 241.0, "yRatio": 0.96, "widthMm": 5.0, "depthMm": 3.4 },
+        { "partId": "SCULPT-STERN-PILASTER-S", "side": "S", "zMinMm": 162.0, "zMaxMm": 241.0, "yRatio": -0.96, "widthMm": 5.0, "depthMm": 3.4 }
       ],
       "crest": {
         "partId": "SCULPT-STERN-CREST",

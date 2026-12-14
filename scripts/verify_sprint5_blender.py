@@ -151,6 +151,32 @@ def _audit_jolly_boat_and_chocks(
     bpy.context.view_layer.update()
 
 
+def _audit_figurehead_collisions(
+    s5_bundle: dict[str, Any],
+    bvh_cache: dict[str, BVHTree],
+    errors: list[str],
+) -> None:
+    """Verify SCULPT-FIGUREHEAD clears bowsprit, stays, beakhead grating, headrails & stem with 0 BVHTree hits."""
+    fh = s5_bundle["figurehead"]
+    bvh_fh = _bvh_of(fh, shrink_m=0.00015)
+    bow_avoid = [
+        "SPR-MASTS-AND-YARDS",
+        "RIG-STANDING-STAYS",
+        "RIG-RUNNING-ALL",
+        "Hull_BeakheadGrating",
+        "Hull_BeakheadAndHeadrails",
+        "Hull_KeelAndStem",
+    ]
+    for nm in bow_avoid:
+        tb = bvh_cache.get(nm)
+        if tb is None:
+            errors.append(f"Figurehead BVH audit target `{nm}` missing from scene")
+            continue
+        hits = bvh_fh.overlap(tb)
+        if hits:
+            errors.append(f"SCULPT-FIGUREHEAD collides with `{nm}` ({len(hits)} pairs)")
+
+
 def _audit_stern_and_deck_props(
     spec: dict[str, Any],
     hull: HullLines,
@@ -158,8 +184,9 @@ def _audit_stern_and_deck_props(
     bvh_cache: dict[str, BVHTree],
     errors: list[str],
 ) -> None:
-    """Verify stern reliefs clear lanterns/spanker boom and all 20 props + monkey seat flush with 0 hits."""
+    """Verify stern reliefs clear windows/lanterns/spanker boom and all 20 props + monkey seat flush with 0 hits."""
     lantern_avoid = [
+        "STN-WIN-MULLIONS", "STN-WIN-GLASS",
         "STN-LANTERN-PORT", "STN-LANTERN-PORT-GLOW",
         "STN-LANTERN-CENTER", "STN-LANTERN-CENTER-GLOW",
         "STN-LANTERN-STBD", "STN-LANTERN-STBD-GLOW",
@@ -228,10 +255,11 @@ def main() -> int:
     for o in bpy.data.objects:
         if o.type != "MESH" or o.name.startswith("Studio_") or o.name in {x.name for x in s5_bundle["objects"]}:
             continue
-        if o.name.startswith(("FIT-", "STN-", "ORD-CAR-U", "ORD-BARREL-U", "ORD-BREECHING", "SPR-MASTS", "RIG-", "Full_SAIL-", "Furled_SAIL-", "DK-CUTAWAY", "Deck_Break")):
+        if o.name.startswith(("FIT-", "STN-", "ORD-CAR-U", "ORD-BARREL-U", "ORD-BREECHING", "SPR-MASTS", "RIG-", "Full_SAIL-", "Furled_SAIL-", "DK-CUTAWAY", "Deck_Break")) or o.name in {"Hull_KeelAndStem", "Hull_BeakheadGrating", "Hull_BeakheadAndHeadrails"}:
             bvh_cache[o.name] = _bvh_of(o, shrink_m=0.0001)
 
     seat_errs = _audit_captain_stations(spec, hull, s5_bundle["captain"], bvh_cache, errors)
+    _audit_figurehead_collisions(s5_bundle, bvh_cache, errors)
     _audit_jolly_boat_and_chocks(spec, hull, s5_bundle, bvh_cache, errors)
     _audit_stern_and_deck_props(spec, hull, s5_bundle, bvh_cache, errors)
 
@@ -249,8 +277,9 @@ def main() -> int:
     print(
         f"OK: Sprint 5 headless Blender 3D verification passed "
         f"({len(s5_bundle['objects'])} watertight Sprint 5 meshes, {total_v:,} verts, {total_f:,} faces; "
-        f"Captain 3 stations flush {seat_errs}mm & 0 collisions; Jolly Boat + chocks clear cutaway/hatch/guns; "
-        f"Stern reliefs clear 3 lanterns & spanker boom; 20 props + monkey flush & 0 collisions; GLB={glb_mb:.2f} MiB)."
+        f"Captain 3 stations flush {seat_errs}mm & 0 collisions; Figurehead 0 bow/bowsprit/stay/stem collisions; "
+        f"Jolly Boat + chocks clear cutaway/hatch/guns; Stern reliefs clear transom windows, 3 lanterns & spanker boom; "
+        f"20 props + monkey flush & 0 collisions; GLB={glb_mb:.2f} MiB)."
     )
     return 0
 

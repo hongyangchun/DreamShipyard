@@ -59,8 +59,16 @@ def _rounded_rect_poly(x0: float, y0: float, x1: float, y1: float, ch: float = 0
     ])
 
 
-def _make_lantern_grille(pid: str, x0: float, y0: float, w: float, h: float) -> PhotoEtchPart:
-    """Create a pierced gothic-arch hexagonal lantern window grille with >= 0.70mm brass mullions."""
+def _make_lantern_grille(
+    pid: str,
+    x0: float,
+    y0: float,
+    w: float,
+    h: float,
+    y_bot_runner: float,
+    y_top_runner: float,
+) -> PhotoEtchPart:
+    """Create a pierced gothic-arch hexagonal lantern window grille connected to top & bottom brass runners."""
     outer = _rounded_rect_poly(x0, y0, x0 + w, y0 + h, ch=0.35)
     m = 0.90  # perimeter frame width >= 0.90mm (> 0.35mm min bridge)
     bar_w = 0.75
@@ -82,12 +90,23 @@ def _make_lantern_grille(pid: str, x0: float, y0: float, w: float, h: float) -> 
         [(x0 + 0.45, y0 + 0.45), (x0 + w - 0.45, y0 + 0.45)],
         [(x0 + 0.45, y0 + h - 0.45), (x0 + w - 0.45, y0 + h - 0.45)],
     ]
-    tabs = [((x0 + 0.5 * w, y0), (x0 + 0.5 * w, y0 - 0.65)), ((x0 + 0.5 * w, y0 + h), (x0 + 0.5 * w, y0 + h + 0.65))]
+    tabs = [
+        ((x0 + 0.5 * w, y0), (x0 + 0.5 * w, y_bot_runner)),
+        ((x0 + 0.5 * w, y0 + h), (x0 + 0.5 * w, y_top_runner)),
+    ]
     return PhotoEtchPart(pid, "PE-LANTERN-GRILLES", outer, inners, [], half_lines, tabs)
 
 
-def _make_lantern_crown(pid: str, cx: float, cy: float, r_out: float, r_in: float) -> PhotoEtchPart:
-    """Create a scalloped 6-lobe gothic brass lantern crown ring (`r_out - r_in >= 1.1mm`)."""
+def _make_lantern_crown(
+    pid: str,
+    cx: float,
+    cy: float,
+    r_out: float,
+    r_in: float,
+    x_left_runner: float,
+    x_right_runner: float,
+) -> PhotoEtchPart:
+    """Create a scalloped 6-lobe gothic brass lantern crown ring (`r_out - r_in >= 1.1mm`) connected to flanking runners."""
     outer: list[Point2D] = []
     for i in range(18):
         ang = 2.0 * math.pi * i / 18.0
@@ -95,35 +114,73 @@ def _make_lantern_crown(pid: str, cx: float, cy: float, r_out: float, r_in: floa
         outer.append((cx + rad * math.cos(ang), cy + rad * math.sin(ang)))
     inner = list(reversed(_circle_poly(cx, cy, r_in, n=12)))
     half_ring = _circle_poly(cx, cy, 0.5 * (r_out + r_in), n=12)
-    tabs = [((cx - r_out, cy), (cx - r_out - 0.65, cy)), ((cx + r_out, cy), (cx + r_out + 0.65, cy))]
+    tabs = [
+        ((cx - r_out, cy), (x_left_runner, cy)),
+        ((cx + r_out, cy), (x_right_runner, cy)),
+    ]
     return PhotoEtchPart(pid, "PE-LANTERN-GRILLES", ensure_ccw(outer), [inner], [half_ring], [], tabs)
 
 
-def _make_gunport_hinge(pid: str, x0: float, y0: float, length: float = 8.0, width: float = 1.7) -> PhotoEtchPart:
-    """Create an ornate tapered fleur-de-lis gunport strap hinge with half-etch rivet line."""
+def _make_gunport_hinge(
+    pid: str,
+    x0: float,
+    y0: float,
+    x_runner: float,
+    attach_side: str = "left",
+    length: float = 8.0,
+    width: float = 1.7,
+) -> PhotoEtchPart:
+    """Create an ornate tapered fleur-de-lis gunport strap hinge with its wide butt tabbed directly to a runner bar."""
     ym = y0 + 0.5 * width
     hw = 0.5 * width
-    outer = ensure_ccw([
-        (x0, ym - hw),
-        (x0 + 0.72 * length, ym - 0.68 * hw),
-        (x0 + 0.86 * length, ym - 0.92 * hw),
-        (x0 + length, ym),
-        (x0 + 0.86 * length, ym + 0.92 * hw),
-        (x0 + 0.72 * length, ym + 0.68 * hw),
-        (x0, ym + hw),
-    ])
-    half_lines = [
-        [(x0 + 0.9, ym), (x0 + 0.76 * length, ym)],
-        [(x0 + 1.1, ym - 0.38 * hw), (x0 + 1.1, ym + 0.38 * hw)],
-        [(x0 + 3.4, ym - 0.30 * hw), (x0 + 3.4, ym + 0.30 * hw)],
-        [(x0 + 5.4, ym - 0.28 * hw), (x0 + 5.4, ym + 0.28 * hw)],
-    ]
-    tabs = [((x0, ym), (x0 - 0.60, ym))]
+    if attach_side == "left":
+        outer = ensure_ccw([
+            (x0, ym - hw),
+            (x0 + 0.72 * length, ym - 0.68 * hw),
+            (x0 + 0.86 * length, ym - 0.92 * hw),
+            (x0 + length, ym),
+            (x0 + 0.86 * length, ym + 0.92 * hw),
+            (x0 + 0.72 * length, ym + 0.68 * hw),
+            (x0, ym + hw),
+        ])
+        half_lines = [
+            [(x0 + 0.9, ym), (x0 + 0.76 * length, ym)],
+            [(x0 + 1.1, ym - 0.38 * hw), (x0 + 1.1, ym + 0.38 * hw)],
+            [(x0 + 3.4, ym - 0.30 * hw), (x0 + 3.4, ym + 0.30 * hw)],
+            [(x0 + 5.4, ym - 0.28 * hw), (x0 + 5.4, ym + 0.28 * hw)],
+        ]
+        tabs = [((x0, ym), (x_runner, ym))]
+    else:
+        xr = x0 + length
+        outer = ensure_ccw([
+            (xr, ym + hw),
+            (xr - 0.72 * length, ym + 0.68 * hw),
+            (xr - 0.86 * length, ym + 0.92 * hw),
+            (x0, ym),
+            (xr - 0.86 * length, ym - 0.92 * hw),
+            (xr - 0.72 * length, ym - 0.68 * hw),
+            (xr, ym - hw),
+        ])
+        half_lines = [
+            [(xr - 0.9, ym), (xr - 0.76 * length, ym)],
+            [(xr - 1.1, ym - 0.38 * hw), (xr - 1.1, ym + 0.38 * hw)],
+            [(xr - 3.4, ym - 0.30 * hw), (xr - 3.4, ym + 0.30 * hw)],
+            [(xr - 5.4, ym - 0.28 * hw), (xr - 5.4, ym + 0.28 * hw)],
+        ]
+        tabs = [((xr, ym), (x_runner, ym))]
     return PhotoEtchPart(pid, "PE-GUNPORT-HINGES", outer, [], [], half_lines, tabs)
 
 
-def _make_rudder_pintle(pid: str, x0: float, y0: float, length: float = 16.0, width: float = 2.6) -> PhotoEtchPart:
-    """Create a rudder pintle/gudgeon strap with half-etch bolt heads and knuckle bend line."""
+def _make_rudder_pintle(
+    pid: str,
+    x0: float,
+    y0: float,
+    x_left_runner: float,
+    x_right_runner: float,
+    length: float = 16.0,
+    width: float = 2.6,
+) -> PhotoEtchPart:
+    """Create a rudder pintle/gudgeon strap tabbed at both ends directly into flanking vertical brass runners."""
     outer = _rounded_rect_poly(x0, y0, x0 + length, y0 + width, ch=0.35)
     ym = y0 + 0.5 * width
     half_lines = [
@@ -132,20 +189,50 @@ def _make_rudder_pintle(pid: str, x0: float, y0: float, length: float = 16.0, wi
         [(x0 + 9.8, ym), (x0 + 13.8, ym)],
     ]
     half_loops = [_circle_poly(x0 + dx, ym, 0.42, n=8) for dx in (2.5, 5.5, 10.5, 13.5)]
-    tabs = [((x0, ym), (x0 - 0.65, ym)), ((x0 + length, ym), (x0 + length + 0.65, ym))]
+    tabs = [((x0, ym), (x_left_runner, ym)), ((x0 + length, ym), (x_right_runner, ym))]
     return PhotoEtchPart(pid, "PE-RUDDER-PINTLES", outer, [], half_loops, half_lines, tabs)
 
 
 def build_pe_brass_01_layout(spec: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Build deterministic 120.0 x 80.0 mm PE-BRASS-01 brass photo-etch fret geometry (83 parts)."""
+    """Build deterministic 120.0 x 80.0 mm PE-BRASS-01 fret with contiguous brass carrier runner grid (83/83 connected)."""
     data = spec if spec is not None else load_ship_spec()
     pe = data["sprint5MicroCarvingAndFigures"]["photoEtchBrass"]
     w_mm, h_mm = float(pe["widthMm"]), float(pe["heightMm"])
     parts: list[PhotoEtchPart] = []
 
-    # 1. Plinth Nameplate (1 pc): 84.0 x 10.5 mm at X=[5.0, 89.0], Y=[16.5, 27.0]
+    # Contiguous 0.30 mm brass carrier skeleton (outer 3.5 mm border + >= 2.0 mm internal runner grid)
+    carrier_bars: list[dict[str, Any]] = [
+        {"id": "FRAME-BOT", "kind": "border", "rect": (0.0, 0.0, w_mm, 3.5)},
+        {"id": "FRAME-TOP", "kind": "border", "rect": (0.0, h_mm - 3.5, w_mm, h_mm)},
+        {"id": "FRAME-LEFT", "kind": "border", "rect": (0.0, 0.0, 3.5, h_mm)},
+        {"id": "FRAME-RIGHT", "kind": "border", "rect": (w_mm - 3.5, 0.0, w_mm, h_mm)},
+        # Solid lower calibration ruler apron & primary horizontal runner bars (H0..H3)
+        {"id": "RUNNER-CAL-APRON", "kind": "runner", "rect": (3.5, 3.5, w_mm - 3.5, 16.5)},
+        {"id": "RUNNER-H1", "kind": "runner", "rect": (3.5, 28.6, w_mm - 3.5, 30.6)},
+        {"id": "RUNNER-H2", "kind": "runner", "rect": (3.5, 46.4, w_mm - 3.5, 48.4)},
+        {"id": "RUNNER-H3", "kind": "runner", "rect": (3.5, 62.2, w_mm - 3.5, 64.2)},
+        # Bay 1 vertical runners (flanking medallion & crown 01)
+        {"id": "RUNNER-V1", "kind": "runner", "rect": (90.2, 16.5, 92.2, 28.6)},
+        {"id": "RUNNER-V2", "kind": "runner", "rect": (102.0, 16.5, 104.0, 28.6)},
+        # Bay 2 vertical runner (flanking crowns 02 & 03)
+        {"id": "RUNNER-V3", "kind": "runner", "rect": (105.4, 30.6, 107.4, 46.4)},
+        # Bay 3 vertical runners (pintles & fishbone hinge columns)
+        {"id": "RUNNER-V4", "kind": "runner", "rect": (23.2, 48.4, 25.2, 62.2)},
+        {"id": "RUNNER-V5", "kind": "runner", "rect": (42.8, 48.4, 44.8, 62.2)},
+        {"id": "RUNNER-V6", "kind": "runner", "rect": (62.4, 48.4, 64.4, 62.2)},
+        {"id": "RUNNER-V7", "kind": "runner", "rect": (83.0, 48.4, 85.0, 62.2)},
+        {"id": "RUNNER-V8", "kind": "runner", "rect": (103.6, 48.4, 105.6, 62.2)},
+        # Bay 4 vertical runners (top fishbone hinge tree anchored to H3 & top border)
+        {"id": "RUNNER-VB1", "kind": "runner", "rect": (22.1, 64.2, 24.1, 76.5)},
+        {"id": "RUNNER-VB2", "kind": "runner", "rect": (42.7, 64.2, 44.7, 76.5)},
+        {"id": "RUNNER-VB3", "kind": "runner", "rect": (63.3, 64.2, 65.3, 76.5)},
+        {"id": "RUNNER-VB4", "kind": "runner", "rect": (83.9, 64.2, 85.9, 76.5)},
+        {"id": "RUNNER-VB5", "kind": "runner", "rect": (104.5, 64.2, 106.5, 76.5)},
+    ]
+
+    # 1. Plinth Nameplate (1 pc): 84.0 x 10.5 mm in Bay 1 (Y=[17.3, 27.8]), tabbed to CAL-APRON & H1
     np_w, np_h = float(pe["nameplateSizeMm"][0]), float(pe["nameplateSizeMm"][1])
-    npx0, npy0 = 5.0, 16.5
+    npx0, npy0 = 5.0, 17.3
     np_outer = _rounded_rect_poly(npx0, npy0, npx0 + np_w, npy0 + np_h, ch=1.2)
     np_inner_border = _rounded_rect_poly(npx0 + 1.2, npy0 + 1.2, npx0 + np_w - 1.2, npy0 + np_h - 1.2, ch=0.7)
     np_rivets = [
@@ -154,10 +241,10 @@ def build_pe_brass_01_layout(spec: dict[str, Any] | None = None) -> dict[str, An
         for ry in (2.4, np_h - 2.4)
     ]
     np_tabs = [
-        ((npx0 + 16.0, npy0), (npx0 + 16.0, npy0 - 0.65)),
-        ((npx0 + np_w - 16.0, npy0), (npx0 + np_w - 16.0, npy0 - 0.65)),
-        ((npx0 + 16.0, npy0 + np_h), (npx0 + 16.0, npy0 + np_h + 0.65)),
-        ((npx0 + np_w - 16.0, npy0 + np_h), (npx0 + np_w - 16.0, npy0 + np_h + 0.65)),
+        ((npx0 + 16.0, npy0), (npx0 + 16.0, 16.5)),
+        ((npx0 + np_w - 16.0, npy0), (npx0 + np_w - 16.0, 16.5)),
+        ((npx0 + 16.0, npy0 + np_h), (npx0 + 16.0, 28.6)),
+        ((npx0 + np_w - 16.0, npy0 + np_h), (npx0 + np_w - 16.0, 28.6)),
     ]
     parts.append(
         PhotoEtchPart(
@@ -174,8 +261,8 @@ def build_pe_brass_01_layout(spec: dict[str, Any] | None = None) -> dict[str, An
         )
     )
 
-    # 2. Spoked Helm Hub Medallion (1 pc): dia 6.4 mm at (96.0, 21.75)
-    mcx, mcy, mr = 96.0, 21.75, 3.2
+    # 2. Spoked Helm Hub Medallion (1 pc): dia 6.4 mm in Bay 1 between V1 (92.2) & V2 (102.0)
+    mcx, mcy, mr = 97.1, 22.55, 3.2
     med_lines = [
         [(mcx + 1.0 * math.cos(a), mcy + 1.0 * math.sin(a)), (mcx + 2.6 * math.cos(a), mcy + 2.6 * math.sin(a))]
         for a in (k * math.pi / 4.0 for k in range(8))
@@ -188,43 +275,92 @@ def build_pe_brass_01_layout(spec: dict[str, Any] | None = None) -> dict[str, An
             [],
             [_circle_poly(mcx, mcy, 2.5, n=16), _circle_poly(mcx, mcy, 0.9, n=10)],
             med_lines,
-            [((mcx - mr, mcy), (mcx - mr - 0.65, mcy)), ((mcx + mr, mcy), (mcx + mr + 0.65, mcy))],
+            [((mcx - mr, mcy), (92.2, mcy)), ((mcx + mr, mcy), (102.0, mcy))],
         )
     )
 
-    # 3. Three Ornate Pierced Lantern Crowns (3 pcs)
-    parts.append(_make_lantern_crown("PE-LANTERN-CROWN-01", 107.0, 21.75, 3.2, 1.85))
-    parts.append(_make_lantern_crown("PE-LANTERN-CROWN-02", 112.2, 33.4, 2.9, 1.65))
-    parts.append(_make_lantern_crown("PE-LANTERN-CROWN-03", 112.2, 41.2, 2.9, 1.65))
+    # 3. Three Ornate Pierced Lantern Crowns (3 pcs) tabbed cleanly to V2/V3 & right outer frame
+    parts.append(_make_lantern_crown("PE-LANTERN-CROWN-01", 110.25, 22.55, 3.2, 1.85, 104.0, 116.5))
+    parts.append(_make_lantern_crown("PE-LANTERN-CROWN-02", 111.95, 34.7, 2.9, 1.65, 107.4, 116.5))
+    parts.append(_make_lantern_crown("PE-LANTERN-CROWN-03", 111.95, 42.3, 2.9, 1.65, 107.4, 116.5))
 
-    # 4. Eighteen Pierced Hexagonal Filigree Lantern Window Grilles (6 center + 12 flanking)
+    # 4. Eighteen Pierced Hexagonal Filigree Lantern Window Grilles (tabbed top & bottom to H1/H2/H3)
     for i in range(6):
-        parts.append(_make_lantern_grille(f"PE-LANTERN-GRILLE-{i + 1:02d}", 5.0 + i * 7.5, 29.6, 6.4, 14.2))
+        parts.append(_make_lantern_grille(f"PE-LANTERN-GRILLE-{i + 1:02d}", 4.6 + i * 7.4, 31.4, 6.4, 14.2, 30.6, 46.4))
     for i in range(9):
-        parts.append(_make_lantern_grille(f"PE-LANTERN-GRILLE-{i + 7:02d}", 51.4 + i * 6.3, 30.8, 5.2, 12.2))
+        parts.append(_make_lantern_grille(f"PE-LANTERN-GRILLE-{i + 7:02d}", 49.4 + i * 6.2, 32.4, 5.2, 12.2, 30.6, 46.4))
     for i in range(3):
-        parts.append(_make_lantern_grille(f"PE-LANTERN-GRILLE-{i + 16:02d}", 5.0 + i * 6.3, 46.8, 5.2, 12.2))
+        parts.append(_make_lantern_grille(f"PE-LANTERN-GRILLE-{i + 16:02d}", 4.6 + i * 6.2, 49.2, 5.2, 12.2, 48.4, 62.2))
 
-    # 5. Four Rudder Pintle/Gudgeon Straps (4 pcs)
-    pintle_coords = [(25.4, 48.0), (43.4, 48.0), (25.4, 53.6), (43.4, 53.6)]
-    for idx, (px, py) in enumerate(pintle_coords, start=1):
-        parts.append(_make_rudder_pintle(f"PE-PINTLE-{idx:02d}", px, py))
+    # 5. Four Rudder Pintle/Gudgeon Straps (4 pcs) bridging V4-V5 & V5-V6 in Bay 3
+    pintle_specs = [
+        (26.0, 50.6, 25.2, 42.8),
+        (45.6, 50.6, 44.8, 62.4),
+        (26.0, 57.4, 25.2, 42.8),
+        (45.6, 57.4, 44.8, 62.4),
+    ]
+    for idx, (px, py, xl, xr) in enumerate(pintle_specs, start=1):
+        parts.append(_make_rudder_pintle(f"PE-PINTLE-{idx:02d}", px, py, xl, xr))
 
-    # 6. Fifty-Six Ornate Gunport Strap Hinges (28 pairs = 56 pcs)
+    # 6. Fifty-Six Ornate Gunport Strap Hinges (28 pairs = 56 pcs) on fishbone vertical runner trees!
     hinge_idx = 1
-    # Block A: 6 cols x 4 rows = 24 hinges in X=[62.2, 114.8], Y=[47.2, 58.6]
-    for r in range(4):
-        for c in range(6):
-            parts.append(_make_gunport_hinge(f"PE-HINGE-{hinge_idx:02d}", 62.2 + c * 8.9, 47.2 + r * 3.1))
+    # Block A (Bay 3): 5 fishbone columns x 5 rows = 25 hinges attached to V6, V7, V8
+    bay3_cols = [
+        (65.2, 64.4, "left"),
+        (74.2, 83.0, "right"),
+        (85.8, 85.0, "left"),
+        (94.8, 103.6, "right"),
+        (106.4, 105.6, "left"),
+    ]
+    for r in range(5):
+        hy = 49.4 + r * 2.55
+        for hx, rx, side in bay3_cols:
+            parts.append(_make_gunport_hinge(f"PE-HINGE-{hinge_idx:02d}", hx, hy, rx, attach_side=side))
             hinge_idx += 1
-    # Block B: 11 + 11 + 10 = 32 hinges across top row Y=[61.6, 72.2]
-    row_counts = (11, 11, 10)
-    for r, n_cols in enumerate(row_counts):
+    # Block B (Bay 4): 11 + 10 + 10 = 31 hinges attached to FRAME-LEFT & VB1..VB5
+    bay4_cols = [
+        (4.3, 3.5, "left"),
+        (13.3, 22.1, "right"),
+        (24.9, 24.1, "left"),
+        (33.9, 42.7, "right"),
+        (45.5, 44.7, "left"),
+        (54.5, 63.3, "right"),
+        (66.1, 65.3, "left"),
+        (75.1, 83.9, "right"),
+        (86.7, 85.9, "left"),
+        (95.7, 104.5, "right"),
+        (107.3, 106.5, "left"),
+    ]
+    for r, n_cols in enumerate((11, 10, 10)):
+        hy = 65.4 + r * 3.45
         for c in range(n_cols):
-            parts.append(_make_gunport_hinge(f"PE-HINGE-{hinge_idx:02d}", 5.4 + c * 9.9, 61.6 + r * 3.8))
+            hx, rx, side = bay4_cols[c]
+            parts.append(_make_gunport_hinge(f"PE-HINGE-{hinge_idx:02d}", hx, hy, rx, attach_side=side))
             hinge_idx += 1
 
-    cal_box = (10.0, 4.8, 110.0, 14.8)  # exact 100.0 x 10.0 mm calibration ruler bar
+    # 17 etched-through window bays strictly bounded by the solid unbroken brass carrier skeleton
+    # (zero FULL_ETCH lines cross any brass T-junction, so the entire frame + runners stay 1 monolithic brass sheet!)
+    bay_voids: list[dict[str, Any]] = [
+        {"id": "BAY-1A", "rect": (3.5, 16.5, 90.2, 28.6)},
+        {"id": "BAY-1B", "rect": (92.2, 16.5, 102.0, 28.6)},
+        {"id": "BAY-1C", "rect": (104.0, 16.5, 116.5, 28.6)},
+        {"id": "BAY-2A", "rect": (3.5, 30.6, 105.4, 46.4)},
+        {"id": "BAY-2B", "rect": (107.4, 30.6, 116.5, 46.4)},
+        {"id": "BAY-3A", "rect": (3.5, 48.4, 23.2, 62.2)},
+        {"id": "BAY-3B", "rect": (25.2, 48.4, 42.8, 62.2)},
+        {"id": "BAY-3C", "rect": (44.8, 48.4, 62.4, 62.2)},
+        {"id": "BAY-3D", "rect": (64.4, 48.4, 83.0, 62.2)},
+        {"id": "BAY-3E", "rect": (85.0, 48.4, 103.6, 62.2)},
+        {"id": "BAY-3F", "rect": (105.6, 48.4, 116.5, 62.2)},
+        {"id": "BAY-4A", "rect": (3.5, 64.2, 22.1, 76.5)},
+        {"id": "BAY-4B", "rect": (24.1, 64.2, 42.7, 76.5)},
+        {"id": "BAY-4C", "rect": (44.7, 64.2, 63.3, 76.5)},
+        {"id": "BAY-4D", "rect": (65.3, 64.2, 83.9, 76.5)},
+        {"id": "BAY-4E", "rect": (85.9, 64.2, 104.5, 76.5)},
+        {"id": "BAY-4F", "rect": (106.5, 64.2, 116.5, 76.5)},
+    ]
+
+    cal_box = (10.0, 4.2, 110.0, 14.2)  # exact 100.0 x 10.0 mm calibration ruler bar on solid lower apron
     return {
         "sheetId": str(pe["sheetId"]),
         "widthMm": w_mm,
@@ -233,12 +369,14 @@ def build_pe_brass_01_layout(spec: dict[str, Any] | None = None) -> dict[str, An
         "halfEtchDepthMm": float(pe["halfEtchDepthMm"]),
         "supportTabWidthMm": float(pe["supportTabWidthMm"]),
         "calibrationBoxMm": cal_box,
+        "carrierBars": carrier_bars,
+        "bayVoids": bay_voids,
         "parts": parts,
     }
 
 
 def build_pe_brass_dxf(layout: dict[str, Any]) -> str:
-    """Serialize PE-BRASS-01 (120 x 80 mm) to universal R12 DXF with FULL_ETCH (ACI 1) & HALF_ETCH (ACI 5)."""
+    """Serialize PE-BRASS-01 (120 x 80 mm) to universal R12 DXF with contiguous brass carrier grid & tabs."""
     w, h = float(layout["widthMm"]), float(layout["heightMm"])
     tab_w = float(layout["supportTabWidthMm"])
     cx0, cy0, cx1, cy1 = layout["calibrationBoxMm"]
@@ -258,11 +396,17 @@ def build_pe_brass_dxf(layout: dict[str, Any]) -> str:
         "0", "ENDTAB", "0", "ENDSEC", "0", "SECTION", "2", "ENTITIES",
     ]
 
-    # Outer brass fret border & inner frame cutout reference
+    # Outer brass fret border, unbroken bay cutouts (FULL_ETCH) & carrier bar reference geometry (FRAME_REF)
     _dxf_polyline(lines, "FULL_ETCH", rect_loop(0.0, 0.0, w, h), closed=True)
     _dxf_polyline(lines, "FRAME_REF", rect_loop(3.5, 3.5, w - 3.5, h - 3.5), closed=True)
+    for bar in layout["carrierBars"]:
+        bx0, by0, bx1, by1 = bar["rect"]
+        _dxf_polyline(lines, "FRAME_REF", rect_loop(bx0, by0, bx1, by1), closed=True)
+    for bay in layout["bayVoids"]:
+        vx0, vy0, vx1, vy1 = bay["rect"]
+        _dxf_polyline(lines, "FULL_ETCH", rect_loop(vx0, vy0, vx1, vy1), closed=True)
 
-    # 100.0 x 10.0 mm Calibration Ruler Bar (HALF_ETCH)
+    # 100.0 x 10.0 mm Calibration Ruler Bar (HALF_ETCH on solid lower brass apron)
     _dxf_polyline(lines, "HALF_ETCH", rect_loop(cx0, cy0, cx1, cy1), closed=True)
     for k in range(1, 10):
         tx = cx0 + k * 10.0
@@ -292,18 +436,32 @@ def build_pe_brass_dxf(layout: dict[str, Any]) -> str:
 
 
 def build_pe_brass_svg(layout: dict[str, Any]) -> str:
-    """Serialize PE-BRASS-01 to true 1:1 millimeter SVG (RED=#FF0000 FULL_ETCH, BLUE=#0000FF HALF_ETCH)."""
+    """Serialize PE-BRASS-01 to true 1:1 millimeter SVG showing contiguous brass carrier frame, runners & tabs."""
     w, h = float(layout["widthMm"]), float(layout["heightMm"])
     tab_w = float(layout["supportTabWidthMm"])
     cx0, cy0, cx1, cy1 = layout["calibrationBoxMm"]
 
+    carrier_els: list[str] = []
     full_els: list[str] = [f'  <rect id="SHEET_OUTER" x="0.0000" y="0.0000" width="{w:.4f}" height="{h:.4f}"/>']
+    for bar in layout["carrierBars"]:
+        bx0, by0, bx1, by1 = bar["rect"]
+        carrier_els.append(
+            f'  <rect id="{bar["id"]}" data-carrier-kind="{bar["kind"]}" '
+            f'x="{bx0:.4f}" y="{h - by1:.4f}" width="{bx1 - bx0:.4f}" height="{by1 - by0:.4f}"/>'
+        )
+    for bay in layout["bayVoids"]:
+        vx0, vy0, vx1, vy1 = bay["rect"]
+        full_els.append(
+            f'  <rect id="{bay["id"]}" data-bay-void="true" '
+            f'x="{vx0:.4f}" y="{h - vy1:.4f}" width="{vx1 - vx0:.4f}" height="{vy1 - vy0:.4f}"/>'
+        )
+
     half_els: list[str] = [
         f'  <rect id="CALIBRATION_RULER" x="{cx0:.4f}" y="{h - cy1:.4f}" width="{cx1 - cx0:.4f}" height="{cy1 - cy0:.4f}"/>'
     ]
     text_els: list[str] = [
         f'  <text x="{0.5 * (cx0 + cx1):.4f}" y="{h - (cy0 + 6.4):.4f}" font-size="2.5" text-anchor="middle" dominant-baseline="central">CAL 100.0 x 10.0 mm | PE-BRASS-01 | 0.30mm BRASS</text>',
-        f'  <text x="{0.5 * w:.4f}" y="2.0000" font-size="1.9" font-weight="bold" text-anchor="middle" dominant-baseline="central">DREAMSHIPYARD OBSIDIAN PEARL 1:50 | PE-BRASS-01 (120x80x0.30mm) | RED=FULL_ETCH BLUE=HALF_ETCH</text>',
+        f'  <text x="{0.5 * w:.4f}" y="1.8500" font-size="1.85" font-weight="bold" text-anchor="middle" dominant-baseline="central">DREAMSHIPYARD OBSIDIAN PEARL 1:50 | PE-BRASS-01 (120x80x0.30mm) | RED=FULL_ETCH BLUE=HALF_ETCH</text>',
     ]
     for k in range(1, 10):
         tx = cx0 + k * 10.0
@@ -335,7 +493,9 @@ def build_pe_brass_svg(layout: dict[str, Any]) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.3f}mm" height="{h:.3f}mm" viewBox="0 0 {w:.3f} {h:.3f}">',
         "<defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>",
         f'<rect width="{w:.3f}" height="{h:.3f}" fill="#FAF6EE"/>',
-        f'<rect x="3.5000" y="3.5000" width="{w - 7.0:.4f}" height="{h - 7.0:.4f}" fill="none" stroke="#998A6E" stroke-width="0.18" stroke-dasharray="1.2,0.8"/>',
+        '<g id="CARRIER_FRAME" fill="#E8D29D" fill-opacity="0.80" stroke="none">',
+        *carrier_els,
+        "</g>",
         '<g id="HALF_ETCH" fill="none" stroke="#0000FF" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round">',
         *half_els,
         "</g>",
@@ -516,7 +676,7 @@ def build_sprint5_catalog_and_bom(spec: dict[str, Any] | None = None) -> tuple[l
     raw_bom = [
         ("BOM-S5-RESIN-CAPTAIN", "upgrade_pack_a_resin", "12K MSLA Grey Resin Print: Captain Jackdaw (35.6mm) + Ship's Monkey (8.5mm)", "0.03mm layer, 2 watertight STLs", 1, 1, "set", "[Optional Upgrade Pack A] FIG-CAPTAIN-JACKDAW_1to50_36mm.stl + FIG-MONKEY-COMPANION_1to50.stl"),
         ("BOM-S5-RESIN-FIGUREHEAD", "upgrade_pack_a_resin", "12K MSLA Resin Print: Baroque Winged-Maiden Figurehead w/ 5.15mm Stem Slot", "L56mm, 5.15mm K-02C slot, 0.03mm layer", 1, 1, "pc", "[Optional Upgrade Pack A] SCULPT-FIGUREHEAD_1to50.stl (upgrades Sprint 2 placeholder)"),
-        ("BOM-S5-RESIN-STERN", "upgrade_pack_a_resin", "12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials", "7 sculpted baroque relief pieces, 0.03mm layer", 1, 1, "set", "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (clears lanterns & spanker boom)"),
+        ("BOM-S5-RESIN-STERN", "upgrade_pack_a_resin", "12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials", "9 physical resin pieces (7 assemblies), 0.03mm layer", 1, 1, "set", "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (9 pcs / 7 assemblies; clears windows, lanterns & spanker boom)"),
         ("BOM-S5-RESIN-PROPS", "upgrade_pack_a_resin", "12K MSLA Resin Print: Deck Life Props Set (6 Rum Barrels, 8 Rope Coils, 6 Shot Garlands)", "20 micro-props, 0.03mm layer", 1, 1, "set", "[Optional Upgrade Pack A] PROP-DECK-LIFE-SET_1to50.stl"),
         ("BOM-S5-RESIN-BOAT", "upgrade_pack_a_resin", "12K MSLA Resin Print: 1:50 Ship's Jolly Boat (110x36x18mm) + 4 Oars + 2 Deck Chocks", "wall >= 1.4mm, 7 ribs, 4 thwarts, 0.03mm layer", 1, 1, "set", "[Optional Upgrade Pack A] BOAT-JOLLY-01_1to50_110mm.stl (clears DK-CUTAWAY-MAIN)"),
         ("BOM-S5-PE-BRASS", "upgrade_pack_a_photo_etch", "0.30mm Half-Hard C260 Brass Photo-Etch Fret (PE-BRASS-01, 83 Etched Details)", "120 x 80 x 0.30mm (0.15mm half-etch)", 1, 2, "sheets", "[Optional Upgrade Pack A] PE-BRASS-01.dxf/.svg: 18 lantern grilles, 3 crowns, 56 hinges, nameplate, 4 pintles, medallion"),
@@ -570,7 +730,7 @@ def build_sprint5_readme(spec: dict[str, Any], parts: list[dict[str, Any]], bom_
         "| `stl/FIG-CAPTAIN-JACKDAW_1to50_36mm.stl` | 身高 `35.6 mm`（鞋底内置 `φ1.0 × 2.5 mm` 铜钉插孔） | 12K 灰树脂 `0.03 mm`；后仰 `45°` 支撑置于鞋底与衣摆背面 | `BOM-S5-RESIN-CAPTAIN` |",
         "| `stl/FIG-MONKEY-COMPANION_1to50.stl` | 坐姿高 `8.5 mm`（落座于 `PROP-BARREL-01` 桶顶） | 与船长同版 12K 打印，底部轻支撑 | `BOM-S5-RESIN-CAPTAIN` |",
         "| `stl/SCULPT-FIGUREHEAD_1to50.stl` | 长 `~56 mm`；内置 **`5.15 mm`** 艏膝卡槽（适配 `5.0 mm` `K-02C` + `0.15 mm` 滑配合） | 45° 斜向打印，支撑避开面庞与羽翼正面 | `BOM-S5-RESIN-FIGUREHEAD` |",
-        "| `stl/SCULPT-STERN-RELIEF-SET_1to50.stl` | 7 件套：左右女像柱 + 尾楼海怪卷草额枋 + 侧廊穹顶/莲瓣垂饰 | 背面贴底斜置 `35°–45°`，保留浮雕正面极致锐度 | `BOM-S5-RESIN-STERN` |",
+        "| `stl/SCULPT-STERN-RELIEF-SET_1to50.stl` | 9 件实体树脂件（7 组尾楼雕刻：上下双层左右女像柱 4 件 + 海怪卷草额枋 1 件 + 侧廊穹顶/莲瓣垂饰 4 件） | 背面贴底斜置 `35°–45°`，保留浮雕正面极致锐度 | `BOM-S5-RESIN-STERN` |",
         "| `stl/PROP-DECK-LIFE-SET_1to50.stl` | 20 件套：6 橡木朗姆酒桶 + 8 佛兰德盘绳 + 6 三角炮弹架 | 底面抬高 `3 mm` 轻支撑，固化后用 `1000#` 水砂修平底面 | `BOM-S5-RESIN-PROPS` |",
         "| `stl/BOAT-JOLLY-01_1to50_110mm.stl` | `110.0 × 36.0 × 18.0 mm`（壳壁 `>= 1.4 mm`、7 肋骨、4 坐板、4 船桨 + 2 甲板艇座） | 船底朝下抬高 `45°` 倾角，内部免支撑（零破坏肋骨与坐板） | `BOM-S5-RESIN-BOAT` |",
         "",
@@ -628,6 +788,14 @@ def build_all_sprint5_pure_outputs(spec: dict[str, Any] | None = None) -> dict[s
             "stl/PROP-DECK-LIFE-SET_1to50.stl",
             "stl/BOAT-JOLLY-01_1to50_110mm.stl",
         ],
+        "stlPhysicalPieceCounts": {
+            "FIG-CAPTAIN-JACKDAW_1to50_36mm.stl": 1,
+            "FIG-MONKEY-COMPANION_1to50.stl": 1,
+            "SCULPT-FIGUREHEAD_1to50.stl": 1,
+            "SCULPT-STERN-RELIEF-SET_1to50.stl": 9,
+            "PROP-DECK-LIFE-SET_1to50.stl": 20,
+            "BOAT-JOLLY-01_1to50_110mm.stl": 7,
+        },
         "photoEtchSheet": {
             "sheetId": str(pe["sheetId"]),
             "widthMm": float(pe["widthMm"]),
@@ -635,6 +803,7 @@ def build_all_sprint5_pure_outputs(spec: dict[str, Any] | None = None) -> dict[s
             "thicknessMm": float(pe["thicknessMm"]),
             "halfEtchDepthMm": float(pe["halfEtchDepthMm"]),
             "etchedComponentCount": len(layout["parts"]),
+            "carrierBarCount": len(layout["carrierBars"]),
             "counts": pe["counts"],
             "dxfFile": "photo_etch/PE-BRASS-01.dxf",
             "svgFile": "photo_etch/PE-BRASS-01.svg",

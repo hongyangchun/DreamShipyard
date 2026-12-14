@@ -17,6 +17,14 @@
     "stl/PROP-DECK-LIFE-SET_1to50.stl",
     "stl/BOAT-JOLLY-01_1to50_110mm.stl"
   ],
+  "stlPhysicalPieceCounts": {
+    "FIG-CAPTAIN-JACKDAW_1to50_36mm.stl": 1,
+    "FIG-MONKEY-COMPANION_1to50.stl": 1,
+    "SCULPT-FIGUREHEAD_1to50.stl": 1,
+    "SCULPT-STERN-RELIEF-SET_1to50.stl": 9,
+    "PROP-DECK-LIFE-SET_1to50.stl": 20,
+    "BOAT-JOLLY-01_1to50_110mm.stl": 7
+  },
   "photoEtchSheet": {
     "sheetId": "PE-BRASS-01",
     "widthMm": 120.0,
@@ -24,6 +32,7 @@
     "thicknessMm": 0.3,
     "halfEtchDepthMm": 0.15,
     "etchedComponentCount": 83,
+    "carrierBarCount": 21,
     "counts": {
       "lanternGrilles": 18,
       "lanternCrowns": 3,
@@ -91,7 +100,7 @@
       "auxiliaryBomIds": [],
       "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
       "peRef": null,
-      "sizeSpecMm": "5.4 x 3.4 x 79.0 mm"
+      "sizeSpecMm": "5.0 x 3.4 x 79.0 mm"
     },
     {
       "partId": "SCULPT-STERN-PILASTER-S",
@@ -100,7 +109,7 @@
       "auxiliaryBomIds": [],
       "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
       "peRef": null,
-      "sizeSpecMm": "5.4 x 3.4 x 79.0 mm"
+      "sizeSpecMm": "5.0 x 3.4 x 79.0 mm"
     },
     {
       "partId": "SCULPT-STERN-CREST",
