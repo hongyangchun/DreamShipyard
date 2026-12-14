@@ -129,6 +129,42 @@ def _validate_decks_and_clearances(spec: dict[str, Any], hull: HullLines, errors
                 )
 
 
+def _validate_sprint1_fabrication(spec: dict[str, Any], errors: list[str]) -> None:
+    """Validate Sprint 1 fabrication sheet bounds, tolerances, and planking/deck deductions."""
+    fab = spec.get("sprint1Fabrication")
+    if not isinstance(fab, dict):
+        errors.append("Missing `sprint1Fabrication` section in shared/ship_spec.json")
+        return
+
+    sheets = fab.get("sheets", {})
+    for key, exp_t in (("birch5mm", 5.0), ("basswood3mm", 3.0)):
+        sh = sheets.get(key)
+        if not isinstance(sh, dict):
+            errors.append(f"Missing sprint1Fabrication.sheets.{key}")
+            continue
+        if abs(float(sh.get("thicknessMm", 0)) - exp_t) > 1e-4:
+            errors.append(f"Sheet {key} thicknessMm != {exp_t}")
+        w, h, m = float(sh.get("widthMm", 0)), float(sh.get("heightMm", 0)), float(sh.get("borderMarginMm", 0))
+        if abs(w - 600.0) > 1e-3 or abs(h - 400.0) > 1e-3 or m < 5.0:
+            errors.append(f"Sheet {key} must be 600x400mm with borderMarginMm >= 5mm")
+        if abs(float(sh.get("usableWidthMm", 0)) - (w - 2.0 * m)) > 1e-3:
+            errors.append(f"Sheet {key} usableWidthMm mismatch")
+        if abs(float(sh.get("usableHeightMm", 0)) - (h - 2.0 * m)) > 1e-3:
+            errors.append(f"Sheet {key} usableHeightMm mismatch")
+
+    tol = fab.get("tolerancesMm", {})
+    if abs(float(tol.get("plankingDeductionMm", 0)) - (float(tol.get("firstPlankingMm", 0)) + float(tol.get("secondPlankingMm", 0)))) > 1e-4:
+        errors.append("plankingDeductionMm must equal firstPlankingMm + secondPlankingMm")
+    if abs(float(tol.get("deckTotalDeductionMm", 0)) - (float(tol.get("subDeckThicknessMm", 0)) + float(tol.get("deckPlankingThicknessMm", 0)))) > 1e-4:
+        errors.append("deckTotalDeductionMm must equal subDeckThicknessMm + deckPlankingThicknessMm")
+    if float(tol.get("minWallThicknessMm", 0)) < 4.0:
+        errors.append("sprint1Fabrication.tolerancesMm.minWallThicknessMm must be >= 4.0mm")
+    if abs(float(tol.get("laserKerfMm", 0)) - float(spec["manufacturing"]["tolerancesMm"]["laserKerf"])) > 1e-4:
+        errors.append("sprint1Fabrication.tolerancesMm.laserKerfMm must match manufacturing.tolerancesMm.laserKerf")
+    if abs(float(tol.get("slotFitClearanceMm", 0)) - float(spec["manufacturing"]["tolerancesMm"]["slotFitClearance"])) > 1e-4:
+        errors.append("sprint1Fabrication.tolerancesMm.slotFitClearanceMm must match manufacturing.tolerancesMm.slotFitClearance")
+
+
 def validate_ship_spec() -> list[str]:
     """Validate `shared/ship_spec.json` schema and naval engineering invariants."""
     errors: list[str] = []
@@ -241,6 +277,7 @@ def validate_ship_spec() -> list[str]:
             errors.append("Bowsprit tipXMm must match xForeExtreme")
 
     _validate_decks_and_clearances(spec, hull, errors)
+    _validate_sprint1_fabrication(spec, errors)
     return errors
 
 

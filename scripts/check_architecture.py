@@ -22,7 +22,15 @@ BLENDER_DIR = os.path.join(ROOT, "blender")
 SCRIPTS_DIR = os.path.join(ROOT, "scripts")
 
 MAX_FUNCTION_LINES = 220
-PURE_PYTHON_MODULES = {"ship_spec", "hull_lines", "export_lines_preview"}
+PURE_PYTHON_MODULES = {
+    "ship_spec",
+    "hull_lines",
+    "export_lines_preview",
+    "skeleton_parts",
+    "blueprint_nesting",
+    "export_laser_cut",
+    "export_tiled_pdf",
+}
 FORBIDDEN_BLENDER_MODULES = {"bpy", "bmesh"}
 
 

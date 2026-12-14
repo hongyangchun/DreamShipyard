@@ -16,16 +16,19 @@ for arg in "$@"; do
   esac
 done
 
-echo "[1/4] Checking Python/Blender architecture guardrails..."
+echo "[1/5] Checking Python/Blender architecture guardrails..."
 python3 scripts/check_architecture.py
 
-echo "[2/4] Validating SSOT schema & BOM rules..."
+echo "[2/5] Validating SSOT schema & BOM rules..."
 python3 scripts/check_ssot_schema.py
 
-echo "[3/4] Running pure-Python unit test suite..."
+echo "[3/5] Running Sprint 1 manufacturability, 2D assembly, 1:1 dimensional & deterministic DXF/SVG/PDF audit..."
+python3 scripts/check_sprint1_manufacturability.py --check-exports
+
+echo "[4/5] Running pure-Python unit test suite (Sprint 0 + Sprint 1)..."
 python3 -m unittest discover -s tests/python -v
 
-echo "[4/4] Verifying deterministic 2D naval lines preview SVG..."
+echo "[5/5] Verifying deterministic Sprint 0 2D naval lines preview SVG..."
 python3 blender/export_lines_preview.py --check
 
 if [[ "$WITH_BLENDER" -eq 1 ]]; then
@@ -34,8 +37,10 @@ if [[ "$WITH_BLENDER" -eq 1 ]]; then
     echo "ERROR: Blender binary not found or not executable at: $BLENDER_BIN" >&2
     exit 1
   fi
-  echo "[5/5] Running headless Blender 3D silhouette verification..."
+  echo "[6/7] Running headless Blender Sprint 0 3D silhouette verification..."
   "$BLENDER_BIN" -b --python scripts/verify_blender_scene.py
+  echo "[7/7] Running headless Blender Sprint 1 3D manifold & BVHTree collision verification..."
+  "$BLENDER_BIN" -b --python scripts/verify_sprint1_blender.py
 fi
 
 echo "ALL CHECKS PASSED."

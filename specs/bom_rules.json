@@ -14,14 +14,16 @@
       "thicknessMm": 5.0,
       "widthMm": 600.0,
       "heightMm": 400.0,
-      "estimatedSheets": 3,
-      "usedForPrefixes": ["K", "BH"]
+      "borderMarginMm": 8.0,
+      "estimatedSheets": 4,
+      "usedForPrefixes": ["K", "BH", "STR"]
     },
     "basswoodPlywood3mm": {
       "thicknessMm": 3.0,
       "widthMm": 600.0,
       "heightMm": 400.0,
-      "estimatedSheets": 2,
+      "borderMarginMm": 8.0,
+      "estimatedSheets": 3,
       "usedForPrefixes": ["JIG", "DK"]
     },
     "pearwoodSheet1mm": {
