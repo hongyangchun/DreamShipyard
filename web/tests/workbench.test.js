@@ -449,3 +449,32 @@ test("Sprint 7 animationMath: broadside recoil exact 0 rest, sail ease, stage dr
     }
   }
 });
+
+test("ship_bootstrap.json stays compact (<= 18 KiB raw) while preserving all first-frame essentials", () => {
+  const bootPath = path.resolve(__dirname, "../public/data/ship_bootstrap.json");
+  const raw = fs.readFileSync(bootPath);
+  assert.ok(raw.byteLength > 0 && raw.byteLength <= 18 * 1024, `ship_bootstrap.json raw ${raw.byteLength} B exceeds 18 KiB`);
+  const boot = JSON.parse(raw.toString("utf-8"));
+
+  assert.equal(boot.stages.length, 8);
+  assert.equal(Object.keys(boot.cameraPresets).length, 7);
+  assert.equal(Object.keys(boot.paintSchemes).length, 3);
+  assert.equal(boot.canonicalMaterialSlots.length, 15);
+  assert.equal(boot.ledLightingSystem.zones.length, 4);
+  assert.equal(boot.sprint7LivingAnimations.starboardGuns.length, 14);
+  assert.equal(boot.summary.partsCount, catalog.parts.length);
+  assert.equal(boot.summary.bomCount, catalog.bom.length);
+  assert.equal(boot.parts, undefined, "Bootstrap JSON must exclude heavy 1,020-part catalog array");
+  assert.equal(boot.bom, undefined, "Bootstrap JSON must exclude 46-row BOM array");
+
+  // Every canonical slot in every scheme resolves identically from bootstrap & full catalog
+  for (const sid of ["obsidian_weathered", "admiralty_natural", "storm_battleworn"]) {
+    for (const slot of boot.canonicalMaterialSlots) {
+      assert.deepEqual(
+        resolvePaintSchemeMaterial(boot, sid, slot),
+        resolvePaintSchemeMaterial(catalog, sid, slot),
+        `Bootstrap paint mismatch for ${sid}.${slot}`
+      );
+    }
+  }
+});

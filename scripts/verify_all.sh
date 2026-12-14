@@ -56,8 +56,9 @@ python3 blender/export_lines_preview.py --check
 echo "[13/14] Running Web Living Blueprint & Worker HTTP 206 unit tests (web/tests)..."
 (cd web && npm test)
 
-echo "[14/14] Building Web Living Blueprint production bundle (Vite)..."
+echo "[14/14] Building Web Living Blueprint production bundle (Vite) & auditing dist performance budgets..."
 (cd web && npm run build)
+python3 scripts/check_demo_deployment.py --check-dist
 
 if [[ "$WITH_BLENDER" -eq 1 ]]; then
   BLENDER_BIN="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"

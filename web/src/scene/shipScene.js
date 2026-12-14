@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import {
   computeClipPlaneConstant,
@@ -46,7 +47,7 @@ export class ShipSceneController {
     this.canvas = canvas;
     this.catalog = catalog;
     this.callbacks = callbacks;
-    this.partsById = new Map(catalog.parts.map((p) => [p.partId, p]));
+    this.partsById = new Map((catalog.parts || []).map((p) => [p.partId, p]));
 
     this.meshRecords = [];
     this.captainRoot = null;
@@ -288,8 +289,19 @@ export class ShipSceneController {
     this.canvas.addEventListener("pointerup", this._onPointerUp);
   }
 
+  setFullCatalog(fullCatalog) {
+    if (!fullCatalog) return;
+    this.catalog = fullCatalog;
+    this.partsById = new Map((fullCatalog.parts || []).map((p) => [p.partId, p]));
+    if (this._latestState && this._latestState.explode > 0) {
+      this.applyState(this._latestState, false);
+    }
+  }
+
   async loadModel(url, onProgress) {
+    await MeshoptDecoder.ready;
     const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
     const gltf = await new Promise((resolve, reject) => {
       loader.load(
         url,
@@ -302,6 +314,20 @@ export class ShipSceneController {
         reject
       );
     });
+    return this._ingestLoadedGltf(gltf);
+  }
+
+  async loadModelFromBuffer(arrayBuffer) {
+    await MeshoptDecoder.ready;
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    const gltf = await new Promise((resolve, reject) => {
+      loader.parse(arrayBuffer, "", resolve, reject);
+    });
+    return this._ingestLoadedGltf(gltf);
+  }
+
+  _ingestLoadedGltf(gltf) {
 
     const root = gltf.scene;
     root.traverse((obj) => {

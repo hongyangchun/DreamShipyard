@@ -84,6 +84,7 @@ export const I18N = {
     metricsTris: "三角面",
     partsMatched: "匹配零件",
     partsTruncated: "仅显示前 {shown} / {total} 项 — 请输入关键词筛选",
+    catalogLoading: "正在后台同步 1,020 项完整零件与 BOM 数据…",
     stagePrefix: "阶段",
   },
   en: {
@@ -168,6 +169,7 @@ export const I18N = {
     metricsTris: "Tris",
     partsMatched: "Parts",
     partsTruncated: "Showing {shown} of {total} — type to filter",
+    catalogLoading: "Syncing full 1,020-part catalog & BOM in background…",
     stagePrefix: "Stage",
   },
 };

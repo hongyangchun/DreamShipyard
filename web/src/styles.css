@@ -113,8 +113,28 @@ body {
   z-index: 40;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background: radial-gradient(circle at 50% 42%, rgba(22, 30, 46, 0.94), rgba(9, 13, 21, 0.98));
   transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.loading-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: blur(2px) saturate(1.06);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.loading-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, rgba(11, 16, 26, 0.48), rgba(7, 11, 19, 0.88));
+  pointer-events: none;
 }
 
 .loading-overlay.hidden {
@@ -124,10 +144,13 @@ body {
 }
 
 .loading-card {
-  width: min(420px, 90vw);
+  position: relative;
+  z-index: 1;
+  width: min(430px, 90vw);
   padding: 28px 30px;
   border-radius: 14px;
-  background: rgba(16, 22, 34, 0.94);
+  background: rgba(14, 20, 32, 0.86);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border-strong);
   text-align: center;
   box-shadow: var(--shadow-panel);

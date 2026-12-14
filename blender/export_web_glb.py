@@ -42,7 +42,7 @@ from skeleton_parts import build_all_sprint1_parts
 from sprint6_paint_and_led import hex_to_linear_rgba
 
 DEFAULT_GLB_PATH = os.path.join(PROJECT_DIR, "web", "public", "models", "obsidian_pearl.glb")
-MAX_GLB_BYTES = 18 * 1024 * 1024  # Target <= 18 MiB (strictly < 22 MiB)
+MAX_GLB_BYTES = 4 * 1024 * 1024  # Target <= 4.0 MiB raw Meshopt+WebP (<= 0.85 MiB Brotli wire transfer)
 
 
 def _hash2(ix: int, iy: int, seed: int) -> float:
@@ -476,27 +476,64 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
             mat["ledZone"] = led_mat_zone[mat.name]
 
 
-def _ensure_box_uvs(obj: bpy.types.Object) -> None:
-    """Generate lightweight planar/box UVs for meshes that lack UVMap so textures map cleanly."""
+def _mat_uses_texture(mat: bpy.types.Material | None) -> bool:
+    if mat is None or mat.node_tree is None:
+        return False
+    return any(n.type == "TEX_IMAGE" and n.image is not None for n in mat.node_tree.nodes)
+
+
+def _optimize_mesh_for_web_glb(obj: bpy.types.Object, extras: dict[str, Any]) -> None:
+    """Optimize UVs and vertex sharing for Meshopt+Brotli without altering physical geometry."""
     mesh = obj.data
-    if not isinstance(mesh, bpy.types.Mesh) or mesh.uv_layers:
+    if not isinstance(mesh, bpy.types.Mesh):
         return
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    uv_layer = bm.loops.layers.uv.new("UVMap")
-    for face in bm.faces:
-        nx, ny, nz = abs(face.normal.x), abs(face.normal.y), abs(face.normal.z)
-        for loop in face.loops:
-            co = loop.vert.co
-            if nz >= nx and nz >= ny:
-                loop[uv_layer].uv = (co.x * 2.5, co.y * 2.5)
-            elif ny >= nx:
-                loop[uv_layer].uv = (co.x * 2.5, co.z * 2.5)
-            else:
-                loop[uv_layer].uv = (co.y * 2.5, co.z * 2.5)
-    bm.to_mesh(mesh)
-    bm.free()
-    mesh.update()
+
+    needs_uv = any(_mat_uses_texture(m) for m in mesh.materials) or extras.get("animRole") in ("ensign", "sail")
+    if not needs_uv:
+        while mesh.uv_layers:
+            mesh.uv_layers.remove(mesh.uv_layers[0])
+    elif not mesh.uv_layers:
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        uv_layer = bm.loops.layers.uv.new("UVMap")
+        if bm.verts:
+            xs = [v.co.x for v in bm.verts]
+            ys = [v.co.y for v in bm.verts]
+            zs = [v.co.z for v in bm.verts]
+            dx, dy, dz = max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)
+        else:
+            dx = dy = dz = 1.0
+        is_deck = obj.name.startswith(("DK-", "S1_DK-")) or (dz <= min(dx, dy) * 0.35)
+        is_yz_panel = not is_deck and (dx <= min(dy, dz) * 0.35)
+        for face in bm.faces:
+            for loop in face.loops:
+                co = loop.vert.co
+                if is_deck:
+                    loop[uv_layer].uv = (co.x * 2.5, co.y * 2.5)
+                elif is_yz_panel:
+                    loop[uv_layer].uv = (co.y * 2.5, co.z * 2.5)
+                else:
+                    u = (co.x + 0.30 * abs(co.y) * math.tanh(co.x * 6.0)) * 2.5
+                    loop[uv_layer].uv = (u, co.z * 2.5)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
+
+    # Smooth thin rounded cordage & deadeyes; smooth shallow camber (<30 deg) on decks/wales while keeping crisp corners
+    if obj.name.startswith(("RIG-", "SAIL-FULL-BOLTROPES", "SAIL-FURLED-GASKETS", "ORD-BREECHING", "FIT-ANCHOR-TACKLE", "DE-DEADEYES")):
+        mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
+        mesh.update()
+    elif obj.name.startswith(("S1_DK-SUB-", "DK-PLK-", "WALE-")):
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        thresh = math.radians(30.0)
+        for f in bm.faces:
+            f.smooth = True
+        for e in bm.edges:
+            e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0.0) > thresh)
+        bm.to_mesh(mesh)
+        bm.free()
+        mesh.update()
 
 
 def _add_sprint1_full_stage_meshes(spec: dict[str, Any], hull: HullLines) -> None:
@@ -791,9 +828,9 @@ def _cleanup_and_tag_scene(catalog_by_id: dict[str, dict[str, Any]]) -> dict[str
             continue
         obj.hide_viewport = False
         obj.hide_render = False
-        _ensure_box_uvs(obj)
 
         extras = _resolve_object_contract(obj, catalog_by_id)
+        _optimize_mesh_for_web_glb(obj, extras)
         for key in list(obj.keys()):
             if key != "_RNA_UI":
                 del obj[key]
@@ -833,7 +870,10 @@ def export_unified_glb(out_glb: str = DEFAULT_GLB_PATH) -> dict[str, Any]:
         export_texcoords=True,
         export_normals=True,
         export_materials="EXPORT",
-        export_image_format="AUTO",
+        export_image_format="WEBP",
+        export_image_quality=86,
+        export_meshopt_compression_enable=True,
+        export_meshopt_extension="EXT_meshopt_compression",
         export_cameras=False,
         export_lights=False,
         export_animations=False,

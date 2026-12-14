@@ -1,24 +1,102 @@
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { ShipSceneController } from "./scene/shipScene.js";
 import { createInitialState } from "./state/workbenchState.js";
 import { HudController } from "./ui/hudController.js";
 
+function getAssetDescriptors() {
+  const injected = typeof window !== "undefined" ? window.__DREAMSHIPYARD_ASSETS__ : null;
+  return {
+    bootstrap: injected?.bootstrap || { url: "/data/ship_bootstrap.json", rawBytes: 0, wireBytes: 0 },
+    catalog: injected?.catalog || { url: "/data/ship_catalog.json", rawBytes: 0, wireBytes: 0 },
+    glb: injected?.glb || { url: "/models/obsidian_pearl.glb", rawBytes: 0, wireBytes: 0 },
+  };
+}
+
+async function fetchArrayBufferWithProgress(url, assetMeta, onProgress) {
+  const resp = await fetch(url, { credentials: "same-origin" });
+  if (!resp.ok) throw new Error(`Failed to fetch ${url} (${resp.status})`);
+
+  const headerLen = Number(resp.headers.get("content-length") || 0);
+  const expectedRaw = assetMeta?.rawBytes || headerLen || 0;
+  const expectedWire = assetMeta?.wireBytes || headerLen || expectedRaw;
+
+  if (!resp.body || typeof resp.body.getReader !== "function") {
+    const buf = await resp.arrayBuffer();
+    onProgress?.(1, expectedWire || buf.byteLength, expectedWire || buf.byteLength);
+    return buf;
+  }
+
+  const reader = resp.body.getReader();
+  const chunks = [];
+  let loadedRaw = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value && value.byteLength > 0) {
+      chunks.push(value);
+      loadedRaw += value.byteLength;
+      const frac = expectedRaw > 0 ? Math.min(0.99, loadedRaw / expectedRaw) : 0.5;
+      const estWireLoaded = expectedWire > 0 ? Math.min(expectedWire, Math.round(frac * expectedWire)) : loadedRaw;
+      onProgress?.(frac, estWireLoaded, expectedWire);
+    }
+  }
+
+  const combined = new Uint8Array(loadedRaw);
+  let offset = 0;
+  for (const chunk of chunks) {
+    combined.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  onProgress?.(1, expectedWire || loadedRaw, expectedWire || loadedRaw);
+  return combined.buffer;
+}
+
+function scheduleIdle(task) {
+  if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(task, { timeout: 600 });
+  } else {
+    window.setTimeout(task, 80);
+  }
+}
+
 async function bootstrap() {
+  const tBoot0 = performance.now();
   const canvas = document.getElementById("ship-canvas");
   const overlay = document.getElementById("loading-overlay");
   const barFill = document.getElementById("loading-bar-fill");
   const statusText = document.getElementById("loading-status-text");
 
-  const setProgress = (pct, note) => {
+  const setProgress = (pct, label) => {
     const clamped = Math.max(4, Math.min(100, Math.round(pct)));
     if (barFill) barFill.style.width = `${clamped}%`;
-    if (statusText) statusText.textContent = note ? `${clamped}% · ${note}` : `${clamped}%`;
+    if (statusText) statusText.textContent = label || `${clamped}%`;
   };
 
   try {
-    setProgress(12, "Catalog");
-    const catResp = await fetch("./data/ship_catalog.json");
-    if (!catResp.ok) throw new Error(`Failed to fetch ship_catalog.json (${catResp.status})`);
-    const catalog = await catResp.json();
+    const assets = getAssetDescriptors();
+
+    // Start WASM init + bootstrap JSON + compressed GLB fetch in parallel at T=0 (zero waterfall!)
+    const wasmReadyPromise = MeshoptDecoder.ready;
+    const bootstrapPromise = fetch(assets.bootstrap.url, { credentials: "same-origin" }).then((resp) => {
+      if (!resp.ok) throw new Error(`Failed to fetch ship_bootstrap.json (${resp.status})`);
+      return resp.json();
+    });
+
+    const tGlbFetch0 = performance.now();
+    const glbBufferPromise = fetchArrayBufferWithProgress(assets.glb.url, assets.glb, (frac, loadedWire, totalWire) => {
+      const pct = 8 + frac * 84;
+      if (totalWire > 0) {
+        const loadedKb = Math.round(loadedWire / 1024);
+        const totalKb = Math.max(1, Math.round(totalWire / 1024));
+        setProgress(pct, `加载 3D 船体 · ${loadedKb} / ${totalKb} KB (${Math.round(frac * 100)}%)`);
+      } else {
+        setProgress(pct, `加载 3D 船体 · ${Math.round(frac * 100)}%`);
+      }
+    });
+
+    // Build Three.js scene & PMREM while GLB is still streaming in parallel
+    const bootCatalog = await bootstrapPromise;
+    const bootstrapMs = Math.round(performance.now() - tBoot0);
 
     const state = createInitialState();
     if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 900px)").matches) {
@@ -26,25 +104,61 @@ async function bootstrap() {
       state.rightPanelCollapsed = true;
     }
     let hud = null;
+    let activeCatalog = bootCatalog;
+    let fullCatalogPromise = null;
 
-    const sceneCtrl = new ShipSceneController(canvas, catalog, {
+    const sceneCtrl = new ShipSceneController(canvas, bootCatalog, {
       onPartPicked: (partId) => hud && hud.selectPart(partId, false),
       onPartHovered: (partId, ev) => hud && hud.updateHoverTooltip(partId, ev),
       onMetrics: (fps, meshes, tris) => hud && hud.updateMetrics(fps, meshes, tris),
     });
 
-    setProgress(24, "GLB 3D Mesh");
-    const loadStats = await sceneCtrl.loadModel("./models/obsidian_pearl.glb", (frac) => {
-      setProgress(24 + frac * 72, "GLB 3D Mesh");
-    });
+    const ensureFullCatalog = () => {
+      if (fullCatalogPromise) return fullCatalogPromise;
+      fullCatalogPromise = fetch(assets.catalog.url, { credentials: "same-origin" })
+        .then((resp) => {
+          if (!resp.ok) throw new Error(`Failed to fetch ship_catalog.json (${resp.status})`);
+          return resp.json();
+        })
+        .then((fullCat) => {
+          activeCatalog = fullCat;
+          sceneCtrl.setFullCatalog(fullCat);
+          hud?.setFullCatalog(fullCat);
+          if (window.__DREAMSHIPYARD__) {
+            window.__DREAMSHIPYARD__.catalogMeta = fullCat.meta;
+            window.__DREAMSHIPYARD__.fullCatalogLoaded = true;
+          }
+          return fullCat;
+        })
+        .catch((err) => {
+          fullCatalogPromise = null;
+          console.error("Failed to lazy-load full ship_catalog.json:", err);
+          return null;
+        });
+      return fullCatalogPromise;
+    };
 
-    hud = new HudController(catalog, state, sceneCtrl);
+    const [glbBuffer] = await Promise.all([glbBufferPromise, wasmReadyPromise]);
+    const glbFetchMs = Math.round(performance.now() - tGlbFetch0);
+
+    setProgress(95, "解码 3D 网格…");
+    const tParse0 = performance.now();
+    const loadStats = await sceneCtrl.loadModelFromBuffer(glbBuffer);
+    const glbParseMs = Math.round(performance.now() - tParse0);
+
+    hud = new HudController(bootCatalog, state, sceneCtrl, { ensureFullCatalog });
     hud.applyAndSync(true);
     sceneCtrl.setCameraPreset("hero", true);
     sceneCtrl.start();
 
-    setProgress(100, "Ready");
+    const firstFrameMs = Math.round(performance.now() - tBoot0);
+    setProgress(100, "就绪 · 100%");
     if (overlay) overlay.classList.add("hidden");
+
+    // Lazy-load full 1,020-part catalog + 46 BOM rows right after Frame 1 paints!
+    scheduleIdle(() => {
+      ensureFullCatalog();
+    });
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("watch") === "promo") {
@@ -54,9 +168,12 @@ async function bootstrap() {
     // Expose clean deterministic API for live browser E2E inspection & verification
     window.__DREAMSHIPYARD__ = {
       ready: true,
+      fullCatalogLoaded: false,
+      perfTiming: { bootstrapMs, glbFetchMs, glbParseMs, firstFrameMs },
       loadStats,
       state,
-      catalogMeta: catalog.meta,
+      catalogMeta: activeCatalog.meta,
+      ensureFullCatalog,
       setStage: (s, autoCam = false) => {
         hud.stopPlayback();
         hud.setStage(s, autoCam, true);
@@ -94,6 +211,7 @@ async function bootstrap() {
         sceneCtrl.renderNow();
       },
       setExplode: (val) => {
+        ensureFullCatalog();
         state.explode = Number(val);
         hud.applyAndSync(true);
         sceneCtrl.renderNow();
@@ -110,7 +228,10 @@ async function bootstrap() {
         hud.syncAllUi();
         sceneCtrl.renderNow();
       },
-      selectPart: (partId, focus = true) => {
+      selectPart: async (partId, focus = true) => {
+        if (partId && !hud.fullCatalogLoaded) {
+          await ensureFullCatalog();
+        }
         hud.selectPart(partId, focus, true);
         sceneCtrl.renderNow();
       },
@@ -159,7 +280,7 @@ async function bootstrap() {
       getAnimationDiagnostics: () => {
         sceneCtrl.scene.updateMatrixWorld(true);
         const cap = sceneCtrl.captainRoot;
-        const pinMm = catalog.sprint7LivingAnimations?.captainLivingMotion?.pinLocalOffsetMm || [-0.8, -1.75, 0.0];
+        const pinMm = activeCatalog.sprint7LivingAnimations?.captainLivingMotion?.pinLocalOffsetMm || [-0.8, -1.75, 0.0];
         let capPinWorld = null;
         if (cap) {
           const p = cap.localToWorld(

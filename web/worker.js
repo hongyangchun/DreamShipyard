@@ -1,9 +1,13 @@
 /**
  * Cloudflare Worker for DreamShipyard (`https://ship.qiaclass.com`).
- * Handles RFC 9110 HTTP 206 Partial Content byte-range streaming for `/media/*`
- * assets (Safari `Range: bytes=0-1` probes, seeking/scrubbing, immutable caching)
- * and delegates all other routes to static `env.ASSETS` with clean security headers.
+ * Handles:
+ *  - RFC 9110 HTTP 206 Partial Content byte-range streaming for `/media/*` assets
+ *  - Pre-compressed Brotli (q11) + Gzip (q9) delivery (`encodeBody: "manual"`) with
+ *    `Vary: Accept-Encoding`, `?v=<hash>` immutable caching, and strict 404 SPA guards
+ *    for `/models/*`, `/data/*`, and `/draco/*`
+ *  - Clean security headers on all static `env.ASSETS` responses.
  */
+import { COMPRESSED_ASSETS } from "./assetManifest.js";
 import { MEDIA_SIZES } from "./mediaManifest.js";
 
 const ERR_416 = { error: 416 };
@@ -135,7 +139,7 @@ function withSecurityHeaders(response) {
   });
 }
 
-function notFoundMediaResponse() {
+function notFoundResponse() {
   return new Response("Not Found", {
     status: 404,
     headers: applySecurityHeaders(
@@ -145,6 +149,125 @@ function notFoundMediaResponse() {
       })
     ),
   });
+}
+
+function isCompressedAssetPath(pathname) {
+  return (
+    pathname.startsWith("/models/") ||
+    pathname.startsWith("/data/") ||
+    pathname.startsWith("/draco/")
+  );
+}
+
+export function negotiateEncoding(acceptEncodingHeader, assetMeta) {
+  if (!acceptEncodingHeader || typeof acceptEncodingHeader !== "string" || !assetMeta) {
+    return null;
+  }
+  const weights = new Map();
+  for (const part of acceptEncodingHeader.split(",")) {
+    const tokens = part.trim().split(";").map((s) => s.trim()).filter(Boolean);
+    if (!tokens.length) continue;
+    const coding = tokens[0].toLowerCase();
+    let q = 1.0;
+    for (let i = 1; i < tokens.length; i += 1) {
+      const m = /^q=([0-9.]+)$/i.exec(tokens[i]);
+      if (m) {
+        const parsed = Number(m[1]);
+        q = Number.isFinite(parsed) ? parsed : 0;
+      }
+    }
+    weights.set(coding, q);
+  }
+  const wildcardQ = weights.has("*") ? weights.get("*") : 0;
+  const weightOf = (coding) => (weights.has(coding) ? weights.get(coding) : wildcardQ);
+
+  if (isPosInt(assetMeta.br) && weightOf("br") > 0) return "br";
+  if (isPosInt(assetMeta.gz) && weightOf("gzip") > 0) return "gzip";
+  return null;
+}
+
+async function fetchStaticAssetChecked(env, origin, assetPath, method) {
+  const upstream = await env.ASSETS.fetch(
+    new Request(`${origin}${assetPath}`, { method: method === "HEAD" ? "HEAD" : "GET" })
+  );
+  const ct = (upstream.headers.get("content-type") || "").toLowerCase();
+  if (upstream.status !== 200 || ct.startsWith("text/html")) {
+    await upstream.body?.cancel().catch(() => {});
+    return null;
+  }
+  return upstream;
+}
+
+async function handleCompressedAssetRequest(request, env, url) {
+  const { pathname, searchParams, origin } = url;
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    logEvent("warn", "asset_method_not_allowed", { method: request.method, pathname });
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: applySecurityHeaders(new Headers({ allow: "GET, HEAD" })),
+    });
+  }
+
+  if (!Object.hasOwn(COMPRESSED_ASSETS, pathname)) {
+    logEvent("warn", "asset_not_in_manifest", { pathname });
+    return notFoundResponse();
+  }
+
+  const assetMeta = COMPRESSED_ASSETS[pathname];
+  const preferred = negotiateEncoding(request.headers.get("accept-encoding"), assetMeta);
+  const method = request.method === "HEAD" ? "HEAD" : "GET";
+
+  let usedEncoding = null;
+  let upstream = null;
+  if (preferred) {
+    const suffix = preferred === "br" ? ".br" : ".gz";
+    upstream = await fetchStaticAssetChecked(env, origin, `${pathname}${suffix}`, method);
+    if (upstream) usedEncoding = preferred;
+  }
+  if (!upstream) {
+    upstream = await fetchStaticAssetChecked(env, origin, pathname, method);
+  }
+  if (!upstream) {
+    logEvent("warn", "asset_missing_or_spa_blocked", { pathname, preferred });
+    return notFoundResponse();
+  }
+
+  const isHashed = Boolean(assetMeta.hash) && searchParams.get("v") === assetMeta.hash;
+  const cacheControl = isHashed
+    ? "public, max-age=31536000, immutable"
+    : "public, max-age=3600, must-revalidate";
+
+  const expectedLen =
+    usedEncoding === "br"
+      ? assetMeta.br
+      : usedEncoding === "gzip"
+        ? assetMeta.gz
+        : assetMeta.raw;
+
+  const headers = applySecurityHeaders(
+    new Headers({
+      "content-type": assetMeta.contentType || resolveContentType(pathname, upstream),
+      vary: "Accept-Encoding",
+      "cache-control": cacheControl,
+      etag: `"${assetMeta.hash}-${usedEncoding || "raw"}"`,
+    })
+  );
+  if (usedEncoding) {
+    headers.set("content-encoding", usedEncoding);
+  }
+  const upstreamLen = upstream.headers.get("content-length")?.trim();
+  if (isPosInt(expectedLen)) {
+    headers.set("content-length", String(expectedLen));
+  } else if (upstreamLen && /^\d+$/.test(upstreamLen)) {
+    headers.set("content-length", upstreamLen);
+  }
+
+  if (method === "HEAD") {
+    await upstream.body?.cancel().catch(() => {});
+    return new Response(null, { status: 200, headers });
+  }
+  const init = usedEncoding ? { status: 200, headers, encodeBody: "manual" } : { status: 200, headers };
+  return new Response(upstream.body, init);
 }
 
 async function handleMediaRequest(request, env, ctx, pathname) {
@@ -158,7 +281,7 @@ async function handleMediaRequest(request, env, ctx, pathname) {
 
   if (!Object.hasOwn(MEDIA_SIZES, pathname)) {
     logEvent("warn", "media_asset_not_in_manifest", { pathname });
-    return notFoundMediaResponse();
+    return notFoundResponse();
   }
 
   const upstream = await env.ASSETS.fetch(
@@ -175,7 +298,7 @@ async function handleMediaRequest(request, env, ctx, pathname) {
   if (upstreamContentType.startsWith("text/html")) {
     await upstream.body?.cancel().catch(() => {});
     logEvent("warn", "media_spa_fallback_blocked", { pathname, upstreamContentType });
-    return notFoundMediaResponse();
+    return notFoundResponse();
   }
 
   const headers = applySecurityHeaders(
@@ -228,9 +351,13 @@ async function handleMediaRequest(request, env, ctx, pathname) {
 export default {
   async fetch(request, env, ctx) {
     try {
-      const { pathname } = new URL(request.url);
+      const url = new URL(request.url);
+      const { pathname } = url;
       if (pathname.startsWith("/media/")) {
         return await handleMediaRequest(request, env, ctx, pathname);
+      }
+      if (isCompressedAssetPath(pathname)) {
+        return await handleCompressedAssetRequest(request, env, url);
       }
       const response = await env.ASSETS.fetch(request);
       return withSecurityHeaders(response);

@@ -11,7 +11,7 @@ export default {
     domains: ["ship.qiaclass.com"],
     assets: {
       notFoundHandling: "single-page-application",
-      runWorkerFirst: ["/media/*"],
+      runWorkerFirst: ["/media/*", "/models/*", "/data/*", "/draco/*"],
     },
     env: {
       ASSETS: { type: "assets" },
