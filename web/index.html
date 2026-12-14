@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="museum">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>DreamShipyard · Obsidian Pearl 1:50 Living Blueprint</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Full-bleed WebGL2 Canvas Viewport -->
+      <main class="viewport-stage" aria-label="Obsidian Pearl 3D Viewport">
+        <canvas id="ship-canvas" class="ship-canvas"></canvas>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+          <div class="loading-card">
+            <div class="loading-emblem" aria-hidden="true">⚓</div>
+            <h1 class="loading-title" data-i18n="loadingTitle">正在载入黑曜珍珠号 1:50 三维数字孪生…</h1>
+            <p class="loading-sub" data-i18n="loadingSub">同步 SSOT 几何、965 零件目录与 PBR 材质</p>
+            <div class="loading-bar-track" aria-hidden="true">
+              <div id="loading-bar-fill" class="loading-bar-fill"></div>
+            </div>
+            <p id="loading-status-text" class="loading-pct">0%</p>
+          </div>
+        </div>
+
+        <!-- Hover Tooltip Pill -->
+        <div id="hover-pill" class="hover-pill" hidden></div>
+      </main>
+
+      <!-- Top Header Bar -->
+      <header class="top-bar">
+        <div class="brand-cluster">
+          <button
+            type="button"
+            id="btn-toggle-left"
+            class="icon-btn"
+            aria-expanded="true"
+            aria-label="收起左侧控制栏"
+            title="Toggle Controls"
+          >
+            ☰
+          </button>
+          <div class="brand-text">
+            <div class="brand-title">
+              <span class="brand-mark">DREAMSHIPYARD</span>
+              <span class="brand-pill">1:50 · 1040mm</span>
+            </div>
+            <p class="brand-sub" data-i18n="brandSub">黑曜珍珠号 · 1:50 交互式活体蓝图工作台</p>
+          </div>
+        </div>
+
+        <nav class="camera-strip" id="camera-presets" aria-label="Camera Presets"></nav>
+
+        <div class="utility-cluster">
+          <div id="perf-badge" class="perf-badge" aria-label="Performance Telemetry">
+            <span id="fps-readout">-- FPS</span>
+            <span class="sep">·</span>
+            <span id="mesh-readout">0 网格</span>
+            <span class="sep">·</span>
+            <span id="tri-readout">0k</span>
+          </div>
+          <button type="button" id="btn-backdrop" class="util-btn" data-i18n="backdropMuseum">暗夜博物馆</button>
+          <button type="button" id="btn-lang" class="util-btn" aria-label="Switch Language">中文 / EN</button>
+          <button type="button" id="btn-reset-view" class="util-btn accent-outline" data-i18n="resetView">重置视角 (R)</button>
+          <button
+            type="button"
+            id="btn-toggle-right"
+            class="icon-btn"
+            aria-expanded="true"
+            aria-label="收起右侧蓝图栏"
+            title="Toggle Inspector"
+          >
+            ◫
+          </button>
+        </div>
+      </header>
+
+      <!-- Left Collapsible Workbench Controls Panel -->
+      <aside id="left-panel" class="hud-panel left-panel" aria-label="Workbench Controls">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="controlsTitle">工艺控制台</h2>
+          <span class="panel-tag">SSOT v1.0</span>
+        </div>
+
+        <div class="panel-scroll">
+          <!-- Sail Mode -->
+          <section class="control-group">
+            <h3 class="group-label" data-i18n="secSails">帆装模式 (F)</h3>
+            <div class="segmented-row" role="group" aria-label="Sail Mode">
+              <button type="button" class="seg-btn active" data-sail="full" data-i18n="sailFull">满帆 Full</button>
+              <button type="button" class="seg-btn" data-sail="furled" data-i18n="sailFurled">半收帆 Furled</button>
+              <button type="button" class="seg-btn" data-sail="none" data-i18n="sailNone">无帆 Bare</button>
+            </div>
+          </section>
+
+          <!-- Cutaway, Jig/Cradle & Explode -->
+          <section class="control-group">
+            <h3 class="group-label" data-i18n="secInspection">结构与剖面</h3>
+            <button type="button" id="btn-cutaway" class="action-toggle-btn" aria-pressed="false" data-i18n="cutawayToggle">
+              掀开底舱甲板 (C)
+            </button>
+
+            <div class="switch-row">
+              <label class="check-pill">
+                <input type="checkbox" id="chk-jig" />
+                <span data-i18n="jigToggle">3mm 船台胎架</span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" id="chk-cradle" checked />
+                <span data-i18n="cradleToggle">胡桃木展架</span>
+              </label>
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <label for="slider-explode" data-i18n="explodeLabel">爆炸装配视图</label>
+                <output id="out-explode" for="slider-explode">0%</output>
+              </div>
+              <input
+                type="range"
+                id="slider-explode"
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                aria-valuetext="0%"
+              />
+            </div>
+          </section>
+
+          <!-- 3-Axis Section Clipping -->
+          <section class="control-group">
+            <div class="group-head-row">
+              <h3 class="group-label" data-i18n="secClipping">三轴剖切面</h3>
+              <button type="button" id="btn-clip-reset" class="mini-link-btn" data-i18n="clipReset">关闭全部剖切</button>
+            </div>
+
+            <div class="clip-item">
+              <div class="slider-head">
+                <label class="clip-check">
+                  <input type="checkbox" id="chk-clip-z" />
+                  <span data-i18n="clipZ">Y 纵剖半船</span>
+                </label>
+                <output id="out-clip-z" for="slider-clip-z">0 mm</output>
+              </div>
+              <input type="range" id="slider-clip-z" min="0" max="100" step="1" value="50" aria-label="Y Longitudinal Half-Hull Section" />
+            </div>
+
+            <div class="clip-item">
+              <div class="slider-head">
+                <label class="clip-check">
+                  <input type="checkbox" id="chk-clip-x" />
+                  <span data-i18n="clipX">X 纵切 (首尾)</span>
+                </label>
+                <output id="out-clip-x" for="slider-clip-x">+102 mm</output>
+              </div>
+              <input type="range" id="slider-clip-x" min="0" max="100" step="1" value="52" aria-label="X Fore-Aft Section" />
+            </div>
+
+            <div class="clip-item">
+              <div class="slider-head">
+                <label class="clip-check">
+                  <input type="checkbox" id="chk-clip-y" />
+                  <span data-i18n="clipY">Z 水线水平切</span>
+                </label>
+                <output id="out-clip-y" for="slider-clip-y">+446 mm</output>
+              </div>
+              <input type="range" id="slider-clip-y" min="0" max="100" step="1" value="55" aria-label="Z Waterline Section" />
+            </div>
+          </section>
+
+          <p class="shortcuts-note" data-i18n="shortcutsHint">快捷键: 1–7 机位 · C 掀舱 · F 帆装 · R 重置</p>
+        </div>
+      </aside>
+
+      <!-- Right Collapsible Living Blueprint Inspector + Searchable Parts/BOM Drawer -->
+      <aside id="right-panel" class="hud-panel right-panel" aria-label="Living Blueprint Inspector and Catalog">
+        <div class="panel-header">
+          <h2 class="panel-title" data-i18n="inspectorTitle">活体蓝图检视器</h2>
+          <span class="panel-tag">965 PARTS · ¥789.80</span>
+        </div>
+
+        <!-- Selected Part Inspector Card -->
+        <section id="inspector-card" class="inspector-card" aria-live="polite">
+          <p class="inspector-empty" data-i18n="noPartSelected">
+            点击船体任意部件，或在下方零件目录中点选，即可在此查看 1:1 激光板号、PDF 图纸页、BOM 预算与木工/索具工艺提示。
+          </p>
+        </section>
+
+        <!-- Accessible Tabs: Parts vs Master BOM -->
+        <div class="drawer-tabs">
+          <div class="tablist" role="tablist" aria-label="Parts and BOM Directory">
+            <button type="button" id="tab-parts" role="tab" aria-selected="true" class="tab-btn" data-tab="parts" data-i18n="tabParts">
+              零件目录 (965)
+            </button>
+            <button type="button" id="tab-bom" role="tab" aria-selected="false" class="tab-btn" data-tab="bom" data-i18n="tabBom">
+              全船总表 BOM (¥789.80)
+            </button>
+          </div>
+
+          <!-- Tab Panel 1: Searchable Parts -->
+          <div id="panel-parts" role="tabpanel" aria-labelledby="tab-parts" class="tab-panel">
+            <div class="drawer-inner">
+              <div class="search-controls">
+                <input
+                  type="search"
+                  id="parts-search"
+                  class="search-input"
+                  placeholder="搜索编号/名称/板号 (如 BH-08, GUN-U3, SAIL...)"
+                  aria-label="Search Ship Parts"
+                />
+                <select id="parts-stage-filter" class="stage-select" aria-label="Filter by Build Stage">
+                  <option value="all" data-i18n="allStages">全部阶段</option>
+                  <option value="0">Stage 0</option>
+                  <option value="1">Stage 1</option>
+                  <option value="2">Stage 2</option>
+                  <option value="3">Stage 3</option>
+                  <option value="4">Stage 4</option>
+                  <option value="5">Stage 5</option>
+                  <option value="6">Stage 6</option>
+                  <option value="7">Stage 7</option>
+                </select>
+              </div>
+              <div id="parts-count-bar" class="count-bar"></div>
+              <div id="parts-list" class="parts-list" role="list"></div>
+            </div>
+          </div>
+
+          <!-- Tab Panel 2: Master BOM -->
+          <div id="panel-bom" role="tabpanel" aria-labelledby="tab-bom" class="tab-panel" hidden>
+            <div class="drawer-inner">
+              <div id="bom-summary-banner" class="bom-banner"></div>
+              <div id="bom-list" class="bom-list"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bottom 8-Stage Construction Timeline Bar -->
+      <footer class="timeline-bar" aria-label="8-Stage Construction Timeline">
+        <div class="timeline-top">
+          <div class="timeline-meta">
+            <button type="button" id="btn-play-stages" class="play-btn" aria-pressed="false">
+              <span id="play-icon" aria-hidden="true">▶</span>
+              <span id="play-label" data-i18n="timelinePlay">播放建造</span>
+            </button>
+            <div class="stage-headline">
+              <strong id="stage-title">Stage 7 · 14 面风化炭黑亚麻帆全装</strong>
+              <span id="stage-desc" class="stage-desc"></span>
+            </div>
+          </div>
+          <span id="stage-part-badge" class="stage-badge"></span>
+        </div>
+
+        <div class="timeline-track-wrap">
+          <label for="slider-stage" class="sr-only">Construction Stage 0 to 7</label>
+          <input
+            type="range"
+            id="slider-stage"
+            min="0"
+            max="7"
+            step="1"
+            value="7"
+            aria-valuetext="Stage 7"
+          />
+          <div id="stage-ticks" class="stage-ticks" role="group" aria-label="Stage Jump Buttons"></div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,580 @@
+"""
+Headless Blender 5.3 Unified PBR GLB Exporter for DreamShipyard Sprint 4.
+
+Assembles the complete Sprint 1 (Building Jig + Full 5mm Birch Skeleton) +
+Sprint 2 (Double-Planked Hull, Cutaway Decks, Stern & 3 Glowing Brass Lanterns,
+28 Dual-Deck Cannons, Deck Fittings, Walnut Cradle) + Sprint 3 (Masts/Spars,
+Rigging Hardware, 341 Lines, AND BOTH Full & Furled Sail Collections) into a
+single museum-grade glTF 2.0 binary (`web/public/models/obsidian_pearl.glb`).
+
+Every exported mesh node carries validated glTF `extras` (`partId`, `stage`,
+`category`, `bomId`, and optional flags) backed by `ship_catalog.json`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import struct
+import sys
+import tempfile
+import zlib
+from typing import Any
+
+import bmesh
+import bpy
+
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+
+from build_skeleton import extrude_part2d_to_object
+from build_sprint3_rigging import build_sprint3_scene
+from export_web_catalog import DEFAULT_CATALOG_PATH
+from hull_lines import HullLines
+from mesh_utils import create_tapered_cylinder, ensure_collection
+from ship_spec import PROJECT_DIR, load_ship_spec, mm_to_m, pt_mm_to_m
+from skeleton_parts import build_all_sprint1_parts
+
+DEFAULT_GLB_PATH = os.path.join(PROJECT_DIR, "web", "public", "models", "obsidian_pearl.glb")
+MAX_GLB_BYTES = 18 * 1024 * 1024  # Target <= 18 MiB (strictly < 22 MiB)
+
+
+def _hash2(ix: int, iy: int, seed: int) -> float:
+    n = (ix * 374761393 + iy * 668265263 + seed * 1442695041) & 0xFFFFFFFF
+    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
+
+
+def _smooth_noise(x: float, y: float, seed: int) -> float:
+    ix, iy = int(math.floor(x)), int(math.floor(y))
+    fx, fy = x - ix, y - iy
+    ux = fx * fx * (3.0 - 2.0 * fx)
+    uy = fy * fy * (3.0 - 2.0 * fy)
+    a = _hash2(ix, iy, seed)
+    b = _hash2(ix + 1, iy, seed)
+    c = _hash2(ix, iy + 1, seed)
+    d = _hash2(ix + 1, iy + 1, seed)
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy
+
+
+def _write_png_rgba(path: str, width: int, height: int, pixels_01: list[float]) -> None:
+    """Write an 8-bit RGBA PNG using pure Python stdlib zlib (top-down row order)."""
+    raw = bytearray()
+    for y in range(height):
+        raw.append(0)  # Filter type 0 (None)
+        row_start = (height - 1 - y) * width * 4
+        for x in range(width * 4):
+            v = pixels_01[row_start + x]
+            raw.append(max(0, min(255, int(round(v * 255.0)))))
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b"")
+    with open(path, "wb") as fh:
+        fh.write(png)
+
+
+def _make_packed_image(name: str, width: int, height: int, pixels: list[float], is_data: bool = False) -> bpy.types.Image:
+    old = bpy.data.images.get(name)
+    if old is not None:
+        bpy.data.images.remove(old)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        png_path = os.path.join(tmpdir, f"{name}.png")
+        _write_png_rgba(png_path, width, height, pixels)
+        img = bpy.data.images.load(png_path)
+        img.name = name
+        img.colorspace_settings.name = "Non-Color" if is_data else "sRGB"
+        img.pack()
+    return img
+
+
+def _build_plank_textures(
+    prefix: str,
+    size: int,
+    col_a: tuple[float, float, float],
+    col_b: tuple[float, float, float],
+    caulk: tuple[float, float, float],
+    rows: int,
+    cols_butt: int,
+    caulk_px: int,
+    seed: int,
+    bump_strength: float = 0.65,
+) -> tuple[bpy.types.Image, bpy.types.Image]:
+    """Generate compact tileable wood-plank albedo + tangent-space normal map PNGs."""
+    albedo = [0.0] * (size * size * 4)
+    heights = [0.5] * (size * size)
+    row_h = size / float(rows)
+    col_w = size / float(cols_butt)
+
+    for y in range(size):
+        row_idx = int(y / row_h)
+        y_in_row = y - row_idx * row_h
+        is_h_seam = y_in_row < caulk_px
+        butt_shift = (row_idx % 4) * (col_w * 0.25)
+        for x in range(size):
+            sx = (x + butt_shift) % size
+            col_idx = int(sx / col_w)
+            x_in_col = sx - col_idx * col_w
+            is_v_seam = x_in_col < max(1, caulk_px)
+            tone = _hash2(col_idx, row_idx, seed + 17)
+            grain = (
+                0.65 * _smooth_noise(x * 0.045, y * 0.42, seed)
+                + 0.35 * _smooth_noise(x * 0.14, y * 1.15, seed + 5)
+            )
+            idx4 = (y * size + x) * 4
+            if is_h_seam or is_v_seam:
+                r, g, b = caulk
+                h_val = 0.05
+            else:
+                mix = min(1.0, max(0.0, 0.30 * tone + 0.70 * grain))
+                r = col_a[0] + (col_b[0] - col_a[0]) * mix
+                g = col_a[1] + (col_b[1] - col_a[1]) * mix
+                b = col_a[2] + (col_b[2] - col_a[2]) * mix
+                h_val = 0.45 + 0.45 * grain
+            albedo[idx4] = r
+            albedo[idx4 + 1] = g
+            albedo[idx4 + 2] = b
+            albedo[idx4 + 3] = 1.0
+            heights[y * size + x] = h_val
+
+    normals = [0.0] * (size * size * 4)
+    for y in range(size):
+        ym, yp = (y - 1) % size, (y + 1) % size
+        for x in range(size):
+            xm, xp = (x - 1) % size, (x + 1) % size
+            dx = (heights[y * size + xp] - heights[y * size + xm]) * bump_strength
+            dy = (heights[yp * size + x] - heights[ym * size + x]) * bump_strength
+            nx, ny, nz = -dx, -dy, 1.0
+            inv = 1.0 / math.sqrt(nx * nx + ny * ny + nz * nz)
+            idx4 = (y * size + x) * 4
+            normals[idx4] = 0.5 + 0.5 * nx * inv
+            normals[idx4 + 1] = 0.5 + 0.5 * ny * inv
+            normals[idx4 + 2] = 0.5 + 0.5 * nz * inv
+            normals[idx4 + 3] = 1.0
+
+    img_col = _make_packed_image(f"Tex_{prefix}_Albedo", size, size, albedo, is_data=False)
+    img_nrm = _make_packed_image(f"Tex_{prefix}_Normal", size, size, normals, is_data=True)
+    return img_col, img_nrm
+
+
+def _build_sail_textures(size: int = 256) -> tuple[bpy.types.Image, bpy.types.Image]:
+    """Generate weathered charcoal-black stitched linen sailcloth albedo + normal map."""
+    albedo = [0.0] * (size * size * 4)
+    heights = [0.5] * (size * size)
+    panel_w = size / 8.0
+    for y in range(size):
+        wy = math.sin(y * 1.45) * 0.5 + 0.5
+        for x in range(size):
+            wx = math.sin(x * 1.45) * 0.5 + 0.5
+            weave = 0.5 * (wx + wy)
+            seam_dist = x % panel_w
+            is_seam = seam_dist < 1.8
+            weather = _smooth_noise(x * 0.055, y * 0.055, 91)
+            base = 0.095 + 0.055 * weather + 0.018 * weave
+            if is_seam:
+                base *= 0.62
+            idx4 = (y * size + x) * 4
+            albedo[idx4] = base * 0.96
+            albedo[idx4 + 1] = base * 0.99
+            albedo[idx4 + 2] = base * 1.08
+            albedo[idx4 + 3] = 1.0
+            heights[y * size + x] = 0.12 if is_seam else (0.45 + 0.35 * weave + 0.15 * weather)
+
+    normals = [0.0] * (size * size * 4)
+    for y in range(size):
+        ym, yp = (y - 1) % size, (y + 1) % size
+        for x in range(size):
+            xm, xp = (x - 1) % size, (x + 1) % size
+            dx = (heights[y * size + xp] - heights[y * size + xm]) * 0.55
+            dy = (heights[yp * size + x] - heights[ym * size + x]) * 0.55
+            inv = 1.0 / math.sqrt(dx * dx + dy * dy + 1.0)
+            idx4 = (y * size + x) * 4
+            normals[idx4] = 0.5 - 0.5 * dx * inv
+            normals[idx4 + 1] = 0.5 - 0.5 * dy * inv
+            normals[idx4 + 2] = 0.5 + 0.5 * inv
+            normals[idx4 + 3] = 1.0
+
+    return (
+        _make_packed_image("Tex_Sail_Albedo", size, size, albedo, is_data=False),
+        _make_packed_image("Tex_Sail_Normal", size, size, normals, is_data=True),
+    )
+
+
+def _configure_gltf_pbr_mat(
+    mat: bpy.types.Material,
+    base_color: tuple[float, float, float, float],
+    roughness: float,
+    metallic: float = 0.0,
+    albedo_img: bpy.types.Image | None = None,
+    normal_img: bpy.types.Image | None = None,
+    uv_scale: tuple[float, float] = (1.0, 1.0),
+    normal_strength: float = 0.55,
+    emission_color: tuple[float, float, float, float] | None = None,
+    emission_strength: float = 0.0,
+) -> None:
+    """Rewrite a Blender material into a clean glTF 2.0-native Principled BSDF graph."""
+    if not mat.use_nodes:
+        mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (220, 0)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    out.location = (520, 0)
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    bsdf.inputs["Base Color"].default_value = base_color
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+
+    if emission_color is not None and emission_strength > 0.0:
+        bsdf.inputs["Emission Color"].default_value = emission_color
+        bsdf.inputs["Emission Strength"].default_value = emission_strength
+
+    vec_out = None
+    if albedo_img is not None or normal_img is not None:
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        tc.location = (-720, 0)
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.location = (-520, 0)
+        mp.inputs["Scale"].default_value = (uv_scale[0], uv_scale[1], 1.0)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        vec_out = mp.outputs["Vector"]
+
+    if albedo_img is not None and vec_out is not None:
+        tex_c = nt.nodes.new("ShaderNodeTexImage")
+        tex_c.location = (-220, 160)
+        tex_c.image = albedo_img
+        nt.links.new(vec_out, tex_c.inputs["Vector"])
+        nt.links.new(tex_c.outputs["Color"], bsdf.inputs["Base Color"])
+
+    if normal_img is not None and vec_out is not None:
+        tex_n = nt.nodes.new("ShaderNodeTexImage")
+        tex_n.location = (-220, -140)
+        tex_n.image = normal_img
+        nt.links.new(vec_out, tex_n.inputs["Vector"])
+        nrm = nt.nodes.new("ShaderNodeNormalMap")
+        nrm.location = (20, -140)
+        nrm.inputs["Strength"].default_value = normal_strength
+        nt.links.new(tex_n.outputs["Color"], nrm.inputs["Color"])
+        nt.links.new(nrm.outputs["Normal"], bsdf.inputs["Normal"])
+
+
+def _convert_all_materials_for_gltf() -> None:
+    """Convert procedural Cycles materials into crisp glTF-native PBR + packed sRGB wood/sail PNGs."""
+    # All albedo values are authored directly in perceptual sRGB [0..1] for faithful WebGL2 PBR!
+    oak_c, oak_n = _build_plank_textures("CharredOak", 256, (0.085, 0.070, 0.060), (0.165, 0.132, 0.106), (0.032, 0.026, 0.022), rows=14, cols_butt=2, caulk_px=2, seed=11, bump_strength=0.95)
+    teak_c, teak_n = _build_plank_textures("TeakDeck", 256, (0.42, 0.28, 0.16), (0.58, 0.40, 0.23), (0.075, 0.055, 0.042), rows=16, cols_butt=2, caulk_px=2, seed=23, bump_strength=0.80)
+    birch_c, birch_n = _build_plank_textures("BirchPly", 128, (0.74, 0.59, 0.40), (0.88, 0.75, 0.55), (0.68, 0.54, 0.36), rows=2, cols_butt=1, caulk_px=0, seed=37, bump_strength=0.35)
+    bass_c, _ = _build_plank_textures("BassPly", 128, (0.58, 0.44, 0.28), (0.72, 0.57, 0.38), (0.50, 0.38, 0.24), rows=2, cols_butt=1, caulk_px=0, seed=41, bump_strength=0.28)
+    edge_c, _ = _build_plank_textures("LaserEdge", 64, (0.28, 0.17, 0.09), (0.52, 0.34, 0.18), (0.16, 0.09, 0.05), rows=6, cols_butt=1, caulk_px=1, seed=53, bump_strength=0.22)
+    spar_c, spar_n = _build_plank_textures("SparWood", 128, (0.44, 0.29, 0.16), (0.60, 0.41, 0.24), (0.34, 0.22, 0.12), rows=2, cols_butt=1, caulk_px=0, seed=67, bump_strength=0.35)
+    sail_c, sail_n = _build_sail_textures(256)
+
+    presets: dict[str, dict[str, Any]] = {
+        "Mat_S2_CharredOakHull": dict(base_color=(0.06, 0.05, 0.045, 1.0), roughness=0.58, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.5, 4.0), normal_strength=0.72),
+        "Mat_S2_WalnutWale": dict(base_color=(0.05, 0.042, 0.036, 1.0), roughness=0.46, albedo_img=oak_c, normal_img=oak_n, uv_scale=(4.0, 2.0), normal_strength=0.58),
+        "Mat_CharredOak": dict(base_color=(0.065, 0.052, 0.044, 1.0), roughness=0.54, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.0, 3.0), normal_strength=0.62),
+        "Mat_CharredOakTrim": dict(base_color=(0.075, 0.058, 0.046, 1.0), roughness=0.48, albedo_img=oak_c, normal_img=oak_n, uv_scale=(2.5, 2.5), normal_strength=0.48),
+        "Mat_S2_TeakDeck": dict(base_color=(0.24, 0.14, 0.07, 1.0), roughness=0.50, albedo_img=teak_c, normal_img=teak_n, uv_scale=(3.5, 16.0), normal_strength=0.68),
+        "Mat_S2_CarriageOak": dict(base_color=(0.18, 0.075, 0.032, 1.0), roughness=0.46, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
+        "Mat_S2_BeamOak": dict(base_color=(0.16, 0.095, 0.042, 1.0), roughness=0.50, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
+        "Mat_S2_InnerBulwark": dict(base_color=(0.11, 0.022, 0.016, 1.0), roughness=0.54),
+        "Mat_S2_HempRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
+        "Mat_S2_LedConduit": dict(base_color=(0.74, 0.28, 0.06, 1.0), roughness=0.38, emission_color=(0.9, 0.35, 0.08, 1.0), emission_strength=0.35),
+        "Mat_Cradle": dict(base_color=(0.065, 0.036, 0.018, 1.0), roughness=0.40, normal_img=spar_n, uv_scale=(2.0, 2.0), normal_strength=0.25),
+        "Mat_BirchFace5mm": dict(base_color=(0.56, 0.42, 0.25, 1.0), roughness=0.48, albedo_img=birch_c, normal_img=birch_n, uv_scale=(2.5, 2.5), normal_strength=0.30),
+        "Mat_SubDeckFace3mm": dict(base_color=(0.48, 0.35, 0.20, 1.0), roughness=0.50, albedo_img=birch_c, uv_scale=(2.5, 2.5)),
+        "Mat_BasswoodFace3mm": dict(base_color=(0.40, 0.28, 0.16, 1.0), roughness=0.54, albedo_img=bass_c, uv_scale=(2.5, 2.5)),
+        "Mat_BirchEdge_YZ": dict(base_color=(0.24, 0.14, 0.07, 1.0), roughness=0.68, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
+        "Mat_BirchEdge_XZ": dict(base_color=(0.24, 0.14, 0.07, 1.0), roughness=0.68, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
+        "Mat_BasswoodEdge_XY": dict(base_color=(0.20, 0.12, 0.06, 1.0), roughness=0.70, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
+        "Mat_BasswoodEdge_YZ": dict(base_color=(0.20, 0.12, 0.06, 1.0), roughness=0.70, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
+        "Mat_BasswoodEdge_XZ": dict(base_color=(0.20, 0.12, 0.06, 1.0), roughness=0.70, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
+        "Mat_AntiqueBrass": dict(base_color=(0.76, 0.54, 0.20, 1.0), roughness=0.28, metallic=0.90),
+        "Mat_ScarfBrassPin": dict(base_color=(0.78, 0.56, 0.22, 1.0), roughness=0.26, metallic=0.92),
+        "Mat_CannonMetal": dict(base_color=(0.085, 0.075, 0.068, 1.0), roughness=0.38, metallic=0.80),
+        "Mat_DarkRecess": dict(base_color=(0.012, 0.011, 0.011, 1.0), roughness=0.92),
+        "Mat_LanternGlow": dict(base_color=(1.0, 0.80, 0.42, 1.0), roughness=0.22, emission_color=(1.0, 0.72, 0.28, 1.0), emission_strength=3.4),
+        "Mat_GalleryGlow": dict(base_color=(0.95, 0.72, 0.34, 1.0), roughness=0.28, emission_color=(1.0, 0.66, 0.25, 1.0), emission_strength=1.65),
+        "Mat_S3_SparWood": dict(base_color=(0.26, 0.16, 0.08, 1.0), roughness=0.46, albedo_img=spar_c, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.35),
+        "Mat_S3_BlockWood": dict(base_color=(0.14, 0.08, 0.04, 1.0), roughness=0.50),
+        "Mat_S3_StandingRope": dict(base_color=(0.038, 0.032, 0.028, 1.0), roughness=0.84),
+        "Mat_S3_RunningRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
+        "Mat_S3_BlackIron": dict(base_color=(0.065, 0.068, 0.076, 1.0), roughness=0.38, metallic=0.86),
+        "Mat_S3_BlackLinenSail": dict(base_color=(0.045, 0.048, 0.056, 1.0), roughness=0.88, albedo_img=sail_c, normal_img=sail_n, uv_scale=(1.0, 1.0), normal_strength=0.58),
+    }
+    for mat in bpy.data.materials:
+        cfg = presets.get(mat.name)
+        if cfg is not None:
+            _configure_gltf_pbr_mat(mat, **cfg)
+
+
+def _ensure_box_uvs(obj: bpy.types.Object) -> None:
+    """Generate lightweight planar/box UVs for meshes that lack UVMap so textures map cleanly."""
+    mesh = obj.data
+    if not isinstance(mesh, bpy.types.Mesh) or mesh.uv_layers:
+        return
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    for face in bm.faces:
+        nx, ny, nz = abs(face.normal.x), abs(face.normal.y), abs(face.normal.z)
+        for loop in face.loops:
+            co = loop.vert.co
+            if nz >= nx and nz >= ny:
+                loop[uv_layer].uv = (co.x * 2.5, co.y * 2.5)
+            elif ny >= nx:
+                loop[uv_layer].uv = (co.x * 2.5, co.z * 2.5)
+            else:
+                loop[uv_layer].uv = (co.y * 2.5, co.z * 2.5)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+
+
+def _add_sprint1_full_stage_meshes(spec: dict[str, Any], hull: HullLines) -> None:
+    """Append Sprint 1 Building Jig (Stage 0) and untrimmed 5mm Birch Skeleton (Stage 1) meshes."""
+    mats = {m.name: m for m in bpy.data.materials}
+    parts = build_all_sprint1_parts(spec)
+    decks_by_id = {d["id"]: d for d in spec["decksAndOrdnance"]["decks"]}
+    deck_ded = float(spec["sprint1Fabrication"]["tolerancesMm"]["deckTotalDeductionMm"])
+
+    col_jig = ensure_collection("Stage0_BuildingJig")
+    col_s1 = ensure_collection("Stage1_FullSkeleton")
+
+    for part in parts:
+        col = col_jig if part.category == "jig" else col_s1
+        if abs(part.thickness_mm - 5.0) < 0.05:
+            m_face = mats["Mat_BirchFace5mm"]
+            m_edge = mats["Mat_BirchEdge_YZ"] if part.assembly_plane == "YZ" else mats["Mat_BirchEdge_XZ"]
+        elif part.category == "subdeck":
+            m_face = mats["Mat_SubDeckFace3mm"]
+            m_edge = mats["Mat_BasswoodEdge_XY"]
+        else:
+            m_face = mats["Mat_BasswoodFace3mm"]
+            m_edge = mats.get(f"Mat_BasswoodEdge_{part.assembly_plane}", mats["Mat_BasswoodEdge_XY"])
+        obj = extrude_part2d_to_object(part, col, m_face, m_edge, decks_by_id, hull, deck_ded)
+        obj.name = f"S1_{part.part_id}"
+        obj["part_id"] = part.part_id
+        obj["part_ids"] = [part.part_id]
+        obj["_is_stage01_source"] = True
+
+    sc = spec["sprint1Fabrication"]["backboneScarfMm"]
+    for idx, (px, pz) in enumerate(sc["pinHoleCoordsXZ"], start=1):
+        pin = create_tapered_cylinder(
+            f"S1_Pin_Scarf_{idx:02d}",
+            pt_mm_to_m(float(px), -8.5, float(pz)),
+            pt_mm_to_m(float(px), 8.5, float(pz)),
+            mm_to_m(1.5),
+            mm_to_m(1.5),
+            col_s1,
+            mats["Mat_ScarfBrassPin"],
+            segments=10,
+            smooth=True,
+        )
+        pin["part_id"] = "K-01A"
+        pin["part_ids"] = ["K-01A"]
+        pin["_is_stage01_source"] = True
+
+
+def _resolve_object_contract(obj: bpy.types.Object, catalog_by_id: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Map every Blender ship mesh object to canonical glTF extras verified against ship_catalog.json."""
+    name = obj.name
+    col_names = {c.name for c in obj.users_collection}
+    raw_part_id = str(obj.get("part_id", ""))
+    raw_related = list(obj.get("part_ids", [])) if "part_ids" in obj else []
+
+    # Override internal Sprint 2 trimmed skeleton ribs/frames to their true Sprint 1 canonical Part IDs!
+    skel_rib_map = {
+        "Skel_Rib_CutFore": "BH-07",
+        "Skel_Rib_CutAft": "BH-10",
+        "Skel_Rib_BH-08": "BH-08",
+        "Skel_Rib_BH-09": "BH-09",
+    }
+    if name in skel_rib_map:
+        pid = skel_rib_map[name]
+    elif name.startswith("Skel_") and name[5:] in catalog_by_id:
+        pid = name[5:]
+    elif name == "Hull_DoublePlankedShell":
+        pid = "PLK-2-UPPER"
+    elif name == "STN-WIN-GLASS":
+        pid = "STN-WIN-UP"
+    elif name == "STN-WIN-MULLIONS":
+        pid = "STN-WIN-LO"
+    elif name == "SPR-MASTS-AND-YARDS":
+        pid = "SPR-MAST-MAIN-LO"
+    elif name == "SPR-TOPS-CHANNELS-FIFERAILS":
+        pid = "SPR-TOP-MAIN"
+    elif name == "SPR-FIFE-PINS-22-AND-TRUCKS":
+        pid = "PIN-FIFE-M1"
+    elif name.startswith("DE-DEADEYES"):
+        pid = "DE-M01P-LO"
+    elif name.startswith("BLK-BLOCKS"):
+        pid = "BLK-HAL-SPR-YARD-M1"
+    elif name == "RIG-STANDING-STAYS":
+        pid = "RIG-ST-MAINSTAY"
+    elif name == "RIG-STANDING-SHROUDS-RATLINES":
+        pid = "RIG-ST-SHROUD-M01P"
+    elif name == "RIG-STANDING-FOOTROPES":
+        pid = "RIG-ST-FOOTROPE-SPR-YARD-M1-P"
+    elif name == "RIG-STANDING-LANYARDS":
+        pid = "RIG-ST-LANYARD-M01P"
+    elif name == "RIG-RUNNING-ALL":
+        pid = "RIG-RN-HAL-SPR-YARD-M1"
+    elif name in ("SAIL-FULL-BOLTROPES-AND-TIES", "SAIL-FURLED-GASKETS"):
+        pid = "SAIL-M1"
+    elif raw_part_id in catalog_by_id:
+        pid = raw_part_id
+    elif name in catalog_by_id:
+        pid = name
+    else:
+        raise RuntimeError(f"Unmapped Blender mesh object `{name}` (part_id=`{raw_part_id}`)")
+
+    cat_entry = catalog_by_id[pid]
+    stage = int(cat_entry["stage"])
+    category = str(cat_entry["category"])
+    extras: dict[str, Any] = {
+        "partId": pid,
+        "stage": stage,
+        "category": category,
+        "bomId": str(cat_entry["bomId"]),
+    }
+
+    if "Stage0_BuildingJig" in col_names:
+        extras["stage"] = 0
+        extras["maxStage"] = 1
+        extras["isJig"] = True
+    elif "Stage1_FullSkeleton" in col_names:
+        extras["stage"] = 1
+        extras["maxStage"] = 1
+    elif "Sprint2_InternalSkeleton" in col_names:
+        extras["stage"] = 2
+        extras["category"] = "skeleton"
+    elif "DisplayCradle" in col_names or pid == "FIT-CRADLE":
+        extras["stage"] = 2
+        extras["isDisplayPlinth"] = True
+    elif pid == "DK-CUTAWAY-MAIN":
+        extras["isCutaway"] = True
+    elif "Sprint3_Sails_Full" in col_names:
+        extras["stage"] = 7
+        extras["category"] = "sails_full"
+        extras["sailMode"] = "full"
+    elif "Sprint3_Sails_Furled" in col_names:
+        extras["stage"] = 7
+        extras["category"] = "sails_furled"
+        extras["sailMode"] = "furled"
+    elif name == "SPR-MAST-IRONWORK":
+        extras["stage"] = 5
+        extras["category"] = "masts"
+
+    valid_related = sorted({r for r in raw_related if r in catalog_by_id and r != pid})
+    if valid_related:
+        extras["relatedPartIds"] = valid_related
+    return extras
+
+
+def _cleanup_and_tag_scene(catalog_by_id: dict[str, dict[str, Any]]) -> dict[str, int]:
+    """Strip studio/helper objects, unhide both sail modes, generate UVs, and write glTF extras."""
+    for col_name in ("Sprint3_Sails_Full", "Sprint3_Sails_Furled"):
+        col = bpy.data.collections.get(col_name)
+        if col is not None:
+            col.hide_viewport = False
+            col.hide_render = False
+
+    for obj in list(bpy.data.objects):
+        if obj.type != "MESH" or obj.name.startswith("Studio_") or obj.name == "GhostHull":
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+    mesh_count = 0
+    tri_count = 0
+    for obj in sorted(bpy.data.objects, key=lambda o: o.name):
+        if obj.type != "MESH":
+            continue
+        obj.hide_viewport = False
+        obj.hide_render = False
+        _ensure_box_uvs(obj)
+
+        extras = _resolve_object_contract(obj, catalog_by_id)
+        for key in list(obj.keys()):
+            if key != "_RNA_UI":
+                del obj[key]
+        for k, v in extras.items():
+            obj[k] = v
+
+        mesh_count += 1
+        obj.data.calc_loop_triangles()
+        tri_count += len(obj.data.loop_triangles)
+
+    return {"meshCount": mesh_count, "triangleCount": tri_count}
+
+
+def export_unified_glb(out_glb: str = DEFAULT_GLB_PATH) -> dict[str, Any]:
+    """Build complete Sprint 1+2+3 scene, convert materials for glTF 2.0, and export GLB."""
+    with open(DEFAULT_CATALOG_PATH, "r", encoding="utf-8") as fh:
+        catalog = json.load(fh)
+    catalog_by_id = {p["partId"]: p for p in catalog["parts"]}
+
+    spec = load_ship_spec()
+    hull = HullLines(spec)
+    build_sprint3_scene(sail_mode="full", save_blend_path=None)
+    _add_sprint1_full_stage_meshes(spec, hull)
+    _convert_all_materials_for_gltf()
+    stats = _cleanup_and_tag_scene(catalog_by_id)
+
+    os.makedirs(os.path.dirname(os.path.abspath(out_glb)), exist_ok=True)
+    bpy.ops.export_scene.gltf(
+        filepath=out_glb,
+        export_format="GLB",
+        export_yup=True,
+        export_extras=True,
+        export_apply=True,
+        export_texcoords=True,
+        export_normals=True,
+        export_materials="EXPORT",
+        export_image_format="AUTO",
+        export_cameras=False,
+        export_lights=False,
+        export_animations=False,
+    )
+
+    size_bytes = os.path.getsize(out_glb)
+    size_mb = size_bytes / (1024 * 1024)
+    if size_bytes > MAX_GLB_BYTES:
+        raise RuntimeError(f"Exported GLB {size_mb:.2f} MiB exceeds target budget {MAX_GLB_BYTES / (1024 * 1024):.1f} MiB")
+
+    # Quick GLB header sanity check
+    with open(out_glb, "rb") as fh:
+        magic, version, length = struct.unpack("<4sII", fh.read(12))
+    if magic != b"glTF" or version != 2 or length != size_bytes:
+        raise RuntimeError(f"Corrupt GLB header: magic={magic!r}, version={version}, length={length}")
+
+    print(
+        f"Exported {out_glb}: {size_mb:.2f} MiB ({stats['meshCount']} mesh nodes, "
+        f"{stats['triangleCount']:,} triangles, glTF v{version})."
+    )
+    return {"glbPath": out_glb, "sizeBytes": size_bytes, **stats}
+
+
+def _parse_args() -> argparse.Namespace:
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser(description="Export DreamShipyard unified Sprint 4 WebGL2 GLB.")
+    parser.add_argument("--out", default=DEFAULT_GLB_PATH, help="Output .glb path")
+    parser.add_argument("--verify", action="store_true", help="Export to temp path or overwrite and verify bounds")
+    return parser.parse_args(argv)
+
+
+if __name__ == "__main__":
+    args = _parse_args()
+    if args.verify:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_glb = os.path.join(tmpdir, "obsidian_pearl_verify.glb")
+            export_unified_glb(out_glb=tmp_glb)
+    else:
+        export_unified_glb(out_glb=args.out)
