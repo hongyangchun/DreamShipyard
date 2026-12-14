@@ -293,21 +293,22 @@ body {
 .utility-cluster {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .perf-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
+  gap: 4px;
+  padding: 4px 7px;
   border-radius: 7px;
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .perf-badge .sep {
@@ -316,16 +317,18 @@ body {
 
 .icon-btn,
 .util-btn {
-  padding: 5px 10px;
+  padding: 5px 8px;
   border-radius: 7px;
   border: 1px solid var(--border-subtle);
   background: var(--surface-card);
   color: var(--text-primary);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   user-select: none;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .icon-btn {
@@ -338,6 +341,18 @@ body {
 .util-btn:hover {
   background: var(--surface-hover);
   border-color: var(--border-strong);
+}
+
+.util-btn.promo-btn {
+  background: var(--brass-soft);
+  border-color: var(--border-strong);
+  color: var(--brass-bright);
+  font-weight: 600;
+}
+
+.util-btn.promo-btn:hover {
+  background: var(--brass);
+  color: #11141b;
 }
 
 .util-btn.accent-outline {
@@ -1199,6 +1214,145 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
+/* Promo Film Theater Modal (<dialog closedby="any">) */
+.promo-dialog {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 28px);
+  margin: auto;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: rgba(11, 15, 24, 0.96);
+  color: #f1ece1;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.promo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.promo-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.promo-dialog::backdrop {
+  background: rgba(4, 7, 13, 0.84);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.promo-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(212, 169, 98, 0.24);
+  background: rgba(16, 22, 34, 0.94);
+}
+
+.promo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.promo-badge-dot {
+  color: #e4b45c;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.promo-dialog-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f4efe4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.promo-close-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 169, 98, 0.35);
+  background: rgba(24, 33, 50, 0.9);
+  color: #f4efe4;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.promo-close-btn:hover {
+  background: rgba(212, 164, 78, 0.24);
+  border-color: rgba(240, 200, 116, 0.8);
+}
+
+.promo-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #04070d;
+  overflow: hidden;
+}
+
+.promo-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #04070d;
+}
+
+.promo-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(212, 169, 98, 0.2);
+  background: rgba(13, 18, 28, 0.96);
+  flex-wrap: wrap;
+}
+
+.promo-caption {
+  font-size: 12px;
+  color: #b9c2d3;
+  letter-spacing: 0.02em;
+}
+
+.promo-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 169, 98, 0.55);
+  background: rgba(212, 164, 78, 0.16);
+  color: #f0c874;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.promo-download-link:hover {
+  background: #d4a44e;
+  color: #11141b;
+}
+
 @media (max-width: 1360px) {
   .perf-badge,
   .brand-pill {
@@ -1209,5 +1363,67 @@ input[type="range"]::-moz-range-thumb {
   }
   .right-panel {
     width: 316px;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-bar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .camera-strip,
+  .brand-sub,
+  .brand-pill,
+  .perf-badge,
+  #btn-backdrop,
+  #btn-reset-view {
+    display: none;
+  }
+  .brand-mark {
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+  }
+  .hud-panel {
+    top: 56px;
+    bottom: 108px;
+  }
+  .left-panel,
+  .right-panel {
+    width: min(312px, calc(100vw - 16px));
+  }
+  .left-panel {
+    left: 8px;
+  }
+  .right-panel {
+    right: 8px;
+  }
+  .left-panel.collapsed {
+    transform: translateX(-110%);
+  }
+  .right-panel.collapsed {
+    transform: translateX(110%);
+  }
+  .timeline-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 7px 10px 6px;
+  }
+  .stage-desc,
+  .stage-badge {
+    display: none;
+  }
+  .stage-headline strong {
+    font-size: 11.5px;
+  }
+  .promo-dialog {
+    width: calc(100vw - 16px);
+  }
+  .promo-dialog-header,
+  .promo-dialog-footer {
+    padding: 9px 12px;
   }
 }

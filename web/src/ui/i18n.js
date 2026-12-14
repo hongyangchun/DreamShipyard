@@ -4,6 +4,11 @@
 export const I18N = {
   zh: {
     brandSub: "黑曜珍珠号 · 1:50 交互式活体蓝图工作台",
+    watchPromo: "▶ 宣传片",
+    promoDialogTitle: "黑曜珍珠号 · 60 秒 1080p 宣传片",
+    promoCaption: "60s · 1080p · 原创 6/8 航海交响配乐",
+    promoDownload: "↓ 下载 1080p MP4",
+    promoCloseLabel: "关闭宣传片剧场",
     backdropMuseum: "暗夜博物馆",
     backdropWorkbench: "暖白工作台",
     resetView: "重置视角 (R)",
@@ -83,6 +88,11 @@ export const I18N = {
   },
   en: {
     brandSub: "Obsidian Pearl · 1:50 Living Blueprint",
+    watchPromo: "▶ Film",
+    promoDialogTitle: "Obsidian Pearl · 60s 1080p Showcase Film",
+    promoCaption: "60s · 1080p · Original 6/8 Maritime Symphony",
+    promoDownload: "↓ Download MP4",
+    promoCloseLabel: "Close showcase film theater",
     backdropMuseum: "Museum Dark",
     backdropWorkbench: "Warm Bench",
     resetView: "Reset (R)",

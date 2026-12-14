@@ -1,5 +1,11 @@
 # DreamShipyard — Obsidian Pearl (1:50)
 
+> **[🚀 在线体验 3D「活体蓝图」工作台 · Live 3D Demo (`ship.qiaclass.com`)](https://ship.qiaclass.com)** · **[🎬 观看 60 秒 1080p 宣传片 · Watch Showcase Film](https://ship.qiaclass.com/?watch=promo)** · **[↓ 1080p MP4 直链](https://ship.qiaclass.com/media/obsidian-pearl-promo-v5.mp4)**
+
+[![DreamShipyard 60s Showcase Film](renders/promo_video_poster.png)](https://ship.qiaclass.com/?watch=promo)
+
+*60 秒 1080p 原创宣传片（含原创 6/8 拍航海交响配乐）：0–30s 全角度 3D 博物馆实拍巡礼 → 30–45s 实木激光蓝图与 WebGL2 掀舱剖面/爆炸装配 → 45–60s 月夜微浪出海与右舷 14 门礼炮齐射。点击海报即刻在剧场模式观看，或直接打开 [1080p MP4](https://ship.qiaclass.com/media/obsidian-pearl-promo-v5.mp4)。*
+
 **博物馆级 1:50（约 1 米）可手工建造古帆船模型工程项目** — 受经典三桅黑色快速海盗盖伦船（*Black Pearl* 轮廓启发）的原创历史风格设计，工程代号 **Obsidian Pearl（黑曜珍珠号）**，不含任何受版权保护的影视商标或徽记。
 
 通过 **Single Source of Truth (SSOT)** 参数化驱动，统一生成：
@@ -11,7 +17,11 @@
 
 ---
 
-## 快速启动 WebGL2 3D「活体蓝图」工作台
+## 在线体验与快速启动 WebGL2 3D「活体蓝图」工作台
+
+- **在线演示站点**：[`https://ship.qiaclass.com`](https://ship.qiaclass.com)（Cloudflare Workers 全球边缘托管，支持手机/桌面自适应与 HTTP 206 流式 1080p 宣传片剧场 [`?watch=promo`](https://ship.qiaclass.com/?watch=promo)）
+
+### 本地 Vite 开发预览
 
 ```bash
 cd web
@@ -19,7 +29,20 @@ npm install
 npm run dev
 ```
 
-打开终端提示的本地地址（默认 `http://127.0.0.1:5173`）即可在浏览器中交互浏览：
+### Cloudflare Workers 本地运行与部署（`cf` CLI · `ship.qiaclass.com`）
+
+`web/cloudflare.config.ts` 与 `web/worker.js` 通过全局 Cloudflare 官方 [`cf` CLI](https://developers.cloudflare.com/cf/) 统一管理静态资产托管、`/media/*` HTTP `206 Partial Content` 字节流拖拽与全量 Logs/Traces 可观测性（零额外 `web/package.json` 依赖）：
+
+```bash
+cd web
+cf dev                  # 在本地 Workers 运行时启动（含 /media/* HTTP 206 流式校验）
+cf build                # 生成生产构建与 Cloudflare Build Output
+cf deploy --dry-run     # 部署前预检（不改动线上）
+cf deploy               # 发布至 https://ship.qiaclass.com
+```
+
+打开终端提示的本地地址（Vite 默认 `http://127.0.0.1:5173`）即可在浏览器中交互浏览：
+- **内置 60 秒宣传片剧场（`▶ 宣传片` / `?watch=promo`）**：打开剧场模式时自动暂停 Three.js 渲染循环以保证 1080p 流畅解码，关闭后无缝恢复 60 FPS 3D 交互。
 - **8 阶段建造时间轴（Stage 0 → Stage 7）**：从 3mm 船台胎架、5mm 桦木互锁骨架、双层炭化橡木蒙皮、梁拱柚木甲板与尾楼三灯笼、28 门双层火炮与黄铜舾装，一路拼装至三桅锥度桅杆、341 条动静索与 14 面风化炭黑亚麻帆。
 - **点击任意 3D 部件**：高亮定位并弹出「活体蓝图检视器」，直连零件编号、激光板号（`SHEET-*`）、A4 1:1 分页 PDF、矢量工程图、Master BOM 采购行与木工/索具工艺要点。
 - **快捷交互**：`1–7` 切换 7 个博物馆机位 · `P` 切换 3 套涂装方案 · `L` 切换 4 区 5V 暖光 LED · `F` 平滑切换满帆/半收帆/无帆 · `C` 掀开/盖回底舱甲板 · `B` 触发 14 门右舷齐射礼炮 · `R` 重置视角 · `Space` 播放 8 阶段落位建造演播。
@@ -78,11 +101,14 @@ DreamShipyard/
 ├── blender/                        # 纯 Python 型线/蓝图生成器 + Blender 5.3 三维装配与 GLB 导出
 ├── blueprints/                     # Sprint 1..6 激光切割 DXF/SVG、12K STL、PE 蚀刻、涂装/LED 图纸与 Master BOM
 ├── docs/                           # 中文造船手册 (BUILD_MANUAL.md) 与双语涂装/LED 手册 (PAINTING_GUIDE.md)
-├── web/                            # Three.js WebGL2 交互式活体蓝图工作台 (Vite + ES Modules)
+├── web/                            # Three.js WebGL2 交互式活体蓝图工作台 + Cloudflare Workers (cf CLI)
+│   ├── cloudflare.config.ts        # Cloudflare Workers 配置 (ship.qiaclass.com + Logs/Traces)
+│   ├── worker.js                   # /media/* HTTP 206 流式分片与安全响应头 Worker
+│   ├── public/media/               # 1080p faststart 宣传片 MP4 与 OG 海报
 │   ├── public/models/obsidian_pearl.glb
 │   ├── public/data/ship_catalog.json
 │   ├── src/                        # state/, scene/, ui/, styles.css, main.js
-│   └── tests/workbench.test.js     # Node 单元测试
+│   └── tests/                      # workbench.test.js + mediaRangeWorker.test.js
 ├── renders/sprint0..7/             # 各阶段 Cycles 与浏览器 WebGL2 验收图集
 ├── scripts/                        # 架构红线、SSOT、各 Sprint 工艺与跨端 GLB 契约校验脚本
 ├── tests/python/                   # 纯 Python 单元测试套件（Sprint 0..7）
