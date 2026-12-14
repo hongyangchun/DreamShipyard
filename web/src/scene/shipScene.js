@@ -5,8 +5,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import {
   computeClipPlaneConstant,
   computeNodeTransformOffset,
+  evaluateLedZoneFactor,
   indexNodesByPartId,
   isNodeVisible,
+  resolvePaintSchemeMaterial,
   resolvePartToMeshNodes,
 } from "../state/workbenchState.js";
 
@@ -53,6 +55,13 @@ export class ShipSceneController {
     this.meshByUuid = new Map();
     this.selectedMeshes = new Set();
     this.hoveredMesh = null;
+    this.ledZoneLights = new Map();
+    this.ledZoneMaterials = new Map();
+    this._activePaintScheme = null;
+    this._ledMode = "flicker";
+    this._ledEmissiveScale = 1.0;
+    this._ledStage = 7;
+    this._ledCutawayOpen = false;
 
     this.cameraTween = null;
     this.pointerDownPos = { x: 0, y: 0 };
@@ -144,14 +153,20 @@ export class ShipSceneController {
     this.sternAccent.position.set(-1.55, 0.75, 0.95);
     this.scene.add(this.sternAccent);
 
-    // Warm lantern glow & cutaway interior glow
-    this.sternLanternLight = new THREE.PointLight(0xffb44c, 0.48, 0.65, 1.8);
-    this.sternLanternLight.position.set(-0.44, 0.27, 0.0);
-    this.scene.add(this.sternLanternLight);
-
-    this.cutawayInteriorLight = new THREE.PointLight(0xffcb78, 0.0, 0.45, 1.6);
-    this.cutawayInteriorLight.position.set(0.01, 0.145, -0.01);
-    this.scene.add(this.cutawayInteriorLight);
+    // 4-Zone 5V Warm LED PointLights driven directly from SSOT `ledLightingSystem.zones`
+    const zones = (this.catalog.ledLightingSystem && this.catalog.ledLightingSystem.zones) || [];
+    for (const z of zones) {
+      const col = new THREE.Color(z.colorHex || "#ffaa44");
+      const pl = new THREE.PointLight(col, Number(z.basePointLightIntensity || 0.5), Number(z.pointLightDistanceM || 0.45), 1.65);
+      const pos = Array.isArray(z.lightPosThreeM) ? z.lightPosThreeM : [-0.43, 0.28, 0.0];
+      pl.position.set(pos[0], pos[1], pos[2]);
+      pl.userData = {
+        zoneId: z.zoneId,
+        baseIntensity: Number(z.basePointLightIntensity || 0.5),
+      };
+      this.scene.add(pl);
+      this.ledZoneLights.set(z.zoneId, pl);
+    }
 
     // Gallery floor shadow receiver + subtle workbench scale grid
     const floorGeo = new THREE.CircleGeometry(4.5, 64);
@@ -309,6 +324,22 @@ export class ShipSceneController {
       };
       this.meshRecords.push(rec);
       this.meshByUuid.set(obj.uuid, rec);
+
+      // Register LED emitter materials by canonical ledZone (`LED-ZONE-01..04`)
+      const matsArr = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of matsArr) {
+        if (!m) continue;
+        const zoneId = (m.userData && m.userData.ledZone) || rec.extras.ledZone || null;
+        if (zoneId) {
+          m.userData.ledZone = zoneId;
+          let list = this.ledZoneMaterials.get(zoneId);
+          if (!list) {
+            list = [];
+            this.ledZoneMaterials.set(zoneId, list);
+          }
+          list.push({ mesh: obj, mat: m });
+        }
+      }
     });
 
     this.nodeIndex = indexNodesByPartId(this.meshRecords.map((r) => r.mesh));
@@ -321,12 +352,98 @@ export class ShipSceneController {
 
   _prepareMaterial(mat) {
     const cloned = mat.clone();
+    const prevUd = mat.userData || {};
     cloned.userData = {
+      materialName: mat.name || "",
+      materialSlot: prevUd.materialSlot || null,
+      ledZone: prevUd.ledZone || null,
+      origColor: cloned.color ? cloned.color.clone() : new THREE.Color(0xffffff),
+      origRoughness: cloned.roughness ?? 0.5,
+      origMetalness: cloned.metalness ?? 0.0,
+      origEnvMapIntensity: cloned.envMapIntensity ?? 1.0,
       origEmissive: cloned.emissive ? cloned.emissive.clone() : new THREE.Color(0x000000),
       origEmissiveIntensity: cloned.emissiveIntensity ?? 1.0,
       origSide: cloned.side,
     };
     return cloned;
+  }
+
+  _applyPaintScheme(state) {
+    const schemeId = state.paintScheme || this.catalog.defaultPaintScheme || "obsidian_weathered";
+    const scheme = this.catalog.paintSchemes && this.catalog.paintSchemes[schemeId];
+    this._ledEmissiveScale = Number((scheme && scheme.emissiveScale) ?? 1.0);
+    if (this._activePaintScheme === schemeId) return;
+    this._activePaintScheme = schemeId;
+
+    const capBoxwoodNames = new Set([
+      "Mat_S5_CapLeather",
+      "Mat_S5_CapShirt",
+      "Mat_S5_CapSkin",
+      "Mat_S5_CapHair",
+      "Mat_S5_MonkeyFur",
+    ]);
+
+    for (const rec of this.meshRecords) {
+      const mats = Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material];
+      for (const m of mats) {
+        if (!m || !m.userData || m.userData.ledZone) continue;
+        const mName = m.userData.materialName || "";
+        if (capBoxwoodNames.has(mName)) {
+          if (schemeId === "admiralty_natural") {
+            const box = resolvePaintSchemeMaterial(this.catalog, schemeId, "sculpt_relief");
+            if (box) {
+              m.color.set(box.baseColorHex);
+              m.roughness = box.roughness;
+              m.metalness = box.metalness;
+              m.envMapIntensity = box.envMapIntensity;
+            }
+          } else {
+            m.color.copy(m.userData.origColor);
+            m.roughness = m.userData.origRoughness;
+            m.metalness = m.userData.origMetalness;
+            m.envMapIntensity = m.userData.origEnvMapIntensity;
+          }
+          continue;
+        }
+        const slot = m.userData.materialSlot || rec.extras.materialSlot;
+        const resolved = resolvePaintSchemeMaterial(this.catalog, schemeId, slot);
+        if (!resolved) continue;
+        if (m.color) m.color.set(resolved.baseColorHex);
+        if (typeof m.roughness === "number") m.roughness = resolved.roughness;
+        if (typeof m.metalness === "number") m.metalness = resolved.metalness;
+        if (typeof m.envMapIntensity === "number") m.envMapIntensity = resolved.envMapIntensity;
+      }
+    }
+  }
+
+  _updateLedLighting(timeSec) {
+    const mode = this._ledMode || "flicker";
+    const ledSys = this.catalog.ledLightingSystem;
+    const emScale = this._ledEmissiveScale || 1.0;
+
+    for (const [zoneId, pl] of this.ledZoneLights.entries()) {
+      const stageOk = zoneId === "LED-ZONE-03" ? this._ledStage >= 4 : this._ledStage >= 3;
+      const factor = stageOk ? evaluateLedZoneFactor(timeSec, zoneId, mode, ledSys) : 0.0;
+      const cutawayBoost = zoneId === "LED-ZONE-04" ? (this._ledCutawayOpen ? 1.55 : 0.35) : 1.0;
+      pl.intensity = pl.userData.baseIntensity * factor * emScale * cutawayBoost;
+    }
+
+    for (const [zoneId, entries] of this.ledZoneMaterials.entries()) {
+      const stageOk = zoneId === "LED-ZONE-03" ? this._ledStage >= 4 : this._ledStage >= 3;
+      const factor = stageOk ? evaluateLedZoneFactor(timeSec, zoneId, mode, ledSys) : 0.0;
+      for (const { mesh, mat } of entries) {
+        if (this.selectedMeshes.has(mesh) || this.hoveredMesh === mesh) continue;
+        if (mode === "off" || factor <= 0.001) {
+          mat.emissive.setHex(0x000000);
+          mat.emissiveIntensity = 0.0;
+          if (mat.color) mat.color.setHex(0x4a3822);
+        } else {
+          mat.emissive.copy(mat.userData.origEmissive);
+          mat.emissiveIntensity = mat.userData.origEmissiveIntensity * factor * emScale;
+          if (mat.color) mat.color.copy(mat.userData.origColor);
+        }
+      }
+    }
   }
 
   _raycastVisibleMeshes(ev) {
@@ -384,16 +501,24 @@ export class ShipSceneController {
   }
 
   applyState(state, instantTransforms = false) {
-    // 1. Theme / Backdrop
+    // 1. Theme / Backdrop + Paint Scheme Scene Mood Balance
     const theme = BACKDROP_THEMES[state.backdrop] || BACKDROP_THEMES.museum;
+    const schemeId = state.paintScheme || this.catalog.defaultPaintScheme || "obsidian_weathered";
+    const scheme = this.catalog.paintSchemes && this.catalog.paintSchemes[schemeId];
+    const mood = (scheme && scheme.sceneMood) || { exposureOffset: 0, envScale: 1, keyScale: 1, rimTintHex: "#9bc4ff" };
+    const ledOn = (state.ledMode || "flicker") !== "off";
+    const ledDim = ledOn && state.backdrop === "museum" ? 0.92 : 1.0;
+
     this.scene.background.setHex(theme.bgHex);
     this.scene.fog.color.setHex(theme.fogHex);
     this.floorMat.color.setHex(theme.floorHex);
-    this.renderer.toneMappingExposure = theme.exposure;
-    this.scene.environmentIntensity = theme.envIntensity;
+    this.renderer.toneMappingExposure = theme.exposure + Number(mood.exposureOffset || 0);
+    this.scene.environmentIntensity = theme.envIntensity * Number(mood.envScale || 1.0) * ledDim;
     this.hemiLight.color.setHex(theme.hemiSky);
     this.hemiLight.groundColor.setHex(theme.hemiGround);
-    this.hemiLight.intensity = theme.hemiIntensity;
+    this.hemiLight.intensity = theme.hemiIntensity * ledDim;
+    this.keyLight.intensity = 2.35 * Number(mood.keyScale || 1.0) * ledDim;
+    this.rimLight.color.set(mood.rimTintHex || "#9bc4ff");
 
     // 2. Active Clipping Planes
     const activePlanes = [];
@@ -412,9 +537,12 @@ export class ShipSceneController {
     this.renderer.clippingPlanes = activePlanes;
     const isClipping = activePlanes.length > 0;
 
-    // 3. Stage visibility, sail mode, Captain station, Upgrade Pack A, cutaway lift & explode offsets
-    this.sternLanternLight.intensity = state.stage >= 3 ? 0.52 : 0.0;
-    this.cutawayInteriorLight.intensity = state.stage >= 3 && state.cutawayOpen ? 0.72 : 0.0;
+    // 3. Sprint 6 Paint Scheme + 4-Zone 5V LED State
+    this._applyPaintScheme(state);
+    this._ledMode = state.ledMode || "flicker";
+    this._ledStage = state.stage;
+    this._ledCutawayOpen = Boolean(state.cutawayOpen);
+    this._updateLedLighting(performance.now() * 0.001);
 
     if (this.captainRoot && state.captainStation && state.captainStation !== "hidden") {
       const stations = this.catalog.meta && this.catalog.meta.captainStations;
@@ -638,6 +766,9 @@ export class ShipSceneController {
         if (p >= 1) this.cameraTween = null;
       }
 
+      // Live 4-Zone 5V LED organic candlelight flicker animation
+      this._updateLedLighting(now * 0.001);
+
       this.controls.update();
       this.renderer.render(this.scene, this.activeCamera);
 
@@ -662,6 +793,7 @@ export class ShipSceneController {
   }
 
   renderNow() {
+    this._updateLedLighting(performance.now() * 0.001);
     this.controls.update();
     this.renderer.render(this.scene, this.activeCamera);
   }
@@ -672,6 +804,28 @@ export class ShipSceneController {
     this.canvas.removeEventListener("pointerdown", this._onPointerDown);
     this.canvas.removeEventListener("pointermove", this._onPointerMove);
     this.canvas.removeEventListener("pointerup", this._onPointerUp);
+    const disposedGeos = new Set();
+    const disposedMats = new Set();
+    const disposedTex = new Set();
+    this.scene?.traverse((obj) => {
+      if (obj.geometry && !disposedGeos.has(obj.geometry)) {
+        disposedGeos.add(obj.geometry);
+        obj.geometry.dispose();
+      }
+      if (!obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of mats) {
+        if (!m || disposedMats.has(m)) continue;
+        disposedMats.add(m);
+        for (const val of Object.values(m)) {
+          if (val && val.isTexture && !disposedTex.has(val)) {
+            disposedTex.add(val);
+            val.dispose();
+          }
+        }
+        m.dispose();
+      }
+    });
     this.controls?.dispose();
     this.envRT?.dispose();
     this.renderer?.dispose();

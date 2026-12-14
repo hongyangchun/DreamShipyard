@@ -156,7 +156,26 @@
     "BOM-S5-RESIN-PROPS": 28.0,
     "BOM-S5-RESIN-BOAT": 42.0,
     "BOM-S5-PE-BRASS": 24.0,
-    "BOM-S5-PINS-PAINT": 28.0
+    "BOM-S5-PINS-PAINT": 28.0,
+    "BOM-S6-WOOD-STAIN": 48.0,
+    "BOM-S6-MINI-PAINTS": 86.0,
+    "BOM-S6-BRUSH-TOOLS": 32.0,
+    "BOM-S6-LED-CTRL": 28.0,
+    "BOM-S6-LED-SMDS": 1.80,
+    "BOM-S6-LED-WIRE-RES": 22.80
+  },
+  "upgradePackB": {
+    "packageTier": "upgrade_pack_b",
+    "packName": "Extension Pack B — Museum Painting, Weathering & 4-Zone 5V Flickering Warm LED Kit",
+    "bomItemIds": [
+      "BOM-S6-WOOD-STAIN",
+      "BOM-S6-MINI-PAINTS",
+      "BOM-S6-BRUSH-TOOLS",
+      "BOM-S6-LED-CTRL",
+      "BOM-S6-LED-SMDS",
+      "BOM-S6-LED-WIRE-RES"
+    ],
+    "ledSpareMultiplier": 1.4
   },
   "photoEtchSheetsMm": {
     "brassFret0_3mm": {

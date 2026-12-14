@@ -39,6 +39,8 @@ PURE_PYTHON_MODULES = {
     "export_sprint3_blueprints",
     "export_web_catalog",
     "export_sprint5_pe_and_bom",
+    "sprint6_paint_and_led",
+    "export_sprint6_blueprints",
 }
 FORBIDDEN_BLENDER_MODULES = {"bpy", "bmesh"}
 

@@ -24,6 +24,7 @@ if _THIS_DIR not in sys.path:
 
 from hull_lines import HullLines
 from ship_spec import PROJECT_DIR, deck_z_at_mm, load_ship_spec
+from sprint6_paint_and_led import evaluate_led_circuit
 
 DEFAULT_CATALOG_PATH = os.path.join(PROJECT_DIR, "web", "public", "data", "ship_catalog.json")
 
@@ -217,6 +218,7 @@ def _load_bom_rows() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
                 "unit": raw["unit"],
                 "estUnitCny": round(float(raw["est_unit_cny"]), 2),
                 "estSubtotalCny": round(float(raw["est_subtotal_cny"]), 2),
+                "packageTier": "upgrade_pack_b" if int(raw["sprint"]) == 6 else ("upgrade_pack_a" if int(raw["sprint"]) == 5 else "base"),
                 "notes": raw["notes"],
             }
             rows.append(entry)
@@ -226,7 +228,7 @@ def _load_bom_rows() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
 
 def _load_sprint_manifests() -> dict[str, dict[str, Any]]:
     details: dict[str, dict[str, Any]] = {}
-    for sprint in (1, 2, 3, 5):
+    for sprint in (1, 2, 3, 5, 6):
         path = os.path.join(PROJECT_DIR, "blueprints", f"sprint{sprint}", "parts_manifest.json")
         if not os.path.exists(path):
             continue
@@ -258,6 +260,14 @@ def _classify_stage_and_category(part_id: str, raw_cat: str) -> tuple[int, str]:
         return 4, "fittings"
     if raw_cat == "photo_etch_brass":
         return (2 if part_id in ("PE-NAMEPLATE", "PE-RUDDER-PINTLES") else (3 if part_id == "PE-LANTERN-GRILLES" else 4)), "fittings"
+    if raw_cat in ("led_control", "led_zone", "led_hardware", "paint_finish"):
+        if part_id == "LED-BINNACLE-GLOW" or part_id == "LED-ZONE-03":
+            return 4, "fittings"
+        if part_id in ("LED-SW-MAG", "LED-DRV-PWM", "FINISH-WOOD-SCHEME"):
+            return 2, "fittings"
+        if part_id == "FINISH-MINI-ACRYLIC":
+            return 4, "fittings"
+        return 3, "stern" if part_id in ("LED-ZONE-01", "LED-ZONE-02") else "deck"
     if raw_cat in (
         "mast_lower", "mast_upper", "bowsprit", "bowsprit_upper", "square_yard",
         "spritsail_yard", "spanker_spar", "fighting_top", "mast_cap", "crosstree",
@@ -306,6 +316,12 @@ def _material_bilingual(bom_id: str, detail: dict[str, Any]) -> tuple[str, str, 
         "BOM-S5-RESIN-BOAT": ("12K 光固化树脂 1:50 小艇与船桨艇座套", "12K MSLA Resin 1:50 Jolly Boat + Oars & Chocks", "110 × 36 × 18 mm (壁>=1.4mm)"),
         "BOM-S5-PE-BRASS": ("0.30mm 半硬 C260 黄铜双面蚀刻片 (PE-BRASS-01)", "0.30mm C260 Brass Photo-Etch Fret (PE-BRASS-01)", "120 × 80 × 0.30 mm (83件)"),
         "BOM-S5-PINS-PAINT": ("φ1.0mm 黄铜插销丝与微雕水补土丙烯漆", "dia 1.0mm Brass Pin Wire & Miniature Acrylics", "φ1.0mm 铜丝 + 丙烯涂装"),
+        "BOM-S6-WOOD-STAIN": ("木染液、印度墨汁、纯桐油、蜂蜡与消光清漆套装", "Wood Stain, India Ink, Tung Oil & Matte Varnish Kit", "3×100ml + 60ml 消光"),
+        "BOM-S6-MINI-PAINTS": ("Vallejo/田宫微雕丙烯漆、水补土与旧化渍洗套装", "Vallejo/Tamiya Miniature Acrylics, Primer & Washes", "12色丙烯 + 60ml 补土"),
+        "BOM-S6-BRUSH-TOOLS": ("貂毛微雕细笔 (#000/#0/#2/干扫)、湿盘与打磨海绵", "Sable Detail Brushes (#000-#2), Wet Palette & Sponges", "5支画笔 + 400#-2000#"),
+        "BOM-S6-LED-CTRL": ("5V USB-C 供电板、底座隐藏磁控干簧管与烛火 PWM 驱动", "5V USB-C Breakout + Magnetic Reed Switch + Flicker PWM", "5.0V DC / N52 磁控"),
+        "BOM-S6-LED-SMDS": ("4 区预焊暖光微贴片 LED (0603/0805/0402 · 2200K–2700K)", "Pre-Wired 4-Zone Warm SMD LEDs (2200K–2700K)", "10灯并联 (含备用14颗)"),
+        "BOM-S6-LED-WIRE-RES": ("1/8W 精密限流电阻 (200/220/330Ω)、0.15mm 漆包线与灯具", "1/8W Resistors, 0.15mm Enameled Wire & Micro-Lanterns", "φ0.15mm 漆包线 + 电阻"),
     }
     if bom_id in table:
         m_zh, m_en, size_str = table[bom_id]
@@ -348,6 +364,10 @@ def _refs_for_part(sprint: int, raw_cat: str, sheet_id: str | None) -> tuple[str
         if raw_cat == "photo_etch_brass":
             return ("blueprints/sprint5/photo_etch/PE-BRASS-01.dxf", "blueprints/sprint5/photo_etch/PE-BRASS-01.svg")
         return ("blueprints/sprint5/README.md", "blueprints/sprint5/photo_etch/PE-BRASS-01.svg")
+    if sprint == 6:
+        if raw_cat == "paint_finish":
+            return ("docs/PAINTING_GUIDE.md", "blueprints/sprint6/diagrams/paint_swatch_and_weathering_map.svg")
+        return ("docs/PAINTING_GUIDE.md", "blueprints/sprint6/diagrams/led_wiring_schematic.svg")
     pdf3 = "blueprints/sprint3/pdf/sprint3_masts_rigging_A4_1to1.pdf"
     if sheet_id:
         return (pdf3, f"blueprints/sprint3/laser/{sheet_id}.svg")
@@ -449,6 +469,8 @@ def _human_names_and_tips(part_id: str, raw_cat: str, detail: dict[str, Any]) ->
         return (f"{r_zh} {part_id}", f"{r_en} {part_id}", "先装黑色静索校直三桅受力平衡，再穿本色动索归位拴绳钉；保持与满/半收帆 >= 1.5mm 净空。", "Rig black standing lines first to equalize mast tension, then reeve tan running lines to belaying pins.")
     if raw_cat in ("figure_captain", "figure_companion", "sculpt_figurehead", "sculpt_stern_relief", "prop_deck_life", "boat_jolly", "photo_etch_brass"):
         return _sprint5_names_and_tips(part_id, raw_cat, side_zh, side_en)
+    if raw_cat in ("led_control", "led_zone", "led_hardware", "paint_finish"):
+        return _sprint6_names_and_tips(part_id, raw_cat)
     return (f"风化炭黑亚麻帆 {part_id}", f"Weathered Charcoal-Black Sail {part_id}", "按 1:1 纸样裁剪含 +5.0mm 卷边，沿帆缘缝制 0.5mm 帆边索；支持满帆鼓风或绳带捆扎半收帆展示。", "Cut to 1:1 pattern (+5.0mm hem), stitch 0.5mm bolt-rope; display either billowed full or lashed furled.")
 
 
@@ -510,6 +532,25 @@ def _sprint5_names_and_tips(part_id: str, raw_cat: str, side_zh: str, side_en: s
     return (nz, ne, "采用 0.30mm 半硬 C260 黄铜双面蚀刻（红=全蚀穿、蓝=0.15mm半蚀刻），用蚀刻剪剪断 0.45mm 微连接桥后用微量快干胶贴装。", "0.30mm half-hard C260 brass (RED=full etch, BLUE=0.15mm half-etch); snip 0.45mm micro-tabs flush and bond with CA.")
 
 
+def _sprint6_names_and_tips(part_id: str, raw_cat: str) -> tuple[str, str, str, str]:
+    s6_map = {
+        "LED-SW-MAG": ("底座隐藏磁控干簧管开关 (PLINTH-BASE-01)", "Concealed Magnetic Reed Switch (PLINTH-BASE-01)", "藏于胡桃木底座铭牌后方暗腔内，轻挥 N52 磁铁即可无接触切换 烛火/常亮/关闭。", "Mounts inside PLINTH-BASE-01 cavity behind PE-NAMEPLATE; wave magnet to cycle Flicker/Steady/Off."),
+        "LED-DRV-PWM": ("5V USB-C 烛火 PWM 驱动模块", "5V USB-C Candle-Flicker PWM Driver", "5.0V USB-C 供电含反接保护与 500mA 自恢复保险，4 区并联总电流 135.45mA，封船壳前务必通电连测 15 分钟。", "5.0V USB-C with polarity diode & 500mA PTC; total 4-zone draw 135.45 mA. Bench-test 15 min before closing hull."),
+        "LED-ZONE-01": ("LED 一区：尾楼三盏古铜灯笼 (3×0603 2200K)", "LED Zone 1: 3 Stern Brass Lanterns (3x 0603 2200K)", "每灯独立串联 200Ω 1/8W 电阻（If=15.0mA，PR=0.045W），经 3.0mm 艉柱暗管下穿至底座电源腔。", "3x 0603 2200K LEDs with individual 200 Ohm 1/8W resistors (15.0 mA, 0.045 W) routed via 3.0mm sternpost chase."),
+        "LED-ZONE-02": ("LED 二区：尾楼双层与侧廊花窗 (4×0805 2700K)", "LED Zone 2: Stern & Quarter Galleries (4x 0805 2700K)", "每灯独立串联 220Ω 1/8W 电阻（If=10.0mA，PR=0.022W），后方加贴半透明描图纸柔和漫射。", "4x 0805 2700K LEDs with individual 220 Ohm 1/8W resistors (10.0 mA, 0.022 W) diffused behind frosted tracing paper."),
+        "LED-ZONE-03": ("LED 三区：后甲板罗经箱暖光灯 (1×0402 2200K)", "LED Zone 3: Compass Binnacle Lamp (1x 0402 2200K)", "独立 330Ω 1/8W 电阻（If=9.09mA，PR=0.027W），0.15mm 漆包线沿罗经柜底部微孔垂直引下。", "1x 0402 2200K pre-wired LED with 330 Ohm 1/8W resistor (9.09 mA, 0.027 W); drop 0.15mm wire straight through deck."),
+        "LED-ZONE-04": ("LED 四区：可掀底舱炮甲板吊灯 (2×0805 2400K)", "LED Zone 4: Cutaway Lower Gun-Deck Lanterns (2x 0805)", "每灯独立 220Ω 1/8W 电阻（If=13.18mA，PR=0.038W），走线紧贴固定甲板梁 BEAM-02/06，完全避开可掀舱盖。", "2x 0805 2400K LEDs with individual 220 Ohm 1/8W resistors (13.18 mA, 0.038 W) routed under BEAM-02/06 clear of cutaway."),
+        "LED-BINNACLE-GLOW": ("罗经箱黄铜罩微灯具 (LED-ZONE-03)", "Brass-Hooded Binnacle Lamp (LED-ZONE-03)", "坐落于 FIT-BINNACLE 顶部，开口朝向舵轮，内置 0402 2200K 暖琥珀微灯珠。", "Seats atop FIT-BINNACLE facing the helm wheel, housing the 0402 2200K warm-amber LED emitter."),
+        "LED-CUTAWAY-LANTERN-01": ("底舱前部甲板梁吊灯 (BEAM-02 下方)", "Fore Gun-Deck Beam Lantern (Under BEAM-02)", "悬吊于固定橡木甲板梁 BEAM-02 正下方，掀开 DK-CUTAWAY-MAIN 时从顶部暖光照亮下层 24 磅火炮。", "Hangs beneath fixed oak beam BEAM-02 clear of DK-CUTAWAY-MAIN travel to illuminate lower 24-pdr cannons."),
+        "LED-CUTAWAY-LANTERN-02": ("底舱后部甲板梁吊灯 (BEAM-06 下方)", "Aft Gun-Deck Beam Lantern (Under BEAM-06)", "悬吊于固定橡木甲板梁 BEAM-06 下方，与前吊灯配合照亮整个 L 型底舱剖面。", "Hangs beneath fixed oak beam BEAM-06 to illuminate the aft wing of the L-shaped lower gun-deck cutaway."),
+        "FINISH-WOOD-SCHEME": ("三套博物馆木作涂装与做旧系统", "3-Scheme Museum Wood Stain & Weathering System", "炭黑做旧用稀释印度墨汁保留实木纹路（忌死黑 #000000），原木本色用纯桐油+蜂蜡，风暴战损叠加湿润光泽与盐霜。", "Charred-oak India ink keeps grain alive (never flat #000000); Admiralty uses tung oil + wax; Storm adds wet sheen & salt spray."),
+        "FINISH-MINI-ACRYLIC": ("1:50 黑曜船长与巴洛克浮雕手涂丙烯套装", "1:50 Captain Jackdaw & Relief Acrylic Paint Set", "12K 树脂件经 IPA 清洗后喷灰补土与顶光白底，湿盘薄涂肤色、红头巾与风化大衣，最后喷超消光清漆。", "Wash 12K resin in IPA, zenithal-prime, glaze thin acrylic layers on wet palette, seal ultra-matte with gloss eyes/brass."),
+    }
+    if part_id in s6_map:
+        return s6_map[part_id]
+    return (f"Extension Pack B 涂装/灯光件 {part_id}", f"Extension Pack B Paint/LED {part_id}", "参见 docs/PAINTING_GUIDE.md。", "See docs/PAINTING_GUIDE.md.")
+
+
 def _explode_vector_for_part(part_id: str, stage: int, raw_cat: str, detail: dict[str, Any]) -> list[float]:
     """Compute Three.js Y-up explode displacement [dx, dy, dz] in meters."""
     if raw_cat == "jig":
@@ -545,6 +586,8 @@ def _explode_vector_for_part(part_id: str, stage: int, raw_cat: str, detail: dic
         return [0.0, 0.145, 0.0]
     if raw_cat == "photo_etch_brass":
         return [0.0, -0.10, 0.02] if part_id == "PE-NAMEPLATE" else [0.0, 0.12, 0.0]
+    if raw_cat in ("led_control", "led_zone", "led_hardware", "paint_finish"):
+        return [0.0, 0.08, 0.0] if part_id.startswith("LED-CUTAWAY") else [0.0, 0.12, 0.0]
     if raw_cat == "hull_hardware":
         return [-0.09, 0.0, 0.0]
     if raw_cat == "deck_beams":
@@ -627,6 +670,8 @@ def build_web_catalog() -> dict[str, Any]:
             "category": category,
             "rawCategory": raw_cat,
             "isUpgradePackA": sprint == 5,
+            "isUpgradePackB": sprint == 6,
+            "packageTier": "upgrade_pack_b" if sprint == 6 else ("upgrade_pack_a" if sprint == 5 else "base"),
             "materialZh": mat_zh,
             "materialEn": mat_en,
             "thicknessOrSize": size_str,
@@ -676,6 +721,9 @@ def build_web_catalog() -> dict[str, Any]:
             "yawDeg": float(st_cfg["yawDeg"]),
         }
 
+    s6_spec = spec.get("sprint6PaintingAndLighting", {})
+    led_summary, _ = evaluate_led_circuit(spec) if s6_spec else ({}, [])
+
     pr = spec["principalDimensionsMm"]
     return {
         "schemaVersion": "1.0.0",
@@ -693,6 +741,13 @@ def build_web_catalog() -> dict[str, Any]:
             },
             "summary": master["summary"],
             "captainStations": captain_stations,
+        },
+        "paintSchemes": s6_spec.get("paintSchemes", {}),
+        "defaultPaintScheme": s6_spec.get("defaultScheme", "obsidian_weathered"),
+        "canonicalMaterialSlots": s6_spec.get("canonicalMaterialSlots", []),
+        "ledLightingSystem": {
+            **s6_spec.get("ledLightingSystem", {}),
+            "summary": led_summary,
         },
         "stages": stages_out,
         "cameraPresets": CAMERA_PRESETS,

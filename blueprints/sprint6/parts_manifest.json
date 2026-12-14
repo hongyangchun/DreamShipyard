@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.0.0",
+  "sprint": 6,
+  "pack": "Optional Museum Upgrade Pack B",
+  "packageTier": "upgrade_pack_b",
+  "project": "DreamShipyard",
+  "codename": "Obsidian Pearl",
+  "scale": "1:50",
+  "units": "mm",
+  "totalParts": 11,
+  "totalBomItems": 6,
+  "upgradePackBCostCny": 242.0,
+  "paintSchemeIds": [
+    "obsidian_weathered",
+    "admiralty_natural",
+    "storm_battleworn"
+  ],
+  "ledSummary": {
+    "supplyVoltageV": 5.0,
+    "totalLedCount": 10,
+    "totalLedCurrentMa": 120.45,
+    "controllerQuiescentCurrentMa": 15.0,
+    "totalSystemCurrentMa": 135.45,
+    "totalSystemPowerW": 0.6773,
+    "maxAllowedCurrentMa": 180.0,
+    "conduitDiameterMm": 3.0,
+    "magnetWireDiaMm": 0.15,
+    "conduitFillPct": 2.88,
+    "zones": [
+      {
+        "zoneId": "LED-ZONE-01",
+        "labelZh": "尾楼三盏古铜灯笼",
+        "labelEn": "3 Stern Brass Lanterns",
+        "ledPackage": "0603",
+        "colorTempK": 2200,
+        "colorHex": "#ff9b30",
+        "ledCount": 3,
+        "forwardVoltageV": 2.0,
+        "resistorOhm": 200.0,
+        "resistorRatingW": 0.125,
+        "branchCurrentMa": 15.0,
+        "resistorPowerW": 0.045,
+        "zoneTotalCurrentMa": 45.0,
+        "zonePowerW": 0.225
+      },
+      {
+        "zoneId": "LED-ZONE-02",
+        "labelZh": "尾楼双层铅格窗与侧廊",
+        "labelEn": "2-Tier Stern & Quarter Gallery Windows",
+        "ledPackage": "0805",
+        "colorTempK": 2700,
+        "colorHex": "#ffb85c",
+        "ledCount": 4,
+        "forwardVoltageV": 2.8,
+        "resistorOhm": 220.0,
+        "resistorRatingW": 0.125,
+        "branchCurrentMa": 10.0,
+        "resistorPowerW": 0.022,
+        "zoneTotalCurrentMa": 40.0,
+        "zonePowerW": 0.2
+      },
+      {
+        "zoneId": "LED-ZONE-03",
+        "labelZh": "后甲板罗经箱暖光灯",
+        "labelEn": "Quarterdeck Compass Binnacle Lamp",
+        "ledPackage": "0402",
+        "colorTempK": 2200,
+        "colorHex": "#ffa036",
+        "ledCount": 1,
+        "forwardVoltageV": 2.0,
+        "resistorOhm": 330.0,
+        "resistorRatingW": 0.125,
+        "branchCurrentMa": 9.09,
+        "resistorPowerW": 0.0273,
+        "zoneTotalCurrentMa": 9.09,
+        "zonePowerW": 0.0455
+      },
+      {
+        "zoneId": "LED-ZONE-04",
+        "labelZh": "可掀底舱下层炮甲板吊灯",
+        "labelEn": "Cutaway Lower Gun-Deck Beam Lanterns",
+        "ledPackage": "0805",
+        "colorTempK": 2400,
+        "colorHex": "#ffaa44",
+        "ledCount": 2,
+        "forwardVoltageV": 2.1,
+        "resistorOhm": 220.0,
+        "resistorRatingW": 0.125,
+        "branchCurrentMa": 13.18,
+        "resistorPowerW": 0.0382,
+        "zoneTotalCurrentMa": 26.36,
+        "zonePowerW": 0.1318
+      }
+    ]
+  },
+  "diagrams": [
+    "diagrams/led_wiring_schematic.svg",
+    "diagrams/paint_swatch_and_weathering_map.svg"
+  ],
+  "parts": [
+    {
+      "partId": "LED-SW-MAG",
+      "category": "led_control",
+      "bomItemId": "BOM-S6-LED-CTRL",
+      "auxiliaryBomIds": [],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "Concealed magnetic reed/Hall switch in PLINTH-BASE-01 behind PE-NAMEPLATE",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-DRV-PWM",
+      "category": "led_control",
+      "bomItemId": "BOM-S6-LED-CTRL",
+      "auxiliaryBomIds": [],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "5.0V USB-C + 4-ch candle-flicker PWM driver (135.45 mA total)",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-ZONE-01",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "3x 0603 2200K warm-amber SMD + 3x 200 Ohm 1/8W (If=15.0mA, PR=0.045W)",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-ZONE-02",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "4x 0805 2700K warm-white SMD + 4x 220 Ohm 1/8W (If=10.0mA, PR=0.022W)",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-ZONE-03",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "1x 0402 2200K pre-wired amber SMD + 330 Ohm 1/8W (If=9.09mA, PR=0.027W)",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-ZONE-04",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "2x 0805 2400K warm-amber SMD + 2x 220 Ohm 1/8W (If=13.18mA, PR=0.038W)",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-BINNACLE-GLOW",
+      "category": "led_hardware",
+      "bomItemId": "BOM-S6-LED-WIRE-RES",
+      "auxiliaryBomIds": [],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "5.4 x 5.2 x 5.4 mm brass-hooded compass binnacle lamp housing + 0402 emitter",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-CUTAWAY-LANTERN-01",
+      "category": "led_hardware",
+      "bomItemId": "BOM-S6-LED-WIRE-RES",
+      "auxiliaryBomIds": [],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "dia 5.6 x H8.8 mm fore lower gun-deck beam hanging lantern under BEAM-02",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "LED-CUTAWAY-LANTERN-02",
+      "category": "led_hardware",
+      "bomItemId": "BOM-S6-LED-WIRE-RES",
+      "auxiliaryBomIds": [],
+      "diagramRef": "blueprints/sprint6/diagrams/led_wiring_schematic.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "dia 5.6 x H8.8 mm aft lower gun-deck beam hanging lantern under BEAM-06",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "FINISH-WOOD-SCHEME",
+      "category": "paint_finish",
+      "bomItemId": "BOM-S6-WOOD-STAIN",
+      "auxiliaryBomIds": [
+        "BOM-S6-BRUSH-TOOLS"
+      ],
+      "diagramRef": "blueprints/sprint6/diagrams/paint_swatch_and_weathering_map.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "3-scheme museum wood stain, India ink, tung oil & matte varnish system",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "partId": "FINISH-MINI-ACRYLIC",
+      "category": "paint_finish",
+      "bomItemId": "BOM-S6-MINI-PAINTS",
+      "auxiliaryBomIds": [
+        "BOM-S6-BRUSH-TOOLS"
+      ],
+      "diagramRef": "blueprints/sprint6/diagrams/paint_swatch_and_weathering_map.svg",
+      "guideRef": "docs/PAINTING_GUIDE.md",
+      "sizeSpecMm": "1:50 Captain Jackdaw (35.6mm), Monkey & Baroque relief acrylic & wash set",
+      "packageTier": "upgrade_pack_b"
+    }
+  ]
+}

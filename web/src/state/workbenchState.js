@@ -19,6 +19,8 @@ export function createInitialState() {
     stage: 7,
     isPlaying: false,
     sailMode: "full", // "full" | "furled" | "none"
+    paintScheme: "obsidian_weathered", // "obsidian_weathered" | "admiralty_natural" | "storm_battleworn"
+    ledMode: "flicker", // "flicker" | "steady" | "off"
     captainStation: "helm", // "helm" | "bowsprit" | "maintop" | "hidden"
     upgradePackA: true,
     cutawayOpen: false,
@@ -213,4 +215,67 @@ export function resolvePartToMeshNodes(partId, nodeIndex, stage = 7, sailMode = 
 export function summarizeBomCost(bomRows) {
   const total = bomRows.reduce((acc, row) => acc + Number(row.estSubtotalCny || 0), 0);
   return Math.round(total * 100) / 100;
+}
+
+/**
+ * Resolve PBR overrides for a canonical `materialSlot` under the selected Sprint 6 paint scheme.
+ * Returns null if the scheme or slot is missing (caller keeps baked GLB defaults).
+ */
+export function resolvePaintSchemeMaterial(catalog, schemeId, materialSlot) {
+  if (!catalog || !catalog.paintSchemes || !materialSlot) return null;
+  const fallbackId = catalog.defaultPaintScheme || "obsidian_weathered";
+  const scheme = catalog.paintSchemes[schemeId] || catalog.paintSchemes[fallbackId];
+  if (!scheme || !scheme.materialSlots) return null;
+  const slot = scheme.materialSlots[materialSlot];
+  if (!slot) return null;
+  return {
+    schemeId: scheme.id,
+    slotName: materialSlot,
+    baseColorHex: slot.baseColorHex,
+    roughness: clamp(Number(slot.roughness ?? 0.5), 0.05, 0.98),
+    metalness: clamp(Number(slot.metalness ?? 0.0), 0.0, 1.0),
+    envMapIntensity: clamp(Number(slot.envMapIntensity ?? 1.0), 0.2, 2.5),
+    emissiveScale: Number(scheme.emissiveScale ?? 1.0),
+  };
+}
+
+/**
+ * Deterministic multi-frequency harmonic candlelight flicker factor matching Python SSOT solver.
+ * Returns `0.0` in `off` mode, `1.0` in `steady` mode, and smoothly bounded `[minFactor, maxFactor]` in `flicker`.
+ */
+export function evaluateLedZoneFactor(timeSec, zoneId, ledMode, ledSystem) {
+  if (ledMode === "off") return 0.0;
+  const modes = (ledSystem && ledSystem.modes) || {};
+  if (ledMode === "steady") {
+    return Number((modes.steady && modes.steady.factor) ?? 1.0);
+  }
+  const fl = modes.flicker || {
+    baseIntensity: 0.88,
+    amplitude: 0.16,
+    minFactor: 0.62,
+    maxFactor: 1.14,
+    harmonicsHz: [1.73, 3.91, 7.13, 12.4],
+    weights: [0.42, 0.28, 0.18, 0.12],
+    zonePhaseOffsetsRad: {
+      "LED-ZONE-01": 0.0,
+      "LED-ZONE-02": 1.35,
+      "LED-ZONE-03": 2.72,
+      "LED-ZONE-04": 4.18,
+    },
+  };
+  const base = Number(fl.baseIntensity ?? 0.88);
+  const amp = Number(fl.amplitude ?? 0.16);
+  const lo = Number(fl.minFactor ?? 0.62);
+  const hi = Number(fl.maxFactor ?? 1.14);
+  const harmonics = Array.isArray(fl.harmonicsHz) ? fl.harmonicsHz : [1.73, 3.91, 7.13, 12.4];
+  const weights = Array.isArray(fl.weights) ? fl.weights : [0.42, 0.28, 0.18, 0.12];
+  const phase = Number((fl.zonePhaseOffsetsRad && fl.zonePhaseOffsetsRad[zoneId]) ?? 0.0);
+
+  let wave = 0.0;
+  for (let i = 0; i < harmonics.length; i += 1) {
+    const freq = Number(harmonics[i]);
+    const weight = Number(weights[i] ?? 0);
+    wave += weight * Math.sin(2.0 * Math.PI * freq * Number(timeSec) + phase + i * 1.17);
+  }
+  return clamp(base + amp * wave, lo, hi);
 }

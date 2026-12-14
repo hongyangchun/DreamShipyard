@@ -29,5 +29,5 @@ jobs:
         working-directory: web
         run: npm ci
 
-      - name: Run DreamShipyard full guardrails, SSOT, GLB contract, Python & Web tests + Vite build
+      - name: Run DreamShipyard full guardrails, SSOT, Sprint 1-6 blueprints/Paint/LED, GLB contract, Python & Web tests + Vite build
         run: ./scripts/verify_all.sh

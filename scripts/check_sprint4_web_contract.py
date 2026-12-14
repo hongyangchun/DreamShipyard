@@ -103,7 +103,7 @@ def audit_sprint4_web_contract() -> tuple[list[str], dict[str, Any]]:
 
     catalog = json.loads(existing_catalog_txt)
     parts_by_id = {p["partId"]: p for p in catalog.get("parts", [])}
-    base_parts = [p for p in catalog.get("parts", []) if not p.get("isUpgradePackA")]
+    base_parts = [p for p in catalog.get("parts", []) if int(p.get("sprint", 0)) <= 3]
     base_bom = [b for b in catalog.get("bom", []) if int(b.get("sprint", 0)) <= 3]
     if len(base_parts) != 965:
         errors.append(f"Expected 965 base catalog parts, found {len(base_parts)}")

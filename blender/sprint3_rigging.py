@@ -2179,6 +2179,29 @@ def build_master_bom_and_manifest(
         s5_bom_count = len(s5_bom)
         s5_cost_cny = round(sum(float(r["est_subtotal_cny"]) for r in s5_bom), 2)
 
+    # Append Optional Museum Upgrade Pack B (Sprint 6) cleanly if defined in SSOT
+    s6_parts_count = 0
+    s6_bom_count = 0
+    s6_cost_cny = 0.0
+    if "sprint6PaintingAndLighting" in data:
+        from sprint6_paint_and_led import build_sprint6_catalog_and_bom
+
+        s6_parts, s6_bom = build_sprint6_catalog_and_bom(data)
+        master_bom.extend(s6_bom)
+        for p in s6_parts:
+            master_parts.append({
+                "sprint": 6,
+                "partId": str(p["partId"]),
+                "category": str(p["category"]),
+                "bomItemId": str(p["bomItemId"]),
+                "auxiliaryBomIds": list(p.get("auxiliaryBomIds", [])),
+                "optionalUpgradePack": "B",
+                "packageTier": "upgrade_pack_b",
+            })
+        s6_parts_count = len(s6_parts)
+        s6_bom_count = len(s6_bom)
+        s6_cost_cny = round(sum(float(r["est_subtotal_cny"]) for r in s6_bom), 2)
+
     manifest = {
         "schemaVersion": data["schemaVersion"],
         "project": data["meta"]["project"],
@@ -2200,11 +2223,15 @@ def build_master_bom_and_manifest(
             "sprint5PhotoEtchSheets": 1 if s5_parts_count else 0,
             "sprint5ResinStlSets": 6 if s5_parts_count else 0,
             "upgradePackACostCny": s5_cost_cny,
+            "sprint6Parts": s6_parts_count,
+            "sprint6BomItems": s6_bom_count,
+            "upgradePackBCostCny": s6_cost_cny,
             "totalParts": len(master_parts),
             "totalLaserSheets": int(m1["totalSheets"]) + int(m2["pearwoodSheetCount"]) + 1,
             "totalBomItems": len(master_bom),
             "estimatedTotalCostCny": base_total_cny,
             "estimatedTotalWithUpgradePackACny": round(base_total_cny + s5_cost_cny, 2),
+            "estimatedTotalWithAllPacksCny": round(base_total_cny + s5_cost_cny + s6_cost_cny, 2),
         },
         "bomRows": master_bom,
         "parts": master_parts,

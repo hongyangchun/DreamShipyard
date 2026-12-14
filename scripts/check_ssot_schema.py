@@ -436,7 +436,22 @@ def validate_ship_spec() -> list[str]:
     _validate_sprint2_hull_and_fittings(spec, hull, errors)
     _validate_sprint3_rigging_and_sails(spec, errors)
     _validate_sprint5_micro_carving(spec, errors)
+    _validate_sprint6_painting_and_led(spec, errors)
     return errors
+
+
+def _validate_sprint6_painting_and_led(spec: dict[str, Any], errors: list[str]) -> None:
+    """Validate Sprint 6 3 paint schemes (14 canonical slots) & 4-zone 5V LED electrical SSOT section."""
+    s6 = spec.get("sprint6PaintingAndLighting")
+    if not isinstance(s6, dict):
+        errors.append("Missing `sprint6PaintingAndLighting` section in shared/ship_spec.json")
+        return
+    from sprint6_paint_and_led import evaluate_led_circuit, validate_paint_schemes, validate_wire_routing
+
+    _, led_errs = evaluate_led_circuit(spec)
+    _, paint_errs = validate_paint_schemes(spec)
+    _, route_errs = validate_wire_routing(spec)
+    errors.extend(led_errs + paint_errs + route_errs)
 
 
 def validate_bom_rules() -> list[str]:

@@ -32,11 +32,13 @@ if _THIS_DIR not in sys.path:
 from build_skeleton import extrude_part2d_to_object
 from build_sprint3_rigging import build_sprint3_scene
 from build_sprint5_sculpts import add_sprint5_to_scene
+from build_sprint6_lighting import CYCLES_MAT_TO_SLOT, add_sprint6_lighting_to_scene
 from export_web_catalog import DEFAULT_CATALOG_PATH
 from hull_lines import HullLines
 from mesh_utils import create_tapered_cylinder, ensure_collection
 from ship_spec import PROJECT_DIR, load_ship_spec, mm_to_m, pt_mm_to_m
 from skeleton_parts import build_all_sprint1_parts
+from sprint6_paint_and_led import hex_to_linear_rgba
 
 DEFAULT_GLB_PATH = os.path.join(PROJECT_DIR, "web", "public", "models", "obsidian_pearl.glb")
 MAX_GLB_BYTES = 18 * 1024 * 1024  # Target <= 18 MiB (strictly < 22 MiB)
@@ -164,7 +166,7 @@ def _build_plank_textures(
 
 
 def _build_sail_textures(size: int = 256) -> tuple[bpy.types.Image, bpy.types.Image]:
-    """Generate weathered charcoal-black stitched linen sailcloth albedo + normal map."""
+    """Generate high-key neutral woven linen sailcloth detail map + normal map for tint-friendly PBR."""
     albedo = [0.0] * (size * size * 4)
     heights = [0.5] * (size * size)
     panel_w = size / 8.0
@@ -176,13 +178,13 @@ def _build_sail_textures(size: int = 256) -> tuple[bpy.types.Image, bpy.types.Im
             seam_dist = x % panel_w
             is_seam = seam_dist < 1.8
             weather = _smooth_noise(x * 0.055, y * 0.055, 91)
-            base = 0.095 + 0.055 * weather + 0.018 * weave
+            base = 0.78 + 0.16 * weather + 0.06 * weave
             if is_seam:
-                base *= 0.62
+                base *= 0.58
             idx4 = (y * size + x) * 4
-            albedo[idx4] = base * 0.96
-            albedo[idx4 + 1] = base * 0.99
-            albedo[idx4 + 2] = base * 1.08
+            albedo[idx4] = min(1.0, base)
+            albedo[idx4 + 1] = min(1.0, base)
+            albedo[idx4 + 2] = min(1.0, base)
             albedo[idx4 + 3] = 1.0
             heights[y * size + x] = 0.12 if is_seam else (0.45 + 0.35 * weave + 0.15 * weather)
 
@@ -217,6 +219,7 @@ def _configure_gltf_pbr_mat(
     normal_strength: float = 0.55,
     emission_color: tuple[float, float, float, float] | None = None,
     emission_strength: float = 0.0,
+    multiply_base_color: bool = False,
 ) -> None:
     """Rewrite a Blender material into a clean glTF 2.0-native Principled BSDF graph."""
     if mat.node_tree is None:
@@ -250,10 +253,20 @@ def _configure_gltf_pbr_mat(
 
     if albedo_img is not None and vec_out is not None:
         tex_c = nt.nodes.new("ShaderNodeTexImage")
-        tex_c.location = (-220, 160)
+        tex_c.location = (-260, 160)
         tex_c.image = albedo_img
         nt.links.new(vec_out, tex_c.inputs["Vector"])
-        nt.links.new(tex_c.outputs["Color"], bsdf.inputs["Base Color"])
+        if multiply_base_color:
+            mul = nt.nodes.new("ShaderNodeMix")
+            mul.data_type = "RGBA"
+            mul.blend_type = "MULTIPLY"
+            mul.location = (-20, 160)
+            mul.inputs[0].default_value = 1.0
+            mul.inputs[7].default_value = base_color
+            nt.links.new(tex_c.outputs["Color"], mul.inputs[6])
+            nt.links.new(mul.outputs[2], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(tex_c.outputs["Color"], bsdf.inputs["Base Color"])
 
     if normal_img is not None and vec_out is not None:
         tex_n = nt.nodes.new("ShaderNodeTexImage")
@@ -267,29 +280,33 @@ def _configure_gltf_pbr_mat(
         nt.links.new(nrm.outputs["Normal"], bsdf.inputs["Normal"])
 
 
-def _convert_all_materials_for_gltf() -> None:
-    """Convert procedural Cycles materials into crisp glTF-native PBR + packed sRGB wood/sail PNGs."""
-    # All albedo values are authored directly in perceptual sRGB [0..1] for faithful WebGL2 PBR!
-    oak_c, oak_n = _build_plank_textures("CharredOak", 256, (0.085, 0.070, 0.060), (0.165, 0.132, 0.106), (0.032, 0.026, 0.022), rows=14, cols_butt=2, caulk_px=2, seed=11, bump_strength=0.95)
-    teak_c, teak_n = _build_plank_textures("TeakDeck", 256, (0.42, 0.28, 0.16), (0.58, 0.40, 0.23), (0.075, 0.055, 0.042), rows=16, cols_butt=2, caulk_px=2, seed=23, bump_strength=0.80)
+def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
+    """Convert procedural Cycles materials into glTF PBR with tint-friendly wood/sail detail maps."""
+    # High-key neutral detail maps (caulk seams dark, plank body ~0.78..0.98) so WebGL2 can tint all 3 paint schemes cleanly!
+    oak_c, oak_n = _build_plank_textures("CharredOak", 256, (0.76, 0.74, 0.72), (0.98, 0.96, 0.94), (0.28, 0.27, 0.26), rows=14, cols_butt=2, caulk_px=2, seed=11, bump_strength=0.95)
+    teak_c, teak_n = _build_plank_textures("TeakDeck", 256, (0.80, 0.78, 0.76), (0.98, 0.96, 0.94), (0.22, 0.20, 0.19), rows=16, cols_butt=2, caulk_px=2, seed=23, bump_strength=0.80)
     birch_c, birch_n = _build_plank_textures("BirchPly", 128, (0.74, 0.59, 0.40), (0.88, 0.75, 0.55), (0.68, 0.54, 0.36), rows=2, cols_butt=1, caulk_px=0, seed=37, bump_strength=0.35)
     bass_c, _ = _build_plank_textures("BassPly", 128, (0.58, 0.44, 0.28), (0.72, 0.57, 0.38), (0.50, 0.38, 0.24), rows=2, cols_butt=1, caulk_px=0, seed=41, bump_strength=0.28)
     edge_c, _ = _build_plank_textures("LaserEdge", 64, (0.28, 0.17, 0.09), (0.52, 0.34, 0.18), (0.16, 0.09, 0.05), rows=6, cols_butt=1, caulk_px=1, seed=53, bump_strength=0.22)
-    spar_c, spar_n = _build_plank_textures("SparWood", 128, (0.44, 0.29, 0.16), (0.60, 0.41, 0.24), (0.34, 0.22, 0.12), rows=2, cols_butt=1, caulk_px=0, seed=67, bump_strength=0.35)
+    spar_c, spar_n = _build_plank_textures("SparWood", 128, (0.80, 0.78, 0.76), (0.98, 0.96, 0.94), (0.66, 0.64, 0.62), rows=2, cols_butt=1, caulk_px=0, seed=67, bump_strength=0.35)
     sail_c, sail_n = _build_sail_textures(256)
 
+    obs = spec["sprint6PaintingAndLighting"]["paintSchemes"]["obsidian_weathered"]["materialSlots"]
+    c_slot = lambda k: hex_to_linear_rgba(str(obs[k]["baseColorHex"]), 1.0)
+
     presets: dict[str, dict[str, Any]] = {
-        "Mat_S2_CharredOakHull": dict(base_color=(0.06, 0.05, 0.045, 1.0), roughness=0.58, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.5, 4.0), normal_strength=0.72),
-        "Mat_S2_WalnutWale": dict(base_color=(0.05, 0.042, 0.036, 1.0), roughness=0.46, albedo_img=oak_c, normal_img=oak_n, uv_scale=(4.0, 2.0), normal_strength=0.58),
-        "Mat_CharredOak": dict(base_color=(0.065, 0.052, 0.044, 1.0), roughness=0.54, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.0, 3.0), normal_strength=0.62),
-        "Mat_CharredOakTrim": dict(base_color=(0.075, 0.058, 0.046, 1.0), roughness=0.48, albedo_img=oak_c, normal_img=oak_n, uv_scale=(2.5, 2.5), normal_strength=0.48),
-        "Mat_S2_TeakDeck": dict(base_color=(0.24, 0.14, 0.07, 1.0), roughness=0.50, albedo_img=teak_c, normal_img=teak_n, uv_scale=(3.5, 16.0), normal_strength=0.68),
-        "Mat_S2_CarriageOak": dict(base_color=(0.18, 0.075, 0.032, 1.0), roughness=0.46, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
-        "Mat_S2_BeamOak": dict(base_color=(0.16, 0.095, 0.042, 1.0), roughness=0.50, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
-        "Mat_S2_InnerBulwark": dict(base_color=(0.11, 0.022, 0.016, 1.0), roughness=0.54),
-        "Mat_S2_HempRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
+        "Mat_S2_CharredOakHull": dict(base_color=c_slot("hull_outer"), roughness=0.56, metallic=0.02, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.5, 4.0), normal_strength=0.72, multiply_base_color=True),
+        "Mat_S2_WalnutWale": dict(base_color=c_slot("wales_trim"), roughness=0.44, metallic=0.02, albedo_img=oak_c, normal_img=oak_n, uv_scale=(4.0, 2.0), normal_strength=0.58, multiply_base_color=True),
+        "Mat_CharredOak": dict(base_color=c_slot("hull_outer"), roughness=0.56, metallic=0.02, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.0, 3.0), normal_strength=0.62, multiply_base_color=True),
+        "Mat_CharredOakTrim": dict(base_color=c_slot("wales_trim"), roughness=0.44, metallic=0.02, albedo_img=oak_c, normal_img=oak_n, uv_scale=(2.5, 2.5), normal_strength=0.48, multiply_base_color=True),
+        "Mat_S2_TeakDeck": dict(base_color=c_slot("deck_planks"), roughness=0.50, albedo_img=teak_c, normal_img=teak_n, uv_scale=(3.5, 16.0), normal_strength=0.68, multiply_base_color=True),
+        "Mat_S2_CarriageOak": dict(base_color=c_slot("bulwark_inner"), roughness=0.52, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
+        "Mat_S2_BeamOak": dict(base_color=c_slot("deck_planks"), roughness=0.50, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
+        "Mat_S2_InnerBulwark": dict(base_color=c_slot("bulwark_inner"), roughness=0.56),
+        "Mat_S2_KeelRudder": dict(base_color=c_slot("keel_rudder"), roughness=0.54, metallic=0.02, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.0, 3.0), normal_strength=0.62, multiply_base_color=True),
+        "Mat_S2_HempRope": dict(base_color=c_slot("running_rigging"), roughness=0.84),
         "Mat_S2_LedConduit": dict(base_color=(0.74, 0.28, 0.06, 1.0), roughness=0.38, emission_color=(0.9, 0.35, 0.08, 1.0), emission_strength=0.35),
-        "Mat_Cradle": dict(base_color=(0.065, 0.036, 0.018, 1.0), roughness=0.40, normal_img=spar_n, uv_scale=(2.0, 2.0), normal_strength=0.25),
+        "Mat_Cradle": dict(base_color=c_slot("plinth"), roughness=0.38, metallic=0.02, normal_img=spar_n, uv_scale=(2.0, 2.0), normal_strength=0.25),
         "Mat_BirchFace5mm": dict(base_color=(0.56, 0.42, 0.25, 1.0), roughness=0.48, albedo_img=birch_c, normal_img=birch_n, uv_scale=(2.5, 2.5), normal_strength=0.30),
         "Mat_SubDeckFace3mm": dict(base_color=(0.48, 0.35, 0.20, 1.0), roughness=0.50, albedo_img=birch_c, uv_scale=(2.5, 2.5)),
         "Mat_BasswoodFace3mm": dict(base_color=(0.40, 0.28, 0.16, 1.0), roughness=0.54, albedo_img=bass_c, uv_scale=(2.5, 2.5)),
@@ -298,34 +315,59 @@ def _convert_all_materials_for_gltf() -> None:
         "Mat_BasswoodEdge_XY": dict(base_color=(0.20, 0.12, 0.06, 1.0), roughness=0.70, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
         "Mat_BasswoodEdge_YZ": dict(base_color=(0.20, 0.12, 0.06, 1.0), roughness=0.70, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
         "Mat_BasswoodEdge_XZ": dict(base_color=(0.20, 0.12, 0.06, 1.0), roughness=0.70, albedo_img=edge_c, uv_scale=(4.0, 4.0)),
-        "Mat_AntiqueBrass": dict(base_color=(0.76, 0.54, 0.20, 1.0), roughness=0.28, metallic=0.90),
+        "Mat_AntiqueBrass": dict(base_color=c_slot("brass_pe"), roughness=0.30, metallic=0.90),
         "Mat_ScarfBrassPin": dict(base_color=(0.78, 0.56, 0.22, 1.0), roughness=0.26, metallic=0.92),
-        "Mat_CannonMetal": dict(base_color=(0.085, 0.075, 0.068, 1.0), roughness=0.38, metallic=0.80),
+        "Mat_CannonMetal": dict(base_color=c_slot("iron_guns"), roughness=0.38, metallic=0.82),
         "Mat_DarkRecess": dict(base_color=(0.012, 0.011, 0.011, 1.0), roughness=0.92),
-        "Mat_LanternGlow": dict(base_color=(1.0, 0.80, 0.42, 1.0), roughness=0.22, emission_color=(1.0, 0.72, 0.28, 1.0), emission_strength=3.4),
-        "Mat_GalleryGlow": dict(base_color=(0.95, 0.72, 0.34, 1.0), roughness=0.28, emission_color=(1.0, 0.66, 0.25, 1.0), emission_strength=1.65),
-        "Mat_S3_SparWood": dict(base_color=(0.26, 0.16, 0.08, 1.0), roughness=0.46, albedo_img=spar_c, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.35),
-        "Mat_S3_BlockWood": dict(base_color=(0.14, 0.08, 0.04, 1.0), roughness=0.50),
-        "Mat_S3_StandingRope": dict(base_color=(0.038, 0.032, 0.028, 1.0), roughness=0.84),
-        "Mat_S3_RunningRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
-        "Mat_S3_BlackIron": dict(base_color=(0.065, 0.068, 0.076, 1.0), roughness=0.38, metallic=0.86),
-        "Mat_S3_BlackLinenSail": dict(base_color=(0.045, 0.048, 0.056, 1.0), roughness=0.88, albedo_img=sail_c, normal_img=sail_n, uv_scale=(1.0, 1.0), normal_strength=0.58),
-        "Mat_S5_CapCoat": dict(base_color=(0.095, 0.105, 0.125, 1.0), roughness=0.72),
+        "Mat_LanternGlow": dict(base_color=(1.0, 0.76, 0.36, 1.0), roughness=0.22, emission_color=(1.0, 0.62, 0.19, 1.0), emission_strength=3.6),
+        "Mat_GalleryGlow": dict(base_color=(0.98, 0.76, 0.40, 1.0), roughness=0.28, emission_color=(1.0, 0.72, 0.36, 1.0), emission_strength=1.85),
+        "Mat_S6_LedZone03": dict(base_color=(1.0, 0.74, 0.34, 1.0), roughness=0.22, emission_color=(1.0, 0.63, 0.21, 1.0), emission_strength=3.4),
+        "Mat_S6_LedZone04": dict(base_color=(1.0, 0.76, 0.38, 1.0), roughness=0.22, emission_color=(1.0, 0.67, 0.27, 1.0), emission_strength=3.6),
+        "Mat_S3_SparWood": dict(base_color=c_slot("spars"), roughness=0.48, albedo_img=spar_c, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.35, multiply_base_color=True),
+        "Mat_S3_BlockWood": dict(base_color=c_slot("spars"), roughness=0.50),
+        "Mat_S3_StandingRope": dict(base_color=c_slot("rigging"), roughness=0.84),
+        "Mat_S3_RunningRope": dict(base_color=c_slot("running_rigging"), roughness=0.84),
+        "Mat_S3_BlackIron": dict(base_color=c_slot("iron_guns"), roughness=0.38, metallic=0.84),
+        "Mat_S3_BlackLinenSail": dict(base_color=c_slot("sails"), roughness=0.88, albedo_img=sail_c, normal_img=sail_n, uv_scale=(1.0, 1.0), normal_strength=0.58, multiply_base_color=True),
+        "Mat_S5_CapCoat": dict(base_color=c_slot("captain_coat"), roughness=0.72),
         "Mat_S5_CapLeather": dict(base_color=(0.14, 0.078, 0.042, 1.0), roughness=0.46),
-        "Mat_S5_CapBandana": dict(base_color=(0.48, 0.055, 0.042, 1.0), roughness=0.74),
+        "Mat_S5_CapBandana": dict(base_color=c_slot("captain_accent"), roughness=0.68),
         "Mat_S5_CapShirt": dict(base_color=(0.74, 0.66, 0.54, 1.0), roughness=0.80),
         "Mat_S5_CapSkin": dict(base_color=(0.56, 0.36, 0.24, 1.0), roughness=0.52),
         "Mat_S5_CapHair": dict(base_color=(0.055, 0.038, 0.028, 1.0), roughness=0.68),
         "Mat_S5_MonkeyFur": dict(base_color=(0.24, 0.14, 0.072, 1.0), roughness=0.72),
-        "Mat_S5_CarvedEbony": dict(base_color=(0.085, 0.068, 0.052, 1.0), roughness=0.38, metallic=0.06),
-        "Mat_S5_BarrelOak": dict(base_color=(0.24, 0.145, 0.075, 1.0), roughness=0.54, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.28),
-        "Mat_S5_BoatHull": dict(base_color=(0.16, 0.095, 0.048, 1.0), roughness=0.44, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.32),
-        "Mat_S5_BoatTrim": dict(base_color=(0.30, 0.185, 0.095, 1.0), roughness=0.46),
+        "Mat_S5_CarvedEbony": dict(base_color=c_slot("sculpt_relief"), roughness=0.38, metallic=0.24),
+        "Mat_S5_BarrelOak": dict(base_color=c_slot("deck_planks"), roughness=0.54, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.28),
+        "Mat_S5_BoatHull": dict(base_color=c_slot("hull_outer"), roughness=0.48, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.32),
+        "Mat_S5_BoatTrim": dict(base_color=c_slot("deck_planks"), roughness=0.46),
     }
+    led_mat_zone = {
+        "Mat_LanternGlow": "LED-ZONE-01",
+        "Mat_GalleryGlow": "LED-ZONE-02",
+        "Mat_S6_LedZone03": "LED-ZONE-03",
+        "Mat_S6_LedZone04": "LED-ZONE-04",
+    }
+    # Ensure dedicated Mat_S2_KeelRudder material for keel/stem/rudder & Mat_S5_CarvedEbony for S2 figurehead placeholder
+    keel_mat = bpy.data.materials.get("Mat_S2_KeelRudder") or bpy.data.materials.new("Mat_S2_KeelRudder")
+    for obj_name in ("Hull_KeelAndStem", "Hull_Rudder"):
+        kobj = bpy.data.objects.get(obj_name)
+        if kobj is not None and isinstance(kobj.data, bpy.types.Mesh):
+            kobj.data.materials.clear()
+            kobj.data.materials.append(keel_mat)
+    carved_mat = bpy.data.materials.get("Mat_S5_CarvedEbony")
+    fh_obj = bpy.data.objects.get("Hull_Figurehead")
+    if carved_mat is not None and fh_obj is not None and isinstance(fh_obj.data, bpy.types.Mesh):
+        fh_obj.data.materials.clear()
+        fh_obj.data.materials.append(carved_mat)
+
     for mat in bpy.data.materials:
         cfg = presets.get(mat.name)
         if cfg is not None:
             _configure_gltf_pbr_mat(mat, **cfg)
+        if mat.name in CYCLES_MAT_TO_SLOT:
+            mat["materialSlot"] = CYCLES_MAT_TO_SLOT[mat.name]
+        if mat.name in led_mat_zone:
+            mat["ledZone"] = led_mat_zone[mat.name]
 
 
 def _ensure_box_uvs(obj: bpy.types.Object) -> None:
@@ -499,10 +541,84 @@ def _resolve_object_contract(obj: bpy.types.Object, catalog_by_id: dict[str, dic
         if cat_entry.get("peRef"):
             extras["peRef"] = str(cat_entry["peRef"])
 
+    if "Sprint6_LedLighting" in col_names or cat_entry.get("isUpgradePackB"):
+        extras["isUpgradePackB"] = True
+
+    # Deterministic Sprint 6 semantic materialSlot & ledZone tags for live WebGL2 switching
+    led_zone = _resolve_led_zone(obj)
+    if led_zone:
+        extras["ledZone"] = led_zone
+    mat_slot = _resolve_material_slot(obj, pid, col_names)
+    if mat_slot:
+        extras["materialSlot"] = mat_slot
+
     valid_related = sorted({r for r in raw_related if r in catalog_by_id and r != pid})
     if valid_related:
         extras["relatedPartIds"] = valid_related
     return extras
+
+
+def _resolve_led_zone(obj: bpy.types.Object) -> str | None:
+    """Resolve canonical Sprint 6 LED zone ID (`LED-ZONE-01..04`) for emissive lighting meshes."""
+    explicit = str(obj.get("led_zone", "") or "")
+    if explicit:
+        return explicit
+    nm = obj.name
+    if nm in ("STN-LANTERN-PORT-GLOW", "STN-LANTERN-CENTER-GLOW", "STN-LANTERN-STBD-GLOW"):
+        return "LED-ZONE-01"
+    if nm == "STN-WIN-GLASS":
+        return "LED-ZONE-02"
+    if nm in ("LED-BINNACLE-GLOW", "FIT-BINNACLE-GLOW"):
+        return "LED-ZONE-03"
+    if nm in ("LED-CUTAWAY-LANTERN-01", "LED-CUTAWAY-LANTERN-02"):
+        return "LED-ZONE-04"
+    return None
+
+
+def _resolve_material_slot(obj: bpy.types.Object, pid: str, col_names: set[str]) -> str | None:
+    """Resolve canonical Sprint 6 semantic material slot (15 SSOT slots) deterministically."""
+    if col_names & {"Stage0_BuildingJig", "Stage1_FullSkeleton", "Sprint2_InternalSkeleton"}:
+        return None
+    explicit = str(obj.get("material_slot", "") or "")
+    if explicit:
+        return explicit
+    nm = obj.name
+    if nm in ("Hull_KeelAndStem", "Hull_Rudder"):
+        return "keel_rudder"
+    if nm == "FIG-CAPTAIN-JACKDAW" or pid == "FIG-CAPTAIN-JACKDAW":
+        return "captain_coat"
+    if nm == "FIG-MONKEY-COMPANION" or pid == "FIG-MONKEY-COMPANION":
+        return None
+    if nm in ("FIT-CRADLE", "PE-NAMEPLATE"):
+        return "brass_pe" if nm == "PE-NAMEPLATE" else "plinth"
+    if nm.startswith(("SCULPT-", "Hull_Figurehead")) and "Brass" not in nm:
+        return "sculpt_relief"
+    # Running hemp cordage (running lines, lanyards, belaying coils, boltropes/gaskets, breeching, anchor tackle, deck coils)
+    if nm in (
+        "SAIL-FULL-BOLTROPES-AND-TIES",
+        "SAIL-FURLED-GASKETS",
+        "RIG-RUNNING-ALL",
+        "RIG-STANDING-LANYARDS",
+        "RIG-BELAYING-COILS",
+        "ORD-BREECHING-28",
+        "FIT-ANCHOR-TACKLE-P",
+        "FIT-ANCHOR-TACKLE-S",
+    ) or nm.startswith("PROP-ROPECOIL-"):
+        return "running_rigging"
+    if nm.startswith(("Full_SAIL-", "Furled_SAIL-", "SAIL-")):
+        return "sails"
+    if nm.startswith("RIG-"):
+        return "rigging"
+    if nm.startswith(("ORD-BARREL-", "FIT-ANCHOR-")) and "TACKLE" not in nm:
+        return "iron_guns"
+    if nm.startswith("ORD-CAR-"):
+        return "bulwark_inner"
+    # Fall back to primary Blender material mapping
+    if obj.data and hasattr(obj.data, "materials") and obj.data.materials:
+        mat0 = obj.data.materials[0]
+        if mat0 is not None and mat0.name in CYCLES_MAT_TO_SLOT:
+            return CYCLES_MAT_TO_SLOT[mat0.name]
+    return None
 
 
 def _cleanup_and_tag_scene(catalog_by_id: dict[str, dict[str, Any]]) -> dict[str, int]:
@@ -551,7 +667,8 @@ def export_unified_glb(out_glb: str = DEFAULT_GLB_PATH) -> dict[str, Any]:
     build_sprint3_scene(sail_mode="full", save_blend_path=None)
     _add_sprint1_full_stage_meshes(spec, hull)
     add_sprint5_to_scene(spec, hull, captain_station="helm", hide_s2_figurehead_placeholder=False)
-    _convert_all_materials_for_gltf()
+    add_sprint6_lighting_to_scene(spec, hull, replace_s2_binnacle_glow=True)
+    _convert_all_materials_for_gltf(spec)
     stats = _cleanup_and_tag_scene(catalog_by_id)
 
     os.makedirs(os.path.dirname(os.path.abspath(out_glb)), exist_ok=True)
