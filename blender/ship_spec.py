@@ -17,7 +17,9 @@ SPEC_PATH = os.path.join(PROJECT_DIR, "shared", "ship_spec.json")
 BOM_RULES_PATH = os.path.join(PROJECT_DIR, "specs", "bom_rules.json")
 RENDERS_SPRINT0_DIR = os.path.join(PROJECT_DIR, "renders", "sprint0")
 RENDERS_SPRINT1_DIR = os.path.join(PROJECT_DIR, "renders", "sprint1")
+RENDERS_SPRINT2_DIR = os.path.join(PROJECT_DIR, "renders", "sprint2")
 BLUEPRINTS_SPRINT1_DIR = os.path.join(PROJECT_DIR, "blueprints", "sprint1")
+BLUEPRINTS_SPRINT2_DIR = os.path.join(PROJECT_DIR, "blueprints", "sprint2")
 ASSETS_DIR = os.path.join(PROJECT_DIR, "assets")
 
 MM_TO_M = 0.001

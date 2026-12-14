@@ -30,6 +30,8 @@ PURE_PYTHON_MODULES = {
     "blueprint_nesting",
     "export_laser_cut",
     "export_tiled_pdf",
+    "sprint2_parts",
+    "export_sprint2_blueprints",
 }
 FORBIDDEN_BLENDER_MODULES = {"bpy", "bmesh"}
 

@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300.000mm" height="200.000mm" viewBox="0 0 300.000 200.000">
+<defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>
+<rect width="300.000" height="200.000" fill="#FFFFFF"/>
+<g id="ENGRAVE_LINE" fill="none" stroke="#0000FF" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0.0000" y="0.0000" width="300.0000" height="200.0000" stroke-dasharray="4,2"/>
+  <rect id="CALIBRATION_BOX" x="194.0000" y="7.5000" width="100.0000" height="20.0000"/>
+  <line x1="204.0000" y1="27.5000" x2="204.0000" y2="24.0000"/>
+  <line x1="214.0000" y1="27.5000" x2="214.0000" y2="24.0000"/>
+  <line x1="224.0000" y1="27.5000" x2="224.0000" y2="24.0000"/>
+  <line x1="234.0000" y1="27.5000" x2="234.0000" y2="24.0000"/>
+  <line x1="244.0000" y1="27.5000" x2="244.0000" y2="21.5000"/>
+  <line x1="254.0000" y1="27.5000" x2="254.0000" y2="24.0000"/>
+  <line x1="264.0000" y1="27.5000" x2="264.0000" y2="24.0000"/>
+  <line x1="274.0000" y1="27.5000" x2="274.0000" y2="24.0000"/>
+  <line x1="284.0000" y1="27.5000" x2="284.0000" y2="24.0000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="111.4741,90.2900 111.4741,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="117.4483,90.2900 117.4483,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="123.4224,90.2900 123.4224,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="129.3965,90.2900 129.3965,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="135.3706,90.2900 135.3706,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="141.3448,90.2900 141.3448,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PL" points="147.3189,90.2900 147.3189,86.4900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="162.5641,87.9000 162.5641,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="168.5383,87.9000 168.5383,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="174.5124,87.9000 174.5124,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="180.4865,87.9000 180.4865,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="186.4606,87.9000 186.4606,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="192.4348,87.9000 192.4348,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-PR" points="198.4089,87.9000 198.4089,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="213.6541,87.9000 213.6541,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="219.6283,87.9000 219.6283,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="225.6024,87.9000 225.6024,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="231.5765,87.9000 231.5765,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="237.5506,87.9000 237.5506,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="243.5248,87.9000 243.5248,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SL" points="249.4989,87.9000 249.4989,84.1000"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="12.2741,85.4900 12.2741,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="18.2483,85.4900 18.2483,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="24.2224,85.4900 24.2224,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="30.1965,85.4900 30.1965,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="36.1706,85.4900 36.1706,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="42.1448,85.4900 42.1448,81.6900"/>
+  <polyline data-part-id="FIT-LADDER-POOP-SR" points="48.1189,85.4900 48.1189,81.6900"/>
+  <polyline data-part-id="ORD-LID-L01P" points="57.4920,168.6900 57.4920,156.7900"/>
+  <polyline data-part-id="ORD-LID-L01P" points="64.7080,168.6900 64.7080,156.7900"/>
+  <polyline data-part-id="ORD-LID-L01S" points="291.5000,101.2080 279.6000,101.2080"/>
+  <polyline data-part-id="ORD-LID-L01S" points="291.5000,93.9920 279.6000,93.9920"/>
+  <polyline data-part-id="ORD-LID-L02P" points="272.1700,84.1080 260.2700,84.1080"/>
+  <polyline data-part-id="ORD-LID-L02P" points="272.1700,76.8920 260.2700,76.8920"/>
+  <polyline data-part-id="ORD-LID-L02S" points="70.7900,81.6980 58.8900,81.6980"/>
+  <polyline data-part-id="ORD-LID-L02S" points="70.7900,74.4820 58.8900,74.4820"/>
+  <polyline data-part-id="ORD-LID-L03P" points="110.0920,80.3900 110.0920,68.4900"/>
+  <polyline data-part-id="ORD-LID-L03P" points="117.3080,80.3900 117.3080,68.4900"/>
+  <polyline data-part-id="ORD-LID-L03S" points="129.7920,80.3900 129.7920,68.4900"/>
+  <polyline data-part-id="ORD-LID-L03S" points="137.0080,80.3900 137.0080,68.4900"/>
+  <polyline data-part-id="ORD-LID-L04P" points="149.4920,78.0000 149.4920,66.1000"/>
+  <polyline data-part-id="ORD-LID-L04P" points="156.7080,78.0000 156.7080,66.1000"/>
+  <polyline data-part-id="ORD-LID-L04S" points="188.7920,78.0000 188.7920,66.1000"/>
+  <polyline data-part-id="ORD-LID-L04S" points="196.0080,78.0000 196.0080,66.1000"/>
+  <polyline data-part-id="ORD-LID-L05P" points="208.4920,78.0000 208.4920,66.1000"/>
+  <polyline data-part-id="ORD-LID-L05P" points="215.7080,78.0000 215.7080,66.1000"/>
+  <polyline data-part-id="ORD-LID-L05S" points="10.8920,75.5900 10.8920,63.6900"/>
+  <polyline data-part-id="ORD-LID-L05S" points="18.1080,75.5900 18.1080,63.6900"/>
+  <polyline data-part-id="ORD-LID-L06P" points="30.5920,75.5900 30.5920,63.6900"/>
+  <polyline data-part-id="ORD-LID-L06P" points="37.8080,75.5900 37.8080,63.6900"/>
+  <polyline data-part-id="ORD-LID-L06S" points="80.6820,71.5900 80.6820,59.6900"/>
+  <polyline data-part-id="ORD-LID-L06S" points="87.8980,71.5900 87.8980,59.6900"/>
+  <polyline data-part-id="ORD-LID-L07P" points="290.8700,81.5080 278.9700,81.5080"/>
+  <polyline data-part-id="ORD-LID-L07P" points="290.8700,74.2920 278.9700,74.2920"/>
+  <polyline data-part-id="ORD-LID-L07S" points="253.3920,67.0000 253.3920,55.1000"/>
+  <polyline data-part-id="ORD-LID-L07S" points="260.6080,67.0000 260.6080,55.1000"/>
+  <polyline data-part-id="ORD-LID-L08P" points="50.2920,64.4000 50.2920,52.5000"/>
+  <polyline data-part-id="ORD-LID-L08P" points="57.5080,64.4000 57.5080,52.5000"/>
+  <polyline data-part-id="ORD-LID-L08S" points="100.3820,61.6900 100.3820,49.7900"/>
+  <polyline data-part-id="ORD-LID-L08S" points="107.5980,61.6900 107.5980,49.7900"/>
+  <polyline data-part-id="ORD-LID-U01P" points="120.0820,61.6900 120.0820,49.7900"/>
+  <polyline data-part-id="ORD-LID-U01P" points="127.2980,61.6900 127.2980,49.7900"/>
+  <polyline data-part-id="ORD-LID-U01S" points="169.1920,61.6900 169.1920,49.7900"/>
+  <polyline data-part-id="ORD-LID-U01S" points="176.4080,61.6900 176.4080,49.7900"/>
+  <polyline data-part-id="ORD-LID-U02P" points="228.1920,61.6900 228.1920,49.7900"/>
+  <polyline data-part-id="ORD-LID-U02P" points="235.4080,61.6900 235.4080,49.7900"/>
+  <polyline data-part-id="ORD-LID-U02S" points="273.0920,61.6900 273.0920,49.7900"/>
+  <polyline data-part-id="ORD-LID-U02S" points="280.3080,61.6900 280.3080,49.7900"/>
+  <polyline data-part-id="ORD-LID-U03P" points="10.8920,56.8900 10.8920,44.9900"/>
+  <polyline data-part-id="ORD-LID-U03P" points="18.1080,56.8900 18.1080,44.9900"/>
+  <polyline data-part-id="ORD-LID-U03S" points="30.5920,56.8900 30.5920,44.9900"/>
+  <polyline data-part-id="ORD-LID-U03S" points="37.8080,56.8900 37.8080,44.9900"/>
+  <polyline data-part-id="ORD-LID-U04P" points="139.7820,56.8900 139.7820,44.9900"/>
+  <polyline data-part-id="ORD-LID-U04P" points="146.9980,56.8900 146.9980,44.9900"/>
+  <polyline data-part-id="ORD-LID-U04S" points="188.8920,56.8900 188.8920,44.9900"/>
+  <polyline data-part-id="ORD-LID-U04S" points="196.1080,56.8900 196.1080,44.9900"/>
+  <polyline data-part-id="ORD-LID-U05P" points="69.9920,52.8900 69.9920,40.9900"/>
+  <polyline data-part-id="ORD-LID-U05P" points="77.2080,52.8900 77.2080,40.9900"/>
+  <polyline data-part-id="ORD-LID-U05S" points="217.4000,54.2980 205.5000,54.2980"/>
+  <polyline data-part-id="ORD-LID-U05S" points="217.4000,47.0820 205.5000,47.0820"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="11.1579,39.3900 11.1579,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="16.0157,39.3900 16.0157,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="20.8736,39.3900 20.8736,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="25.7314,39.3900 25.7314,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="30.5893,39.3900 30.5893,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-PR" points="35.4472,39.3900 35.4472,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="89.9579,39.3900 89.9579,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="94.8157,39.3900 94.8157,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="99.6736,39.3900 99.6736,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="104.5314,39.3900 104.5314,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="109.3893,39.3900 109.3893,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SL" points="114.2472,39.3900 114.2472,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="127.2679,39.3900 127.2679,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="132.1257,39.3900 132.1257,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="136.9836,39.3900 136.9836,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="141.8414,39.3900 141.8414,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="146.6993,39.3900 146.6993,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-FC-SR" points="151.5572,39.3900 151.5572,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="164.0570,39.3900 164.0570,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="168.3939,39.3900 168.3939,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="172.7309,39.3900 172.7309,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="177.0679,39.3900 177.0679,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="181.4048,39.3900 181.4048,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-PR" points="185.7418,39.3900 185.7418,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="227.0370,39.3900 227.0370,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="231.3739,39.3900 231.3739,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="235.7109,39.3900 235.7109,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="240.0479,39.3900 240.0479,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="244.3848,39.3900 244.3848,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SL" points="248.7218,39.3900 248.7218,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="260.6970,39.3900 260.6970,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="265.0339,39.3900 265.0339,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="269.3709,39.3900 269.3709,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="273.7079,39.3900 273.7079,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="278.0448,39.3900 278.0448,35.5900"/>
+  <polyline data-part-id="FIT-LADDER-QD-SR" points="282.3818,39.3900 282.3818,35.5900"/>
+</g>
+<g id="ENGRAVE_TEXT" fill="#0000FF" stroke="none">
+  <text x="244.0000" y="16.0000" font-size="3.6" text-anchor="middle">CAL 100.0 x 20.0 mm</text>
+  <text x="8.0000" y="13.5000" font-size="3.8" font-weight="bold">OBSIDIAN PEARL 1:50 | SHEET-1MM-02 (1.0mm PEARWOOD)</text>
+  <text x="8.0000" y="20.5000" font-size="3.1">KERF 0.12mm (+0.06/-0.06) | 94 PARTS | RED=CUT BLUE=ENGRAVE</text>
+  <text x="70.3000" y="189.4500" font-size="2.40" text-anchor="middle" dominant-baseline="central">BEAM-01 X=+62</text>
+  <text x="70.3000" y="177.9400" font-size="2.40" text-anchor="middle" dominant-baseline="central">BEAM-03 X=+22</text>
+  <text x="16.3000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL06P</text>
+  <text x="39.6000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL06S</text>
+  <text x="147.6000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL07P</text>
+  <text x="170.9000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL07S</text>
+  <text x="170.9000" y="192.7000" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL08P</text>
+  <text x="16.3000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PL08S</text>
+  <text x="39.6000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU01P</text>
+  <text x="62.9000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU01S</text>
+  <text x="86.2000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU02P</text>
+  <text x="109.5000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU02S</text>
+  <text x="132.8000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU03P</text>
+  <text x="86.2000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU03S</text>
+  <text x="109.5000" y="169.6900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU04P</text>
+  <text x="170.9000" y="147.3900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU04S</text>
+  <text x="16.3000" y="125.0900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU05P</text>
+  <text x="39.6000" y="125.0900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU05S</text>
+  <text x="62.9000" y="125.0900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU06P</text>
+  <text x="86.2000" y="125.0900" font-size="1.50" text-anchor="middle" dominant-baseline="central">PU06S</text>
+  <text x="111.9800" y="121.2620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L01PB</text>
+  <text x="141.2800" y="121.2620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L01SA</text>
+  <text x="173.3800" y="121.2620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L01SB</text>
+  <text x="202.6800" y="188.8720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L02PA</text>
+  <text x="231.9800" y="188.8720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L02PB</text>
+  <text x="261.2800" y="188.8720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L02SA</text>
+  <text x="202.6800" y="171.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L02SB</text>
+  <text x="231.9800" y="171.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L03PA</text>
+  <text x="261.2800" y="171.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L03PB</text>
+  <text x="287.4720" y="181.2200" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 287.4720 181.2200)">L03SA</text>
+  <text x="202.6800" y="153.8720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L03SB</text>
+  <text x="231.9800" y="153.8720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L04PA</text>
+  <text x="261.2800" y="153.8720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L04PB</text>
+  <text x="287.4720" y="151.9200" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 287.4720 151.9200)">L04SA</text>
+  <text x="202.6800" y="136.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L04SB</text>
+  <text x="231.9800" y="136.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L05PA</text>
+  <text x="261.2800" y="136.3720" font-size="2.20" text-anchor="middle" dominant-baseline="central">L05PB</text>
+  <text x="203.7200" y="114.3280" font-size="2.20" text-anchor="middle" dominant-baseline="central">L05SA</text>
+  <text x="233.0200" y="114.3280" font-size="2.20" text-anchor="middle" dominant-baseline="central">L05SB</text>
+  <text x="262.3200" y="114.3280" font-size="2.20" text-anchor="middle" dominant-baseline="central">L06PA</text>
+  <text x="111.9800" y="103.7620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L06PB</text>
+  <text x="141.2800" y="103.7620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L06SA</text>
+  <text x="173.3800" y="103.7620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L06SB</text>
+  <text x="287.4720" y="122.6200" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 287.4720 122.6200)">L07PA</text>
+  <text x="203.7200" y="96.8280" font-size="2.20" text-anchor="middle" dominant-baseline="central">L07PB</text>
+  <text x="233.0200" y="96.8280" font-size="2.20" text-anchor="middle" dominant-baseline="central">L07SA</text>
+  <text x="262.3200" y="96.8280" font-size="2.20" text-anchor="middle" dominant-baseline="central">L07SB</text>
+  <text x="18.7800" y="98.9620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08PA</text>
+  <text x="48.0800" y="98.9620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08PB</text>
+  <text x="77.3800" y="98.9620" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08SA</text>
+  <text x="89.7200" y="81.7180" font-size="2.20" text-anchor="middle" dominant-baseline="central">L08SB</text>
+  <text x="129.3965" y="88.3900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-PL</text>
+  <text x="180.4865" y="86.0000" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-PR</text>
+  <text x="231.5765" y="86.0000" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-SL</text>
+  <text x="30.1965" y="83.5900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-POOP-SR</text>
+  <text x="61.1000" y="162.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL01P</text>
+  <text x="285.8000" y="97.6000" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 285.8000 97.6000)">LL01S</text>
+  <text x="266.4700" y="80.5000" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 266.4700 80.5000)">LL02P</text>
+  <text x="65.0900" y="78.0900" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 65.0900 78.0900)">LL02S</text>
+  <text x="113.7000" y="74.6900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL03P</text>
+  <text x="133.4000" y="74.6900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL03S</text>
+  <text x="153.1000" y="72.3000" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL04P</text>
+  <text x="192.4000" y="72.3000" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL04S</text>
+  <text x="212.1000" y="72.3000" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL05P</text>
+  <text x="14.5000" y="69.8900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL05S</text>
+  <text x="34.2000" y="69.8900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL06P</text>
+  <text x="84.2900" y="65.8900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL06S</text>
+  <text x="285.1700" y="77.9000" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 285.1700 77.9000)">LL07P</text>
+  <text x="257.0000" y="61.3000" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL07S</text>
+  <text x="53.9000" y="58.7000" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL08P</text>
+  <text x="103.9900" y="55.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LL08S</text>
+  <text x="123.6900" y="55.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU01P</text>
+  <text x="172.8000" y="55.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU01S</text>
+  <text x="231.8000" y="55.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU02P</text>
+  <text x="276.7000" y="55.9900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU02S</text>
+  <text x="14.5000" y="51.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU03P</text>
+  <text x="34.2000" y="51.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU03S</text>
+  <text x="143.3900" y="51.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU04P</text>
+  <text x="192.5000" y="51.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU04S</text>
+  <text x="73.6000" y="47.1900" font-size="2.20" text-anchor="middle" dominant-baseline="central">LU05P</text>
+  <text x="211.7000" y="50.6900" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 211.7000 50.6900)">LU05S</text>
+  <text x="23.3025" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-FC-PR</text>
+  <text x="102.1025" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-FC-SL</text>
+  <text x="139.4125" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-FC-SR</text>
+  <text x="174.8994" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-QD-PR</text>
+  <text x="237.8794" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-QD-SL</text>
+  <text x="271.5394" y="37.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central">LD-QD-SR</text>
+  <text x="150.4000" y="188.5880" font-size="2.00" text-anchor="middle" dominant-baseline="central">TL01P</text>
+  <text x="128.3000" y="166.2880" font-size="2.00" text-anchor="middle" dominant-baseline="central">TL01S</text>
+  <text x="51.2000" y="42.5880" font-size="2.00" text-anchor="middle" dominant-baseline="central">TL02P</text>
+  <text x="247.6000" y="77.2500" font-size="2.00" text-anchor="middle" dominant-baseline="central">TU02P</text>
+  <text x="290.9500" y="59.3900" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 290.9500 59.3900)">TU02S</text>
+  <text x="87.8500" y="50.5900" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 87.8500 50.5900)">TU03P</text>
+  <text x="290.9500" y="47.4900" font-size="2.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 290.9500 47.4900)">TU03S</text>
+</g>
+<g id="CUT_INNER" fill="none" stroke="#FF0000" stroke-width="0.20" stroke-linejoin="round">
+  <polygon data-part-id="ORD-PORT-L06P" data-hole="0" points="8.3600,168.6300 24.2400,168.6300 24.2400,153.7500 8.3600,153.7500"/>
+  <polygon data-part-id="ORD-PORT-L06S" data-hole="0" points="31.6600,168.6300 47.5400,168.6300 47.5400,153.7500 31.6600,153.7500"/>
+  <polygon data-part-id="ORD-PORT-L07P" data-hole="0" points="139.6600,168.6300 155.5400,168.6300 155.5400,153.7500 139.6600,153.7500"/>
+  <polygon data-part-id="ORD-PORT-L07S" data-hole="0" points="162.9600,168.6300 178.8400,168.6300 178.8400,153.7500 162.9600,153.7500"/>
+  <polygon data-part-id="ORD-PORT-L08P" data-hole="0" points="162.9600,191.6400 178.8400,191.6400 178.8400,176.7600 162.9600,176.7600"/>
+  <polygon data-part-id="ORD-PORT-L08S" data-hole="0" points="8.3600,146.3300 24.2400,146.3300 24.2400,131.4500 8.3600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U01P" data-hole="0" points="31.6600,146.3300 47.5400,146.3300 47.5400,131.4500 31.6600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U01S" data-hole="0" points="54.9600,146.3300 70.8400,146.3300 70.8400,131.4500 54.9600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U02P" data-hole="0" points="78.2600,146.3300 94.1400,146.3300 94.1400,131.4500 78.2600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U02S" data-hole="0" points="101.5600,146.3300 117.4400,146.3300 117.4400,131.4500 101.5600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U03P" data-hole="0" points="124.8600,146.3300 140.7400,146.3300 140.7400,131.4500 124.8600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U03S" data-hole="0" points="78.2600,168.6300 94.1400,168.6300 94.1400,153.7500 78.2600,153.7500"/>
+  <polygon data-part-id="ORD-PORT-U04P" data-hole="0" points="101.5600,168.6300 117.4400,168.6300 117.4400,153.7500 101.5600,153.7500"/>
+  <polygon data-part-id="ORD-PORT-U04S" data-hole="0" points="162.9600,146.3300 178.8400,146.3300 178.8400,131.4500 162.9600,131.4500"/>
+  <polygon data-part-id="ORD-PORT-U05P" data-hole="0" points="8.3600,124.0300 24.2400,124.0300 24.2400,109.1500 8.3600,109.1500"/>
+  <polygon data-part-id="ORD-PORT-U05S" data-hole="0" points="31.6600,124.0300 47.5400,124.0300 47.5400,109.1500 31.6600,109.1500"/>
+  <polygon data-part-id="ORD-PORT-U06P" data-hole="0" points="54.9600,124.0300 70.8400,124.0300 70.8400,109.1500 54.9600,109.1500"/>
+  <polygon data-part-id="ORD-PORT-U06S" data-hole="0" points="78.2600,124.0300 94.1400,124.0300 94.1400,109.1500 78.2600,109.1500"/>
+</g>
+<g id="CUT_OUTER" fill="none" stroke="#FF0000" stroke-width="0.22" stroke-linejoin="round">
+  <polygon data-part-id="BEAM-01" points="6.2400,193.7630 16.9697,193.2379 27.6351,192.8120 38.3016,192.4800 48.9681,192.2430 59.6335,192.1010 70.3000,192.0530 80.9665,192.1010 91.6319,192.2430 102.2984,192.4800 112.9649,192.8120 123.6303,193.2379 134.3600,193.7630 134.3600,187.1429 123.6357,186.6181 112.9691,186.1920 102.3016,185.8600 91.6341,185.6230 80.9675,185.4810 70.3000,185.4330 59.6325,185.4810 48.9659,185.6230 38.2984,185.8600 27.6309,186.1920 16.9643,186.6181 6.2400,187.1429"/>
+  <polygon data-part-id="BEAM-03" points="6.2400,182.2530 16.9697,181.7299 27.6351,181.3050 38.3016,180.9740 48.9681,180.7380 59.6335,180.5960 70.3000,180.5490 80.9665,180.5960 91.6319,180.7380 102.2984,180.9740 112.9649,181.3050 123.6303,181.7299 134.3600,182.2530 134.3600,175.6329 123.6357,175.1101 112.9691,174.6850 102.3016,174.3540 91.6341,174.1180 80.9675,173.9760 70.3000,173.9290 59.6325,173.9760 48.9659,174.1180 38.2984,174.3540 27.6309,174.6850 16.9643,175.1101 6.2400,175.6329"/>
+  <polygon data-part-id="ORD-PORT-L06P" points="6.2400,170.7500 26.3600,170.7500 26.3600,151.6300 6.2400,151.6300"/>
+  <polygon data-part-id="ORD-PORT-L06S" points="29.5400,170.7500 49.6600,170.7500 49.6600,151.6300 29.5400,151.6300"/>
+  <polygon data-part-id="ORD-PORT-L07P" points="137.5400,170.7500 157.6600,170.7500 157.6600,151.6300 137.5400,151.6300"/>
+  <polygon data-part-id="ORD-PORT-L07S" points="160.8400,170.7500 180.9600,170.7500 180.9600,151.6300 160.8400,151.6300"/>
+  <polygon data-part-id="ORD-PORT-L08P" points="160.8400,193.7600 180.9600,193.7600 180.9600,174.6400 160.8400,174.6400"/>
+  <polygon data-part-id="ORD-PORT-L08S" points="6.2400,148.4500 26.3600,148.4500 26.3600,129.3300 6.2400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U01P" points="29.5400,148.4500 49.6600,148.4500 49.6600,129.3300 29.5400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U01S" points="52.8400,148.4500 72.9600,148.4500 72.9600,129.3300 52.8400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U02P" points="76.1400,148.4500 96.2600,148.4500 96.2600,129.3300 76.1400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U02S" points="99.4400,148.4500 119.5600,148.4500 119.5600,129.3300 99.4400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U03P" points="122.7400,148.4500 142.8600,148.4500 142.8600,129.3300 122.7400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U03S" points="76.1400,170.7500 96.2600,170.7500 96.2600,151.6300 76.1400,151.6300"/>
+  <polygon data-part-id="ORD-PORT-U04P" points="99.4400,170.7500 119.5600,170.7500 119.5600,151.6300 99.4400,151.6300"/>
+  <polygon data-part-id="ORD-PORT-U04S" points="160.8400,148.4500 180.9600,148.4500 180.9600,129.3300 160.8400,129.3300"/>
+  <polygon data-part-id="ORD-PORT-U05P" points="6.2400,126.1500 26.3600,126.1500 26.3600,107.0300 6.2400,107.0300"/>
+  <polygon data-part-id="ORD-PORT-U05S" points="29.5400,126.1500 49.6600,126.1500 49.6600,107.0300 29.5400,107.0300"/>
+  <polygon data-part-id="ORD-PORT-U06P" points="52.8400,126.1500 72.9600,126.1500 72.9600,107.0300 52.8400,107.0300"/>
+  <polygon data-part-id="ORD-PORT-U06S" points="76.1400,126.1500 96.2600,126.1500 96.2600,107.0300 76.1400,107.0300"/>
+  <polygon data-part-id="ORD-CHK-L01P-B" points="99.4400,126.1500 104.2142,126.1500 105.2542,124.3900 119.7458,124.3900 120.7858,126.1500 125.5600,126.1500 125.5600,118.0780 118.8000,118.0780 118.8000,114.9540 112.0400,114.9540 112.0400,111.8300 106.7200,111.8300 106.7200,114.0300 103.2000,114.0300 103.2000,111.8300 99.4400,111.8300"/>
+  <polygon data-part-id="ORD-CHK-L01S-A" points="128.7400,126.1500 133.5142,126.1500 134.5542,124.3900 149.0458,124.3900 150.0858,126.1500 154.8600,126.1500 154.8600,118.0780 148.1000,118.0780 148.1000,114.9540 141.3400,114.9540 141.3400,111.8300 136.0200,111.8300 136.0200,114.0300 132.5000,114.0300 132.5000,111.8300 128.7400,111.8300"/>
+  <polygon data-part-id="ORD-CHK-L01S-B" points="160.8400,126.1500 165.6142,126.1500 166.6542,124.3900 181.1458,124.3900 182.1858,126.1500 186.9600,126.1500 186.9600,118.0780 180.2000,118.0780 180.2000,114.9540 173.4400,114.9540 173.4400,111.8300 168.1200,111.8300 168.1200,114.0300 164.6000,114.0300 164.6000,111.8300 160.8400,111.8300"/>
+  <polygon data-part-id="ORD-CHK-L02P-A" points="190.1400,193.7600 194.9142,193.7600 195.9542,192.0000 210.4458,192.0000 211.4858,193.7600 216.2600,193.7600 216.2600,185.6880 209.5000,185.6880 209.5000,182.5640 202.7400,182.5640 202.7400,179.4400 197.4200,179.4400 197.4200,181.6400 193.9000,181.6400 193.9000,179.4400 190.1400,179.4400"/>
+  <polygon data-part-id="ORD-CHK-L02P-B" points="219.4400,193.7600 224.2142,193.7600 225.2542,192.0000 239.7458,192.0000 240.7858,193.7600 245.5600,193.7600 245.5600,185.6880 238.8000,185.6880 238.8000,182.5640 232.0400,182.5640 232.0400,179.4400 226.7200,179.4400 226.7200,181.6400 223.2000,181.6400 223.2000,179.4400 219.4400,179.4400"/>
+  <polygon data-part-id="ORD-CHK-L02S-A" points="248.7400,193.7600 253.5142,193.7600 254.5542,192.0000 269.0458,192.0000 270.0858,193.7600 274.8600,193.7600 274.8600,185.6880 268.1000,185.6880 268.1000,182.5640 261.3400,182.5640 261.3400,179.4400 256.0200,179.4400 256.0200,181.6400 252.5000,181.6400 252.5000,179.4400 248.7400,179.4400"/>
+  <polygon data-part-id="ORD-CHK-L02S-B" points="190.1400,176.2600 194.9142,176.2600 195.9542,174.5000 210.4458,174.5000 211.4858,176.2600 216.2600,176.2600 216.2600,168.1880 209.5000,168.1880 209.5000,165.0640 202.7400,165.0640 202.7400,161.9400 197.4200,161.9400 197.4200,164.1400 193.9000,164.1400 193.9000,161.9400 190.1400,161.9400"/>
+  <polygon data-part-id="ORD-CHK-L03P-A" points="219.4400,176.2600 224.2142,176.2600 225.2542,174.5000 239.7458,174.5000 240.7858,176.2600 245.5600,176.2600 245.5600,168.1880 238.8000,168.1880 238.8000,165.0640 232.0400,165.0640 232.0400,161.9400 226.7200,161.9400 226.7200,164.1400 223.2000,164.1400 223.2000,161.9400 219.4400,161.9400"/>
+  <polygon data-part-id="ORD-CHK-L03P-B" points="248.7400,176.2600 253.5142,176.2600 254.5542,174.5000 269.0458,174.5000 270.0858,176.2600 274.8600,176.2600 274.8600,168.1880 268.1000,168.1880 268.1000,165.0640 261.3400,165.0640 261.3400,161.9400 256.0200,161.9400 256.0200,164.1400 252.5000,164.1400 252.5000,161.9400 248.7400,161.9400"/>
+  <polygon data-part-id="ORD-CHK-L03S-A" points="292.3600,193.7600 292.3600,188.9858 290.6000,187.9458 290.6000,173.4542 292.3600,172.4142 292.3600,167.6400 284.2880,167.6400 284.2880,174.4000 281.1640,174.4000 281.1640,181.1600 278.0400,181.1600 278.0400,186.4800 280.2400,186.4800 280.2400,190.0000 278.0400,190.0000 278.0400,193.7600"/>
+  <polygon data-part-id="ORD-CHK-L03S-B" points="190.1400,158.7600 194.9142,158.7600 195.9542,157.0000 210.4458,157.0000 211.4858,158.7600 216.2600,158.7600 216.2600,150.6880 209.5000,150.6880 209.5000,147.5640 202.7400,147.5640 202.7400,144.4400 197.4200,144.4400 197.4200,146.6400 193.9000,146.6400 193.9000,144.4400 190.1400,144.4400"/>
+  <polygon data-part-id="ORD-CHK-L04P-A" points="219.4400,158.7600 224.2142,158.7600 225.2542,157.0000 239.7458,157.0000 240.7858,158.7600 245.5600,158.7600 245.5600,150.6880 238.8000,150.6880 238.8000,147.5640 232.0400,147.5640 232.0400,144.4400 226.7200,144.4400 226.7200,146.6400 223.2000,146.6400 223.2000,144.4400 219.4400,144.4400"/>
+  <polygon data-part-id="ORD-CHK-L04P-B" points="248.7400,158.7600 253.5142,158.7600 254.5542,157.0000 269.0458,157.0000 270.0858,158.7600 274.8600,158.7600 274.8600,150.6880 268.1000,150.6880 268.1000,147.5640 261.3400,147.5640 261.3400,144.4400 256.0200,144.4400 256.0200,146.6400 252.5000,146.6400 252.5000,144.4400 248.7400,144.4400"/>
+  <polygon data-part-id="ORD-CHK-L04S-A" points="292.3600,164.4600 292.3600,159.6858 290.6000,158.6458 290.6000,144.1542 292.3600,143.1142 292.3600,138.3400 284.2880,138.3400 284.2880,145.1000 281.1640,145.1000 281.1640,151.8600 278.0400,151.8600 278.0400,157.1800 280.2400,157.1800 280.2400,160.7000 278.0400,160.7000 278.0400,164.4600"/>
+  <polygon data-part-id="ORD-CHK-L04S-B" points="190.1400,141.2600 194.9142,141.2600 195.9542,139.5000 210.4458,139.5000 211.4858,141.2600 216.2600,141.2600 216.2600,133.1880 209.5000,133.1880 209.5000,130.0640 202.7400,130.0640 202.7400,126.9400 197.4200,126.9400 197.4200,129.1400 193.9000,129.1400 193.9000,126.9400 190.1400,126.9400"/>
+  <polygon data-part-id="ORD-CHK-L05P-A" points="219.4400,141.2600 224.2142,141.2600 225.2542,139.5000 239.7458,139.5000 240.7858,141.2600 245.5600,141.2600 245.5600,133.1880 238.8000,133.1880 238.8000,130.0640 232.0400,130.0640 232.0400,126.9400 226.7200,126.9400 226.7200,129.1400 223.2000,129.1400 223.2000,126.9400 219.4400,126.9400"/>
+  <polygon data-part-id="ORD-CHK-L05P-B" points="248.7400,141.2600 253.5142,141.2600 254.5542,139.5000 269.0458,139.5000 270.0858,141.2600 274.8600,141.2600 274.8600,133.1880 268.1000,133.1880 268.1000,130.0640 261.3400,130.0640 261.3400,126.9400 256.0200,126.9400 256.0200,129.1400 252.5000,129.1400 252.5000,126.9400 248.7400,126.9400"/>
+  <polygon data-part-id="ORD-CHK-L05S-A" points="216.2600,109.4400 211.4858,109.4400 210.4458,111.2000 195.9542,111.2000 194.9142,109.4400 190.1400,109.4400 190.1400,117.5120 196.9000,117.5120 196.9000,120.6360 203.6600,120.6360 203.6600,123.7600 208.9800,123.7600 208.9800,121.5600 212.5000,121.5600 212.5000,123.7600 216.2600,123.7600"/>
+  <polygon data-part-id="ORD-CHK-L05S-B" points="245.5600,109.4400 240.7858,109.4400 239.7458,111.2000 225.2542,111.2000 224.2142,109.4400 219.4400,109.4400 219.4400,117.5120 226.2000,117.5120 226.2000,120.6360 232.9600,120.6360 232.9600,123.7600 238.2800,123.7600 238.2800,121.5600 241.8000,121.5600 241.8000,123.7600 245.5600,123.7600"/>
+  <polygon data-part-id="ORD-CHK-L06P-A" points="274.8600,109.4400 270.0858,109.4400 269.0458,111.2000 254.5542,111.2000 253.5142,109.4400 248.7400,109.4400 248.7400,117.5120 255.5000,117.5120 255.5000,120.6360 262.2600,120.6360 262.2600,123.7600 267.5800,123.7600 267.5800,121.5600 271.1000,121.5600 271.1000,123.7600 274.8600,123.7600"/>
+  <polygon data-part-id="ORD-CHK-L06P-B" points="99.4400,108.6500 104.2142,108.6500 105.2542,106.8900 119.7458,106.8900 120.7858,108.6500 125.5600,108.6500 125.5600,100.5780 118.8000,100.5780 118.8000,97.4540 112.0400,97.4540 112.0400,94.3300 106.7200,94.3300 106.7200,96.5300 103.2000,96.5300 103.2000,94.3300 99.4400,94.3300"/>
+  <polygon data-part-id="ORD-CHK-L06S-A" points="128.7400,108.6500 133.5142,108.6500 134.5542,106.8900 149.0458,106.8900 150.0858,108.6500 154.8600,108.6500 154.8600,100.5780 148.1000,100.5780 148.1000,97.4540 141.3400,97.4540 141.3400,94.3300 136.0200,94.3300 136.0200,96.5300 132.5000,96.5300 132.5000,94.3300 128.7400,94.3300"/>
+  <polygon data-part-id="ORD-CHK-L06S-B" points="160.8400,108.6500 165.6142,108.6500 166.6542,106.8900 181.1458,106.8900 182.1858,108.6500 186.9600,108.6500 186.9600,100.5780 180.2000,100.5780 180.2000,97.4540 173.4400,97.4540 173.4400,94.3300 168.1200,94.3300 168.1200,96.5300 164.6000,96.5300 164.6000,94.3300 160.8400,94.3300"/>
+  <polygon data-part-id="ORD-CHK-L07P-A" points="292.3600,135.1600 292.3600,130.3858 290.6000,129.3458 290.6000,114.8542 292.3600,113.8142 292.3600,109.0400 284.2880,109.0400 284.2880,115.8000 281.1640,115.8000 281.1640,122.5600 278.0400,122.5600 278.0400,127.8800 280.2400,127.8800 280.2400,131.4000 278.0400,131.4000 278.0400,135.1600"/>
+  <polygon data-part-id="ORD-CHK-L07P-B" points="216.2600,91.9400 211.4858,91.9400 210.4458,93.7000 195.9542,93.7000 194.9142,91.9400 190.1400,91.9400 190.1400,100.0120 196.9000,100.0120 196.9000,103.1360 203.6600,103.1360 203.6600,106.2600 208.9800,106.2600 208.9800,104.0600 212.5000,104.0600 212.5000,106.2600 216.2600,106.2600"/>
+  <polygon data-part-id="ORD-CHK-L07S-A" points="245.5600,91.9400 240.7858,91.9400 239.7458,93.7000 225.2542,93.7000 224.2142,91.9400 219.4400,91.9400 219.4400,100.0120 226.2000,100.0120 226.2000,103.1360 232.9600,103.1360 232.9600,106.2600 238.2800,106.2600 238.2800,104.0600 241.8000,104.0600 241.8000,106.2600 245.5600,106.2600"/>
+  <polygon data-part-id="ORD-CHK-L07S-B" points="274.8600,91.9400 270.0858,91.9400 269.0458,93.7000 254.5542,93.7000 253.5142,91.9400 248.7400,91.9400 248.7400,100.0120 255.5000,100.0120 255.5000,103.1360 262.2600,103.1360 262.2600,106.2600 267.5800,106.2600 267.5800,104.0600 271.1000,104.0600 271.1000,106.2600 274.8600,106.2600"/>
+  <polygon data-part-id="ORD-CHK-L08P-A" points="6.2400,103.8500 11.0142,103.8500 12.0542,102.0900 26.5458,102.0900 27.5858,103.8500 32.3600,103.8500 32.3600,95.7780 25.6000,95.7780 25.6000,92.6540 18.8400,92.6540 18.8400,89.5300 13.5200,89.5300 13.5200,91.7300 10.0000,91.7300 10.0000,89.5300 6.2400,89.5300"/>
+  <polygon data-part-id="ORD-CHK-L08P-B" points="35.5400,103.8500 40.3142,103.8500 41.3542,102.0900 55.8458,102.0900 56.8858,103.8500 61.6600,103.8500 61.6600,95.7780 54.9000,95.7780 54.9000,92.6540 48.1400,92.6540 48.1400,89.5300 42.8200,89.5300 42.8200,91.7300 39.3000,91.7300 39.3000,89.5300 35.5400,89.5300"/>
+  <polygon data-part-id="ORD-CHK-L08S-A" points="64.8400,103.8500 69.6142,103.8500 70.6542,102.0900 85.1458,102.0900 86.1858,103.8500 90.9600,103.8500 90.9600,95.7780 84.2000,95.7780 84.2000,92.6540 77.4400,92.6540 77.4400,89.5300 72.1200,89.5300 72.1200,91.7300 68.6000,91.7300 68.6000,89.5300 64.8400,89.5300"/>
+  <polygon data-part-id="ORD-CHK-L08S-B" points="102.2600,76.8300 97.4858,76.8300 96.4458,78.5900 81.9542,78.5900 80.9142,76.8300 76.1400,76.8300 76.1400,84.9020 82.9000,84.9020 82.9000,88.0260 89.6600,88.0260 89.6600,91.1500 94.9800,91.1500 94.9800,88.9500 98.5000,88.9500 98.5000,91.1500 102.2600,91.1500"/>
+  <polygon data-part-id="FIT-LADDER-POOP-PL" points="105.4400,91.1500 153.3500,91.1500 153.3500,85.6300 105.4400,85.6300"/>
+  <polygon data-part-id="FIT-LADDER-POOP-PR" points="156.5300,88.7600 204.4400,88.7600 204.4400,83.2400 156.5300,83.2400"/>
+  <polygon data-part-id="FIT-LADDER-POOP-SL" points="207.6200,88.7600 255.5300,88.7600 255.5300,83.2400 207.6200,83.2400"/>
+  <polygon data-part-id="FIT-LADDER-POOP-SR" points="6.2400,86.3500 54.1500,86.3500 54.1500,80.8300 6.2400,80.8300"/>
+  <polygon data-part-id="ORD-LID-L01P" points="52.8400,170.7500 69.3600,170.7500 69.3600,155.2300 52.8400,155.2300"/>
+  <polygon data-part-id="ORD-LID-L01S" points="293.5600,105.8600 293.5600,89.3400 278.0400,89.3400 278.0400,105.8600"/>
+  <polygon data-part-id="ORD-LID-L02P" points="274.2300,88.7600 274.2300,72.2400 258.7100,72.2400 258.7100,88.7600"/>
+  <polygon data-part-id="ORD-LID-L02S" points="72.8500,86.3500 72.8500,69.8300 57.3300,69.8300 57.3300,86.3500"/>
+  <polygon data-part-id="ORD-LID-L03P" points="105.4400,82.4500 121.9600,82.4500 121.9600,66.9300 105.4400,66.9300"/>
+  <polygon data-part-id="ORD-LID-L03S" points="125.1400,82.4500 141.6600,82.4500 141.6600,66.9300 125.1400,66.9300"/>
+  <polygon data-part-id="ORD-LID-L04P" points="144.8400,80.0600 161.3600,80.0600 161.3600,64.5400 144.8400,64.5400"/>
+  <polygon data-part-id="ORD-LID-L04S" points="184.1400,80.0600 200.6600,80.0600 200.6600,64.5400 184.1400,64.5400"/>
+  <polygon data-part-id="ORD-LID-L05P" points="203.8400,80.0600 220.3600,80.0600 220.3600,64.5400 203.8400,64.5400"/>
+  <polygon data-part-id="ORD-LID-L05S" points="6.2400,77.6500 22.7600,77.6500 22.7600,62.1300 6.2400,62.1300"/>
+  <polygon data-part-id="ORD-LID-L06P" points="25.9400,77.6500 42.4600,77.6500 42.4600,62.1300 25.9400,62.1300"/>
+  <polygon data-part-id="ORD-LID-L06S" points="76.0300,73.6500 92.5500,73.6500 92.5500,58.1300 76.0300,58.1300"/>
+  <polygon data-part-id="ORD-LID-L07P" points="292.9300,86.1600 292.9300,69.6400 277.4100,69.6400 277.4100,86.1600"/>
+  <polygon data-part-id="ORD-LID-L07S" points="248.7400,69.0600 265.2600,69.0600 265.2600,53.5400 248.7400,53.5400"/>
+  <polygon data-part-id="ORD-LID-L08P" points="45.6400,66.4600 62.1600,66.4600 62.1600,50.9400 45.6400,50.9400"/>
+  <polygon data-part-id="ORD-LID-L08S" points="95.7300,63.7500 112.2500,63.7500 112.2500,48.2300 95.7300,48.2300"/>
+  <polygon data-part-id="ORD-LID-U01P" points="115.4300,63.7500 131.9500,63.7500 131.9500,48.2300 115.4300,48.2300"/>
+  <polygon data-part-id="ORD-LID-U01S" points="164.5400,63.7500 181.0600,63.7500 181.0600,48.2300 164.5400,48.2300"/>
+  <polygon data-part-id="ORD-LID-U02P" points="223.5400,63.7500 240.0600,63.7500 240.0600,48.2300 223.5400,48.2300"/>
+  <polygon data-part-id="ORD-LID-U02S" points="268.4400,63.7500 284.9600,63.7500 284.9600,48.2300 268.4400,48.2300"/>
+  <polygon data-part-id="ORD-LID-U03P" points="6.2400,58.9500 22.7600,58.9500 22.7600,43.4300 6.2400,43.4300"/>
+  <polygon data-part-id="ORD-LID-U03S" points="25.9400,58.9500 42.4600,58.9500 42.4600,43.4300 25.9400,43.4300"/>
+  <polygon data-part-id="ORD-LID-U04P" points="135.1300,58.9500 151.6500,58.9500 151.6500,43.4300 135.1300,43.4300"/>
+  <polygon data-part-id="ORD-LID-U04S" points="184.2400,58.9500 200.7600,58.9500 200.7600,43.4300 184.2400,43.4300"/>
+  <polygon data-part-id="ORD-LID-U05P" points="65.3400,54.9500 81.8600,54.9500 81.8600,39.4300 65.3400,39.4300"/>
+  <polygon data-part-id="ORD-LID-U05S" points="219.4600,58.9500 219.4600,42.4300 203.9400,42.4300 203.9400,58.9500"/>
+  <polygon data-part-id="FIT-LADDER-FC-PR" points="6.2400,40.2500 40.3700,40.2500 40.3700,34.7300 6.2400,34.7300"/>
+  <polygon data-part-id="FIT-LADDER-FC-SL" points="85.0400,40.2500 119.1700,40.2500 119.1700,34.7300 85.0400,34.7300"/>
+  <polygon data-part-id="FIT-LADDER-FC-SR" points="122.3500,40.2500 156.4800,40.2500 156.4800,34.7300 122.3500,34.7300"/>
+  <polygon data-part-id="FIT-LADDER-QD-PR" points="159.6600,40.2500 190.1400,40.2500 190.1400,34.7300 159.6600,34.7300"/>
+  <polygon data-part-id="FIT-LADDER-QD-SL" points="222.6400,40.2500 253.1200,40.2500 253.1200,34.7300 222.6400,34.7300"/>
+  <polygon data-part-id="FIT-LADDER-QD-SR" points="256.3000,40.2500 286.7800,40.2500 286.7800,34.7300 256.3000,34.7300"/>
+  <polygon data-part-id="ORD-TRN-L01P" points="144.8400,193.7600 155.9600,193.7600 155.9600,183.4160 144.8400,183.4160"/>
+  <polygon data-part-id="ORD-TRN-L01S" points="122.7400,171.4600 133.8600,171.4600 133.8600,161.1160 122.7400,161.1160"/>
+  <polygon data-part-id="ORD-TRN-L02P" points="45.6400,47.7600 56.7600,47.7600 56.7600,37.4160 45.6400,37.4160"/>
+  <polygon data-part-id="ORD-TRN-U02P" points="243.2400,80.0600 251.9600,80.0600 251.9600,74.4400 243.2400,74.4400"/>
+  <polygon data-part-id="ORD-TRN-U02S" points="293.7600,63.7500 293.7600,55.0300 288.1400,55.0300 288.1400,63.7500"/>
+  <polygon data-part-id="ORD-TRN-U03P" points="90.6600,54.9500 90.6600,46.2300 85.0400,46.2300 85.0400,54.9500"/>
+  <polygon data-part-id="ORD-TRN-U03S" points="293.7600,51.8500 293.7600,43.1300 288.1400,43.1300 288.1400,51.8500"/>
+</g>
+</svg>
