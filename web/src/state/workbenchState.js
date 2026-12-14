@@ -19,6 +19,8 @@ export function createInitialState() {
     stage: 7,
     isPlaying: false,
     sailMode: "full", // "full" | "furled" | "none"
+    captainStation: "helm", // "helm" | "bowsprit" | "maintop" | "hidden"
+    upgradePackA: true,
     cutawayOpen: false,
     jigOverride: null, // null = auto (on for stage 0..1), true/false = explicit
     cradleOverride: null, // null = auto (on for stage 2..7), true/false = explicit
@@ -69,6 +71,19 @@ export function isCradleVisibleForState(state) {
 export function isNodeVisible(extras, state) {
   if (!extras || typeof extras !== "object") return true;
   const stage = clampStage(state.stage);
+  const packOn = state.upgradePackA !== false;
+
+  if (extras.replacedByUpgradePackA && packOn) {
+    return false;
+  }
+  if (extras.isCaptain) {
+    if (!packOn || state.captainStation === "hidden") return false;
+    const reqStage = state.captainStation === "maintop" ? 5 : (Number.isFinite(Number(extras.stage)) ? Number(extras.stage) : 4);
+    return stage >= reqStage;
+  }
+  if (extras.isUpgradePackA && !packOn) {
+    return false;
+  }
 
   if (extras.isJig) {
     return isJigVisibleForState(state);
@@ -153,6 +168,8 @@ export function filterCatalogParts(parts, query = "", stageFilter = "all") {
       p.bomId.toLowerCase().includes(q) ||
       p.materialZh.toLowerCase().includes(q) ||
       p.materialEn.toLowerCase().includes(q) ||
+      (p.stlRef && p.stlRef.toLowerCase().includes(q)) ||
+      (p.peRef && p.peRef.toLowerCase().includes(q)) ||
       (p.craftTipZh && p.craftTipZh.toLowerCase().includes(q)) ||
       (p.craftTipEn && p.craftTipEn.toLowerCase().includes(q))
     );
@@ -184,11 +201,11 @@ export function indexNodesByPartId(nodes) {
   return map;
 }
 
-export function resolvePartToMeshNodes(partId, nodeIndex, stage = 7, sailMode = "full") {
+export function resolvePartToMeshNodes(partId, nodeIndex, stage = 7, sailMode = "full", upgradePackA = true, captainStation = "helm") {
   const candidates = nodeIndex.get(partId) || [];
   if (candidates.length <= 1) return candidates;
-  // Prefer nodes visible in the active stage / sailMode
-  const probeState = { stage, sailMode, jigOverride: null, cradleOverride: null };
+  // Prefer nodes visible in the active stage / sailMode / Upgrade Pack A state
+  const probeState = { stage, sailMode, upgradePackA, captainStation, jigOverride: null, cradleOverride: null };
   const visible = candidates.filter((n) => isNodeVisible(n.userData || n.extras || {}, probeState));
   return visible.length > 0 ? visible : candidates;
 }

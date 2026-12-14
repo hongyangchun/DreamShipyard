@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120.000mm" height="80.000mm" viewBox="0 0 120.000 80.000">
+<defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>
+<rect width="120.000" height="80.000" fill="#FAF6EE"/>
+<g id="CARRIER_FRAME" fill="#E8D29D" fill-opacity="0.80" stroke="none">
+  <rect id="FRAME-BOT" data-carrier-kind="border" x="0.0000" y="76.5000" width="120.0000" height="3.5000"/>
+  <rect id="FRAME-TOP" data-carrier-kind="border" x="0.0000" y="0.0000" width="120.0000" height="3.5000"/>
+  <rect id="FRAME-LEFT" data-carrier-kind="border" x="0.0000" y="0.0000" width="3.5000" height="80.0000"/>
+  <rect id="FRAME-RIGHT" data-carrier-kind="border" x="116.5000" y="0.0000" width="3.5000" height="80.0000"/>
+  <rect id="RUNNER-CAL-APRON" data-carrier-kind="runner" x="3.5000" y="63.5000" width="113.0000" height="13.0000"/>
+  <rect id="RUNNER-H1" data-carrier-kind="runner" x="3.5000" y="49.4000" width="113.0000" height="2.0000"/>
+  <rect id="RUNNER-H2" data-carrier-kind="runner" x="3.5000" y="31.6000" width="113.0000" height="2.0000"/>
+  <rect id="RUNNER-H3" data-carrier-kind="runner" x="3.5000" y="15.8000" width="113.0000" height="2.0000"/>
+  <rect id="RUNNER-V1" data-carrier-kind="runner" x="90.2000" y="51.4000" width="2.0000" height="12.1000"/>
+  <rect id="RUNNER-V2" data-carrier-kind="runner" x="102.0000" y="51.4000" width="2.0000" height="12.1000"/>
+  <rect id="RUNNER-V3" data-carrier-kind="runner" x="105.4000" y="33.6000" width="2.0000" height="15.8000"/>
+  <rect id="RUNNER-V4" data-carrier-kind="runner" x="23.2000" y="17.8000" width="2.0000" height="13.8000"/>
+  <rect id="RUNNER-V5" data-carrier-kind="runner" x="42.8000" y="17.8000" width="2.0000" height="13.8000"/>
+  <rect id="RUNNER-V6" data-carrier-kind="runner" x="62.4000" y="17.8000" width="2.0000" height="13.8000"/>
+  <rect id="RUNNER-V7" data-carrier-kind="runner" x="83.0000" y="17.8000" width="2.0000" height="13.8000"/>
+  <rect id="RUNNER-V8" data-carrier-kind="runner" x="103.6000" y="17.8000" width="2.0000" height="13.8000"/>
+  <rect id="RUNNER-VB1" data-carrier-kind="runner" x="22.1000" y="3.5000" width="2.0000" height="12.3000"/>
+  <rect id="RUNNER-VB2" data-carrier-kind="runner" x="42.7000" y="3.5000" width="2.0000" height="12.3000"/>
+  <rect id="RUNNER-VB3" data-carrier-kind="runner" x="63.3000" y="3.5000" width="2.0000" height="12.3000"/>
+  <rect id="RUNNER-VB4" data-carrier-kind="runner" x="83.9000" y="3.5000" width="2.0000" height="12.3000"/>
+  <rect id="RUNNER-VB5" data-carrier-kind="runner" x="104.5000" y="3.5000" width="2.0000" height="12.3000"/>
+</g>
+<g id="HALF_ETCH" fill="none" stroke="#0000FF" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round">
+  <rect id="CALIBRATION_RULER" x="10.0000" y="65.8000" width="100.0000" height="10.0000"/>
+  <line x1="20.0000" y1="75.8000" x2="20.0000" y2="73.3000"/>
+  <line x1="30.0000" y1="75.8000" x2="30.0000" y2="73.3000"/>
+  <line x1="40.0000" y1="75.8000" x2="40.0000" y2="73.3000"/>
+  <line x1="50.0000" y1="75.8000" x2="50.0000" y2="73.3000"/>
+  <line x1="60.0000" y1="75.8000" x2="60.0000" y2="71.6000"/>
+  <line x1="70.0000" y1="75.8000" x2="70.0000" y2="73.3000"/>
+  <line x1="80.0000" y1="75.8000" x2="80.0000" y2="73.3000"/>
+  <line x1="90.0000" y1="75.8000" x2="90.0000" y2="73.3000"/>
+  <line x1="100.0000" y1="75.8000" x2="100.0000" y2="73.3000"/>
+  <polygon data-part-id="PE-NAMEPLATE" points="6.9000,61.5000 87.1000,61.5000 87.8000,60.8000 87.8000,54.1000 87.1000,53.4000 6.9000,53.4000 6.2000,54.1000 6.2000,60.8000"/>
+  <polygon data-part-id="PE-NAMEPLATE" points="7.9500,60.3000 7.7889,59.9111 7.4000,59.7500 7.0111,59.9111 6.8500,60.3000 7.0111,60.6889 7.4000,60.8500 7.7889,60.6889"/>
+  <polygon data-part-id="PE-NAMEPLATE" points="7.9500,54.6000 7.7889,54.2111 7.4000,54.0500 7.0111,54.2111 6.8500,54.6000 7.0111,54.9889 7.4000,55.1500 7.7889,54.9889"/>
+  <polygon data-part-id="PE-NAMEPLATE" points="87.1500,60.3000 86.9889,59.9111 86.6000,59.7500 86.2111,59.9111 86.0500,60.3000 86.2111,60.6889 86.6000,60.8500 86.9889,60.6889"/>
+  <polygon data-part-id="PE-NAMEPLATE" points="87.1500,54.6000 86.9889,54.2111 86.6000,54.0500 86.2111,54.2111 86.0500,54.6000 86.2111,54.9889 86.6000,55.1500 86.9889,54.9889"/>
+  <line data-tab-for="PE-NAMEPLATE" x1="21.0000" y1="62.7000" x2="21.0000" y2="63.5000" stroke-width="0.45"/>
+  <line data-tab-for="PE-NAMEPLATE" x1="73.0000" y1="62.7000" x2="73.0000" y2="63.5000" stroke-width="0.45"/>
+  <line data-tab-for="PE-NAMEPLATE" x1="21.0000" y1="52.2000" x2="21.0000" y2="51.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-NAMEPLATE" x1="73.0000" y1="52.2000" x2="73.0000" y2="51.4000" stroke-width="0.45"/>
+  <polygon data-part-id="PE-HELM-MEDALLION" points="99.6000,57.4500 99.4097,56.4933 98.8678,55.6822 98.0567,55.1403 97.1000,54.9500 96.1433,55.1403 95.3322,55.6822 94.7903,56.4933 94.6000,57.4500 94.7903,58.4067 95.3322,59.2178 96.1433,59.7597 97.1000,59.9500 98.0567,59.7597 98.8678,59.2178 99.4097,58.4067"/>
+  <polygon data-part-id="PE-HELM-MEDALLION" points="98.0000,57.4500 97.8281,56.9210 97.3781,56.5940 96.8219,56.5940 96.3719,56.9210 96.2000,57.4500 96.3719,57.9790 96.8219,58.3060 97.3781,58.3060 97.8281,57.9790"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="98.1000,57.4500 99.7000,57.4500"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="97.8071,56.7429 98.9385,55.6115"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="97.1000,56.4500 97.1000,54.8500"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="96.3929,56.7429 95.2615,55.6115"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="96.1000,57.4500 94.5000,57.4500"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="96.3929,58.1571 95.2615,59.2885"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="97.1000,58.4500 97.1000,60.0500"/>
+  <polyline data-part-id="PE-HELM-MEDALLION" points="97.8071,58.1571 98.9385,59.2885"/>
+  <line data-tab-for="PE-HELM-MEDALLION" x1="93.9000" y1="57.4500" x2="92.2000" y2="57.4500" stroke-width="0.45"/>
+  <line data-tab-for="PE-HELM-MEDALLION" x1="100.3000" y1="57.4500" x2="102.0000" y2="57.4500" stroke-width="0.45"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-01" points="112.7750,57.4500 112.4367,56.1875 111.5125,55.2633 110.2500,54.9250 108.9875,55.2633 108.0633,56.1875 107.7250,57.4500 108.0633,58.7125 108.9875,59.6367 110.2500,59.9750 111.5125,59.6367 112.4367,58.7125"/>
+  <line data-tab-for="PE-LANTERN-CROWN-01" x1="107.0500" y1="57.4500" x2="104.0000" y2="57.4500" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-CROWN-01" x1="113.4500" y1="57.4500" x2="116.5000" y2="57.4500" stroke-width="0.45"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-02" points="114.2250,45.3000 113.9202,44.1625 113.0875,43.3298 111.9500,43.0250 110.8125,43.3298 109.9798,44.1625 109.6750,45.3000 109.9798,46.4375 110.8125,47.2702 111.9500,47.5750 113.0875,47.2702 113.9202,46.4375"/>
+  <line data-tab-for="PE-LANTERN-CROWN-02" x1="109.0500" y1="45.3000" x2="107.4000" y2="45.3000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-CROWN-02" x1="114.8500" y1="45.3000" x2="116.5000" y2="45.3000" stroke-width="0.45"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-03" points="114.2250,37.7000 113.9202,36.5625 113.0875,35.7298 111.9500,35.4250 110.8125,35.7298 109.9798,36.5625 109.6750,37.7000 109.9798,38.8375 110.8125,39.6702 111.9500,39.9750 113.0875,39.6702 113.9202,38.8375"/>
+  <line data-tab-for="PE-LANTERN-CROWN-03" x1="109.0500" y1="37.7000" x2="107.4000" y2="37.7000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-CROWN-03" x1="114.8500" y1="37.7000" x2="116.5000" y2="37.7000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-01" points="5.0500,41.5000 10.5500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-01" points="5.0500,48.1500 10.5500,48.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-01" points="5.0500,34.8500 10.5500,34.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-01" x1="7.8000" y1="48.6000" x2="7.8000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-01" x1="7.8000" y1="34.4000" x2="7.8000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-02" points="12.4500,41.5000 17.9500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-02" points="12.4500,48.1500 17.9500,48.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-02" points="12.4500,34.8500 17.9500,34.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-02" x1="15.2000" y1="48.6000" x2="15.2000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-02" x1="15.2000" y1="34.4000" x2="15.2000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-03" points="19.8500,41.5000 25.3500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-03" points="19.8500,48.1500 25.3500,48.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-03" points="19.8500,34.8500 25.3500,34.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-03" x1="22.6000" y1="48.6000" x2="22.6000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-03" x1="22.6000" y1="34.4000" x2="22.6000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-04" points="27.2500,41.5000 32.7500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-04" points="27.2500,48.1500 32.7500,48.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-04" points="27.2500,34.8500 32.7500,34.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-04" x1="30.0000" y1="48.6000" x2="30.0000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-04" x1="30.0000" y1="34.4000" x2="30.0000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-05" points="34.6500,41.5000 40.1500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-05" points="34.6500,48.1500 40.1500,48.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-05" points="34.6500,34.8500 40.1500,34.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-05" x1="37.4000" y1="48.6000" x2="37.4000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-05" x1="37.4000" y1="34.4000" x2="37.4000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-06" points="42.0500,41.5000 47.5500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-06" points="42.0500,48.1500 47.5500,48.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-06" points="42.0500,34.8500 47.5500,34.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-06" x1="44.8000" y1="48.6000" x2="44.8000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-06" x1="44.8000" y1="34.4000" x2="44.8000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-07" points="49.8500,41.5000 54.1500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-07" points="49.8500,47.1500 54.1500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-07" points="49.8500,35.8500 54.1500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-07" x1="52.0000" y1="47.6000" x2="52.0000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-07" x1="52.0000" y1="35.4000" x2="52.0000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-08" points="56.0500,41.5000 60.3500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-08" points="56.0500,47.1500 60.3500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-08" points="56.0500,35.8500 60.3500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-08" x1="58.2000" y1="47.6000" x2="58.2000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-08" x1="58.2000" y1="35.4000" x2="58.2000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-09" points="62.2500,41.5000 66.5500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-09" points="62.2500,47.1500 66.5500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-09" points="62.2500,35.8500 66.5500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-09" x1="64.4000" y1="47.6000" x2="64.4000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-09" x1="64.4000" y1="35.4000" x2="64.4000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-10" points="68.4500,41.5000 72.7500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-10" points="68.4500,47.1500 72.7500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-10" points="68.4500,35.8500 72.7500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-10" x1="70.6000" y1="47.6000" x2="70.6000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-10" x1="70.6000" y1="35.4000" x2="70.6000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-11" points="74.6500,41.5000 78.9500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-11" points="74.6500,47.1500 78.9500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-11" points="74.6500,35.8500 78.9500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-11" x1="76.8000" y1="47.6000" x2="76.8000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-11" x1="76.8000" y1="35.4000" x2="76.8000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-12" points="80.8500,41.5000 85.1500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-12" points="80.8500,47.1500 85.1500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-12" points="80.8500,35.8500 85.1500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-12" x1="83.0000" y1="47.6000" x2="83.0000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-12" x1="83.0000" y1="35.4000" x2="83.0000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-13" points="87.0500,41.5000 91.3500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-13" points="87.0500,47.1500 91.3500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-13" points="87.0500,35.8500 91.3500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-13" x1="89.2000" y1="47.6000" x2="89.2000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-13" x1="89.2000" y1="35.4000" x2="89.2000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-14" points="93.2500,41.5000 97.5500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-14" points="93.2500,47.1500 97.5500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-14" points="93.2500,35.8500 97.5500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-14" x1="95.4000" y1="47.6000" x2="95.4000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-14" x1="95.4000" y1="35.4000" x2="95.4000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-15" points="99.4500,41.5000 103.7500,41.5000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-15" points="99.4500,47.1500 103.7500,47.1500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-15" points="99.4500,35.8500 103.7500,35.8500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-15" x1="101.6000" y1="47.6000" x2="101.6000" y2="49.4000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-15" x1="101.6000" y1="35.4000" x2="101.6000" y2="33.6000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-16" points="5.0500,24.7000 9.3500,24.7000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-16" points="5.0500,30.3500 9.3500,30.3500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-16" points="5.0500,19.0500 9.3500,19.0500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-16" x1="7.2000" y1="30.8000" x2="7.2000" y2="31.6000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-16" x1="7.2000" y1="18.6000" x2="7.2000" y2="17.8000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-17" points="11.2500,24.7000 15.5500,24.7000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-17" points="11.2500,30.3500 15.5500,30.3500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-17" points="11.2500,19.0500 15.5500,19.0500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-17" x1="13.4000" y1="30.8000" x2="13.4000" y2="31.6000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-17" x1="13.4000" y1="18.6000" x2="13.4000" y2="17.8000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-18" points="17.4500,24.7000 21.7500,24.7000"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-18" points="17.4500,30.3500 21.7500,30.3500"/>
+  <polyline data-part-id="PE-LANTERN-GRILLE-18" points="17.4500,19.0500 21.7500,19.0500"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-18" x1="19.6000" y1="30.8000" x2="19.6000" y2="31.6000" stroke-width="0.45"/>
+  <line data-tab-for="PE-LANTERN-GRILLE-18" x1="19.6000" y1="18.6000" x2="19.6000" y2="17.8000" stroke-width="0.45"/>
+  <polygon data-part-id="PE-PINTLE-01" points="28.9200,28.1000 28.7970,27.8030 28.5000,27.6800 28.2030,27.8030 28.0800,28.1000 28.2030,28.3970 28.5000,28.5200 28.7970,28.3970"/>
+  <polygon data-part-id="PE-PINTLE-01" points="31.9200,28.1000 31.7970,27.8030 31.5000,27.6800 31.2030,27.8030 31.0800,28.1000 31.2030,28.3970 31.5000,28.5200 31.7970,28.3970"/>
+  <polygon data-part-id="PE-PINTLE-01" points="36.9200,28.1000 36.7970,27.8030 36.5000,27.6800 36.2030,27.8030 36.0800,28.1000 36.2030,28.3970 36.5000,28.5200 36.7970,28.3970"/>
+  <polygon data-part-id="PE-PINTLE-01" points="39.9200,28.1000 39.7970,27.8030 39.5000,27.6800 39.2030,27.8030 39.0800,28.1000 39.2030,28.3970 39.5000,28.5200 39.7970,28.3970"/>
+  <polyline data-part-id="PE-PINTLE-01" points="34.0000,29.1000 34.0000,27.1000"/>
+  <polyline data-part-id="PE-PINTLE-01" points="28.2000,28.1000 32.2000,28.1000"/>
+  <polyline data-part-id="PE-PINTLE-01" points="35.8000,28.1000 39.8000,28.1000"/>
+  <line data-tab-for="PE-PINTLE-01" x1="26.0000" y1="28.1000" x2="25.2000" y2="28.1000" stroke-width="0.45"/>
+  <line data-tab-for="PE-PINTLE-01" x1="42.0000" y1="28.1000" x2="42.8000" y2="28.1000" stroke-width="0.45"/>
+  <polygon data-part-id="PE-PINTLE-02" points="48.5200,28.1000 48.3970,27.8030 48.1000,27.6800 47.8030,27.8030 47.6800,28.1000 47.8030,28.3970 48.1000,28.5200 48.3970,28.3970"/>
+  <polygon data-part-id="PE-PINTLE-02" points="51.5200,28.1000 51.3970,27.8030 51.1000,27.6800 50.8030,27.8030 50.6800,28.1000 50.8030,28.3970 51.1000,28.5200 51.3970,28.3970"/>
+  <polygon data-part-id="PE-PINTLE-02" points="56.5200,28.1000 56.3970,27.8030 56.1000,27.6800 55.8030,27.8030 55.6800,28.1000 55.8030,28.3970 56.1000,28.5200 56.3970,28.3970"/>
+  <polygon data-part-id="PE-PINTLE-02" points="59.5200,28.1000 59.3970,27.8030 59.1000,27.6800 58.8030,27.8030 58.6800,28.1000 58.8030,28.3970 59.1000,28.5200 59.3970,28.3970"/>
+  <polyline data-part-id="PE-PINTLE-02" points="53.6000,29.1000 53.6000,27.1000"/>
+  <polyline data-part-id="PE-PINTLE-02" points="47.8000,28.1000 51.8000,28.1000"/>
+  <polyline data-part-id="PE-PINTLE-02" points="55.4000,28.1000 59.4000,28.1000"/>
+  <line data-tab-for="PE-PINTLE-02" x1="45.6000" y1="28.1000" x2="44.8000" y2="28.1000" stroke-width="0.45"/>
+  <line data-tab-for="PE-PINTLE-02" x1="61.6000" y1="28.1000" x2="62.4000" y2="28.1000" stroke-width="0.45"/>
+  <polygon data-part-id="PE-PINTLE-03" points="28.9200,21.3000 28.7970,21.0030 28.5000,20.8800 28.2030,21.0030 28.0800,21.3000 28.2030,21.5970 28.5000,21.7200 28.7970,21.5970"/>
+  <polygon data-part-id="PE-PINTLE-03" points="31.9200,21.3000 31.7970,21.0030 31.5000,20.8800 31.2030,21.0030 31.0800,21.3000 31.2030,21.5970 31.5000,21.7200 31.7970,21.5970"/>
+  <polygon data-part-id="PE-PINTLE-03" points="36.9200,21.3000 36.7970,21.0030 36.5000,20.8800 36.2030,21.0030 36.0800,21.3000 36.2030,21.5970 36.5000,21.7200 36.7970,21.5970"/>
+  <polygon data-part-id="PE-PINTLE-03" points="39.9200,21.3000 39.7970,21.0030 39.5000,20.8800 39.2030,21.0030 39.0800,21.3000 39.2030,21.5970 39.5000,21.7200 39.7970,21.5970"/>
+  <polyline data-part-id="PE-PINTLE-03" points="34.0000,22.3000 34.0000,20.3000"/>
+  <polyline data-part-id="PE-PINTLE-03" points="28.2000,21.3000 32.2000,21.3000"/>
+  <polyline data-part-id="PE-PINTLE-03" points="35.8000,21.3000 39.8000,21.3000"/>
+  <line data-tab-for="PE-PINTLE-03" x1="26.0000" y1="21.3000" x2="25.2000" y2="21.3000" stroke-width="0.45"/>
+  <line data-tab-for="PE-PINTLE-03" x1="42.0000" y1="21.3000" x2="42.8000" y2="21.3000" stroke-width="0.45"/>
+  <polygon data-part-id="PE-PINTLE-04" points="48.5200,21.3000 48.3970,21.0030 48.1000,20.8800 47.8030,21.0030 47.6800,21.3000 47.8030,21.5970 48.1000,21.7200 48.3970,21.5970"/>
+  <polygon data-part-id="PE-PINTLE-04" points="51.5200,21.3000 51.3970,21.0030 51.1000,20.8800 50.8030,21.0030 50.6800,21.3000 50.8030,21.5970 51.1000,21.7200 51.3970,21.5970"/>
+  <polygon data-part-id="PE-PINTLE-04" points="56.5200,21.3000 56.3970,21.0030 56.1000,20.8800 55.8030,21.0030 55.6800,21.3000 55.8030,21.5970 56.1000,21.7200 56.3970,21.5970"/>
+  <polygon data-part-id="PE-PINTLE-04" points="59.5200,21.3000 59.3970,21.0030 59.1000,20.8800 58.8030,21.0030 58.6800,21.3000 58.8030,21.5970 59.1000,21.7200 59.3970,21.5970"/>
+  <polyline data-part-id="PE-PINTLE-04" points="53.6000,22.3000 53.6000,20.3000"/>
+  <polyline data-part-id="PE-PINTLE-04" points="47.8000,21.3000 51.8000,21.3000"/>
+  <polyline data-part-id="PE-PINTLE-04" points="55.4000,21.3000 59.4000,21.3000"/>
+  <line data-tab-for="PE-PINTLE-04" x1="45.6000" y1="21.3000" x2="44.8000" y2="21.3000" stroke-width="0.45"/>
+  <line data-tab-for="PE-PINTLE-04" x1="61.6000" y1="21.3000" x2="62.4000" y2="21.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-01" points="66.1000,29.7500 71.2800,29.7500"/>
+  <polyline data-part-id="PE-HINGE-01" points="66.3000,30.0730 66.3000,29.4270"/>
+  <polyline data-part-id="PE-HINGE-01" points="68.6000,30.0050 68.6000,29.4950"/>
+  <polyline data-part-id="PE-HINGE-01" points="70.6000,29.9880 70.6000,29.5120"/>
+  <line data-tab-for="PE-HINGE-01" x1="65.2000" y1="29.7500" x2="64.4000" y2="29.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-02" points="81.3000,29.7500 76.1200,29.7500"/>
+  <polyline data-part-id="PE-HINGE-02" points="81.1000,30.0730 81.1000,29.4270"/>
+  <polyline data-part-id="PE-HINGE-02" points="78.8000,30.0050 78.8000,29.4950"/>
+  <polyline data-part-id="PE-HINGE-02" points="76.8000,29.9880 76.8000,29.5120"/>
+  <line data-tab-for="PE-HINGE-02" x1="82.2000" y1="29.7500" x2="83.0000" y2="29.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-03" points="86.7000,29.7500 91.8800,29.7500"/>
+  <polyline data-part-id="PE-HINGE-03" points="86.9000,30.0730 86.9000,29.4270"/>
+  <polyline data-part-id="PE-HINGE-03" points="89.2000,30.0050 89.2000,29.4950"/>
+  <polyline data-part-id="PE-HINGE-03" points="91.2000,29.9880 91.2000,29.5120"/>
+  <line data-tab-for="PE-HINGE-03" x1="85.8000" y1="29.7500" x2="85.0000" y2="29.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-04" points="101.9000,29.7500 96.7200,29.7500"/>
+  <polyline data-part-id="PE-HINGE-04" points="101.7000,30.0730 101.7000,29.4270"/>
+  <polyline data-part-id="PE-HINGE-04" points="99.4000,30.0050 99.4000,29.4950"/>
+  <polyline data-part-id="PE-HINGE-04" points="97.4000,29.9880 97.4000,29.5120"/>
+  <line data-tab-for="PE-HINGE-04" x1="102.8000" y1="29.7500" x2="103.6000" y2="29.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-05" points="107.3000,29.7500 112.4800,29.7500"/>
+  <polyline data-part-id="PE-HINGE-05" points="107.5000,30.0730 107.5000,29.4270"/>
+  <polyline data-part-id="PE-HINGE-05" points="109.8000,30.0050 109.8000,29.4950"/>
+  <polyline data-part-id="PE-HINGE-05" points="111.8000,29.9880 111.8000,29.5120"/>
+  <line data-tab-for="PE-HINGE-05" x1="106.4000" y1="29.7500" x2="105.6000" y2="29.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-06" points="66.1000,27.2000 71.2800,27.2000"/>
+  <polyline data-part-id="PE-HINGE-06" points="66.3000,27.5230 66.3000,26.8770"/>
+  <polyline data-part-id="PE-HINGE-06" points="68.6000,27.4550 68.6000,26.9450"/>
+  <polyline data-part-id="PE-HINGE-06" points="70.6000,27.4380 70.6000,26.9620"/>
+  <line data-tab-for="PE-HINGE-06" x1="65.2000" y1="27.2000" x2="64.4000" y2="27.2000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-07" points="81.3000,27.2000 76.1200,27.2000"/>
+  <polyline data-part-id="PE-HINGE-07" points="81.1000,27.5230 81.1000,26.8770"/>
+  <polyline data-part-id="PE-HINGE-07" points="78.8000,27.4550 78.8000,26.9450"/>
+  <polyline data-part-id="PE-HINGE-07" points="76.8000,27.4380 76.8000,26.9620"/>
+  <line data-tab-for="PE-HINGE-07" x1="82.2000" y1="27.2000" x2="83.0000" y2="27.2000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-08" points="86.7000,27.2000 91.8800,27.2000"/>
+  <polyline data-part-id="PE-HINGE-08" points="86.9000,27.5230 86.9000,26.8770"/>
+  <polyline data-part-id="PE-HINGE-08" points="89.2000,27.4550 89.2000,26.9450"/>
+  <polyline data-part-id="PE-HINGE-08" points="91.2000,27.4380 91.2000,26.9620"/>
+  <line data-tab-for="PE-HINGE-08" x1="85.8000" y1="27.2000" x2="85.0000" y2="27.2000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-09" points="101.9000,27.2000 96.7200,27.2000"/>
+  <polyline data-part-id="PE-HINGE-09" points="101.7000,27.5230 101.7000,26.8770"/>
+  <polyline data-part-id="PE-HINGE-09" points="99.4000,27.4550 99.4000,26.9450"/>
+  <polyline data-part-id="PE-HINGE-09" points="97.4000,27.4380 97.4000,26.9620"/>
+  <line data-tab-for="PE-HINGE-09" x1="102.8000" y1="27.2000" x2="103.6000" y2="27.2000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-10" points="107.3000,27.2000 112.4800,27.2000"/>
+  <polyline data-part-id="PE-HINGE-10" points="107.5000,27.5230 107.5000,26.8770"/>
+  <polyline data-part-id="PE-HINGE-10" points="109.8000,27.4550 109.8000,26.9450"/>
+  <polyline data-part-id="PE-HINGE-10" points="111.8000,27.4380 111.8000,26.9620"/>
+  <line data-tab-for="PE-HINGE-10" x1="106.4000" y1="27.2000" x2="105.6000" y2="27.2000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-11" points="66.1000,24.6500 71.2800,24.6500"/>
+  <polyline data-part-id="PE-HINGE-11" points="66.3000,24.9730 66.3000,24.3270"/>
+  <polyline data-part-id="PE-HINGE-11" points="68.6000,24.9050 68.6000,24.3950"/>
+  <polyline data-part-id="PE-HINGE-11" points="70.6000,24.8880 70.6000,24.4120"/>
+  <line data-tab-for="PE-HINGE-11" x1="65.2000" y1="24.6500" x2="64.4000" y2="24.6500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-12" points="81.3000,24.6500 76.1200,24.6500"/>
+  <polyline data-part-id="PE-HINGE-12" points="81.1000,24.9730 81.1000,24.3270"/>
+  <polyline data-part-id="PE-HINGE-12" points="78.8000,24.9050 78.8000,24.3950"/>
+  <polyline data-part-id="PE-HINGE-12" points="76.8000,24.8880 76.8000,24.4120"/>
+  <line data-tab-for="PE-HINGE-12" x1="82.2000" y1="24.6500" x2="83.0000" y2="24.6500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-13" points="86.7000,24.6500 91.8800,24.6500"/>
+  <polyline data-part-id="PE-HINGE-13" points="86.9000,24.9730 86.9000,24.3270"/>
+  <polyline data-part-id="PE-HINGE-13" points="89.2000,24.9050 89.2000,24.3950"/>
+  <polyline data-part-id="PE-HINGE-13" points="91.2000,24.8880 91.2000,24.4120"/>
+  <line data-tab-for="PE-HINGE-13" x1="85.8000" y1="24.6500" x2="85.0000" y2="24.6500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-14" points="101.9000,24.6500 96.7200,24.6500"/>
+  <polyline data-part-id="PE-HINGE-14" points="101.7000,24.9730 101.7000,24.3270"/>
+  <polyline data-part-id="PE-HINGE-14" points="99.4000,24.9050 99.4000,24.3950"/>
+  <polyline data-part-id="PE-HINGE-14" points="97.4000,24.8880 97.4000,24.4120"/>
+  <line data-tab-for="PE-HINGE-14" x1="102.8000" y1="24.6500" x2="103.6000" y2="24.6500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-15" points="107.3000,24.6500 112.4800,24.6500"/>
+  <polyline data-part-id="PE-HINGE-15" points="107.5000,24.9730 107.5000,24.3270"/>
+  <polyline data-part-id="PE-HINGE-15" points="109.8000,24.9050 109.8000,24.3950"/>
+  <polyline data-part-id="PE-HINGE-15" points="111.8000,24.8880 111.8000,24.4120"/>
+  <line data-tab-for="PE-HINGE-15" x1="106.4000" y1="24.6500" x2="105.6000" y2="24.6500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-16" points="66.1000,22.1000 71.2800,22.1000"/>
+  <polyline data-part-id="PE-HINGE-16" points="66.3000,22.4230 66.3000,21.7770"/>
+  <polyline data-part-id="PE-HINGE-16" points="68.6000,22.3550 68.6000,21.8450"/>
+  <polyline data-part-id="PE-HINGE-16" points="70.6000,22.3380 70.6000,21.8620"/>
+  <line data-tab-for="PE-HINGE-16" x1="65.2000" y1="22.1000" x2="64.4000" y2="22.1000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-17" points="81.3000,22.1000 76.1200,22.1000"/>
+  <polyline data-part-id="PE-HINGE-17" points="81.1000,22.4230 81.1000,21.7770"/>
+  <polyline data-part-id="PE-HINGE-17" points="78.8000,22.3550 78.8000,21.8450"/>
+  <polyline data-part-id="PE-HINGE-17" points="76.8000,22.3380 76.8000,21.8620"/>
+  <line data-tab-for="PE-HINGE-17" x1="82.2000" y1="22.1000" x2="83.0000" y2="22.1000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-18" points="86.7000,22.1000 91.8800,22.1000"/>
+  <polyline data-part-id="PE-HINGE-18" points="86.9000,22.4230 86.9000,21.7770"/>
+  <polyline data-part-id="PE-HINGE-18" points="89.2000,22.3550 89.2000,21.8450"/>
+  <polyline data-part-id="PE-HINGE-18" points="91.2000,22.3380 91.2000,21.8620"/>
+  <line data-tab-for="PE-HINGE-18" x1="85.8000" y1="22.1000" x2="85.0000" y2="22.1000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-19" points="101.9000,22.1000 96.7200,22.1000"/>
+  <polyline data-part-id="PE-HINGE-19" points="101.7000,22.4230 101.7000,21.7770"/>
+  <polyline data-part-id="PE-HINGE-19" points="99.4000,22.3550 99.4000,21.8450"/>
+  <polyline data-part-id="PE-HINGE-19" points="97.4000,22.3380 97.4000,21.8620"/>
+  <line data-tab-for="PE-HINGE-19" x1="102.8000" y1="22.1000" x2="103.6000" y2="22.1000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-20" points="107.3000,22.1000 112.4800,22.1000"/>
+  <polyline data-part-id="PE-HINGE-20" points="107.5000,22.4230 107.5000,21.7770"/>
+  <polyline data-part-id="PE-HINGE-20" points="109.8000,22.3550 109.8000,21.8450"/>
+  <polyline data-part-id="PE-HINGE-20" points="111.8000,22.3380 111.8000,21.8620"/>
+  <line data-tab-for="PE-HINGE-20" x1="106.4000" y1="22.1000" x2="105.6000" y2="22.1000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-21" points="66.1000,19.5500 71.2800,19.5500"/>
+  <polyline data-part-id="PE-HINGE-21" points="66.3000,19.8730 66.3000,19.2270"/>
+  <polyline data-part-id="PE-HINGE-21" points="68.6000,19.8050 68.6000,19.2950"/>
+  <polyline data-part-id="PE-HINGE-21" points="70.6000,19.7880 70.6000,19.3120"/>
+  <line data-tab-for="PE-HINGE-21" x1="65.2000" y1="19.5500" x2="64.4000" y2="19.5500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-22" points="81.3000,19.5500 76.1200,19.5500"/>
+  <polyline data-part-id="PE-HINGE-22" points="81.1000,19.8730 81.1000,19.2270"/>
+  <polyline data-part-id="PE-HINGE-22" points="78.8000,19.8050 78.8000,19.2950"/>
+  <polyline data-part-id="PE-HINGE-22" points="76.8000,19.7880 76.8000,19.3120"/>
+  <line data-tab-for="PE-HINGE-22" x1="82.2000" y1="19.5500" x2="83.0000" y2="19.5500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-23" points="86.7000,19.5500 91.8800,19.5500"/>
+  <polyline data-part-id="PE-HINGE-23" points="86.9000,19.8730 86.9000,19.2270"/>
+  <polyline data-part-id="PE-HINGE-23" points="89.2000,19.8050 89.2000,19.2950"/>
+  <polyline data-part-id="PE-HINGE-23" points="91.2000,19.7880 91.2000,19.3120"/>
+  <line data-tab-for="PE-HINGE-23" x1="85.8000" y1="19.5500" x2="85.0000" y2="19.5500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-24" points="101.9000,19.5500 96.7200,19.5500"/>
+  <polyline data-part-id="PE-HINGE-24" points="101.7000,19.8730 101.7000,19.2270"/>
+  <polyline data-part-id="PE-HINGE-24" points="99.4000,19.8050 99.4000,19.2950"/>
+  <polyline data-part-id="PE-HINGE-24" points="97.4000,19.7880 97.4000,19.3120"/>
+  <line data-tab-for="PE-HINGE-24" x1="102.8000" y1="19.5500" x2="103.6000" y2="19.5500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-25" points="107.3000,19.5500 112.4800,19.5500"/>
+  <polyline data-part-id="PE-HINGE-25" points="107.5000,19.8730 107.5000,19.2270"/>
+  <polyline data-part-id="PE-HINGE-25" points="109.8000,19.8050 109.8000,19.2950"/>
+  <polyline data-part-id="PE-HINGE-25" points="111.8000,19.7880 111.8000,19.3120"/>
+  <line data-tab-for="PE-HINGE-25" x1="106.4000" y1="19.5500" x2="105.6000" y2="19.5500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-26" points="5.2000,13.7500 10.3800,13.7500"/>
+  <polyline data-part-id="PE-HINGE-26" points="5.4000,14.0730 5.4000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-26" points="7.7000,14.0050 7.7000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-26" points="9.7000,13.9880 9.7000,13.5120"/>
+  <line data-tab-for="PE-HINGE-26" x1="4.3000" y1="13.7500" x2="3.5000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-27" points="20.4000,13.7500 15.2200,13.7500"/>
+  <polyline data-part-id="PE-HINGE-27" points="20.2000,14.0730 20.2000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-27" points="17.9000,14.0050 17.9000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-27" points="15.9000,13.9880 15.9000,13.5120"/>
+  <line data-tab-for="PE-HINGE-27" x1="21.3000" y1="13.7500" x2="22.1000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-28" points="25.8000,13.7500 30.9800,13.7500"/>
+  <polyline data-part-id="PE-HINGE-28" points="26.0000,14.0730 26.0000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-28" points="28.3000,14.0050 28.3000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-28" points="30.3000,13.9880 30.3000,13.5120"/>
+  <line data-tab-for="PE-HINGE-28" x1="24.9000" y1="13.7500" x2="24.1000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-29" points="41.0000,13.7500 35.8200,13.7500"/>
+  <polyline data-part-id="PE-HINGE-29" points="40.8000,14.0730 40.8000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-29" points="38.5000,14.0050 38.5000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-29" points="36.5000,13.9880 36.5000,13.5120"/>
+  <line data-tab-for="PE-HINGE-29" x1="41.9000" y1="13.7500" x2="42.7000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-30" points="46.4000,13.7500 51.5800,13.7500"/>
+  <polyline data-part-id="PE-HINGE-30" points="46.6000,14.0730 46.6000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-30" points="48.9000,14.0050 48.9000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-30" points="50.9000,13.9880 50.9000,13.5120"/>
+  <line data-tab-for="PE-HINGE-30" x1="45.5000" y1="13.7500" x2="44.7000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-31" points="61.6000,13.7500 56.4200,13.7500"/>
+  <polyline data-part-id="PE-HINGE-31" points="61.4000,14.0730 61.4000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-31" points="59.1000,14.0050 59.1000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-31" points="57.1000,13.9880 57.1000,13.5120"/>
+  <line data-tab-for="PE-HINGE-31" x1="62.5000" y1="13.7500" x2="63.3000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-32" points="67.0000,13.7500 72.1800,13.7500"/>
+  <polyline data-part-id="PE-HINGE-32" points="67.2000,14.0730 67.2000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-32" points="69.5000,14.0050 69.5000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-32" points="71.5000,13.9880 71.5000,13.5120"/>
+  <line data-tab-for="PE-HINGE-32" x1="66.1000" y1="13.7500" x2="65.3000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-33" points="82.2000,13.7500 77.0200,13.7500"/>
+  <polyline data-part-id="PE-HINGE-33" points="82.0000,14.0730 82.0000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-33" points="79.7000,14.0050 79.7000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-33" points="77.7000,13.9880 77.7000,13.5120"/>
+  <line data-tab-for="PE-HINGE-33" x1="83.1000" y1="13.7500" x2="83.9000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-34" points="87.6000,13.7500 92.7800,13.7500"/>
+  <polyline data-part-id="PE-HINGE-34" points="87.8000,14.0730 87.8000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-34" points="90.1000,14.0050 90.1000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-34" points="92.1000,13.9880 92.1000,13.5120"/>
+  <line data-tab-for="PE-HINGE-34" x1="86.7000" y1="13.7500" x2="85.9000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-35" points="102.8000,13.7500 97.6200,13.7500"/>
+  <polyline data-part-id="PE-HINGE-35" points="102.6000,14.0730 102.6000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-35" points="100.3000,14.0050 100.3000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-35" points="98.3000,13.9880 98.3000,13.5120"/>
+  <line data-tab-for="PE-HINGE-35" x1="103.7000" y1="13.7500" x2="104.5000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-36" points="108.2000,13.7500 113.3800,13.7500"/>
+  <polyline data-part-id="PE-HINGE-36" points="108.4000,14.0730 108.4000,13.4270"/>
+  <polyline data-part-id="PE-HINGE-36" points="110.7000,14.0050 110.7000,13.4950"/>
+  <polyline data-part-id="PE-HINGE-36" points="112.7000,13.9880 112.7000,13.5120"/>
+  <line data-tab-for="PE-HINGE-36" x1="107.3000" y1="13.7500" x2="106.5000" y2="13.7500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-37" points="5.2000,10.3000 10.3800,10.3000"/>
+  <polyline data-part-id="PE-HINGE-37" points="5.4000,10.6230 5.4000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-37" points="7.7000,10.5550 7.7000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-37" points="9.7000,10.5380 9.7000,10.0620"/>
+  <line data-tab-for="PE-HINGE-37" x1="4.3000" y1="10.3000" x2="3.5000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-38" points="20.4000,10.3000 15.2200,10.3000"/>
+  <polyline data-part-id="PE-HINGE-38" points="20.2000,10.6230 20.2000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-38" points="17.9000,10.5550 17.9000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-38" points="15.9000,10.5380 15.9000,10.0620"/>
+  <line data-tab-for="PE-HINGE-38" x1="21.3000" y1="10.3000" x2="22.1000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-39" points="25.8000,10.3000 30.9800,10.3000"/>
+  <polyline data-part-id="PE-HINGE-39" points="26.0000,10.6230 26.0000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-39" points="28.3000,10.5550 28.3000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-39" points="30.3000,10.5380 30.3000,10.0620"/>
+  <line data-tab-for="PE-HINGE-39" x1="24.9000" y1="10.3000" x2="24.1000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-40" points="41.0000,10.3000 35.8200,10.3000"/>
+  <polyline data-part-id="PE-HINGE-40" points="40.8000,10.6230 40.8000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-40" points="38.5000,10.5550 38.5000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-40" points="36.5000,10.5380 36.5000,10.0620"/>
+  <line data-tab-for="PE-HINGE-40" x1="41.9000" y1="10.3000" x2="42.7000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-41" points="46.4000,10.3000 51.5800,10.3000"/>
+  <polyline data-part-id="PE-HINGE-41" points="46.6000,10.6230 46.6000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-41" points="48.9000,10.5550 48.9000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-41" points="50.9000,10.5380 50.9000,10.0620"/>
+  <line data-tab-for="PE-HINGE-41" x1="45.5000" y1="10.3000" x2="44.7000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-42" points="61.6000,10.3000 56.4200,10.3000"/>
+  <polyline data-part-id="PE-HINGE-42" points="61.4000,10.6230 61.4000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-42" points="59.1000,10.5550 59.1000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-42" points="57.1000,10.5380 57.1000,10.0620"/>
+  <line data-tab-for="PE-HINGE-42" x1="62.5000" y1="10.3000" x2="63.3000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-43" points="67.0000,10.3000 72.1800,10.3000"/>
+  <polyline data-part-id="PE-HINGE-43" points="67.2000,10.6230 67.2000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-43" points="69.5000,10.5550 69.5000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-43" points="71.5000,10.5380 71.5000,10.0620"/>
+  <line data-tab-for="PE-HINGE-43" x1="66.1000" y1="10.3000" x2="65.3000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-44" points="82.2000,10.3000 77.0200,10.3000"/>
+  <polyline data-part-id="PE-HINGE-44" points="82.0000,10.6230 82.0000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-44" points="79.7000,10.5550 79.7000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-44" points="77.7000,10.5380 77.7000,10.0620"/>
+  <line data-tab-for="PE-HINGE-44" x1="83.1000" y1="10.3000" x2="83.9000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-45" points="87.6000,10.3000 92.7800,10.3000"/>
+  <polyline data-part-id="PE-HINGE-45" points="87.8000,10.6230 87.8000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-45" points="90.1000,10.5550 90.1000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-45" points="92.1000,10.5380 92.1000,10.0620"/>
+  <line data-tab-for="PE-HINGE-45" x1="86.7000" y1="10.3000" x2="85.9000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-46" points="102.8000,10.3000 97.6200,10.3000"/>
+  <polyline data-part-id="PE-HINGE-46" points="102.6000,10.6230 102.6000,9.9770"/>
+  <polyline data-part-id="PE-HINGE-46" points="100.3000,10.5550 100.3000,10.0450"/>
+  <polyline data-part-id="PE-HINGE-46" points="98.3000,10.5380 98.3000,10.0620"/>
+  <line data-tab-for="PE-HINGE-46" x1="103.7000" y1="10.3000" x2="104.5000" y2="10.3000" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-47" points="5.2000,6.8500 10.3800,6.8500"/>
+  <polyline data-part-id="PE-HINGE-47" points="5.4000,7.1730 5.4000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-47" points="7.7000,7.1050 7.7000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-47" points="9.7000,7.0880 9.7000,6.6120"/>
+  <line data-tab-for="PE-HINGE-47" x1="4.3000" y1="6.8500" x2="3.5000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-48" points="20.4000,6.8500 15.2200,6.8500"/>
+  <polyline data-part-id="PE-HINGE-48" points="20.2000,7.1730 20.2000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-48" points="17.9000,7.1050 17.9000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-48" points="15.9000,7.0880 15.9000,6.6120"/>
+  <line data-tab-for="PE-HINGE-48" x1="21.3000" y1="6.8500" x2="22.1000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-49" points="25.8000,6.8500 30.9800,6.8500"/>
+  <polyline data-part-id="PE-HINGE-49" points="26.0000,7.1730 26.0000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-49" points="28.3000,7.1050 28.3000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-49" points="30.3000,7.0880 30.3000,6.6120"/>
+  <line data-tab-for="PE-HINGE-49" x1="24.9000" y1="6.8500" x2="24.1000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-50" points="41.0000,6.8500 35.8200,6.8500"/>
+  <polyline data-part-id="PE-HINGE-50" points="40.8000,7.1730 40.8000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-50" points="38.5000,7.1050 38.5000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-50" points="36.5000,7.0880 36.5000,6.6120"/>
+  <line data-tab-for="PE-HINGE-50" x1="41.9000" y1="6.8500" x2="42.7000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-51" points="46.4000,6.8500 51.5800,6.8500"/>
+  <polyline data-part-id="PE-HINGE-51" points="46.6000,7.1730 46.6000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-51" points="48.9000,7.1050 48.9000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-51" points="50.9000,7.0880 50.9000,6.6120"/>
+  <line data-tab-for="PE-HINGE-51" x1="45.5000" y1="6.8500" x2="44.7000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-52" points="61.6000,6.8500 56.4200,6.8500"/>
+  <polyline data-part-id="PE-HINGE-52" points="61.4000,7.1730 61.4000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-52" points="59.1000,7.1050 59.1000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-52" points="57.1000,7.0880 57.1000,6.6120"/>
+  <line data-tab-for="PE-HINGE-52" x1="62.5000" y1="6.8500" x2="63.3000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-53" points="67.0000,6.8500 72.1800,6.8500"/>
+  <polyline data-part-id="PE-HINGE-53" points="67.2000,7.1730 67.2000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-53" points="69.5000,7.1050 69.5000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-53" points="71.5000,7.0880 71.5000,6.6120"/>
+  <line data-tab-for="PE-HINGE-53" x1="66.1000" y1="6.8500" x2="65.3000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-54" points="82.2000,6.8500 77.0200,6.8500"/>
+  <polyline data-part-id="PE-HINGE-54" points="82.0000,7.1730 82.0000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-54" points="79.7000,7.1050 79.7000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-54" points="77.7000,7.0880 77.7000,6.6120"/>
+  <line data-tab-for="PE-HINGE-54" x1="83.1000" y1="6.8500" x2="83.9000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-55" points="87.6000,6.8500 92.7800,6.8500"/>
+  <polyline data-part-id="PE-HINGE-55" points="87.8000,7.1730 87.8000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-55" points="90.1000,7.1050 90.1000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-55" points="92.1000,7.0880 92.1000,6.6120"/>
+  <line data-tab-for="PE-HINGE-55" x1="86.7000" y1="6.8500" x2="85.9000" y2="6.8500" stroke-width="0.45"/>
+  <polyline data-part-id="PE-HINGE-56" points="102.8000,6.8500 97.6200,6.8500"/>
+  <polyline data-part-id="PE-HINGE-56" points="102.6000,7.1730 102.6000,6.5270"/>
+  <polyline data-part-id="PE-HINGE-56" points="100.3000,7.1050 100.3000,6.5950"/>
+  <polyline data-part-id="PE-HINGE-56" points="98.3000,7.0880 98.3000,6.6120"/>
+  <line data-tab-for="PE-HINGE-56" x1="103.7000" y1="6.8500" x2="104.5000" y2="6.8500" stroke-width="0.45"/>
+</g>
+<g id="HALF_ETCH_TEXT" fill="#0000FF" stroke="none">
+  <text x="60.0000" y="69.4000" font-size="2.5" text-anchor="middle" dominant-baseline="central">CAL 100.0 x 10.0 mm | PE-BRASS-01 | 0.30mm BRASS</text>
+  <text x="60.0000" y="1.8500" font-size="1.85" font-weight="bold" text-anchor="middle" dominant-baseline="central">DREAMSHIPYARD OBSIDIAN PEARL 1:50 | PE-BRASS-01 (120x80x0.30mm) | RED=FULL_ETCH BLUE=HALF_ETCH</text>
+  <text data-part-id="PE-NAMEPLATE" x="47.0000" y="57.4500" font-size="3.60" font-weight="bold" text-anchor="middle" dominant-baseline="central">OBSIDIAN PEARL · 1:50 · 1040mm</text>
+</g>
+<g id="FULL_ETCH" fill="none" stroke="#FF0000" stroke-width="0.22" stroke-linejoin="round">
+  <rect id="SHEET_OUTER" x="0.0000" y="0.0000" width="120.0000" height="80.0000"/>
+  <rect id="BAY-1A" data-bay-void="true" x="3.5000" y="51.4000" width="86.7000" height="12.1000"/>
+  <rect id="BAY-1B" data-bay-void="true" x="92.2000" y="51.4000" width="9.8000" height="12.1000"/>
+  <rect id="BAY-1C" data-bay-void="true" x="104.0000" y="51.4000" width="12.5000" height="12.1000"/>
+  <rect id="BAY-2A" data-bay-void="true" x="3.5000" y="33.6000" width="101.9000" height="15.8000"/>
+  <rect id="BAY-2B" data-bay-void="true" x="107.4000" y="33.6000" width="9.1000" height="15.8000"/>
+  <rect id="BAY-3A" data-bay-void="true" x="3.5000" y="17.8000" width="19.7000" height="13.8000"/>
+  <rect id="BAY-3B" data-bay-void="true" x="25.2000" y="17.8000" width="17.6000" height="13.8000"/>
+  <rect id="BAY-3C" data-bay-void="true" x="44.8000" y="17.8000" width="17.6000" height="13.8000"/>
+  <rect id="BAY-3D" data-bay-void="true" x="64.4000" y="17.8000" width="18.6000" height="13.8000"/>
+  <rect id="BAY-3E" data-bay-void="true" x="85.0000" y="17.8000" width="18.6000" height="13.8000"/>
+  <rect id="BAY-3F" data-bay-void="true" x="105.6000" y="17.8000" width="10.9000" height="13.8000"/>
+  <rect id="BAY-4A" data-bay-void="true" x="3.5000" y="3.5000" width="18.6000" height="12.3000"/>
+  <rect id="BAY-4B" data-bay-void="true" x="24.1000" y="3.5000" width="18.6000" height="12.3000"/>
+  <rect id="BAY-4C" data-bay-void="true" x="44.7000" y="3.5000" width="18.6000" height="12.3000"/>
+  <rect id="BAY-4D" data-bay-void="true" x="65.3000" y="3.5000" width="18.6000" height="12.3000"/>
+  <rect id="BAY-4E" data-bay-void="true" x="85.9000" y="3.5000" width="18.6000" height="12.3000"/>
+  <rect id="BAY-4F" data-bay-void="true" x="106.5000" y="3.5000" width="10.0000" height="12.3000"/>
+  <polygon data-part-id="PE-NAMEPLATE" data-group="PE-NAMEPLATE" points="6.2000,62.7000 87.8000,62.7000 89.0000,61.5000 89.0000,53.4000 87.8000,52.2000 6.2000,52.2000 5.0000,53.4000 5.0000,61.5000"/>
+  <polygon data-part-id="PE-HELM-MEDALLION" data-group="PE-HELM-MEDALLION" points="100.3000,57.4500 100.0564,56.2254 99.3627,55.1873 98.3246,54.4936 97.1000,54.2500 95.8754,54.4936 94.8373,55.1873 94.1436,56.2254 93.9000,57.4500 94.1436,58.6746 94.8373,59.7127 95.8754,60.4064 97.1000,60.6500 98.3246,60.4064 99.3627,59.7127 100.0564,58.6746"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-01" data-group="PE-LANTERN-GRILLES" points="113.4500,57.4500 112.9563,56.4650 112.4562,55.5988 111.8500,54.6787 110.7501,54.6138 109.7499,54.6138 108.6500,54.6787 108.0438,55.5988 107.5437,56.4650 107.0500,57.4500 107.5437,58.4350 108.0438,59.3012 108.6500,60.2213 109.7499,60.2862 110.7501,60.2862 111.8500,60.2213 112.4562,59.3012 112.9563,58.4350"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-01" data-hole="0" points="111.8521,58.3750 111.1750,59.0521 110.2500,59.3000 109.3250,59.0521 108.6479,58.3750 108.4000,57.4500 108.6479,56.5250 109.3250,55.8479 110.2500,55.6000 111.1750,55.8479 111.8521,56.5250 112.1000,57.4500"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-02" data-group="PE-LANTERN-GRILLES" points="114.8500,45.3000 114.3744,44.4176 113.9264,43.6416 113.4000,42.7885 112.3980,42.7592 111.5020,42.7592 110.5000,42.7885 109.9736,43.6416 109.5256,44.4176 109.0500,45.3000 109.5256,46.1824 109.9736,46.9584 110.5000,47.8115 111.5020,47.8408 112.3980,47.8408 113.4000,47.8115 113.9264,46.9584 114.3744,46.1824"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-02" data-hole="0" points="113.3789,46.1250 112.7750,46.7289 111.9500,46.9500 111.1250,46.7289 110.5211,46.1250 110.3000,45.3000 110.5211,44.4750 111.1250,43.8711 111.9500,43.6500 112.7750,43.8711 113.3789,44.4750 113.6000,45.3000"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-03" data-group="PE-LANTERN-GRILLES" points="114.8500,37.7000 114.3744,36.8176 113.9264,36.0416 113.4000,35.1885 112.3980,35.1592 111.5020,35.1592 110.5000,35.1885 109.9736,36.0416 109.5256,36.8176 109.0500,37.7000 109.5256,38.5824 109.9736,39.3584 110.5000,40.2115 111.5020,40.2408 112.3980,40.2408 113.4000,40.2115 113.9264,39.3584 114.3744,38.5824"/>
+  <polygon data-part-id="PE-LANTERN-CROWN-03" data-hole="0" points="113.3789,38.5250 112.7750,39.1289 111.9500,39.3500 111.1250,39.1289 110.5211,38.5250 110.3000,37.7000 110.5211,36.8750 111.1250,36.2711 111.9500,36.0500 112.7750,36.2711 113.3789,36.8750 113.6000,37.7000"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-01" data-group="PE-LANTERN-GRILLES" points="4.9500,48.6000 10.6500,48.6000 11.0000,48.2500 11.0000,34.7500 10.6500,34.4000 4.9500,34.4000 4.6000,34.7500 4.6000,48.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-01" data-hole="0" points="5.5000,47.7000 7.4250,47.7000 7.4250,36.1500 6.4625,35.3000 5.5000,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-01" data-hole="1" points="8.1750,47.7000 10.1000,47.7000 10.1000,36.1500 9.1375,35.3000 8.1750,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-02" data-group="PE-LANTERN-GRILLES" points="12.3500,48.6000 18.0500,48.6000 18.4000,48.2500 18.4000,34.7500 18.0500,34.4000 12.3500,34.4000 12.0000,34.7500 12.0000,48.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-02" data-hole="0" points="12.9000,47.7000 14.8250,47.7000 14.8250,36.1500 13.8625,35.3000 12.9000,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-02" data-hole="1" points="15.5750,47.7000 17.5000,47.7000 17.5000,36.1500 16.5375,35.3000 15.5750,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-03" data-group="PE-LANTERN-GRILLES" points="19.7500,48.6000 25.4500,48.6000 25.8000,48.2500 25.8000,34.7500 25.4500,34.4000 19.7500,34.4000 19.4000,34.7500 19.4000,48.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-03" data-hole="0" points="20.3000,47.7000 22.2250,47.7000 22.2250,36.1500 21.2625,35.3000 20.3000,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-03" data-hole="1" points="22.9750,47.7000 24.9000,47.7000 24.9000,36.1500 23.9375,35.3000 22.9750,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-04" data-group="PE-LANTERN-GRILLES" points="27.1500,48.6000 32.8500,48.6000 33.2000,48.2500 33.2000,34.7500 32.8500,34.4000 27.1500,34.4000 26.8000,34.7500 26.8000,48.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-04" data-hole="0" points="27.7000,47.7000 29.6250,47.7000 29.6250,36.1500 28.6625,35.3000 27.7000,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-04" data-hole="1" points="30.3750,47.7000 32.3000,47.7000 32.3000,36.1500 31.3375,35.3000 30.3750,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-05" data-group="PE-LANTERN-GRILLES" points="34.5500,48.6000 40.2500,48.6000 40.6000,48.2500 40.6000,34.7500 40.2500,34.4000 34.5500,34.4000 34.2000,34.7500 34.2000,48.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-05" data-hole="0" points="35.1000,47.7000 37.0250,47.7000 37.0250,36.1500 36.0625,35.3000 35.1000,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-05" data-hole="1" points="37.7750,47.7000 39.7000,47.7000 39.7000,36.1500 38.7375,35.3000 37.7750,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-06" data-group="PE-LANTERN-GRILLES" points="41.9500,48.6000 47.6500,48.6000 48.0000,48.2500 48.0000,34.7500 47.6500,34.4000 41.9500,34.4000 41.6000,34.7500 41.6000,48.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-06" data-hole="0" points="42.5000,47.7000 44.4250,47.7000 44.4250,36.1500 43.4625,35.3000 42.5000,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-06" data-hole="1" points="45.1750,47.7000 47.1000,47.7000 47.1000,36.1500 46.1375,35.3000 45.1750,36.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-07" data-group="PE-LANTERN-GRILLES" points="49.7500,47.6000 54.2500,47.6000 54.6000,47.2500 54.6000,35.7500 54.2500,35.4000 49.7500,35.4000 49.4000,35.7500 49.4000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-07" data-hole="0" points="50.3000,46.7000 51.6250,46.7000 51.6250,37.1500 50.9625,36.3000 50.3000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-07" data-hole="1" points="52.3750,46.7000 53.7000,46.7000 53.7000,37.1500 53.0375,36.3000 52.3750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-08" data-group="PE-LANTERN-GRILLES" points="55.9500,47.6000 60.4500,47.6000 60.8000,47.2500 60.8000,35.7500 60.4500,35.4000 55.9500,35.4000 55.6000,35.7500 55.6000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-08" data-hole="0" points="56.5000,46.7000 57.8250,46.7000 57.8250,37.1500 57.1625,36.3000 56.5000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-08" data-hole="1" points="58.5750,46.7000 59.9000,46.7000 59.9000,37.1500 59.2375,36.3000 58.5750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-09" data-group="PE-LANTERN-GRILLES" points="62.1500,47.6000 66.6500,47.6000 67.0000,47.2500 67.0000,35.7500 66.6500,35.4000 62.1500,35.4000 61.8000,35.7500 61.8000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-09" data-hole="0" points="62.7000,46.7000 64.0250,46.7000 64.0250,37.1500 63.3625,36.3000 62.7000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-09" data-hole="1" points="64.7750,46.7000 66.1000,46.7000 66.1000,37.1500 65.4375,36.3000 64.7750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-10" data-group="PE-LANTERN-GRILLES" points="68.3500,47.6000 72.8500,47.6000 73.2000,47.2500 73.2000,35.7500 72.8500,35.4000 68.3500,35.4000 68.0000,35.7500 68.0000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-10" data-hole="0" points="68.9000,46.7000 70.2250,46.7000 70.2250,37.1500 69.5625,36.3000 68.9000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-10" data-hole="1" points="70.9750,46.7000 72.3000,46.7000 72.3000,37.1500 71.6375,36.3000 70.9750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-11" data-group="PE-LANTERN-GRILLES" points="74.5500,47.6000 79.0500,47.6000 79.4000,47.2500 79.4000,35.7500 79.0500,35.4000 74.5500,35.4000 74.2000,35.7500 74.2000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-11" data-hole="0" points="75.1000,46.7000 76.4250,46.7000 76.4250,37.1500 75.7625,36.3000 75.1000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-11" data-hole="1" points="77.1750,46.7000 78.5000,46.7000 78.5000,37.1500 77.8375,36.3000 77.1750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-12" data-group="PE-LANTERN-GRILLES" points="80.7500,47.6000 85.2500,47.6000 85.6000,47.2500 85.6000,35.7500 85.2500,35.4000 80.7500,35.4000 80.4000,35.7500 80.4000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-12" data-hole="0" points="81.3000,46.7000 82.6250,46.7000 82.6250,37.1500 81.9625,36.3000 81.3000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-12" data-hole="1" points="83.3750,46.7000 84.7000,46.7000 84.7000,37.1500 84.0375,36.3000 83.3750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-13" data-group="PE-LANTERN-GRILLES" points="86.9500,47.6000 91.4500,47.6000 91.8000,47.2500 91.8000,35.7500 91.4500,35.4000 86.9500,35.4000 86.6000,35.7500 86.6000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-13" data-hole="0" points="87.5000,46.7000 88.8250,46.7000 88.8250,37.1500 88.1625,36.3000 87.5000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-13" data-hole="1" points="89.5750,46.7000 90.9000,46.7000 90.9000,37.1500 90.2375,36.3000 89.5750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-14" data-group="PE-LANTERN-GRILLES" points="93.1500,47.6000 97.6500,47.6000 98.0000,47.2500 98.0000,35.7500 97.6500,35.4000 93.1500,35.4000 92.8000,35.7500 92.8000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-14" data-hole="0" points="93.7000,46.7000 95.0250,46.7000 95.0250,37.1500 94.3625,36.3000 93.7000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-14" data-hole="1" points="95.7750,46.7000 97.1000,46.7000 97.1000,37.1500 96.4375,36.3000 95.7750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-15" data-group="PE-LANTERN-GRILLES" points="99.3500,47.6000 103.8500,47.6000 104.2000,47.2500 104.2000,35.7500 103.8500,35.4000 99.3500,35.4000 99.0000,35.7500 99.0000,47.2500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-15" data-hole="0" points="99.9000,46.7000 101.2250,46.7000 101.2250,37.1500 100.5625,36.3000 99.9000,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-15" data-hole="1" points="101.9750,46.7000 103.3000,46.7000 103.3000,37.1500 102.6375,36.3000 101.9750,37.1500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-16" data-group="PE-LANTERN-GRILLES" points="4.9500,30.8000 9.4500,30.8000 9.8000,30.4500 9.8000,18.9500 9.4500,18.6000 4.9500,18.6000 4.6000,18.9500 4.6000,30.4500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-16" data-hole="0" points="5.5000,29.9000 6.8250,29.9000 6.8250,20.3500 6.1625,19.5000 5.5000,20.3500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-16" data-hole="1" points="7.5750,29.9000 8.9000,29.9000 8.9000,20.3500 8.2375,19.5000 7.5750,20.3500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-17" data-group="PE-LANTERN-GRILLES" points="11.1500,30.8000 15.6500,30.8000 16.0000,30.4500 16.0000,18.9500 15.6500,18.6000 11.1500,18.6000 10.8000,18.9500 10.8000,30.4500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-17" data-hole="0" points="11.7000,29.9000 13.0250,29.9000 13.0250,20.3500 12.3625,19.5000 11.7000,20.3500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-17" data-hole="1" points="13.7750,29.9000 15.1000,29.9000 15.1000,20.3500 14.4375,19.5000 13.7750,20.3500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-18" data-group="PE-LANTERN-GRILLES" points="17.3500,30.8000 21.8500,30.8000 22.2000,30.4500 22.2000,18.9500 21.8500,18.6000 17.3500,18.6000 17.0000,18.9500 17.0000,30.4500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-18" data-hole="0" points="17.9000,29.9000 19.2250,29.9000 19.2250,20.3500 18.5625,19.5000 17.9000,20.3500"/>
+  <polygon data-part-id="PE-LANTERN-GRILLE-18" data-hole="1" points="19.9750,29.9000 21.3000,29.9000 21.3000,20.3500 20.6375,19.5000 19.9750,20.3500"/>
+  <polygon data-part-id="PE-PINTLE-01" data-group="PE-RUDDER-PINTLES" points="26.3500,29.4000 41.6500,29.4000 42.0000,29.0500 42.0000,27.1500 41.6500,26.8000 26.3500,26.8000 26.0000,27.1500 26.0000,29.0500"/>
+  <polygon data-part-id="PE-PINTLE-02" data-group="PE-RUDDER-PINTLES" points="45.9500,29.4000 61.2500,29.4000 61.6000,29.0500 61.6000,27.1500 61.2500,26.8000 45.9500,26.8000 45.6000,27.1500 45.6000,29.0500"/>
+  <polygon data-part-id="PE-PINTLE-03" data-group="PE-RUDDER-PINTLES" points="26.3500,22.6000 41.6500,22.6000 42.0000,22.2500 42.0000,20.3500 41.6500,20.0000 26.3500,20.0000 26.0000,20.3500 26.0000,22.2500"/>
+  <polygon data-part-id="PE-PINTLE-04" data-group="PE-RUDDER-PINTLES" points="45.9500,22.6000 61.2500,22.6000 61.6000,22.2500 61.6000,20.3500 61.2500,20.0000 45.9500,20.0000 45.6000,20.3500 45.6000,22.2500"/>
+  <polygon data-part-id="PE-HINGE-01" data-group="PE-GUNPORT-HINGES" points="65.2000,30.6000 70.9600,30.3280 72.0800,30.5320 73.2000,29.7500 72.0800,28.9680 70.9600,29.1720 65.2000,28.9000"/>
+  <polygon data-part-id="PE-HINGE-02" data-group="PE-GUNPORT-HINGES" points="82.2000,28.9000 76.4400,29.1720 75.3200,28.9680 74.2000,29.7500 75.3200,30.5320 76.4400,30.3280 82.2000,30.6000"/>
+  <polygon data-part-id="PE-HINGE-03" data-group="PE-GUNPORT-HINGES" points="85.8000,30.6000 91.5600,30.3280 92.6800,30.5320 93.8000,29.7500 92.6800,28.9680 91.5600,29.1720 85.8000,28.9000"/>
+  <polygon data-part-id="PE-HINGE-04" data-group="PE-GUNPORT-HINGES" points="102.8000,28.9000 97.0400,29.1720 95.9200,28.9680 94.8000,29.7500 95.9200,30.5320 97.0400,30.3280 102.8000,30.6000"/>
+  <polygon data-part-id="PE-HINGE-05" data-group="PE-GUNPORT-HINGES" points="106.4000,30.6000 112.1600,30.3280 113.2800,30.5320 114.4000,29.7500 113.2800,28.9680 112.1600,29.1720 106.4000,28.9000"/>
+  <polygon data-part-id="PE-HINGE-06" data-group="PE-GUNPORT-HINGES" points="65.2000,28.0500 70.9600,27.7780 72.0800,27.9820 73.2000,27.2000 72.0800,26.4180 70.9600,26.6220 65.2000,26.3500"/>
+  <polygon data-part-id="PE-HINGE-07" data-group="PE-GUNPORT-HINGES" points="82.2000,26.3500 76.4400,26.6220 75.3200,26.4180 74.2000,27.2000 75.3200,27.9820 76.4400,27.7780 82.2000,28.0500"/>
+  <polygon data-part-id="PE-HINGE-08" data-group="PE-GUNPORT-HINGES" points="85.8000,28.0500 91.5600,27.7780 92.6800,27.9820 93.8000,27.2000 92.6800,26.4180 91.5600,26.6220 85.8000,26.3500"/>
+  <polygon data-part-id="PE-HINGE-09" data-group="PE-GUNPORT-HINGES" points="102.8000,26.3500 97.0400,26.6220 95.9200,26.4180 94.8000,27.2000 95.9200,27.9820 97.0400,27.7780 102.8000,28.0500"/>
+  <polygon data-part-id="PE-HINGE-10" data-group="PE-GUNPORT-HINGES" points="106.4000,28.0500 112.1600,27.7780 113.2800,27.9820 114.4000,27.2000 113.2800,26.4180 112.1600,26.6220 106.4000,26.3500"/>
+  <polygon data-part-id="PE-HINGE-11" data-group="PE-GUNPORT-HINGES" points="65.2000,25.5000 70.9600,25.2280 72.0800,25.4320 73.2000,24.6500 72.0800,23.8680 70.9600,24.0720 65.2000,23.8000"/>
+  <polygon data-part-id="PE-HINGE-12" data-group="PE-GUNPORT-HINGES" points="82.2000,23.8000 76.4400,24.0720 75.3200,23.8680 74.2000,24.6500 75.3200,25.4320 76.4400,25.2280 82.2000,25.5000"/>
+  <polygon data-part-id="PE-HINGE-13" data-group="PE-GUNPORT-HINGES" points="85.8000,25.5000 91.5600,25.2280 92.6800,25.4320 93.8000,24.6500 92.6800,23.8680 91.5600,24.0720 85.8000,23.8000"/>
+  <polygon data-part-id="PE-HINGE-14" data-group="PE-GUNPORT-HINGES" points="102.8000,23.8000 97.0400,24.0720 95.9200,23.8680 94.8000,24.6500 95.9200,25.4320 97.0400,25.2280 102.8000,25.5000"/>
+  <polygon data-part-id="PE-HINGE-15" data-group="PE-GUNPORT-HINGES" points="106.4000,25.5000 112.1600,25.2280 113.2800,25.4320 114.4000,24.6500 113.2800,23.8680 112.1600,24.0720 106.4000,23.8000"/>
+  <polygon data-part-id="PE-HINGE-16" data-group="PE-GUNPORT-HINGES" points="65.2000,22.9500 70.9600,22.6780 72.0800,22.8820 73.2000,22.1000 72.0800,21.3180 70.9600,21.5220 65.2000,21.2500"/>
+  <polygon data-part-id="PE-HINGE-17" data-group="PE-GUNPORT-HINGES" points="82.2000,21.2500 76.4400,21.5220 75.3200,21.3180 74.2000,22.1000 75.3200,22.8820 76.4400,22.6780 82.2000,22.9500"/>
+  <polygon data-part-id="PE-HINGE-18" data-group="PE-GUNPORT-HINGES" points="85.8000,22.9500 91.5600,22.6780 92.6800,22.8820 93.8000,22.1000 92.6800,21.3180 91.5600,21.5220 85.8000,21.2500"/>
+  <polygon data-part-id="PE-HINGE-19" data-group="PE-GUNPORT-HINGES" points="102.8000,21.2500 97.0400,21.5220 95.9200,21.3180 94.8000,22.1000 95.9200,22.8820 97.0400,22.6780 102.8000,22.9500"/>
+  <polygon data-part-id="PE-HINGE-20" data-group="PE-GUNPORT-HINGES" points="106.4000,22.9500 112.1600,22.6780 113.2800,22.8820 114.4000,22.1000 113.2800,21.3180 112.1600,21.5220 106.4000,21.2500"/>
+  <polygon data-part-id="PE-HINGE-21" data-group="PE-GUNPORT-HINGES" points="65.2000,20.4000 70.9600,20.1280 72.0800,20.3320 73.2000,19.5500 72.0800,18.7680 70.9600,18.9720 65.2000,18.7000"/>
+  <polygon data-part-id="PE-HINGE-22" data-group="PE-GUNPORT-HINGES" points="82.2000,18.7000 76.4400,18.9720 75.3200,18.7680 74.2000,19.5500 75.3200,20.3320 76.4400,20.1280 82.2000,20.4000"/>
+  <polygon data-part-id="PE-HINGE-23" data-group="PE-GUNPORT-HINGES" points="85.8000,20.4000 91.5600,20.1280 92.6800,20.3320 93.8000,19.5500 92.6800,18.7680 91.5600,18.9720 85.8000,18.7000"/>
+  <polygon data-part-id="PE-HINGE-24" data-group="PE-GUNPORT-HINGES" points="102.8000,18.7000 97.0400,18.9720 95.9200,18.7680 94.8000,19.5500 95.9200,20.3320 97.0400,20.1280 102.8000,20.4000"/>
+  <polygon data-part-id="PE-HINGE-25" data-group="PE-GUNPORT-HINGES" points="106.4000,20.4000 112.1600,20.1280 113.2800,20.3320 114.4000,19.5500 113.2800,18.7680 112.1600,18.9720 106.4000,18.7000"/>
+  <polygon data-part-id="PE-HINGE-26" data-group="PE-GUNPORT-HINGES" points="4.3000,14.6000 10.0600,14.3280 11.1800,14.5320 12.3000,13.7500 11.1800,12.9680 10.0600,13.1720 4.3000,12.9000"/>
+  <polygon data-part-id="PE-HINGE-27" data-group="PE-GUNPORT-HINGES" points="21.3000,12.9000 15.5400,13.1720 14.4200,12.9680 13.3000,13.7500 14.4200,14.5320 15.5400,14.3280 21.3000,14.6000"/>
+  <polygon data-part-id="PE-HINGE-28" data-group="PE-GUNPORT-HINGES" points="24.9000,14.6000 30.6600,14.3280 31.7800,14.5320 32.9000,13.7500 31.7800,12.9680 30.6600,13.1720 24.9000,12.9000"/>
+  <polygon data-part-id="PE-HINGE-29" data-group="PE-GUNPORT-HINGES" points="41.9000,12.9000 36.1400,13.1720 35.0200,12.9680 33.9000,13.7500 35.0200,14.5320 36.1400,14.3280 41.9000,14.6000"/>
+  <polygon data-part-id="PE-HINGE-30" data-group="PE-GUNPORT-HINGES" points="45.5000,14.6000 51.2600,14.3280 52.3800,14.5320 53.5000,13.7500 52.3800,12.9680 51.2600,13.1720 45.5000,12.9000"/>
+  <polygon data-part-id="PE-HINGE-31" data-group="PE-GUNPORT-HINGES" points="62.5000,12.9000 56.7400,13.1720 55.6200,12.9680 54.5000,13.7500 55.6200,14.5320 56.7400,14.3280 62.5000,14.6000"/>
+  <polygon data-part-id="PE-HINGE-32" data-group="PE-GUNPORT-HINGES" points="66.1000,14.6000 71.8600,14.3280 72.9800,14.5320 74.1000,13.7500 72.9800,12.9680 71.8600,13.1720 66.1000,12.9000"/>
+  <polygon data-part-id="PE-HINGE-33" data-group="PE-GUNPORT-HINGES" points="83.1000,12.9000 77.3400,13.1720 76.2200,12.9680 75.1000,13.7500 76.2200,14.5320 77.3400,14.3280 83.1000,14.6000"/>
+  <polygon data-part-id="PE-HINGE-34" data-group="PE-GUNPORT-HINGES" points="86.7000,14.6000 92.4600,14.3280 93.5800,14.5320 94.7000,13.7500 93.5800,12.9680 92.4600,13.1720 86.7000,12.9000"/>
+  <polygon data-part-id="PE-HINGE-35" data-group="PE-GUNPORT-HINGES" points="103.7000,12.9000 97.9400,13.1720 96.8200,12.9680 95.7000,13.7500 96.8200,14.5320 97.9400,14.3280 103.7000,14.6000"/>
+  <polygon data-part-id="PE-HINGE-36" data-group="PE-GUNPORT-HINGES" points="107.3000,14.6000 113.0600,14.3280 114.1800,14.5320 115.3000,13.7500 114.1800,12.9680 113.0600,13.1720 107.3000,12.9000"/>
+  <polygon data-part-id="PE-HINGE-37" data-group="PE-GUNPORT-HINGES" points="4.3000,11.1500 10.0600,10.8780 11.1800,11.0820 12.3000,10.3000 11.1800,9.5180 10.0600,9.7220 4.3000,9.4500"/>
+  <polygon data-part-id="PE-HINGE-38" data-group="PE-GUNPORT-HINGES" points="21.3000,9.4500 15.5400,9.7220 14.4200,9.5180 13.3000,10.3000 14.4200,11.0820 15.5400,10.8780 21.3000,11.1500"/>
+  <polygon data-part-id="PE-HINGE-39" data-group="PE-GUNPORT-HINGES" points="24.9000,11.1500 30.6600,10.8780 31.7800,11.0820 32.9000,10.3000 31.7800,9.5180 30.6600,9.7220 24.9000,9.4500"/>
+  <polygon data-part-id="PE-HINGE-40" data-group="PE-GUNPORT-HINGES" points="41.9000,9.4500 36.1400,9.7220 35.0200,9.5180 33.9000,10.3000 35.0200,11.0820 36.1400,10.8780 41.9000,11.1500"/>
+  <polygon data-part-id="PE-HINGE-41" data-group="PE-GUNPORT-HINGES" points="45.5000,11.1500 51.2600,10.8780 52.3800,11.0820 53.5000,10.3000 52.3800,9.5180 51.2600,9.7220 45.5000,9.4500"/>
+  <polygon data-part-id="PE-HINGE-42" data-group="PE-GUNPORT-HINGES" points="62.5000,9.4500 56.7400,9.7220 55.6200,9.5180 54.5000,10.3000 55.6200,11.0820 56.7400,10.8780 62.5000,11.1500"/>
+  <polygon data-part-id="PE-HINGE-43" data-group="PE-GUNPORT-HINGES" points="66.1000,11.1500 71.8600,10.8780 72.9800,11.0820 74.1000,10.3000 72.9800,9.5180 71.8600,9.7220 66.1000,9.4500"/>
+  <polygon data-part-id="PE-HINGE-44" data-group="PE-GUNPORT-HINGES" points="83.1000,9.4500 77.3400,9.7220 76.2200,9.5180 75.1000,10.3000 76.2200,11.0820 77.3400,10.8780 83.1000,11.1500"/>
+  <polygon data-part-id="PE-HINGE-45" data-group="PE-GUNPORT-HINGES" points="86.7000,11.1500 92.4600,10.8780 93.5800,11.0820 94.7000,10.3000 93.5800,9.5180 92.4600,9.7220 86.7000,9.4500"/>
+  <polygon data-part-id="PE-HINGE-46" data-group="PE-GUNPORT-HINGES" points="103.7000,9.4500 97.9400,9.7220 96.8200,9.5180 95.7000,10.3000 96.8200,11.0820 97.9400,10.8780 103.7000,11.1500"/>
+  <polygon data-part-id="PE-HINGE-47" data-group="PE-GUNPORT-HINGES" points="4.3000,7.7000 10.0600,7.4280 11.1800,7.6320 12.3000,6.8500 11.1800,6.0680 10.0600,6.2720 4.3000,6.0000"/>
+  <polygon data-part-id="PE-HINGE-48" data-group="PE-GUNPORT-HINGES" points="21.3000,6.0000 15.5400,6.2720 14.4200,6.0680 13.3000,6.8500 14.4200,7.6320 15.5400,7.4280 21.3000,7.7000"/>
+  <polygon data-part-id="PE-HINGE-49" data-group="PE-GUNPORT-HINGES" points="24.9000,7.7000 30.6600,7.4280 31.7800,7.6320 32.9000,6.8500 31.7800,6.0680 30.6600,6.2720 24.9000,6.0000"/>
+  <polygon data-part-id="PE-HINGE-50" data-group="PE-GUNPORT-HINGES" points="41.9000,6.0000 36.1400,6.2720 35.0200,6.0680 33.9000,6.8500 35.0200,7.6320 36.1400,7.4280 41.9000,7.7000"/>
+  <polygon data-part-id="PE-HINGE-51" data-group="PE-GUNPORT-HINGES" points="45.5000,7.7000 51.2600,7.4280 52.3800,7.6320 53.5000,6.8500 52.3800,6.0680 51.2600,6.2720 45.5000,6.0000"/>
+  <polygon data-part-id="PE-HINGE-52" data-group="PE-GUNPORT-HINGES" points="62.5000,6.0000 56.7400,6.2720 55.6200,6.0680 54.5000,6.8500 55.6200,7.6320 56.7400,7.4280 62.5000,7.7000"/>
+  <polygon data-part-id="PE-HINGE-53" data-group="PE-GUNPORT-HINGES" points="66.1000,7.7000 71.8600,7.4280 72.9800,7.6320 74.1000,6.8500 72.9800,6.0680 71.8600,6.2720 66.1000,6.0000"/>
+  <polygon data-part-id="PE-HINGE-54" data-group="PE-GUNPORT-HINGES" points="83.1000,6.0000 77.3400,6.2720 76.2200,6.0680 75.1000,6.8500 76.2200,7.6320 77.3400,7.4280 83.1000,7.7000"/>
+  <polygon data-part-id="PE-HINGE-55" data-group="PE-GUNPORT-HINGES" points="86.7000,7.7000 92.4600,7.4280 93.5800,7.6320 94.7000,6.8500 93.5800,6.0680 92.4600,6.2720 86.7000,6.0000"/>
+  <polygon data-part-id="PE-HINGE-56" data-group="PE-GUNPORT-HINGES" points="103.7000,6.0000 97.9400,6.2720 96.8200,6.0680 95.7000,6.8500 96.8200,7.6320 97.9400,7.4280 103.7000,7.7000"/>
+</g>
+</svg>

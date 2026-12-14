@@ -687,7 +687,7 @@ def build_sprint3_readme(
   - `10` square sails + `3` stay/jib sails + `1` mizzen spanker (`{bundle['sailAreaNetM2']:.3f} m²` net / `{bundle['sailAreaGrossM2']:.3f} m²` w/ `1.20×` waste).
   - Full 1:1 cutting patterns with `+5.0 mm` hem seam allowance (`diagrams/sail_cutting_patterns_1to1.svg`).
 - **Full-Ship Master BOM / 全船总物料清单**:
-  - Consolidated across Sprints 1–3 (`{master_manifest['summary']['totalParts']}` Part IDs, `{master_manifest['summary']['totalLaserSheets']}` laser sheets, `{master_manifest['summary']['totalBomItems']}` BOM rows, est. Taobao cost **`¥{master_manifest['summary']['estimatedTotalCostCny']:.2f} RMB`**) -> `../master/MASTER_BOM.csv` & `docs/BUILD_MANUAL.md`.
+  - Consolidated across Sprints 1–3 (`{master_manifest['summary'].get('baseKitParts', master_manifest['summary']['totalParts'])}` Part IDs, `{master_manifest['summary']['totalLaserSheets']}` laser sheets, `{master_manifest['summary'].get('baseKitBomItems', master_manifest['summary']['totalBomItems'])}` BOM rows, est. Taobao cost **`¥{master_manifest['summary']['estimatedTotalCostCny']:.2f} RMB`**) -> `../master/MASTER_BOM.csv` & `docs/BUILD_MANUAL.md`.
 
 ## 2. Laser-Cut Mast Fittings Sheet (`SHEET-RIG-01`, 300 × 200 × 3.0 mm)
 - **File**: `laser/{sh.sheet_id}.dxf` / `.svg` (`{len(sh.parts)}` parts, utilization `{sh.utilization_pct:.1f}%`, `0.12 mm` kerf `+0.06/-0.06 mm`, `>= 3.0 mm` spacing, `100 × 20 mm` calibration box).

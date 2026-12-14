@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1.0.0",
+  "sprint": 5,
+  "pack": "Optional Museum Upgrade Pack A",
+  "project": "DreamShipyard",
+  "codename": "Obsidian Pearl",
+  "scale": "1:50",
+  "units": "mm",
+  "totalParts": 43,
+  "totalBomItems": 7,
+  "upgradePackACostCny": 238.0,
+  "stlFiles": [
+    "stl/FIG-CAPTAIN-JACKDAW_1to50_36mm.stl",
+    "stl/FIG-MONKEY-COMPANION_1to50.stl",
+    "stl/SCULPT-FIGUREHEAD_1to50.stl",
+    "stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+    "stl/PROP-DECK-LIFE-SET_1to50.stl",
+    "stl/BOAT-JOLLY-01_1to50_110mm.stl"
+  ],
+  "stlPhysicalPieceCounts": {
+    "FIG-CAPTAIN-JACKDAW_1to50_36mm.stl": 1,
+    "FIG-MONKEY-COMPANION_1to50.stl": 1,
+    "SCULPT-FIGUREHEAD_1to50.stl": 1,
+    "SCULPT-STERN-RELIEF-SET_1to50.stl": 9,
+    "PROP-DECK-LIFE-SET_1to50.stl": 20,
+    "BOAT-JOLLY-01_1to50_110mm.stl": 7
+  },
+  "photoEtchSheet": {
+    "sheetId": "PE-BRASS-01",
+    "widthMm": 120.0,
+    "heightMm": 80.0,
+    "thicknessMm": 0.3,
+    "halfEtchDepthMm": 0.15,
+    "etchedComponentCount": 83,
+    "carrierBarCount": 21,
+    "counts": {
+      "lanternGrilles": 18,
+      "lanternCrowns": 3,
+      "gunportHinges": 56,
+      "nameplates": 1,
+      "rudderPintles": 4,
+      "helmMedallions": 1
+    },
+    "dxfFile": "photo_etch/PE-BRASS-01.dxf",
+    "svgFile": "photo_etch/PE-BRASS-01.svg",
+    "calibrationRulerMm": [
+      100.0,
+      10.0
+    ],
+    "boundingBoxMm": [
+      0.0,
+      0.0,
+      120.0,
+      80.0
+    ]
+  },
+  "parts": [
+    {
+      "partId": "FIG-CAPTAIN-JACKDAW",
+      "category": "figure_captain",
+      "bomItemId": "BOM-S5-RESIN-CAPTAIN",
+      "auxiliaryBomIds": [
+        "BOM-S5-PINS-PAINT"
+      ],
+      "stlRef": "blueprints/sprint5/stl/FIG-CAPTAIN-JACKDAW_1to50_36mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "H35.6 mm (1:50 = 1.78m), pin socket dia 1.0 x 2.5 mm",
+      "stations": [
+        "bowsprit",
+        "helm",
+        "maintop"
+      ]
+    },
+    {
+      "partId": "FIG-MONKEY-COMPANION",
+      "category": "figure_companion",
+      "bomItemId": "BOM-S5-RESIN-CAPTAIN",
+      "auxiliaryBomIds": [
+        "BOM-S5-PINS-PAINT"
+      ],
+      "stlRef": "blueprints/sprint5/stl/FIG-MONKEY-COMPANION_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "H8.5 mm seated on PROP-BARREL-01"
+    },
+    {
+      "partId": "SCULPT-FIGUREHEAD",
+      "category": "sculpt_figurehead",
+      "bomItemId": "BOM-S5-RESIN-FIGUREHEAD",
+      "auxiliaryBomIds": [
+        "BOM-S5-PINS-PAINT"
+      ],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-FIGUREHEAD_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "L56.0 mm, stem slot 5.15 mm"
+    },
+    {
+      "partId": "SCULPT-STERN-PILASTER-P",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "5.0 x 3.4 x 79.0 mm"
+    },
+    {
+      "partId": "SCULPT-STERN-PILASTER-S",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "5.0 x 3.4 x 79.0 mm"
+    },
+    {
+      "partId": "SCULPT-STERN-CREST",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "70.0 x 3.6 x 14.0 mm"
+    },
+    {
+      "partId": "SCULPT-QGAL-CUPOLA-P",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 16.4 x H23.0 mm"
+    },
+    {
+      "partId": "SCULPT-QGAL-CUPOLA-S",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 16.4 x H23.0 mm"
+    },
+    {
+      "partId": "SCULPT-QGAL-FINIAL-P",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 15.6 x H22.0 mm"
+    },
+    {
+      "partId": "SCULPT-QGAL-FINIAL-S",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 15.6 x H22.0 mm"
+    },
+    {
+      "partId": "PROP-BARREL-01",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 9.6 x H14.0 mm"
+    },
+    {
+      "partId": "PROP-BARREL-02",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 9.6 x H14.0 mm"
+    },
+    {
+      "partId": "PROP-BARREL-03",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 9.6 x H14.0 mm"
+    },
+    {
+      "partId": "PROP-BARREL-04",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 9.6 x H14.0 mm"
+    },
+    {
+      "partId": "PROP-BARREL-05",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 9.6 x H14.0 mm"
+    },
+    {
+      "partId": "PROP-BARREL-06",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 9.6 x H14.0 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-01",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-02",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-03",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-04",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-05",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-06",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-07",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-ROPECOIL-08",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "dia 10.6 x H1.6 mm"
+    },
+    {
+      "partId": "PROP-SHOTGARLAND-01",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "13.4 mm triangle + 6x dia 3.0 mm shot"
+    },
+    {
+      "partId": "PROP-SHOTGARLAND-02",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "13.4 mm triangle + 6x dia 3.0 mm shot"
+    },
+    {
+      "partId": "PROP-SHOTGARLAND-03",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "13.4 mm triangle + 6x dia 3.0 mm shot"
+    },
+    {
+      "partId": "PROP-SHOTGARLAND-04",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "13.4 mm triangle + 6x dia 3.0 mm shot"
+    },
+    {
+      "partId": "PROP-SHOTGARLAND-05",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "13.4 mm triangle + 6x dia 3.0 mm shot"
+    },
+    {
+      "partId": "PROP-SHOTGARLAND-06",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/PROP-DECK-LIFE-SET_1to50.stl",
+      "peRef": null,
+      "sizeSpecMm": "13.4 mm triangle + 6x dia 3.0 mm shot"
+    },
+    {
+      "partId": "BOAT-JOLLY-01",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "L110.0 x B36.0 x D18.0 mm (wall >= 1.4 mm)"
+    },
+    {
+      "partId": "BOAT-OAR-01",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "L58.0 mm miniature oar"
+    },
+    {
+      "partId": "BOAT-OAR-02",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "L58.0 mm miniature oar"
+    },
+    {
+      "partId": "BOAT-OAR-03",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "L58.0 mm miniature oar"
+    },
+    {
+      "partId": "BOAT-OAR-04",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "L58.0 mm miniature oar"
+    },
+    {
+      "partId": "BOAT-CHOCK-01",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "t=3.4 mm contoured deck chock"
+    },
+    {
+      "partId": "BOAT-CHOCK-02",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "stlRef": "blueprints/sprint5/stl/BOAT-JOLLY-01_1to50_110mm.stl",
+      "peRef": null,
+      "sizeSpecMm": "t=3.4 mm contoured deck chock"
+    },
+    {
+      "partId": "PE-BRASS-01",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "stlRef": null,
+      "peRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.svg",
+      "peDxfRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.dxf",
+      "sizeSpecMm": "120.0 x 80.0 x 0.30 mm C260 brass fret (83 parts)"
+    },
+    {
+      "partId": "PE-NAMEPLATE",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "stlRef": null,
+      "peRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.svg",
+      "peDxfRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.dxf",
+      "sizeSpecMm": "84.0 x 10.5 x 0.30 mm raised-letter plinth nameplate"
+    },
+    {
+      "partId": "PE-LANTERN-GRILLES",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "stlRef": null,
+      "peRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.svg",
+      "peDxfRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.dxf",
+      "sizeSpecMm": "18 pierced hexagonal lantern grilles + 3 crowns (0.30 mm)"
+    },
+    {
+      "partId": "PE-GUNPORT-HINGES",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "stlRef": null,
+      "peRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.svg",
+      "peDxfRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.dxf",
+      "sizeSpecMm": "56 ornate fleur-de-lis gunport strap hinges (28 pairs, 0.30 mm)"
+    },
+    {
+      "partId": "PE-RUDDER-PINTLES",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "stlRef": null,
+      "peRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.svg",
+      "peDxfRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.dxf",
+      "sizeSpecMm": "4 photo-etch rudder pintle/gudgeon straps (16.0 x 2.6 x 0.30 mm)"
+    },
+    {
+      "partId": "PE-HELM-MEDALLION",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "stlRef": null,
+      "peRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.svg",
+      "peDxfRef": "blueprints/sprint5/photo_etch/PE-BRASS-01.dxf",
+      "sizeSpecMm": "dia 6.4 x 0.30 mm compass-rose helm hub medallion"
+    }
+  ]
+}

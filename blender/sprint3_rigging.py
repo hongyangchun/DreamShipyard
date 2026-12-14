@@ -2137,7 +2137,7 @@ def build_master_bom_and_manifest(
             }
         )
 
-    # Map 100% of Sprint 1 + Sprint 2 + Sprint 3 Part IDs
+    # Map 100% of Sprint 1 + Sprint 2 + Sprint 3 Base Kit Part IDs
     master_parts: list[dict[str, Any]] = []
     for p in m1["parts"]:
         pid = str(p["partId"])
@@ -2153,7 +2153,32 @@ def build_master_bom_and_manifest(
     for p in s3_catalog:
         master_parts.append({"sprint": 3, "partId": str(p["partId"]), "category": str(p["category"]), "bomItemId": str(p["bomItemId"]), "auxiliaryBomIds": []})
 
-    total_cny = round(sum(float(r["est_subtotal_cny"]) for r in master_bom), 2)
+    base_total_cny = round(sum(float(r["est_subtotal_cny"]) for r in master_bom), 2)
+    base_parts_count = len(master_parts)
+    base_bom_count = len(master_bom)
+
+    # Append Optional Museum Upgrade Pack A (Sprint 5) cleanly if defined in SSOT
+    s5_parts_count = 0
+    s5_bom_count = 0
+    s5_cost_cny = 0.0
+    if "sprint5MicroCarvingAndFigures" in data:
+        from export_sprint5_pe_and_bom import build_sprint5_catalog_and_bom
+
+        s5_parts, s5_bom = build_sprint5_catalog_and_bom(data)
+        master_bom.extend(s5_bom)
+        for p in s5_parts:
+            master_parts.append({
+                "sprint": 5,
+                "partId": str(p["partId"]),
+                "category": str(p["category"]),
+                "bomItemId": str(p["bomItemId"]),
+                "auxiliaryBomIds": list(p.get("auxiliaryBomIds", [])),
+                "optionalUpgradePack": "A",
+            })
+        s5_parts_count = len(s5_parts)
+        s5_bom_count = len(s5_bom)
+        s5_cost_cny = round(sum(float(r["est_subtotal_cny"]) for r in s5_bom), 2)
+
     manifest = {
         "schemaVersion": data["schemaVersion"],
         "project": data["meta"]["project"],
@@ -2167,10 +2192,19 @@ def build_master_bom_and_manifest(
             "sprint2Sheets": int(m2["pearwoodSheetCount"]),
             "sprint3Parts": len(s3_catalog),
             "sprint3Sheets": 1,
+            "baseKitParts": base_parts_count,
+            "baseKitBomItems": base_bom_count,
+            "baseKitCostCny": base_total_cny,
+            "sprint5Parts": s5_parts_count,
+            "sprint5BomItems": s5_bom_count,
+            "sprint5PhotoEtchSheets": 1 if s5_parts_count else 0,
+            "sprint5ResinStlSets": 6 if s5_parts_count else 0,
+            "upgradePackACostCny": s5_cost_cny,
             "totalParts": len(master_parts),
             "totalLaserSheets": int(m1["totalSheets"]) + int(m2["pearwoodSheetCount"]) + 1,
             "totalBomItems": len(master_bom),
-            "estimatedTotalCostCny": total_cny,
+            "estimatedTotalCostCny": base_total_cny,
+            "estimatedTotalWithUpgradePackACny": round(base_total_cny + s5_cost_cny, 2),
         },
         "bomRows": master_bom,
         "parts": master_parts,

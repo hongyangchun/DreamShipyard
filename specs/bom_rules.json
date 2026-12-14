@@ -149,6 +149,24 @@
     "BOM-S3-BLOCKS-3.5MM": 0.28,
     "BOM-S3-CHAINPLATES": 0.20,
     "BOM-S3-SAILCLOTH": 20.0,
-    "BOM-S3-FINISH": 28.0
+    "BOM-S3-FINISH": 28.0,
+    "BOM-S5-RESIN-CAPTAIN": 26.0,
+    "BOM-S5-RESIN-FIGUREHEAD": 28.0,
+    "BOM-S5-RESIN-STERN": 38.0,
+    "BOM-S5-RESIN-PROPS": 28.0,
+    "BOM-S5-RESIN-BOAT": 42.0,
+    "BOM-S5-PE-BRASS": 24.0,
+    "BOM-S5-PINS-PAINT": 28.0
+  },
+  "photoEtchSheetsMm": {
+    "brassFret0_3mm": {
+      "sheetId": "PE-BRASS-01",
+      "thicknessMm": 0.30,
+      "halfEtchDepthMm": 0.15,
+      "widthMm": 120.0,
+      "heightMm": 80.0,
+      "material": "half_hard_C260_brass_0.30mm",
+      "recommendedSheetsWithSpare": 2
+    }
   }
 }

@@ -83,7 +83,12 @@
       "BLK",
       "DE",
       "PIN",
-      "SAIL"
+      "SAIL",
+      "FIG",
+      "SCULPT",
+      "PROP",
+      "BOAT",
+      "PE"
     ]
   },
   "sprint1Fabrication": {
@@ -513,6 +518,169 @@
       "gasketSpacingMm": 26.0,
       "minStayToSailClearanceMm": 1.5,
       "mizzenTopsailDropOverrideMm": 78.0
+    }
+  },
+  "sprint5MicroCarvingAndFigures": {
+    "packName": "Optional Museum Upgrade Pack A — 1:50 Captain, 12K Resin Micro-Sculpts, Jolly Boat & 0.3mm Brass Photo-Etch",
+    "resinPrintSpecMm": {
+      "process": "12K_MSLA_UV_Resin",
+      "layerHeightMm": 0.03,
+      "minWallThicknessMm": 1.2,
+      "recommendedTiltDeg": 45.0,
+      "maxTotalStlSizeMiB": 12.0
+    },
+    "captain": {
+      "partId": "FIG-CAPTAIN-JACKDAW",
+      "stlFile": "FIG-CAPTAIN-JACKDAW_1to50_36mm.stl",
+      "scale": "1:50",
+      "realHeightM": 1.78,
+      "standingHeightMm": 35.6,
+      "heightToleranceMm": [34.5, 37.0],
+      "pinSocketDiaMm": 1.0,
+      "pinSocketDepthMm": 2.5,
+      "defaultStation": "helm",
+      "stations": {
+        "helm": {
+          "deckId": "DK-04_quarterdeck",
+          "xMm": -175.0,
+          "yMm": 26.0,
+          "yawDeg": -25.0,
+          "labelZh": "舵轮",
+          "labelEn": "Helm"
+        },
+        "bowsprit": {
+          "deckId": "DK-03_forecastle",
+          "xMm": 296.0,
+          "yMm": -21.0,
+          "yawDeg": 14.0,
+          "labelZh": "船首",
+          "labelEn": "Bow"
+        },
+        "maintop": {
+          "platformId": "SPR-TOP-MAIN",
+          "xMm": -42.5,
+          "yMm": 0.0,
+          "zMm": 448.25,
+          "yawDeg": 0.0,
+          "labelZh": "桅楼",
+          "labelEn": "Top"
+        }
+      }
+    },
+    "monkey": {
+      "partId": "FIG-MONKEY-COMPANION",
+      "stlFile": "FIG-MONKEY-COMPANION_1to50.stl",
+      "seatedHeightMm": 8.5,
+      "hostBarrelId": "PROP-BARREL-01",
+      "yawDeg": -128.0
+    },
+    "figurehead": {
+      "partId": "SCULPT-FIGUREHEAD",
+      "stlFile": "SCULPT-FIGUREHEAD_1to50.stl",
+      "lengthMm": 56.0,
+      "stemKneeThicknessMm": 5.0,
+      "slotClearanceMm": 0.15,
+      "mountingSlotWidthMm": 5.15,
+      "mountingSlotToleranceMm": 0.05,
+      "mountingSlotDepthMm": 10.5,
+      "anchorXMm": 438.0,
+      "anchorZMm": 212.0
+    },
+    "sternReliefs": {
+      "stlFile": "SCULPT-STERN-RELIEF-SET_1to50.stl",
+      "pilasters": [
+        { "partId": "SCULPT-STERN-PILASTER-P", "side": "P", "zMinMm": 162.0, "zMaxMm": 241.0, "yRatio": 0.96, "widthMm": 5.0, "depthMm": 3.4 },
+        { "partId": "SCULPT-STERN-PILASTER-S", "side": "S", "zMinMm": 162.0, "zMaxMm": 241.0, "yRatio": -0.96, "widthMm": 5.0, "depthMm": 3.4 }
+      ],
+      "crest": {
+        "partId": "SCULPT-STERN-CREST",
+        "zMinMm": 250.5,
+        "zMaxMm": 264.5,
+        "halfWidthMm": 35.0,
+        "reliefDepthMm": 3.6
+      },
+      "quarterGalleryOrnaments": [
+        { "partId": "SCULPT-QGAL-CUPOLA-P", "kind": "cupola", "side": "P", "heightMm": 23.0, "baseRadiusMm": 8.2 },
+        { "partId": "SCULPT-QGAL-CUPOLA-S", "kind": "cupola", "side": "S", "heightMm": 23.0, "baseRadiusMm": 8.2 },
+        { "partId": "SCULPT-QGAL-FINIAL-P", "kind": "finial", "side": "P", "heightMm": 22.0, "baseRadiusMm": 7.8 },
+        { "partId": "SCULPT-QGAL-FINIAL-S", "kind": "finial", "side": "S", "heightMm": 22.0, "baseRadiusMm": 7.8 }
+      ]
+    },
+    "deckProps": {
+      "stlFile": "PROP-DECK-LIFE-SET_1to50.stl",
+      "barrelSpecMm": { "heightMm": 14.0, "headDiaMm": 7.6, "bilgeDiaMm": 9.6, "hoopCount": 4 },
+      "barrels": [
+        { "partId": "PROP-BARREL-01", "deckId": "DK-04_quarterdeck", "xMm": -162.0, "yMm": 36.0 },
+        { "partId": "PROP-BARREL-02", "deckId": "DK-04_quarterdeck", "xMm": -151.0, "yMm": 41.0 },
+        { "partId": "PROP-BARREL-03", "deckId": "DK-04_quarterdeck", "xMm": -196.0, "yMm": -34.0 },
+        { "partId": "PROP-BARREL-04", "deckId": "DK-04_quarterdeck", "xMm": -185.0, "yMm": -41.0 },
+        { "partId": "PROP-BARREL-05", "deckId": "DK-02_weather_deck", "xMm": 146.0, "yMm": 14.0 },
+        { "partId": "PROP-BARREL-06", "deckId": "DK-02_weather_deck", "xMm": 146.0, "yMm": -14.0 }
+      ],
+      "ropeCoilSpecMm": { "outerDiaMm": 10.6, "thicknessMm": 1.6, "turns": 5 },
+      "ropeCoils": [
+        { "partId": "PROP-ROPECOIL-01", "deckId": "DK-02_weather_deck", "xMm": 84.0, "yMm": 76.0 },
+        { "partId": "PROP-ROPECOIL-02", "deckId": "DK-02_weather_deck", "xMm": 84.0, "yMm": -76.0 },
+        { "partId": "PROP-ROPECOIL-03", "deckId": "DK-02_weather_deck", "xMm": -10.0, "yMm": 76.0 },
+        { "partId": "PROP-ROPECOIL-04", "deckId": "DK-02_weather_deck", "xMm": -10.0, "yMm": -76.0 },
+        { "partId": "PROP-ROPECOIL-05", "deckId": "DK-02_weather_deck", "xMm": 6.0, "yMm": 76.0 },
+        { "partId": "PROP-ROPECOIL-06", "deckId": "DK-02_weather_deck", "xMm": 6.0, "yMm": -76.0 },
+        { "partId": "PROP-ROPECOIL-07", "deckId": "DK-04_quarterdeck", "xMm": -138.0, "yMm": 67.0 },
+        { "partId": "PROP-ROPECOIL-08", "deckId": "DK-04_quarterdeck", "xMm": -138.0, "yMm": -67.0 }
+      ],
+      "shotGarlandSpecMm": { "sideMm": 13.4, "baseHeightMm": 2.2, "ballDiaMm": 3.0, "ballsPerGarland": 6 },
+      "shotGarlands": [
+        { "partId": "PROP-SHOTGARLAND-01", "deckId": "DK-02_weather_deck", "xMm": 78.0, "yMm": 26.0, "yawDeg": 0.0 },
+        { "partId": "PROP-SHOTGARLAND-02", "deckId": "DK-02_weather_deck", "xMm": 78.0, "yMm": -26.0, "yawDeg": 180.0 },
+        { "partId": "PROP-SHOTGARLAND-03", "deckId": "DK-02_weather_deck", "xMm": -70.0, "yMm": 16.0, "yawDeg": 0.0 },
+        { "partId": "PROP-SHOTGARLAND-04", "deckId": "DK-02_weather_deck", "xMm": -70.0, "yMm": -16.0, "yawDeg": 180.0 },
+        { "partId": "PROP-SHOTGARLAND-05", "deckId": "DK-04_quarterdeck", "xMm": -140.0, "yMm": 21.0, "yawDeg": 0.0 },
+        { "partId": "PROP-SHOTGARLAND-06", "deckId": "DK-04_quarterdeck", "xMm": -140.0, "yMm": -21.0, "yawDeg": 180.0 }
+      ]
+    },
+    "jollyBoat": {
+      "partId": "BOAT-JOLLY-01",
+      "stlFile": "BOAT-JOLLY-01_1to50_110mm.stl",
+      "loaMm": 110.0,
+      "beamMm": 36.0,
+      "depthMm": 18.0,
+      "minWallMm": 1.4,
+      "ribCount": 7,
+      "thwartCount": 4,
+      "oarCount": 4,
+      "oarLengthMm": 58.0,
+      "deckId": "DK-02_weather_deck",
+      "xCenterMm": 111.0,
+      "yCenterMm": 0.0,
+      "yawDeg": 90.0,
+      "keelClearAboveHatchMm": 1.6,
+      "chocks": [
+        { "partId": "BOAT-CHOCK-01", "localOffsetAlongBoatMm": -26.0, "thicknessMm": 3.4 },
+        { "partId": "BOAT-CHOCK-02", "localOffsetAlongBoatMm": 26.0, "thicknessMm": 3.4 }
+      ],
+      "oarIds": ["BOAT-OAR-01", "BOAT-OAR-02", "BOAT-OAR-03", "BOAT-OAR-04"]
+    },
+    "photoEtchBrass": {
+      "sheetId": "PE-BRASS-01",
+      "thicknessMm": 0.30,
+      "halfEtchDepthMm": 0.15,
+      "widthMm": 120.0,
+      "heightMm": 80.0,
+      "borderFrameMm": 3.5,
+      "supportTabWidthMm": 0.45,
+      "minBridgeMm": 0.35,
+      "calibrationRulerMm": [100.0, 10.0],
+      "material": "half_hard_C260_brass_0.30mm",
+      "nameplateText": "OBSIDIAN PEARL · 1:50 · 1040mm",
+      "nameplateSizeMm": [84.0, 10.5],
+      "counts": {
+        "lanternGrilles": 18,
+        "lanternCrowns": 3,
+        "gunportHinges": 56,
+        "nameplates": 1,
+        "rudderPintles": 4,
+        "helmMedallions": 1
+      }
     }
   },
   "hullLines": {

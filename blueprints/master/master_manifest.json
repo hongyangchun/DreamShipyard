@@ -11,10 +11,19 @@
     "sprint2Sheets": 3,
     "sprint3Parts": 677,
     "sprint3Sheets": 1,
-    "totalParts": 965,
+    "baseKitParts": 965,
+    "baseKitBomItems": 33,
+    "baseKitCostCny": 789.8,
+    "sprint5Parts": 43,
+    "sprint5BomItems": 7,
+    "sprint5PhotoEtchSheets": 1,
+    "sprint5ResinStlSets": 6,
+    "upgradePackACostCny": 238.0,
+    "totalParts": 1008,
     "totalLaserSheets": 11,
-    "totalBomItems": 33,
-    "estimatedTotalCostCny": 789.8
+    "totalBomItems": 40,
+    "estimatedTotalCostCny": 789.8,
+    "estimatedTotalWithUpgradePackACny": 1027.8
   },
   "bomRows": [
     {
@@ -445,6 +454,97 @@
       "est_unit_cny": "28.00",
       "est_subtotal_cny": "28.00",
       "notes": "Museum obsidian charred-oak patina, spar oil rub & fuzz-free beeswax rigging seal"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-RESIN-CAPTAIN",
+      "category": "upgrade_pack_a_resin",
+      "material": "12K MSLA Grey Resin Print: Captain Jackdaw (35.6mm) + Ship's Monkey (8.5mm)",
+      "spec_mm": "0.03mm layer, 2 watertight STLs",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "26.00",
+      "est_subtotal_cny": "26.00",
+      "notes": "[Optional Upgrade Pack A] FIG-CAPTAIN-JACKDAW_1to50_36mm.stl + FIG-MONKEY-COMPANION_1to50.stl"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-RESIN-FIGUREHEAD",
+      "category": "upgrade_pack_a_resin",
+      "material": "12K MSLA Resin Print: Baroque Winged-Maiden Figurehead w/ 5.15mm Stem Slot",
+      "spec_mm": "L56mm, 5.15mm K-02C slot, 0.03mm layer",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "pc",
+      "est_unit_cny": "28.00",
+      "est_subtotal_cny": "28.00",
+      "notes": "[Optional Upgrade Pack A] SCULPT-FIGUREHEAD_1to50.stl (upgrades Sprint 2 placeholder)"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-RESIN-STERN",
+      "category": "upgrade_pack_a_resin",
+      "material": "12K MSLA Resin Print: Stern Castle Caryatid Pilasters, Kraken Crest & Q-Gallery Cupolas/Finials",
+      "spec_mm": "9 physical resin pieces (7 assemblies), 0.03mm layer",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "38.00",
+      "est_subtotal_cny": "38.00",
+      "notes": "[Optional Upgrade Pack A] SCULPT-STERN-RELIEF-SET_1to50.stl (9 pcs / 7 assemblies; clears windows, lanterns & spanker boom)"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-RESIN-PROPS",
+      "category": "upgrade_pack_a_resin",
+      "material": "12K MSLA Resin Print: Deck Life Props Set (6 Rum Barrels, 8 Rope Coils, 6 Shot Garlands)",
+      "spec_mm": "20 micro-props, 0.03mm layer",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "28.00",
+      "est_subtotal_cny": "28.00",
+      "notes": "[Optional Upgrade Pack A] PROP-DECK-LIFE-SET_1to50.stl"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-RESIN-BOAT",
+      "category": "upgrade_pack_a_resin",
+      "material": "12K MSLA Resin Print: 1:50 Ship's Jolly Boat (110x36x18mm) + 4 Oars + 2 Deck Chocks",
+      "spec_mm": "wall >= 1.4mm, 7 ribs, 4 thwarts, 0.03mm layer",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "42.00",
+      "est_subtotal_cny": "42.00",
+      "notes": "[Optional Upgrade Pack A] BOAT-JOLLY-01_1to50_110mm.stl (clears DK-CUTAWAY-MAIN)"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-PE-BRASS",
+      "category": "upgrade_pack_a_photo_etch",
+      "material": "0.30mm Half-Hard C260 Brass Photo-Etch Fret (PE-BRASS-01, 83 Etched Details)",
+      "spec_mm": "120 x 80 x 0.30mm (0.15mm half-etch)",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "2",
+      "unit": "sheets",
+      "est_unit_cny": "24.00",
+      "est_subtotal_cny": "48.00",
+      "notes": "[Optional Upgrade Pack A] PE-BRASS-01.dxf/.svg: 18 lantern grilles, 3 crowns, 56 hinges, nameplate, 4 pintles, medallion"
+    },
+    {
+      "sprint": 5,
+      "item_id": "BOM-S5-PINS-PAINT",
+      "category": "upgrade_pack_a_finish",
+      "material": "1.0mm Brass Mounting Pin Wire + Fine Miniature Primer & Acrylic Paint Set",
+      "spec_mm": "dia 1.0mm brass rod (200mm) + primer + 6 acrylics",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "kit",
+      "est_unit_cny": "28.00",
+      "est_subtotal_cny": "28.00",
+      "notes": "[Optional Upgrade Pack A] Pins Captain Jackdaw cleanly to helm/bowsprit/maintop & finishes carvings"
     }
   ],
   "parts": [
@@ -7211,6 +7311,356 @@
       "category": "finish",
       "bomItemId": "BOM-S3-FINISH",
       "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 5,
+      "partId": "FIG-CAPTAIN-JACKDAW",
+      "category": "figure_captain",
+      "bomItemId": "BOM-S5-RESIN-CAPTAIN",
+      "auxiliaryBomIds": [
+        "BOM-S5-PINS-PAINT"
+      ],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "FIG-MONKEY-COMPANION",
+      "category": "figure_companion",
+      "bomItemId": "BOM-S5-RESIN-CAPTAIN",
+      "auxiliaryBomIds": [
+        "BOM-S5-PINS-PAINT"
+      ],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-FIGUREHEAD",
+      "category": "sculpt_figurehead",
+      "bomItemId": "BOM-S5-RESIN-FIGUREHEAD",
+      "auxiliaryBomIds": [
+        "BOM-S5-PINS-PAINT"
+      ],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-STERN-PILASTER-P",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-STERN-PILASTER-S",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-STERN-CREST",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-QGAL-CUPOLA-P",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-QGAL-CUPOLA-S",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-QGAL-FINIAL-P",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "SCULPT-QGAL-FINIAL-S",
+      "category": "sculpt_stern_relief",
+      "bomItemId": "BOM-S5-RESIN-STERN",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-BARREL-01",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-BARREL-02",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-BARREL-03",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-BARREL-04",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-BARREL-05",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-BARREL-06",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-01",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-02",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-03",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-04",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-05",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-06",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-07",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-ROPECOIL-08",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-SHOTGARLAND-01",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-SHOTGARLAND-02",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-SHOTGARLAND-03",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-SHOTGARLAND-04",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-SHOTGARLAND-05",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PROP-SHOTGARLAND-06",
+      "category": "prop_deck_life",
+      "bomItemId": "BOM-S5-RESIN-PROPS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-JOLLY-01",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-OAR-01",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-OAR-02",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-OAR-03",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-OAR-04",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-CHOCK-01",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "BOAT-CHOCK-02",
+      "category": "boat_jolly",
+      "bomItemId": "BOM-S5-RESIN-BOAT",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PE-BRASS-01",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PE-NAMEPLATE",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PE-LANTERN-GRILLES",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PE-GUNPORT-HINGES",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PE-RUDDER-PINTLES",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 5,
+      "partId": "PE-HELM-MEDALLION",
+      "category": "photo_etch_brass",
+      "bomItemId": "BOM-S5-PE-BRASS",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "A"
     }
   ]
 }

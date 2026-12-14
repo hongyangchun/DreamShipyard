@@ -279,6 +279,47 @@ def _validate_sprint3_rigging_and_sails(spec: dict[str, Any], errors: list[str])
             errors.append(f"Block {bid} bore {b['boreMm']}mm < {ratio}x maxLine {b['maxLineDiaMm']}mm")
 
 
+def _validate_sprint5_micro_carving(spec: dict[str, Any], errors: list[str]) -> None:
+    """Validate Sprint 5 1:50 captain, micro-sculpts, Jolly Boat & 0.3mm brass photo-etch SSOT section."""
+    s5 = spec.get("sprint5MicroCarvingAndFigures")
+    if not isinstance(s5, dict):
+        errors.append("Missing `sprint5MicroCarvingAndFigures` section in shared/ship_spec.json")
+        return
+
+    cap = s5.get("captain", {})
+    h_mm = float(cap.get("standingHeightMm", 0.0))
+    if not (34.5 <= h_mm <= 37.0):
+        errors.append(f"Sprint 5 captain standingHeightMm={h_mm} outside [34.5, 37.0]mm")
+    if abs(float(cap.get("pinSocketDiaMm", 0.0)) - 1.0) > 1e-4 or abs(float(cap.get("pinSocketDepthMm", 0.0)) - 2.5) > 1e-4:
+        errors.append("Sprint 5 captain mounting pin socket must be 1.0mm dia x 2.5mm deep")
+    for st_name in ("helm", "bowsprit", "maintop"):
+        if st_name not in cap.get("stations", {}):
+            errors.append(f"Sprint 5 captain missing station `{st_name}`")
+
+    fh = s5.get("figurehead", {})
+    slot_w = float(fh.get("mountingSlotWidthMm", 0.0))
+    if abs(slot_w - 5.15) > 0.05:
+        errors.append(f"Sprint 5 figurehead mountingSlotWidthMm={slot_w} != 5.15 +/- 0.05mm")
+
+    jb = s5.get("jollyBoat", {})
+    if not (108.0 <= float(jb.get("loaMm", 0.0)) <= 112.0):
+        errors.append(f"Sprint 5 Jolly Boat loaMm={jb.get('loaMm')} outside [108, 112]mm")
+    if float(jb.get("minWallMm", 0.0)) < 1.2:
+        errors.append("Sprint 5 Jolly Boat minWallMm must be >= 1.2mm for 12K SLA resin durability")
+    if int(jb.get("ribCount", 0)) < 7 or int(jb.get("thwartCount", 0)) < 4 or len(jb.get("oarIds", [])) != 4:
+        errors.append("Sprint 5 Jolly Boat requires >= 7 ribs, >= 4 thwarts, and 4 oars")
+
+    pe = s5.get("photoEtchBrass", {})
+    if abs(float(pe.get("widthMm", 0.0)) - 120.0) > 1e-3 or abs(float(pe.get("heightMm", 0.0)) - 80.0) > 1e-3:
+        errors.append("Sprint 5 PE-BRASS-01 sheet must be exactly 120.0 x 80.0 mm")
+    if abs(float(pe.get("thicknessMm", 0.0)) - 0.30) > 1e-4 or abs(float(pe.get("halfEtchDepthMm", 0.0)) - 0.15) > 1e-4:
+        errors.append("Sprint 5 PE-BRASS-01 thickness/half-etch must be 0.30 / 0.15 mm")
+    cnts = pe.get("counts", {})
+    for k, exp in (("lanternGrilles", 18), ("lanternCrowns", 3), ("gunportHinges", 56), ("nameplates", 1), ("rudderPintles", 4), ("helmMedallions", 1)):
+        if int(cnts.get(k, 0)) != exp:
+            errors.append(f"Sprint 5 PE-BRASS-01 counts.{k} must equal {exp}, got {cnts.get(k)}")
+
+
 def validate_ship_spec() -> list[str]:
     """Validate `shared/ship_spec.json` schema and naval engineering invariants."""
     errors: list[str] = []
@@ -394,6 +435,7 @@ def validate_ship_spec() -> list[str]:
     _validate_sprint1_fabrication(spec, errors)
     _validate_sprint2_hull_and_fittings(spec, hull, errors)
     _validate_sprint3_rigging_and_sails(spec, errors)
+    _validate_sprint5_micro_carving(spec, errors)
     return errors
 
 
