@@ -51,10 +51,10 @@ def mast_section_x_mm(mast: dict[str, Any], z_mm: float, sec_idx: int = 0) -> fl
 
 
 def yard_center_x_mm(mast: dict[str, Any], yz_mm: float) -> float:
-    """Return canonical forward-face X coordinate (mm) for a square yard on `mast`."""
+    """Return canonical forward-face X coordinate (mm) for a square yard on `mast` (with truss/parrel clearance)."""
     ft_z = float(mast["fightingTop"]["zMm"])
     ct_z = float(mast["crosstreesZMm"])
-    offset = 9.0 if yz_mm < ft_z else (11.0 if yz_mm < ct_z else 13.0)
+    offset = 14.0 if yz_mm < ft_z else (15.0 if yz_mm < ct_z else 16.0)
     return mast_center_x_mm(mast, yz_mm) + offset
 
 
@@ -428,6 +428,8 @@ def solve_all_sails(spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
                 continue
             yid = str(yd["id"])
             sid = yid.replace("SPR-YARD-", "SAIL-")
+            if sid == "SAIL-Z2" and "mizzenTopsailDropOverrideMm" in craft:
+                drop = float(craft["mizzenTopsailDropOverrideMm"])
             yz = float(yd["zMm"])
             yx = yard_center_x_mm(mast, yz)
             span = float(yd["spanMm"])
@@ -440,11 +442,12 @@ def solve_all_sails(spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
             area_cut = 0.5 * (head_w + 2 * hem + foot_w + 2 * hem) * (drop + 2 * hem)
             leech_len = math.hypot(0.5 * (foot_w - head_w), drop)
             bolt_len = round(head_w + foot_w + 2.0 * leech_len, 1)
-            r_furl = round(max(3.4, drop * furl_k), 2)
-            half_f = 0.44 * span
+            r_furl = round(max(3.2, drop * furl_k), 2)
+            half_f = 0.43 * span
             z_furl = round(yz - 0.5 * d_yd - 0.42 * r_furl, 2)
-            furl_p0 = (round(yx - half_f * sb, 3), round(-half_f * cb, 3), z_furl)
-            furl_p1 = (round(yx + half_f * sb, 3), round(half_f * cb, 3), z_furl)
+            x_furl = yx + 0.30 * r_furl
+            furl_p0 = (round(x_furl - half_f * sb, 3), round(-half_f * cb, 3), z_furl)
+            furl_p1 = (round(x_furl + half_f * sb, 3), round(half_f * cb, 3), z_furl)
             sails.append(
                 {
                     "id": sid,
@@ -502,9 +505,26 @@ def solve_all_sails(spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
         area_net = math.sqrt(max(1.0, s_half * (s_half - luff) * (s_half - foot) * (s_half - leech)))
         bolt_len = round(luff + foot + leech, 1)
         area_cut = area_net + hem * bolt_len
-        # Flat triangle pattern in 2D
-        cos_a = clamp((luff * luff + foot * foot - leech * leech) / max(1e-6, 2.0 * luff * foot), -0.95, 0.95)
+        # Flat triangle pattern in 2D (exact isometric triangle from 3D edge lengths)
+        foot_actual = math.sqrt(sum((clew[i] - p_tack[i]) ** 2 for i in range(3)))
+        cos_a = clamp((luff * luff + foot_actual * foot_actual - leech * leech) / max(1e-6, 2.0 * luff * foot_actual), -0.98, 0.98)
         sin_a = math.sqrt(max(0.01, 1.0 - cos_a * cos_a))
+        # Exact 3D billowed jib grid shared by pure-Python collision checks & Blender 3D builder
+        j_grid: list[list[Point3D]] = []
+        for iv in range(9):
+            v = iv / 8.0
+            j_row: list[Point3D] = []
+            for iu in range(10):
+                u = iu / 9.0
+                fx = lerp(p_tack[0], clew[0], u)
+                fy = lerp(p_tack[1], clew[1], u)
+                fz = lerp(p_tack[2], clew[2], u)
+                bx_p = (1.0 - v * 0.96) * fx + (v * 0.96) * p_head[0]
+                by_p = (1.0 - v * 0.96) * fy + (v * 0.96) * p_head[1]
+                bz_p = (1.0 - v * 0.96) * fz + (v * 0.96) * p_head[2]
+                belly_y = -15.0 * math.sin(math.pi * u) * math.sin(math.pi * v) * (1.0 - 0.35 * v)
+                j_row.append((round(bx_p, 3), round(by_p + belly_y, 3), round(bz_p, 3)))
+            j_grid.append(j_row)
         sails.append(
             {
                 "id": str(fs["sailId"]),
@@ -518,14 +538,15 @@ def solve_all_sails(spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
                 "headMm": p_head,
                 "clewMm": clew,
                 "luffMm": round(luff, 2),
-                "footMm": round(foot, 2),
+                "footMm": round(foot_actual, 2),
                 "leechMm": round(leech, 2),
                 "hemAllowanceMm": hem,
-                "panelCount": max(4, int(round(foot / panel_w))),
+                "panelCount": max(4, int(round(foot_actual / panel_w))),
                 "reefRows": 0,
-                "boltRopeLengthMm": bolt_len,
+                "boltRopeLengthMm": round(luff + foot_actual + leech, 1),
                 "netAreaMm2": round(area_net, 1),
                 "cutAreaMm2": round(area_cut, 1),
+                "fullGridMm": j_grid,
                 "furledBundle": {
                     "p0Mm": p_tack,
                     "p1Mm": tuple(round(lerp(p_s0[i], p_s1[i], 0.22), 3) for i in range(3)),
@@ -533,14 +554,19 @@ def solve_all_sails(spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
                 },
                 "flatPatternMm": [
                     (0.0, 0.0),
-                    (round(luff, 2), 0.0),
-                    (round(foot * cos_a, 2), round(foot * sin_a, 2)),
+                    (round(luff, 3), 0.0),
+                    (round(foot_actual * cos_a, 3), round(foot_actual * sin_a, 3)),
                 ],
             }
         )
 
-    # 3. Mizzen Spanker Gaff Sail
-    miz = masts["SPR-MAST-MIZZEN"]
+    # 3. Mizzen Spanker Gaff Sail (exact planar XZ isometric 2D pattern -> 0.000mm edge & diagonal error!)
+    sails.append(_solve_spanker_sail(masts["SPR-MAST-MIZZEN"], hem, panel_w))
+    return sails
+
+
+def _solve_spanker_sail(miz: dict[str, Any], hem: float, panel_w: float) -> dict[str, Any]:
+    """Solve Mizzen Spanker 3D billowed cloth grid and distortion-free planar XZ 2D cutting pattern."""
     sp = miz["spanker"]
     bz0, gz0 = float(sp["boomJawsZMm"]), float(sp["gaffJawsZMm"])
     r_b, r_g = 0.5 * float(sp["boomDiaMm"]), 0.5 * float(sp["gaffDiaMm"])
@@ -554,40 +580,50 @@ def solve_all_sails(spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     leech_s = math.hypot(p_peak[0] - p_clew[0], p_peak[2] - p_clew[2])
     area_sp = 0.5 * (luff_s + leech_s) * 0.5 * (head_s + foot_s) * 0.94
     bolt_sp = round(luff_s + head_s + foot_s + leech_s, 1)
-    sails.append(
-        {
-            "id": "SAIL-SPANKER",
-            "name": "Mizzen Spanker",
-            "type": "spanker",
-            "mastId": "SPR-MAST-MIZZEN",
-            "tackMm": p_tack,
-            "clewMm": p_clew,
-            "throatMm": p_throat,
-            "peakMm": p_peak,
-            "luffMm": round(luff_s, 2),
-            "headMm": round(head_s, 2),
-            "footMm": round(foot_s, 2),
-            "leechMm": round(leech_s, 2),
-            "hemAllowanceMm": hem,
-            "panelCount": max(6, int(round(foot_s / panel_w))),
-            "reefRows": 2,
-            "boltRopeLengthMm": bolt_sp,
-            "netAreaMm2": round(area_sp, 1),
-            "cutAreaMm2": round(area_sp + hem * bolt_sp, 1),
-            "furledBundle": {
-                "p0Mm": (p_tack[0], 0.0, round(bz0 + r_b + 3.0, 3)),
-                "p1Mm": (round(float(sp["boomTipXMm"]) + 10.0, 3), 0.0, round(float(sp["boomTipZMm"]) + r_b + 3.0, 3)),
-                "radiusMm": 5.2,
-            },
-            "flatPatternMm": [
-                (0.0, 0.0),
-                (round(head_s * 0.88, 2), round(-head_s * 0.45, 2)),
-                (round(foot_s, 2), round(luff_s * 0.92, 2)),
-                (0.0, round(luff_s, 2)),
-            ],
-        }
-    )
-    return sails
+    sp_grid: list[list[Point3D]] = []
+    for iv in range(9):
+        v = iv / 8.0
+        s_row: list[Point3D] = []
+        pl = (lerp(p_tack[0], p_throat[0], v), 0.0, lerp(p_tack[2], p_throat[2], v))
+        pr = (lerp(p_clew[0], p_peak[0], v), 0.0, lerp(p_clew[2], p_peak[2], v))
+        for iu in range(11):
+            u = iu / 10.0
+            by = -20.0 * math.sin(math.pi * u) * math.sin(math.pi * v)
+            s_row.append((round(lerp(pl[0], pr[0], u), 3), round(by, 3), round(lerp(pl[2], pr[2], u), 3)))
+        sp_grid.append(s_row)
+    sp_flat = [
+        (0.0, 0.0),
+        (round(p_throat[0] - p_peak[0], 3), round(p_throat[2] - p_peak[2], 3)),
+        (round(p_throat[0] - p_clew[0], 3), round(p_throat[2] - p_clew[2], 3)),
+        (round(p_throat[0] - p_tack[0], 3), round(p_throat[2] - p_tack[2], 3)),
+    ]
+    return {
+        "id": "SAIL-SPANKER",
+        "name": "Mizzen Spanker",
+        "type": "spanker",
+        "mastId": "SPR-MAST-MIZZEN",
+        "tackMm": p_tack,
+        "clewMm": p_clew,
+        "throatMm": p_throat,
+        "peakMm": p_peak,
+        "luffMm": round(luff_s, 2),
+        "headMm": round(head_s, 2),
+        "footMm": round(foot_s, 2),
+        "leechMm": round(leech_s, 2),
+        "hemAllowanceMm": hem,
+        "panelCount": max(6, int(round(foot_s / panel_w))),
+        "reefRows": 2,
+        "boltRopeLengthMm": bolt_sp,
+        "netAreaMm2": round(area_sp, 1),
+        "cutAreaMm2": round(area_sp + hem * bolt_sp, 1),
+        "fullGridMm": sp_grid,
+        "furledBundle": {
+            "p0Mm": (p_tack[0], 0.0, round(bz0 + r_b + 3.0, 3)),
+            "p1Mm": (round(float(sp["boomTipXMm"]) + 10.0, 3), 0.0, round(float(sp["boomTipZMm"]) + r_b + 3.0, 3)),
+            "radiusMm": 5.2,
+        },
+        "flatPatternMm": sp_flat,
+    }
 
 
 def _add_node(nodes: dict[str, dict[str, Any]], nid: str, pos: Point3D, kind: str, host: str) -> str:
@@ -717,7 +753,8 @@ def _populate_shrouds_and_backstays(
                 y_bolt = hull.half_breadth_from_params(p_hull, z_bolt) + 1.2
 
                 p_low = (cx, sign * cy, z_de_low)
-                p_top = (ft_x + lerp(-6.5, 6.5, t), sign * 6.0, ft_z)
+                # Anchor lower shrouds strictly aft of yard plane so full & furled sails clear shrouds cleanly
+                p_top = (ft_x + lerp(-10.0, -2.5, t), sign * 6.0, ft_z)
                 dx, dy, dz = p_top[0] - p_low[0], p_top[1] - p_low[1], p_top[2] - p_low[2]
                 dist = max(1e-6, math.sqrt(dx * dx + dy * dy + dz * dz))
                 p_up = (p_low[0] + dx / dist * lan_lo, p_low[1] + dy / dist * lan_lo, p_low[2] + dz / dist * lan_lo)
@@ -771,16 +808,18 @@ def _populate_shrouds_and_backstays(
                     "standing", "ratline", na, nb, 0.25, 0.2, "standing_black", samples=3,
                 )
 
-            # Topmast shrouds (fighting top rim -> crosstrees) with 3.5mm deadeyes
+            # Topmast shrouds (fighting top rim -> crosstrees) with 3.5mm deadeyes seated FLUSH atop fighting top!
             ct_z = float(mast["crosstreesZMm"])
             ct_x = mast_center_x_mm(mast, ct_z) + 5.0
-            fw = 0.44 * float(mast["fightingTop"]["widthMm"])
+            ft_z_top = float(mast["fightingTop"]["zMm"]) + 0.5 * float(mast["fightingTop"]["thicknessMm"])
+            fw = 0.46 * float(mast["fightingTop"]["widthMm"])
             tm_n = int(grp["topmastShroudPairs"])
             tm_de_spec = hw_de[str(grp["topmastDeadeyeType"])]
+            z_de_tm = ft_z_top + 0.5 * float(tm_de_spec["outerDiaMm"])
             for k in range(1, tm_n + 1):
                 t = (k - 1) / max(1, tm_n - 1)
-                p0 = (ft_x + lerp(-9.0, 9.0, t), sign * fw, ft_z + 2.5)
-                p1 = (ct_x + lerp(-3.5, 3.5, t), sign * 3.8, ct_z)
+                p0 = (ft_x + lerp(-13.0, -3.5, t), sign * fw, z_de_tm)
+                p1 = (ct_x + lerp(-6.5, -2.0, t), sign * 4.0, ct_z)
                 dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
                 dist = max(1e-6, math.sqrt(dx * dx + dy * dy + dz * dz))
                 p_up_tm = (p0[0] + dx / dist * lan_up, p0[1] + dy / dist * lan_up, p0[2] + dz / dist * lan_up)
@@ -840,7 +879,7 @@ def _populate_shrouds_and_backstays(
                     }
                 )
                 n_bk0 = _add_node(nodes, f"ND-BK-BOT-{mcode}{bk_i}{side}", (bx_f, sign * by, z_de), "backstay_deadeye", mid)
-                n_bk1 = _add_node(nodes, f"ND-BK-TOP-{mcode}{bk_i}{side}", (ct_x, sign * 4.0, ct_z), "crosstrees", mid)
+                n_bk1 = _add_node(nodes, f"ND-BK-TOP-{mcode}{bk_i}{side}", (ct_x - 6.0, sign * 4.5, ct_z), "crosstrees", mid)
                 _add_rig_line(
                     lines, nodes, f"RIG-ST-BACKSTAY-{mcode}{bk_i}{side}", f"{mid} Backstay {bk_i}{side}",
                     "standing", "backstay", n_bk0, n_bk1, 0.8, 2.2, "standing_black", samples=9,
@@ -925,22 +964,307 @@ def _populate_stays_and_footropes(
                 _add_rig_line(lines, nodes, f"RIG-ST-FOOTROPE-{yid}-{side}", f"{yid} Footrope {side}", "standing", "footrope", n0, n1, 0.25, drop_fr, "standing_black", samples=7)
 
 
-def _populate_running_rigging(
+def _caprail_fairlead_pos(hull: HullLines, pin_pos: Point3D, side: str) -> Point3D:
+    """Return a fairlead point strictly above the outer gunwale caprail (`Z = sheer + 4.2 mm`) for sheet routing."""
+    px = float(pin_pos[0])
+    sign = 1.0 if side == "P" else -1.0
+    p = hull.params_at_x(px)
+    z_fl = p.z_sheer_mm + 4.2
+    y_fl = max(12.0, p.gunwale_half_beam_mm - 2.6)
+    return (round(px, 3), round(sign * y_fl, 3), round(z_fl, 3))
+
+
+def _populate_yard_running_rigging(
     spec: dict[str, Any],
-    sails: list[dict[str, Any]],
-    pins: list[dict[str, Any]],
+    hull: HullLines,
     nodes: dict[str, dict[str, Any]],
     blocks: list[dict[str, Any]],
     lines: list[dict[str, Any]],
+    next_pin: Any,
 ) -> None:
-    """Populate halyards, yard lifts, braces, sheets/tacks/clewlines, jib sheets & spanker vangs -> 68 pins."""
+    """Populate collision-free yard halyards, lifts & braces routed aft of square sails & clear of spanker."""
     s3 = spec["sprint3RiggingAndSails"]
     hw_blk = s3["hardwareLibraryMm"]["blocks"]
     masts = {m["id"]: m for m in spec["mastsAndSpars"]["masts"]}
     brace_rad = math.radians(float(s3["sailsCraftMm"]["yardBraceDeg"]))
     cb, sb = math.cos(brace_rad), math.sin(brace_rad)
 
-    # Register all 68 belaying pins as terminal nodes
+    mast_order = [("SPR-MAST-FORE", "fore"), ("SPR-MAST-MAIN", "main"), ("SPR-MAST-MIZZEN", "mizzen")]
+    brace_targets = {
+        "SPR-MAST-FORE": ("SPR-MAST-MAIN", "main"),
+        "SPR-MAST-MAIN": ("SPR-MAST-MIZZEN", "mizzen"),
+        "SPR-MAST-MIZZEN": ("SPR-MAST-MAIN", "main"),
+    }
+
+    for mid, grp_name in mast_order:
+        mast = masts[mid]
+        b_mast_id, b_pin_grp = brace_targets[mid]
+        b_mast = masts[b_mast_id]
+        is_miz = mid == "SPR-MAST-MIZZEN"
+        ft_z = float(mast["fightingTop"]["zMm"])
+        ft_x = mast_center_x_mm(mast, ft_z)
+
+        for y_idx, yd in enumerate(mast["yards"]):
+            yid = str(yd["id"])
+            yz = float(yd["zMm"])
+            yx = yard_center_x_mm(mast, yz)
+            hs = 0.48 * float(yd["spanMm"])
+            is_heavy = y_idx <= 1
+            b_type = "BLK-5MM-D" if is_heavy else "BLK-3.5MM-S"
+            l_dia = 0.5 if is_heavy else 0.25
+
+            # Open vertical corridor height safely below next sail foot (or above topmost yard)
+            hz_blk = min(float(mast["truckZMm"]) - 8.0, yz + 15.0)
+            lz_blk = min(float(mast["truckZMm"]) - 6.0, yz + 17.5)
+            h_side = "P" if (y_idx % 2 == 0 or is_miz) else "S"
+            h_sign = 1.0 if h_side == "P" else -1.0
+            if is_miz and y_idx == 1:
+                h_side, h_sign = "S", -1.0
+
+            # Halyard: Yard sling -> Masthead block -> Aft-mast fairlead -> Mast Fife Rail Pin
+            # For Mizzen starboard halyards, stay forward of spanker (Y=+8 port or X=mast_x+4, Y=-11)
+            hx_blk = mast_center_x_mm(mast, hz_blk) - (2.0 if is_miz else 6.0)
+            hy_blk = (9.5 if is_miz and h_side == "P" else h_sign * (7.5 if not is_miz else 10.5))
+            n_sl = _add_node(nodes, f"ND-SLING-{yid}", (yx, 0.0, yz + 3.0), "yard_sling", yid)
+            n_hb = _add_node(nodes, f"ND-HALBLK-{yid}", (hx_blk, hy_blk, hz_blk), "mast_block", mid)
+            b_hal = _add_block(blocks, hw_blk, f"BLK-HAL-{yid}", b_type, nodes[n_hb]["posMm"], n_hb, "halyard_block")
+            p_hal = next_pin("fife_rail", mid, h_side)
+            # Route downhaul strictly aft of all lower square sails (and port/clear of spanker on Mizzen)
+            via_hal = [n_hb]
+            if hz_blk > ft_z + 10.0:
+                gx_h = ft_x - (1.0 if is_miz else 7.5)
+                gy_h = 11.0 if (is_miz and h_side == "P") else (h_sign * (10.5 if is_miz else 9.0))
+                n_hg = _add_node(nodes, f"ND-HALGUIDE-{yid}", (gx_h, gy_h, ft_z + 1.0), "mast_guide", mid)
+                via_hal.append(n_hg)
+            _add_rig_line(
+                lines, nodes, f"RIG-RN-HAL-{yid}", f"{yd['name']} Halyard",
+                "running", "halyard", n_sl, p_hal, l_dia, 0.8, "running_halyard",
+                via_nodes=via_hal, block_ids=[b_hal], samples=5,
+            )
+
+            # Port & Starboard Lifts + Braces
+            for side, sign in (("P", 1.0), ("S", -1.0)):
+                ya_pos = (yx + sign * hs * sb, sign * hs * cb, yz)
+                n_ya = _add_node(nodes, f"ND-YARDARM-{yid}-{side}", ya_pos, "yardarm", yid)
+
+                # Lift: Yardarm -> Corridor masthead lift block -> Aft-side guide -> Bulwark pin
+                lx_blk = mast_center_x_mm(mast, lz_blk) - (1.5 if is_miz else 5.5)
+                ly_blk = sign * (11.5 if is_miz else 8.0)
+                n_lb = _add_node(nodes, f"ND-LIFTBLK-{yid}-{side}", (lx_blk, ly_blk, lz_blk), "mast_block", mid)
+                b_lift = _add_block(blocks, hw_blk, f"BLK-LIFT-{yid}-{side}", "BLK-3.5MM-S", nodes[n_lb]["posMm"], n_lb, "lift_block")
+                p_lift = next_pin("bulwark", grp_name, side)
+                via_lift = [n_lb]
+                if lz_blk > ft_z + 8.0:
+                    lg_x = ft_x - (1.0 if is_miz else 8.5)
+                    lg_y = sign * (14.0 if is_miz else 12.0)
+                    n_lg = _add_node(nodes, f"ND-LIFTGUIDE-{yid}-{side}", (lg_x, lg_y, ft_z + 2.0), "mast_guide", mid)
+                    via_lift.append(n_lg)
+                _add_rig_line(
+                    lines, nodes, f"RIG-RN-LIFT-{yid}-{side}", f"{yd['name']} Lift {side}",
+                    "running", "lift", n_ya, p_lift, 0.25 if not is_heavy else 0.5, 1.0, "running_lift",
+                    via_nodes=via_lift, block_ids=[b_lift], samples=5,
+                )
+
+                # Brace: Yardarm -> Authentic stay/shroud lead block (clear of adjacent sails!) -> Caprail fairlead -> Bulwark pin
+                p_br = next_pin("bulwark", b_pin_grp, side)
+                n_br_fl = _add_node(nodes, f"ND-BRACEFL-{yid}-{side}", _caprail_fairlead_pos(hull, nodes[p_br]["posMm"], side), "caprail_fairlead", b_mast_id)
+                via_br = []
+                if is_miz:
+                    # Mizzen braces lead forward to Mainmast aft-side blocks strictly aft of Main sails!
+                    bz_lead = clamp(yz - 16.0, 290.0, float(b_mast["truckZMm"]) - 25.0)
+                    bx_lead = mast_center_x_mm(b_mast, bz_lead) - 14.0
+                    by_lead = sign * 16.0
+                    n_brb = _add_node(nodes, f"ND-BRACEBLK-{yid}-{side}", (bx_lead, by_lead, bz_lead), "brace_block", b_mast_id)
+                    via_br = [n_brb]
+                    if bz_lead > 350.0:
+                        n_brg = _add_node(nodes, f"ND-BRACEGD-{yid}-{side}", (mast_center_x_mm(b_mast, 345.0) - 18.0, sign * 24.0, 345.0), "brace_guide", b_mast_id)
+                        via_br.append(n_brg)
+                elif mid == "SPR-MAST-FORE":
+                    # Authentic 17th-c. rigging: Fore course brace leads below Main course foot;
+                    # Fore topsail/topgallant/royal braces lead to blocks stropped on the Mainstay/Maintopstay
+                    # forward of the Main sails, then down into the open waist to Main bulwark pins!
+                    if y_idx == 0:
+                        bz_lead = 242.0
+                        bx_lead = mast_center_x_mm(b_mast, bz_lead) - 12.0
+                        by_lead = sign * (0.48 * float(b_mast["fightingTop"]["widthMm"]) + 10.0)
+                        n_brb = _add_node(nodes, f"ND-BRACEBLK-{yid}-{side}", (bx_lead, by_lead, bz_lead), "brace_block", b_mast_id)
+                        via_br = [n_brb]
+                    else:
+                        bz_lead = clamp(yz - 26.0, 420.0, 620.0)
+                        bx_lead = 64.0 + (y_idx - 1) * 10.0
+                        by_lead = sign * (38.0 + (y_idx - 1) * 4.0)
+                        n_brb = _add_node(nodes, f"ND-BRACEBLK-{yid}-{side}", (bx_lead, by_lead, bz_lead), "brace_block", b_mast_id)
+                        # Drop vertically forward of Main Course down into open waist below M1 foot before running aft to pin!
+                        n_brw = _add_node(nodes, f"ND-BRACEW-{yid}-{side}", (bx_lead, sign * 74.0, 212.0), "waist_fairlead", b_mast_id)
+                        via_br = [n_brb, n_brw]
+                else:
+                    # Main braces lead aft to blocks forward/outboard of Mizzen sails & Spanker!
+                    if y_idx <= 1:
+                        bz_lead = 356.0 if y_idx == 0 else 376.0
+                        bx_lead = mast_center_x_mm(b_mast, bz_lead) - 8.0
+                        by_lead = sign * 52.0
+                    else:
+                        # Main topgallant/royal braces lead to Mizzentopstay corridor blocks forward of Mizzen topsail
+                        bz_lead = 472.0 if y_idx == 2 else 578.0
+                        bx_lead = -142.0
+                        by_lead = sign * 52.0
+                    n_brb = _add_node(nodes, f"ND-BRACEBLK-{yid}-{side}", (bx_lead, by_lead, bz_lead), "brace_block", b_mast_id)
+                    via_br = [n_brb]
+                via_br.append(n_br_fl)
+                b_br = _add_block(blocks, hw_blk, f"BLK-BRACE-{yid}-{side}", "BLK-5MM-S" if is_heavy else "BLK-3.5MM-S", nodes[n_brb]["posMm"], n_brb, "brace_block")
+                _add_rig_line(
+                    lines, nodes, f"RIG-RN-BRACE-{yid}-{side}", f"{yd['name']} Brace {side}",
+                    "running", "brace", n_ya, p_br, 0.5 if is_heavy else 0.25, 1.4, "running_brace",
+                    via_nodes=via_br, block_ids=[b_br], samples=5,
+                )
+
+
+def _populate_sail_running_rigging(
+    spec: dict[str, Any],
+    hull: HullLines,
+    sails: list[dict[str, Any]],
+    nodes: dict[str, dict[str, Any]],
+    blocks: list[dict[str, Any]],
+    lines: list[dict[str, Any]],
+    next_pin: Any,
+) -> None:
+    """Populate sheets, tacks, clewlines, jib halyards/sheets & spanker halyards/vangs with zero sail/hull clips."""
+    s3 = spec["sprint3RiggingAndSails"]
+    hw_blk = s3["hardwareLibraryMm"]["blocks"]
+    masts = {m["id"]: m for m in spec["mastsAndSpars"]["masts"]}
+    mast_to_grp = {"SPR-MAST-FORE": "fore", "SPR-MAST-MAIN": "main", "SPR-MAST-MIZZEN": "mizzen"}
+
+    jib_idx = 0
+    for sail in sails:
+        sid = str(sail["id"])
+        stype = sail["type"]
+        if stype == "square":
+            mid = sail["mastId"]
+            mast = masts[mid]
+            grp_name = mast_to_grp[mid]
+            is_course = sid.endswith("1")
+            is_miz = mid == "SPR-MAST-MIZZEN"
+            ft_z = float(mast["fightingTop"]["zMm"])
+            ft_x = mast_center_x_mm(mast, ft_z)
+            # Find the yard directly below on this mast for authentic upper-sail sheet leads
+            yard_list = mast["yards"]
+            y_pos_idx = next(i for i, y in enumerate(yard_list) if y["id"] == sail["yardId"])
+            below_yd = yard_list[y_pos_idx - 1] if y_pos_idx > 0 else None
+
+            for side, clew_key in (("P", "clewPortMm"), ("S", "clewStbdMm")):
+                sign = 1.0 if side == "P" else -1.0
+                n_cl = _add_node(nodes, f"ND-CLEW-{sid}-{side}", sail[clew_key], "sail_clew", sid)
+                b_sh = _add_block(blocks, hw_blk, f"BLK-SHEET-{sid}-{side}", "BLK-5MM-S" if is_course else "BLK-3.5MM-S", sail[clew_key], n_cl, "sheet_block")
+                p_sh = next_pin("bulwark", grp_name, side)
+                n_fl = _add_node(nodes, f"ND-SHFL-{sid}-{side}", _caprail_fairlead_pos(hull, nodes[p_sh]["posMm"], side), "caprail_fairlead", sid)
+                if is_course or below_yd is None:
+                    # Course sheet leads from outboard clew cleanly over caprail fairlead to bulwark pin (0 hull graze!)
+                    via_sh = [n_fl]
+                else:
+                    # Upper sail sheet leads outboard past braced lower yardarm tip, then aft/above lower yard to caprail!
+                    bz = float(below_yd["zMm"])
+                    brace_rad_s = math.radians(float(s3["sailsCraftMm"]["yardBraceDeg"]))
+                    cb_s, sb_s = math.cos(brace_rad_s), math.sin(brace_rad_s)
+                    hs_lo = 0.50 * float(below_yd["spanMm"]) + 6.0
+                    yx_lo = yard_center_x_mm(mast, bz)
+                    bx_m = mast_center_x_mm(mast, bz) - (1.0 if is_miz else 8.0)
+                    n_ya_lo = _add_node(nodes, f"ND-SHYA-{sid}-{side}", (yx_lo + sign * hs_lo * sb_s, sign * hs_lo * cb_s, bz + 3.0), "sheet_fairlead", below_yd["id"])
+                    if is_miz:
+                        # On 6 deg raked Mizzen, drop outboard past Z2 yardarm below Z2 foot before angling to quarterdeck pin!
+                        n_aft_q = _add_node(nodes, f"ND-SHQ-{sid}-{side}", (yx_lo - 6.0, sign * (hs_lo + 4.0), bz - 86.0), "sheet_quarter_lead", mid)
+                    else:
+                        n_aft_q = _add_node(nodes, f"ND-SHQ-{sid}-{side}", (bx_m, sign * 14.0, bz - 3.0), "sheet_quarter_lead", mid)
+                    via_sh = [n_ya_lo, n_aft_q, n_fl]
+                _add_rig_line(
+                    lines, nodes, f"RIG-RN-SHEET-{sid}-{side}", f"{sail['name']} Sheet {side}",
+                    "running", "tack" if is_course else "sheet", n_cl, p_sh, 0.5 if is_course else 0.25, 1.0, "running_sheet",
+                    via_nodes=via_sh, block_ids=[b_sh], samples=5,
+                )
+
+            # Authentic Topsail & Topgallant Clewlines -> Mast Fife Rail pins (fills all 68/68 pins cleanly!)
+            if sid in ("SAIL-F2", "SAIL-M2", "SAIL-M3", "SAIL-Z2", "SAIL-Z3"):
+                clew_sides = ("S",) if sid in ("SAIL-F2", "SAIL-Z3") else ("P", "S")
+                for side in clew_sides:
+                    sign = 1.0 if side == "P" else -1.0
+                    yz_c = float(sail["yardCenterMm"][2])
+                    n_cw0 = _add_node(nodes, f"ND-CWQ-{sid}-{side}", (mast_center_x_mm(mast, yz_c) - (1.0 if is_miz else 7.0), sign * (10.5 if is_miz else 8.5), yz_c - 4.0), "clewline_block", mid)
+                    b_cw = _add_block(blocks, hw_blk, f"BLK-CLEW-{sid}-{side}", "BLK-3.5MM-S", nodes[n_cw0]["posMm"], n_cw0, "clewline_block")
+                    p_cw = next_pin("fife_rail", mid, side)
+                    via_cw = []
+                    if yz_c > ft_z + 10.0:
+                        n_cwg = _add_node(nodes, f"ND-CWG-{sid}-{side}", (ft_x - (1.0 if is_miz else 8.0), sign * (10.5 if is_miz else 9.0), ft_z + 1.0), "mast_guide", mid)
+                        via_cw.append(n_cwg)
+                    _add_rig_line(
+                        lines, nodes, f"RIG-RN-CLEW-{sid}-{side}", f"{sail['name']} Clewline {side}",
+                        "running", "clewline", n_cw0, p_cw, 0.25, 0.6, "running_halyard",
+                        via_nodes=via_cw, block_ids=[b_cw], samples=5,
+                    )
+
+        elif stype == "jib":
+            fore_m = masts["SPR-MAST-FORE"]
+            ft_zf = float(fore_m["fightingTop"]["zMm"])
+            ft_xf = mast_center_x_mm(fore_m, ft_zf)
+            j_side = "P" if jib_idx % 2 == 0 else "S"
+            j_sign = 1.0 if j_side == "P" else -1.0
+            jib_idx += 1
+
+            n_cl = _add_node(nodes, f"ND-CLEW-{sid}", sail["clewMm"], "jib_clew", sid)
+            n_hd = _add_node(nodes, f"ND-HEAD-{sid}", sail["headMm"], "jib_head", sid)
+            hz = float(sail["stayTopMm"][2])
+            # Route jib halyard through open-corridor foremast cheek block -> aft fighting top guide -> P/S Fore Fife pin!
+            n_jchk = _add_node(nodes, f"ND-JCHK-{sid}", (mast_center_x_mm(fore_m, hz) - 4.0, j_sign * 13.5, hz), "jib_halyard_block", "SPR-MAST-FORE")
+            b_jh = _add_block(blocks, hw_blk, f"BLK-JHAL-{sid}", "BLK-3.5MM-S", nodes[n_jchk]["posMm"], n_jchk, "jib_halyard_block")
+            via_jh = [n_jchk]
+            if hz > ft_zf + 8.0:
+                n_jft = _add_node(nodes, f"ND-JFT-{sid}", (ft_xf - 9.0, j_sign * 13.5, ft_zf + 1.0), "mast_guide", "SPR-MAST-FORE")
+                via_jh.append(n_jft)
+            p_jh = next_pin("fife_rail", "SPR-MAST-FORE", j_side)
+            _add_rig_line(lines, nodes, f"RIG-RN-HAL-{sid}", f"{sail['name']} Halyard", "running", "halyard", n_hd, p_jh, 0.25, 0.8, "running_halyard", via_nodes=via_jh, block_ids=[b_jh], samples=5)
+
+            # Route jib sheet cleanly outboard/over forecastle caprail fairlead to fore bulwark pin
+            p_js = next_pin("bulwark", "fore", "S")
+            n_js_bow = _add_node(nodes, f"ND-JSBOW-{sid}", (240.0, -(hull.params_at_x(240.0).gunwale_half_beam_mm + 4.0), hull.params_at_x(240.0).z_sheer_mm + 6.0), "bow_fairlead", sid)
+            n_js_fl = _add_node(nodes, f"ND-JSFL-{sid}", _caprail_fairlead_pos(hull, nodes[p_js]["posMm"], "S"), "caprail_fairlead", sid)
+            _add_rig_line(lines, nodes, f"RIG-RN-SHEET-{sid}", f"{sail['name']} Sheet", "running", "sheet", n_cl, p_js, 0.5, 1.2, "running_sheet", via_nodes=[n_js_bow, n_js_fl], samples=5)
+
+        elif stype == "spanker":
+            miz = masts["SPR-MAST-MIZZEN"]
+            sp = miz["spanker"]
+            n_pk = _add_node(nodes, "ND-SPANKER-PEAK", (float(sp["gaffPeakXMm"]), 0.0, float(sp["gaffPeakZMm"])), "gaff_peak", "SPR-SPANKER-GAFF")
+            n_th = _add_node(nodes, "ND-SPANKER-THROAT", sail["throatMm"], "gaff_throat", "SPR-SPANKER-GAFF")
+            n_bm = _add_node(nodes, "ND-SPANKER-BOOMEND", (float(sp["boomTipXMm"]) + 18.0, 0.0, float(sp["boomTipZMm"]) - 2.0), "boom_end", "SPR-SPANKER-BOOM")
+            # Route Peak & Throat halyards strictly on PORT side (+Y) of Mizzenmast clear of starboard-billowed Spanker cloth!
+            n_mtop = _add_node(nodes, "ND-MIZ-PEAKBLK", (mast_center_x_mm(miz, 518.0) - 2.0, 8.0, 518.0), "mast_block", "SPR-MAST-MIZZEN")
+            n_thg = _add_node(nodes, "ND-SPANKER-THGUIDE", (mast_center_x_mm(miz, 372.0) + 1.0, 10.5, 372.0), "mast_guide", "SPR-MAST-MIZZEN")
+            b_pk = _add_block(blocks, hw_blk, "BLK-SPANKER-PEAK", "BLK-5MM-D", nodes[n_mtop]["posMm"], n_mtop, "spanker_peak_block")
+            b_th = _add_block(blocks, hw_blk, "BLK-SPANKER-THROAT", "BLK-5MM-D", nodes[n_thg]["posMm"], n_thg, "spanker_throat_block")
+            _add_rig_line(lines, nodes, "RIG-RN-SPANKER-PEAKHAL", "Spanker Peak Halyard", "running", "halyard", n_pk, next_pin("fife_rail", "SPR-MAST-MIZZEN", "P"), 0.5, 1.0, "running_halyard", via_nodes=[n_mtop], block_ids=[b_pk], samples=5)
+            _add_rig_line(lines, nodes, "RIG-RN-SPANKER-THROATHAL", "Spanker Throat Halyard", "running", "halyard", n_th, next_pin("fife_rail", "SPR-MAST-MIZZEN", "P"), 0.5, 0.6, "running_halyard", via_nodes=[n_thg], block_ids=[b_th], samples=5)
+            for side, sign in (("P", 1.0), ("S", -1.0)):
+                p_vg = next_pin("bulwark", "mizzen", side)
+                p_bs = next_pin("bulwark", "mizzen", side)
+                # Poop/quarterdeck caprail fairleads keep vangs & sheets well outboard of spanker cloth and above sheer!
+                n_vg_aft = _add_node(nodes, f"ND-SPVG-AFT-{side}", (-330.0, sign * (hull.params_at_x(-330.0).gunwale_half_beam_mm + 4.0), hull.params_at_x(-330.0).z_sheer_mm + 6.0), "poop_fairlead", "SAIL-SPANKER")
+                n_vg_fl = _add_node(nodes, f"ND-SPVG-FL-{side}", _caprail_fairlead_pos(hull, nodes[p_vg]["posMm"], side), "caprail_fairlead", "SAIL-SPANKER")
+                b_vg = _add_block(blocks, hw_blk, f"BLK-SPANKER-VANG-{side}", "BLK-3.5MM-S", nodes[n_vg_aft]["posMm"], n_vg_aft, "spanker_vang_block")
+                _add_rig_line(lines, nodes, f"RIG-RN-SPANKER-VANG-{side}", f"Spanker Vang {side}", "running", "vang", n_pk, p_vg, 0.25, 1.2, "running_brace", via_nodes=[n_vg_aft, n_vg_fl], block_ids=[b_vg], samples=5)
+
+                n_bs_aft = _add_node(nodes, f"ND-SPBS-AFT-{side}", (-360.0, sign * (hull.params_at_x(-360.0).gunwale_half_beam_mm - 2.0), hull.params_at_x(-360.0).z_sheer_mm + 5.0), "poop_fairlead", "SAIL-SPANKER")
+                n_bs_fl = _add_node(nodes, f"ND-SPBS-FL-{side}", _caprail_fairlead_pos(hull, nodes[p_bs]["posMm"], side), "caprail_fairlead", "SAIL-SPANKER")
+                b_bs = _add_block(blocks, hw_blk, f"BLK-SPANKER-SHEET-{side}", "BLK-5MM-D", nodes[n_bs_aft]["posMm"], n_bs_aft, "spanker_sheet_block")
+                _add_rig_line(lines, nodes, f"RIG-RN-SPANKER-SHEET-{side}", f"Spanker Boom Sheet {side}", "running", "sheet", n_bm, p_bs, 0.5, 1.0, "running_sheet", via_nodes=[n_bs_aft, n_bs_fl], block_ids=[b_bs], samples=5)
+
+
+def _populate_running_rigging(
+    spec: dict[str, Any],
+    hull: HullLines,
+    sails: list[dict[str, Any]],
+    pins: list[dict[str, Any]],
+    nodes: dict[str, dict[str, Any]],
+    blocks: list[dict[str, Any]],
+    lines: list[dict[str, Any]],
+) -> None:
+    """Populate all running rigging lines terminating at the 68 named belaying pins."""
     for pin in pins:
         _add_node(nodes, pin["id"], pin["posMm"], f"belaying_pin_{pin['mount']}", pin["railId"])
 
@@ -957,112 +1281,8 @@ def _populate_running_rigging(
         pin_cursor[key] = idx + 1
         return pool[idx % len(pool)]
 
-    # 1. Square Yard Halyards, Lifts & Braces (all 11 mast yards)
-    mast_order = [("SPR-MAST-FORE", "fore"), ("SPR-MAST-MAIN", "main"), ("SPR-MAST-MIZZEN", "mizzen")]
-    brace_targets = {
-        "SPR-MAST-FORE": ("SPR-MAST-MAIN", "main"),
-        "SPR-MAST-MAIN": ("SPR-MAST-MIZZEN", "mizzen"),
-        "SPR-MAST-MIZZEN": ("SPR-MAST-MAIN", "main"),
-    }
-
-    for mid, grp_name in mast_order:
-        mast = masts[mid]
-        b_mast_id, b_pin_grp = brace_targets[mid]
-        b_mast = masts[b_mast_id]
-        for y_idx, yd in enumerate(mast["yards"]):
-            yid = str(yd["id"])
-            yz = float(yd["zMm"])
-            yx = yard_center_x_mm(mast, yz)
-            hs = 0.48 * float(yd["spanMm"])
-            is_heavy = y_idx <= 1
-            b_type = "BLK-5MM-D" if is_heavy else "BLK-3.5MM-S"
-            l_dia = 0.5 if is_heavy else 0.25
-
-            # Halyard: Yard center tie -> Masthead halyard block -> Mast Fife Rail Pin
-            hz_blk = min(float(mast["truckZMm"]) - 8.0, yz + 24.0)
-            hx_blk = mast_center_x_mm(mast, hz_blk) + 5.0
-            n_sl = _add_node(nodes, f"ND-SLING-{yid}", (yx, 0.0, yz + 3.0), "yard_sling", yid)
-            n_hb = _add_node(nodes, f"ND-HALBLK-{yid}", (hx_blk, 2.5 if y_idx % 2 == 0 else -2.5, hz_blk), "mast_block", mid)
-            b_hal = _add_block(blocks, hw_blk, f"BLK-HAL-{yid}", b_type, nodes[n_hb]["posMm"], n_hb, "halyard_block")
-            p_hal = next_pin("fife_rail", mid, "P" if y_idx % 2 == 0 else "S")
-            _add_rig_line(
-                lines, nodes, f"RIG-RN-HAL-{yid}", f"{yd['name']} Halyard",
-                "running", "halyard", n_sl, p_hal, l_dia, 1.2, "running_halyard",
-                via_nodes=[n_hb], block_ids=[b_hal], samples=5,
-            )
-
-            # Port & Starboard Lifts + Braces
-            for side, sign in (("P", 1.0), ("S", -1.0)):
-                ya_pos = (yx + sign * hs * sb, sign * hs * cb, yz)
-                n_ya = _add_node(nodes, f"ND-YARDARM-{yid}-{side}", ya_pos, "yardarm", yid)
-
-                # Lift: Yardarm -> Masthead lift block -> Bulwark pinrail (own mast group)
-                lz_blk = min(float(mast["truckZMm"]) - 6.0, yz + 34.0)
-                lx_blk = mast_center_x_mm(mast, lz_blk) + 4.5
-                n_lb = _add_node(nodes, f"ND-LIFTBLK-{yid}-{side}", (lx_blk, sign * 5.0, lz_blk), "mast_block", mid)
-                b_lift = _add_block(blocks, hw_blk, f"BLK-LIFT-{yid}-{side}", "BLK-3.5MM-S", nodes[n_lb]["posMm"], n_lb, "lift_block")
-                p_lift = next_pin("bulwark", grp_name, side)
-                _add_rig_line(
-                    lines, nodes, f"RIG-RN-LIFT-{yid}-{side}", f"{yd['name']} Lift {side}",
-                    "running", "lift", n_ya, p_lift, 0.25 if not is_heavy else 0.5, 1.5, "running_lift",
-                    via_nodes=[n_lb], block_ids=[b_lift], samples=5,
-                )
-
-                # Brace: Yardarm -> Brace lead block on adjacent mast -> Bulwark pinrail
-                bz_lead = clamp(yz - 22.0, 230.0, float(b_mast["truckZMm"]) - 20.0)
-                bx_lead = mast_center_x_mm(b_mast, bz_lead)
-                n_brb = _add_node(nodes, f"ND-BRACEBLK-{yid}-{side}", (bx_lead, sign * 11.0, bz_lead), "brace_block", b_mast_id)
-                b_br = _add_block(blocks, hw_blk, f"BLK-BRACE-{yid}-{side}", "BLK-5MM-S" if is_heavy else "BLK-3.5MM-S", nodes[n_brb]["posMm"], n_brb, "brace_block")
-                p_br = next_pin("bulwark", b_pin_grp, side)
-                _add_rig_line(
-                    lines, nodes, f"RIG-RN-BRACE-{yid}-{side}", f"{yd['name']} Brace {side}",
-                    "running", "brace", n_ya, p_br, 0.5 if is_heavy else 0.25, 2.6, "running_brace",
-                    via_nodes=[n_brb], block_ids=[b_br], samples=7,
-                )
-
-    # 2. Sail Sheets, Tacks, Clewlines, Jib Sheets & Spanker Vangs/Halyards
-    mast_to_grp = {"SPR-MAST-FORE": "fore", "SPR-MAST-MAIN": "main", "SPR-MAST-MIZZEN": "mizzen"}
-    for sail in sails:
-        sid = str(sail["id"])
-        stype = sail["type"]
-        if stype == "square":
-            mid = sail["mastId"]
-            grp_name = mast_to_grp[mid]
-            is_course = sid.endswith("1")
-            for side, clew_key in (("P", "clewPortMm"), ("S", "clewStbdMm")):
-                n_cl = _add_node(nodes, f"ND-CLEW-{sid}-{side}", sail[clew_key], "sail_clew", sid)
-                b_sh = _add_block(blocks, hw_blk, f"BLK-SHEET-{sid}-{side}", "BLK-5MM-S" if is_course else "BLK-3.5MM-S", sail[clew_key], n_cl, "sheet_block")
-                p_sh = next_pin("bulwark", grp_name, side)
-                _add_rig_line(
-                    lines, nodes, f"RIG-RN-SHEET-{sid}-{side}", f"{sail['name']} Sheet {side}",
-                    "running", "sheet" if not is_course else "tack", n_cl, p_sh, 0.5 if is_course else 0.25, 2.0, "running_sheet",
-                    block_ids=[b_sh], samples=5,
-                )
-        elif stype == "jib":
-            n_cl = _add_node(nodes, f"ND-CLEW-{sid}", sail["clewMm"], "jib_clew", sid)
-            n_hd = _add_node(nodes, f"ND-HEAD-{sid}", sail["headMm"], "jib_head", sid)
-            b_jh = _add_block(blocks, hw_blk, f"BLK-JHAL-{sid}", "BLK-3.5MM-S", sail["headMm"], n_hd, "jib_halyard_block")
-            p_js = next_pin("bulwark", "fore", "S")
-            p_jh = next_pin("fife_rail", "SPR-MAST-FORE", "P")
-            _add_rig_line(lines, nodes, f"RIG-RN-SHEET-{sid}", f"{sail['name']} Sheet", "running", "sheet", n_cl, p_js, 0.5, 2.4, "running_sheet", samples=5)
-            _add_rig_line(lines, nodes, f"RIG-RN-HAL-{sid}", f"{sail['name']} Halyard", "running", "halyard", n_hd, p_jh, 0.25, 1.4, "running_halyard", block_ids=[b_jh], samples=5)
-        elif stype == "spanker":
-            miz = masts["SPR-MAST-MIZZEN"]
-            sp = miz["spanker"]
-            n_pk = _add_node(nodes, "ND-SPANKER-PEAK", (float(sp["gaffPeakXMm"]), 0.0, float(sp["gaffPeakZMm"])), "gaff_peak", "SPR-SPANKER-GAFF")
-            n_th = _add_node(nodes, "ND-SPANKER-THROAT", sail["throatMm"], "gaff_throat", "SPR-SPANKER-GAFF")
-            n_bm = _add_node(nodes, "ND-SPANKER-BOOMEND", (float(sp["boomTipXMm"]) + 18.0, 0.0, float(sp["boomTipZMm"]) - 2.0), "boom_end", "SPR-SPANKER-BOOM")
-            n_mtop = _add_node(nodes, "ND-MIZ-PEAKBLK", (mast_center_x_mm(miz, 518.0) - 4.0, 0.0, 518.0), "mast_block", "SPR-MAST-MIZZEN")
-            b_pk = _add_block(blocks, hw_blk, "BLK-SPANKER-PEAK", "BLK-5MM-D", nodes[n_mtop]["posMm"], n_mtop, "spanker_peak_block")
-            b_th = _add_block(blocks, hw_blk, "BLK-SPANKER-THROAT", "BLK-5MM-D", sail["throatMm"], n_th, "spanker_throat_block")
-            _add_rig_line(lines, nodes, "RIG-RN-SPANKER-PEAKHAL", "Spanker Peak Halyard", "running", "halyard", n_pk, next_pin("fife_rail", "SPR-MAST-MIZZEN", "P"), 0.5, 1.6, "running_halyard", via_nodes=[n_mtop], block_ids=[b_pk], samples=5)
-            _add_rig_line(lines, nodes, "RIG-RN-SPANKER-THROATHAL", "Spanker Throat Halyard", "running", "halyard", n_th, next_pin("fife_rail", "SPR-MAST-MIZZEN", "S"), 0.5, 1.2, "running_halyard", block_ids=[b_th], samples=5)
-            for side, sign in (("P", 1.0), ("S", -1.0)):
-                b_vg = _add_block(blocks, hw_blk, f"BLK-SPANKER-VANG-{side}", "BLK-3.5MM-S", nodes[n_pk]["posMm"], n_pk, "spanker_vang_block")
-                _add_rig_line(lines, nodes, f"RIG-RN-SPANKER-VANG-{side}", f"Spanker Vang {side}", "running", "vang", n_pk, next_pin("bulwark", "mizzen", side), 0.25, 2.2, "running_brace", block_ids=[b_vg], samples=5)
-                b_bs = _add_block(blocks, hw_blk, f"BLK-SPANKER-SHEET-{side}", "BLK-5MM-D", nodes[n_bm]["posMm"], n_bm, "spanker_sheet_block")
-                _add_rig_line(lines, nodes, f"RIG-RN-SPANKER-SHEET-{side}", f"Spanker Boom Sheet {side}", "running", "sheet", n_bm, next_pin("bulwark", "mizzen", side), 0.5, 1.8, "running_sheet", block_ids=[b_bs], samples=5)
-                _ = sign
+    _populate_yard_running_rigging(spec, hull, nodes, blocks, lines, next_pin)
+    _populate_sail_running_rigging(spec, hull, sails, nodes, blocks, lines, next_pin)
 
 
 def _dia_key(d: float) -> str:
@@ -1089,7 +1309,7 @@ def build_rigging_topology(
 
     _populate_shrouds_and_backstays(data, hl, nodes, deadeyes, lines)
     _populate_stays_and_footropes(data, nodes, lines)
-    _populate_running_rigging(data, sl, pins, nodes, blocks, lines)
+    _populate_running_rigging(data, hl, sl, pins, nodes, blocks, lines)
 
     # Aggregate cordage lengths by exact millimeter diameter
     cordage_by_dia: dict[float, float] = {}
@@ -1160,59 +1380,156 @@ def _pt_seg_dist_3d(p: Point3D, a: Point3D, b: Point3D) -> float:
     return math.sqrt((p[0] - (a[0] + t * dx)) ** 2 + (p[1] - (a[1] + t * dy)) ** 2 + (p[2] - (a[2] + t * dz)) ** 2)
 
 
+def _is_intentional_sail_line_pair(line: dict[str, Any], sail: dict[str, Any]) -> bool:
+    """Return True only when `line` physically attaches to `sail` (e.g. jib on its own forestay, own clew/head/peak)."""
+    lid = str(line["id"])
+    sid = str(sail["id"])
+    if sail["type"] == "jib" and lid == sail.get("stayId"):
+        return True
+    if sid in lid:
+        return True
+    if sail["type"] == "spanker" and "SPANKER" in lid:
+        return True
+    if line["subCategory"] == "footrope" and sail.get("yardId") and str(sail["yardId"]) in lid:
+        return True
+    return False
+
+
 def check_stay_vs_sail_clearances(
     spec: dict[str, Any],
     topology: dict[str, Any],
     sails: list[dict[str, Any]],
 ) -> tuple[float, float, list[str]]:
-    """Mathematically verify ZERO stay-vs-square-sail intersections in BOTH `full` and `furled` modes."""
-    min_req = float(spec["sprint3RiggingAndSails"]["sailsCraftMm"]["minStayToSailClearanceMm"])
-    stays = [ln for ln in topology["lines"] if ln["subCategory"] in ("stay", "bobstay")]
-    sq_sails = [s for s in sails if s["type"] == "square"]
-
+    """Verify ZERO unintended intersections between ALL standing & running rigging and ALL 14 sails (full & furled)."""
+    min_req_stay = float(spec["sprint3RiggingAndSails"]["sailsCraftMm"]["minStayToSailClearanceMm"])
     min_full = 1e9
     min_furled = 1e9
     violations: list[str] = []
 
-    for stay in stays:
-        r_stay = 0.5 * float(stay["diameterMm"])
-        wpts = stay["waypointsMm"]
-        # Dense sample along stay curve for strict intersection detection
+    # Precompute tight AABBs for all 14 sails (full & furled)
+    sail_boxes = []
+    for sail in sails:
+        grid = sail["fullGridMm"]
+        xs = [p[0] for row in grid for p in row]
+        ys = [p[1] for row in grid for p in row]
+        zs = [p[2] for row in grid for p in row]
+        fb = sail["furledBundle"]
+        rf = float(fb["radiusMm"])
+        p0, p1 = fb["p0Mm"], fb["p1Mm"]
+        f_bb = (min(p0[0], p1[0]) - rf - 4.0, max(p0[0], p1[0]) + rf + 4.0, min(p0[1], p1[1]) - rf - 4.0, max(p0[1], p1[1]) + rf + 4.0, min(p0[2], p1[2]) - rf - 4.0, max(p0[2], p1[2]) + rf + 4.0)
+        sail_boxes.append((sail, (min(xs) - 4.0, max(xs) + 4.0, min(ys) - 4.0, max(ys) + 4.0, min(zs) - 4.0, max(zs) + 4.0), f_bb))
+
+    for ln in topology["lines"]:
+        r_ln = max(0.28, 0.55 * float(ln["diameterMm"]))
+        is_stay = ln["subCategory"] in ("stay", "bobstay")
+        req_clr = min_req_stay if is_stay else 0.5
+        wpts = ln["waypointsMm"]
         dense: list[Point3D] = []
+        sub_n = 4 if is_stay else 3
         for i in range(len(wpts) - 1):
-            for k in range(5):
-                t = k / 5.0
+            for k in range(sub_n):
+                t = k / sub_n
                 dense.append((lerp(wpts[i][0], wpts[i + 1][0], t), lerp(wpts[i][1], wpts[i + 1][1], t), lerp(wpts[i][2], wpts[i + 1][2], t)))
         dense.append(wpts[-1])
+        lx0, lx1 = min(p[0] for p in dense), max(p[0] for p in dense)
+        ly0, ly1 = min(p[1] for p in dense), max(p[1] for p in dense)
+        lz0, lz1 = min(p[2] for p in dense), max(p[2] for p in dense)
 
-        for sail in sq_sails:
-            grid = sail["fullGridMm"]
-            nv, nu = len(grid), len(grid[0])
-            xs = [p[0] for row in grid for p in row]
-            zs = [p[2] for row in grid for p in row]
-            x0, x1, z0, z1 = min(xs) - 6.0, max(xs) + 6.0, min(zs) - 6.0, max(zs) + 6.0
-            d_sail = 1e9
-            for pt in dense:
-                if not (x0 <= pt[0] <= x1 and z0 <= pt[2] <= z1):
-                    continue
-                for iv in range(nv - 1):
-                    for iu in range(nu - 1):
-                        a, b, c, d = grid[iv][iu], grid[iv][iu + 1], grid[iv + 1][iu + 1], grid[iv + 1][iu]
-                        d_sail = min(d_sail, _pt_tri_dist_3d(pt, a, b, c), _pt_tri_dist_3d(pt, a, c, d))
-            clr_full = d_sail - r_stay - 0.4
-            if d_sail < 1e8:
-                min_full = min(min_full, clr_full)
-                if clr_full < min_req:
-                    violations.append(f"FULL mode: {stay['id']} clips/crowds {sail['id']} (clearance={clr_full:.2f}mm < {min_req}mm)")
+        for sail, s_bb, f_bb in sail_boxes:
+            if _is_intentional_sail_line_pair(ln, sail):
+                continue
+            # 1. FULL sail mesh distance check
+            if not (lx1 < s_bb[0] or lx0 > s_bb[1] or ly1 < s_bb[2] or ly0 > s_bb[3] or lz1 < s_bb[4] or lz0 > s_bb[5]):
+                grid = sail["fullGridMm"]
+                nv, nu = len(grid), len(grid[0])
+                d_sail = 1e9
+                for pt in dense:
+                    if not (s_bb[0] <= pt[0] <= s_bb[1] and s_bb[2] <= pt[1] <= s_bb[3] and s_bb[4] <= pt[2] <= s_bb[5]):
+                        continue
+                    for iv in range(nv - 1):
+                        for iu in range(nu - 1):
+                            a, b, c, d = grid[iv][iu], grid[iv][iu + 1], grid[iv + 1][iu + 1], grid[iv + 1][iu]
+                            d_sail = min(d_sail, _pt_tri_dist_3d(pt, a, b, c), _pt_tri_dist_3d(pt, a, c, d))
+                if d_sail < 1e8:
+                    clr_full = d_sail - r_ln - 0.30
+                    min_full = min(min_full, clr_full)
+                    if clr_full < req_clr:
+                        violations.append(f"FULL mode: {ln['id']} clips/crowds {sail['id']} (clearance={clr_full:.2f}mm < {req_clr}mm)")
 
-            # Furled bundle cylinder distance check
-            fb = sail["furledBundle"]
-            d_furl = min(_pt_seg_dist_3d(pt, fb["p0Mm"], fb["p1Mm"]) for pt in dense) - float(fb["radiusMm"]) - r_stay
-            min_furled = min(min_furled, d_furl)
-            if d_furl < min_req:
-                violations.append(f"FURLED mode: {stay['id']} clips/crowds {sail['id']} bundle (clearance={d_furl:.2f}mm < {min_req}mm)")
+            # 2. FURLED sail bundle cylinder distance check
+            if not (lx1 < f_bb[0] or lx0 > f_bb[1] or ly1 < f_bb[2] or ly0 > f_bb[3] or lz1 < f_bb[4] or lz0 > f_bb[5]):
+                fb = sail["furledBundle"]
+                d_furl = min(_pt_seg_dist_3d(pt, fb["p0Mm"], fb["p1Mm"]) for pt in dense) - float(fb["radiusMm"]) - r_ln
+                min_furled = min(min_furled, d_furl)
+                if d_furl < req_clr:
+                    violations.append(f"FURLED mode: {ln['id']} clips/crowds {sail['id']} bundle (clearance={d_furl:.2f}mm < {req_clr}mm)")
 
     return (round(min_full, 2), round(min_furled, 2), violations)
+
+
+def check_topmast_deadeye_seating(spec: dict[str, Any], topology: dict[str, Any]) -> tuple[float, list[str]]:
+    """Verify all 18 topmast deadeyes (`DE-TM-*`) sit flush atop their fighting top rims (0 embedded)."""
+    masts = {m["id"]: m for m in spec["mastsAndSpars"]["masts"]}
+    max_err = 0.0
+    violations: list[str] = []
+    tm_count = 0
+    for de in topology["deadeyes"]:
+        if de["role"] != "topmast_shroud_deadeye":
+            continue
+        tm_count += 1
+        mast = masts[de["mastId"]]
+        ft = mast["fightingTop"]
+        z_top_face = float(ft["zMm"]) + 0.5 * float(ft["thicknessMm"])
+        z_de_bot = float(de["posMm"][2]) - 0.5 * float(de["outerDiaMm"])
+        err = abs(z_de_bot - z_top_face)
+        max_err = max(max_err, err)
+        if err > 0.05:
+            violations.append(f"Topmast deadeye {de['id']} bottom Z={z_de_bot:.2f}mm vs fighting top Z={z_top_face:.2f}mm (err={err:.2f}mm)")
+    exp_tm = sum(2 * int(g["topmastShroudPairs"]) for g in spec["sprint3RiggingAndSails"]["chainplateLayoutMm"]["groups"])
+    if tm_count != exp_tm:
+        violations.append(f"Expected {exp_tm} topmast deadeyes, found {tm_count}")
+    return (round(max_err, 4), violations)
+
+
+def check_sail_2d_vs_3d_patterns(sails: list[dict[str, Any]]) -> tuple[float, list[str]]:
+    """Verify 2D flat cutting pattern edge lengths match 3D sail edges to `< 0.05 mm` across all 14 sails."""
+    max_err = 0.0
+    violations: list[str] = []
+
+    def dist2(a: Point2D, b: Point2D) -> float:
+        return math.hypot(b[0] - a[0], b[1] - a[1])
+
+    for sl in sails:
+        pts = sl["flatPatternMm"]
+        sid = sl["id"]
+        if sl["type"] == "spanker":
+            e_head = dist2(pts[0], pts[1])
+            e_leech = dist2(pts[1], pts[2])
+            e_foot = dist2(pts[2], pts[3])
+            e_luff = dist2(pts[3], pts[0])
+            for nm, d2, d3 in (("head", e_head, sl["headMm"]), ("leech", e_leech, sl["leechMm"]), ("foot", e_foot, sl["footMm"]), ("luff", e_luff, sl["luffMm"])):
+                err = abs(d2 - float(d3))
+                max_err = max(max_err, err)
+                if err > 0.05:
+                    violations.append(f"{sid} 2D {nm}={d2:.2f}mm vs 3D={d3:.2f}mm (err={err:.2f}mm > 0.05mm)")
+        elif sl["type"] == "jib":
+            e_luff = dist2(pts[0], pts[1])
+            e_leech = dist2(pts[1], pts[2])
+            e_foot = dist2(pts[2], pts[0])
+            for nm, d2, d3 in (("luff", e_luff, sl["luffMm"]), ("leech", e_leech, sl["leechMm"]), ("foot", e_foot, sl["footMm"])):
+                err = abs(d2 - float(d3))
+                max_err = max(max_err, err)
+                if err > 0.05:
+                    violations.append(f"{sid} 2D {nm}={d2:.2f}mm vs 3D={d3:.2f}mm (err={err:.2f}mm > 0.05mm)")
+        elif sl["type"] == "square":
+            e_head = dist2(pts[0], pts[1])
+            e_foot_span = abs(pts[2][0] - pts[4][0])
+            for nm, d2, d3 in (("head", e_head, sl["headWidthMm"]), ("footSpan", e_foot_span, sl["footWidthMm"])):
+                err = abs(d2 - float(d3))
+                max_err = max(max_err, err)
+                if err > 0.05:
+                    violations.append(f"{sid} 2D {nm}={d2:.2f}mm vs 3D={d3:.2f}mm (err={err:.2f}mm > 0.05mm)")
+    return (round(max_err, 4), violations)
 
 
 def check_chainplate_vs_gunport_clearances(
@@ -1578,15 +1895,15 @@ def build_sprint3_catalog_and_bom(
                 "bomItemId": "BOM-S3-SAILCLOTH",
             }
         )
-    # 6. 22 Mast Fife Rail Belaying Pins (allocating the 22 reserved pins from Sprint 2's 68-pin hardware lot)
+    # 6. 22 Mast Fife Rail Belaying Pins (allocated directly from Sprint 2 BOM-S2-BRASSFIT 68-pin lot — ZERO double counting!)
     for pin in topology["belayingPins"]:
         if pin["mount"] == "fife_rail":
             catalog.append(
                 {
                     "partId": pin["id"],
                     "category": "belaying_pin_fife",
-                    "source": "antique_brass_pin_from_68_lot",
-                    "bomItemId": "BOM-S3-CHAINPLATES",
+                    "source": "antique_brass_pin_from_sprint2_68_lot",
+                    "bomItemId": "BOM-S2-BRASSFIT",
                 }
             )
     catalog.append({"partId": "SPR-PATINA-KIT", "category": "finish", "source": "ebony_stain_oil_wax", "bomItemId": "BOM-S3-FINISH"})
@@ -1649,11 +1966,11 @@ def _build_sprint3_bom_rows(
             "item_id": "BOM-S3-DOWELS-SPARS",
             "category": "spar_dowels_standard",
             "material": "Kiln-Dried Beech/Birch Dowel Rods (Topmasts, Yards, Boom & Gaff)",
-            "spec_mm": "dia 12, 10, 8, 6, 5, 4, 3 x 500mm",
+            "spec_mm": "dia 12, 10, 8, 6, 5, 4 x 500mm (opt. 3mm fids)",
             "net_qty": upper_dowels_net,
             "recommended_qty_with_spare": int(math.ceil(upper_dowel_len_mm / 500.0 * 1.25)) + 6,
             "unit": "rods",
-            "notes": "All upper masts, jibboom, 10 square yards, 2 spritsail yards, dolphin striker, boom, gaff & fids",
+            "notes": "All upper masts, jibboom, 10 square yards, 2 spritsail yards, dolphin striker, boom & gaff (3mm optional for fids)",
         },
     ]
 
@@ -1720,11 +2037,11 @@ def _build_sprint3_bom_rows(
                 "item_id": "BOM-S3-CHAINPLATES",
                 "category": "rigging_metalwork",
                 "material": "Blackened Brass Chainplates, Mast Hoops, Eyebolts & Yard Slings",
-                "spec_mm": "0.5mm etched/wire + 22 fife-rail pins (from 68-pin lot)",
-                "net_qty": cp_cnt + 22,
-                "recommended_qty_with_spare": int(math.ceil((cp_cnt + 22) * 1.15)),
+                "spec_mm": "0.5mm etched/wire (chainplates, hoops & slings)",
+                "net_qty": cp_cnt,
+                "recommended_qty_with_spare": int(math.ceil(cp_cnt * 1.15)),
                 "unit": "pcs",
-                "notes": f"{cp_cnt} gunport-clearing chainplates + mast iron bands/parrels + 22 fife-rail belaying pins",
+                "notes": f"{cp_cnt} gunport-clearing chainplates + mast iron bands/parrels (22 fife-rail pins billed once in Sprint 2 BOM-S2-BRASSFIT)",
             },
             {
                 "item_id": "BOM-S3-SAILCLOTH",

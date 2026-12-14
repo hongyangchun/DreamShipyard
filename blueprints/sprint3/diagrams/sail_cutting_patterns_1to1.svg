@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="940.000mm" height="801.800mm" viewBox="0 0 940.000 801.800">
+<svg xmlns="http://www.w3.org/2000/svg" width="940.000mm" height="780.300mm" viewBox="0 0 940.000 780.300">
 <defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>
-<rect width="940.000" height="801.800" fill="#fbf8f1"/>
-<rect x="6" y="6" width="928.0" height="789.8" fill="none" stroke="#2c241c" stroke-width="0.6"/>
+<rect width="940.000" height="780.300" fill="#fbf8f1"/>
+<rect x="6" y="6" width="928.0" height="768.3" fill="none" stroke="#2c241c" stroke-width="0.6"/>
 <rect x="8" y="8" width="924.0" height="24" fill="#1e242c"/>
 <text x="16" y="18.5" font-size="6.8" font-weight="bold" fill="#f2dfc0">DREAMSHIPYARD OBSIDIAN PEARL (1:50) — TRUE 1:1 BLACK-LINEN SAIL CUTTING PATTERNS (ALL 14 SAILS)</text>
 <text x="16" y="27.2" font-size="4.4" fill="#b8c8d8">Solid Line = Finished Bolt-Rope Edge  |  Dashed Outer = +5.0 mm Hem Cut Allowance  |  Vertical Lines = 18 mm Stitched Cloth Panels</text>
@@ -149,20 +149,19 @@
 <text x="85.80" y="439.50" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-M4</text>
 <text x="85.80" y="444.90" text-anchor="middle" font-size="3.2" fill="#3a404a">Main Royal | Bolt=366mm</text>
 <text x="85.80" y="449.10" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 7 panels</text>
-<polygon data-sail-hem="SAIL-Z2" points="171.19,502.71 256.96,492.04 342.73,502.71 335.42,398.00 178.50,398.00" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
-<polygon data-sail-id="SAIL-Z2" points="183.16,403.00 330.76,403.00 337.32,497.00 256.96,487.00 176.60,497.00" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
-<line x1="199.56" y1="403.00" x2="194.46" y2="494.78" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="215.96" y1="403.00" x2="212.32" y2="492.56" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="232.36" y1="403.00" x2="230.17" y2="490.33" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="248.76" y1="403.00" x2="248.03" y2="488.11" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="265.16" y1="403.00" x2="265.89" y2="488.11" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="281.56" y1="403.00" x2="283.75" y2="490.33" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="297.96" y1="403.00" x2="301.60" y2="492.56" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="314.36" y1="403.00" x2="319.46" y2="494.78" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
-<line x1="181.72" y1="423.68" x2="332.20" y2="423.68" stroke="#8d5524" stroke-width="0.35"/>
-<text x="256.96" y="452.70" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-Z2</text>
-<text x="256.96" y="458.10" text-anchor="middle" font-size="3.2" fill="#3a404a">Mizzen Topsail | Bolt=497mm</text>
-<text x="256.96" y="462.30" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 9 panels</text>
+<polygon data-sail-hem="SAIL-Z2" points="171.10,486.72 256.96,476.04 342.82,486.72 335.36,398.00 178.56,398.00" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
+<polygon data-sail-id="SAIL-Z2" points="183.16,403.00 330.76,403.00 337.32,481.00 256.96,471.00 176.60,481.00" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
+<line x1="199.56" y1="403.00" x2="194.46" y2="478.78" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="215.96" y1="403.00" x2="212.32" y2="476.56" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="232.36" y1="403.00" x2="230.17" y2="474.33" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="248.76" y1="403.00" x2="248.03" y2="472.11" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="265.16" y1="403.00" x2="265.89" y2="472.11" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="281.56" y1="403.00" x2="283.75" y2="474.33" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="297.96" y1="403.00" x2="301.60" y2="476.56" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<line x1="314.36" y1="403.00" x2="319.46" y2="478.78" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
+<text x="256.96" y="443.90" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-Z2</text>
+<text x="256.96" y="449.30" text-anchor="middle" font-size="3.2" fill="#3a404a">Mizzen Topsail | Bolt=465mm</text>
+<text x="256.96" y="453.50" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 9 panels</text>
 <polygon data-sail-hem="SAIL-Z3" points="363.97,491.02 426.16,480.08 488.35,491.02 483.08,398.00 369.24,398.00" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
 <polygon data-sail-id="SAIL-Z3" points="373.96,403.00 478.36,403.00 483.00,485.00 426.16,475.00 369.32,485.00" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
 <line x1="391.36" y1="403.00" x2="388.27" y2="481.67" stroke="#5c6470" stroke-width="0.22" stroke-dasharray="1.8,1.2"/>
@@ -174,24 +173,24 @@
 <text x="426.16" y="446.10" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-Z3</text>
 <text x="426.16" y="451.50" text-anchor="middle" font-size="3.2" fill="#3a404a">Mizzen Topgallant | Bolt=382mm</text>
 <text x="426.16" y="455.70" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 6 panels</text>
-<polygon data-sail-hem="SAIL-FORE-STAYSAIL" points="611.76,455.40 774.73,407.80 773.33,398.00 515.00,398.00 512.82,407.50" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
-<polygon data-sail-id="SAIL-FORE-STAYSAIL" points="515.00,403.00 773.33,403.00 612.21,450.06" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
-<text x="644.16" y="426.88" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-FORE-STAYSAIL</text>
-<text x="644.16" y="432.28" text-anchor="middle" font-size="3.2" fill="#3a404a">Fore Staysail | Bolt=534mm</text>
-<text x="644.16" y="436.48" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 6 panels</text>
-<polygon data-sail-hem="SAIL-OUTER-JIB" points="126.11,593.18 392.31,533.88 391.22,524.00 27.00,524.00 24.46,533.31" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
-<polygon data-sail-id="SAIL-OUTER-JIB" points="27.00,529.00 391.22,529.00 126.95,587.87" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
-<text x="209.11" y="559.38" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-OUTER-JIB</text>
-<text x="209.11" y="564.78" text-anchor="middle" font-size="3.2" fill="#3a404a">Outer Jib | Bolt=751mm</text>
-<text x="209.11" y="568.98" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 6 panels</text>
-<polygon data-sail-hem="SAIL-FLYING-JIB" points="107.88,688.78 529.58,624.81 528.83,614.87 12.37,614.87" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
-<polygon data-sail-id="SAIL-FLYING-JIB" points="27.00,619.87 528.83,619.87 109.25,683.52" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
-<text x="277.92" y="652.88" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-FLYING-JIB</text>
-<text x="277.92" y="658.28" text-anchor="middle" font-size="3.2" fill="#3a404a">Flying Jib | Bolt=1030mm</text>
-<text x="277.92" y="662.48" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 6 panels</text>
-<polygon data-sail-hem="SAIL-SPANKER" points="555.83,777.89 765.50,771.93 725.19,612.56 555.83,699.16" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
-<polygon data-sail-id="SAIL-SPANKER" points="560.83,702.22 721.88,619.87 759.12,767.11 560.83,772.75" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
-<text x="659.98" y="701.95" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-SPANKER</text>
-<text x="659.98" y="707.35" text-anchor="middle" font-size="3.2" fill="#3a404a">Mizzen Spanker | Bolt=588mm</text>
-<text x="659.98" y="711.55" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 11 panels</text>
+<polygon data-sail-hem="SAIL-FORE-STAYSAIL" points="606.96,432.45 774.05,407.95 773.33,398.00 515.00,398.00 513.72,407.83" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
+<polygon data-sail-id="SAIL-FORE-STAYSAIL" points="515.00,403.00 773.33,403.00 607.25,427.35" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
+<text x="607.94" y="412.46" text-anchor="middle" font-size="3.4" font-weight="bold" fill="#14181e">SAIL-FORE-STAYSAIL</text>
+<text x="607.94" y="416.46" text-anchor="middle" font-size="2.5" fill="#3a404a">Fore Staysail | Bolt=522mm</text>
+<text x="607.94" y="419.86" text-anchor="middle" font-size="2.4" fill="#5c2818">+5mm hem | 5 panels</text>
+<polygon data-sail-hem="SAIL-OUTER-JIB" points="122.28,558.03 391.88,521.96 391.22,512.00 27.00,512.00 25.25,521.68" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
+<polygon data-sail-id="SAIL-OUTER-JIB" points="27.00,517.00 391.22,517.00 122.86,552.91" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
+<text x="124.92" y="532.14" text-anchor="middle" font-size="3.4" font-weight="bold" fill="#14181e">SAIL-OUTER-JIB</text>
+<text x="124.92" y="536.14" text-anchor="middle" font-size="2.5" fill="#3a404a">Outer Jib | Bolt=737mm</text>
+<text x="124.92" y="539.54" text-anchor="middle" font-size="2.4" fill="#5c2818">+5mm hem | 6 panels</text>
+<polygon data-sail-hem="SAIL-FLYING-JIB" points="105.17,636.62 537.26,589.88 536.72,579.91 27.00,579.91 24.47,589.22" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
+<polygon data-sail-id="SAIL-FLYING-JIB" points="27.00,584.91 536.72,584.91 106.27,631.47" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
+<text x="111.35" y="605.25" text-anchor="middle" font-size="3.4" font-weight="bold" fill="#14181e">SAIL-FLYING-JIB</text>
+<text x="111.35" y="609.25" text-anchor="middle" font-size="2.5" fill="#3a404a">Flying Jib | Bolt=1035mm</text>
+<text x="111.35" y="612.65" text-anchor="middle" font-size="2.4" fill="#5c2818">+5mm hem | 5 panels</text>
+<polygon data-sail-hem="SAIL-SPANKER" points="563.02,757.35 770.25,721.63 735.38,577.03 571.80,678.22" fill="#ede9df" stroke="#b5171e" stroke-width="0.45" stroke-dasharray="3.5,2.0"/>
+<polygon data-sail-id="SAIL-SPANKER" points="576.50,681.19 732.13,584.91 764.13,717.61 568.72,751.29" fill="#2b2e34" fill-opacity="0.16" stroke="#181a1e" stroke-width="0.65"/>
+<text x="666.43" y="674.42" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">SAIL-SPANKER</text>
+<text x="666.43" y="679.82" text-anchor="middle" font-size="3.2" fill="#3a404a">Mizzen Spanker | Bolt=588mm</text>
+<text x="666.43" y="684.02" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | 11 panels</text>
 </svg>

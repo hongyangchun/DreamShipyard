@@ -24,7 +24,6 @@ _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _THIS_DIR not in sys.path:
     sys.path.insert(0, _THIS_DIR)
 
-from blueprint_nesting import apply_kerf_to_placed_part
 from build_sprint3_rigging import DEFAULT_SPRINT3_BLEND, build_sprint3_scene, set_sprint3_sail_mode
 from render_previews import _configure_cycles
 from render_sprint1 import _run_pillow_script
@@ -35,7 +34,7 @@ SPRINT3_SHOTS = [
     (
         "01_full_sail_museum_hero_3q.png",
         "Cam_S3_01_FullHero3Q",
-        "01 | Full Sail Museum Hero: 14 Weathered Charcoal-Black Linen Sails, Charred-Oak Hull & 333-Line Rig",
+        "01 | Full Sail Museum Hero: 14 Weathered Charcoal-Black Linen Sails, Charred-Oak Hull & 341-Line Rig",
         "full",
     ),
     (
@@ -167,59 +166,53 @@ def _rasterize_svg_to_png(svg_path: str, png_path: str, width_px: int = 1200) ->
 
 
 def generate_rigging_sheet_preview(output_dir: str = RENDERS_SPRINT3_DIR) -> str:
-    """Generate a 2x2 visual contact sheet of SHEET-RIG-01 laser layout + Standing/Running/Taper diagrams."""
+    """Generate a crisp 2x2 visual contact sheet rasterizing SHEET-RIG-01.svg + Standing/Running/Taper SVGs."""
     spec = load_ship_spec()
-    kerf = float(spec["sprint3RiggingAndSails"]["riggingSheet3mm"]["laserKerfMm"])
     _, _, bdl = build_sprint3_catalog_and_bom(spec)
     sh = bdl["sheets"][0]
 
-    parts_data = []
-    for pp in sh.parts:
-        outer_k, inners_k = apply_kerf_to_placed_part(pp, kerf)
-        parts_data.append(
-            {
-                "id": pp.part.part_id,
-                "outer": outer_k,
-                "inners": inners_k,
-                "engraves": pp.engrave_sheets,
-                "labels": [{"t": lb.text, "x": lb.x_mm, "y": lb.y_mm, "a": lb.angle_deg} for lb in pp.label_sheets],
-            }
-        )
-    sheet_payload = {
-        "id": sh.sheet_id,
-        "w": sh.width_mm,
-        "h": sh.height_mm,
-        "margin": sh.margin_mm,
-        "util": sh.utilization_pct,
-        "cal": list(sh.calibration_box_mm),
-        "parts": parts_data,
-    }
-
-    tmp_json = "/tmp/dreamshipyard_sprint3_sheet_preview.json"
-    with open(tmp_json, "w", encoding="utf-8") as h:
-        json.dump(sheet_payload, h)
-
-    # Rasterize the 3 key technical SVG blueprints into /tmp for high-clarity contact sheet inclusion
+    # Rasterize ALL 4 SVG blueprints cleanly at exact aspect ratio via headless Chrome (crisp rotated text!)
+    laser_dir = os.path.join(BLUEPRINTS_SPRINT3_DIR, "laser")
     diag_dir = os.path.join(BLUEPRINTS_SPRINT3_DIR, "diagrams")
     svg_panels = [
-        ("standing", os.path.join(diag_dir, "standing_rigging_plan.svg"), "/tmp/ds_s3_standing.png", "Standing Rigging & Gunport-Clearing Chainplate Plan"),
-        ("running", os.path.join(diag_dir, "running_rigging_plan.svg"), "/tmp/ds_s3_running.png", "Running Rigging & Complete 68-Pin Belaying Map"),
-        ("taper", os.path.join(diag_dir, "mast_spar_taper_1to1.svg"), "/tmp/ds_s3_taper.png", "True 1:1 Tapered Mast, Bowsprit & Yard Lofting Chart"),
+        (
+            os.path.join(laser_dir, "SHEET-RIG-01.svg"),
+            "/tmp/ds_s3_sheet_rig.png",
+            f"SHEET-RIG-01  |  3.0mm Plywood (300×200mm)  |  {len(sh.parts)} Fittings ({sh.utilization_pct:.1f}% util, 0.12mm kerf)",
+        ),
+        (
+            os.path.join(diag_dir, "standing_rigging_plan.svg"),
+            "/tmp/ds_s3_standing.png",
+            "Standing Rigging & Gunport-Clearing Chainplate Plan",
+        ),
+        (
+            os.path.join(diag_dir, "running_rigging_plan.svg"),
+            "/tmp/ds_s3_running.png",
+            "Running Rigging & Complete 68-Pin Belaying Map",
+        ),
+        (
+            os.path.join(diag_dir, "mast_spar_taper_1to1.svg"),
+            "/tmp/ds_s3_taper.png",
+            "True 1:1 Tapered Mast, Bowsprit & Yard Lofting Chart",
+        ),
     ]
     panel_files: list[list[str]] = []
-    for _, svg_p, png_p, title in svg_panels:
-        if os.path.exists(svg_p) and _rasterize_svg_to_png(svg_p, png_p, width_px=1200):
+    for svg_p, png_p, title in svg_panels:
+        if os.path.exists(svg_p) and _rasterize_svg_to_png(svg_p, png_p, width_px=1300):
             panel_files.append([png_p, title])
 
     out_path = os.path.join(output_dir, "sprint3_rigging_sheet_preview.png")
+    subtitle = (
+        f"SHEET-RIG-01: 300×200×3.0mm ({len(sh.parts)} parts, {sh.utilization_pct:.1f}% util, 0.12mm kerf)  |  "
+        f"True 1:1 Taper & Sail Templates  |  68-Pin Belaying Chart (100% Utilized)"
+    )
     script = r"""
 import json, sys
 from PIL import Image, ImageDraw, ImageFont
 
-with open(sys.argv[1], "r", encoding="utf-8") as h:
-    sh = json.load(h)
-panels = json.loads(sys.argv[2])
-out_path = sys.argv[3]
+panels = json.loads(sys.argv[1])
+out_path = sys.argv[2]
+subtitle = sys.argv[3]
 
 cell_w, cell_h = 1160, 774
 pad, header_h, cap_h = 26, 86, 42
@@ -237,62 +230,29 @@ def load_font(sz):
     return ImageFont.load_default()
 
 draw.text((pad, 16), "DreamShipyard Sprint 3 — SHEET-RIG-01 (3.0mm Laser Mast Fittings) & Technical Rigging/Taper Blueprints", fill=(242, 224, 190), font=load_font(29))
-draw.text((pad, 54), f"SHEET-RIG-01: 300×200×3.0mm ({len(sh['parts'])} parts, {sh['util']:.1f}% util, 0.12mm kerf)  |  True 1:1 Taper & Sail Templates  |  68-Pin Belaying Chart", fill=(164, 186, 206), font=load_font(17))
+draw.text((pad, 54), subtitle, fill=(164, 186, 206), font=load_font(17))
 
-# Cell (0,0): Crisp high-res vector render of SHEET-RIG-01
-ox, oy = pad, header_h + pad
-scale = min(cell_w / sh["w"], cell_h / sh["h"])
-bg = (252, 246, 236)
-draw.rectangle([ox, oy, ox + cell_w, oy + cell_h], fill=bg, outline=(36, 76, 180), width=2)
-def to_px(pt):
-    return (ox + pt[0] * scale, oy + (sh["h"] - pt[1]) * scale)
-
-cx0, cy0, cx1, cy1 = sh["cal"]
-p_tl, p_br = to_px((cx0, cy1)), to_px((cx1, cy0))
-draw.rectangle([p_tl[0], p_tl[1], p_br[0], p_br[1]], outline=(0, 58, 220), width=2)
-draw.text((p_tl[0] + 18, p_tl[1] + 20), "CAL 100.0 x 20.0 mm", fill=(0, 58, 220), font=load_font(15))
-
-font_lbl = load_font(11)
-for pt in sh["parts"]:
-    outer = [to_px(p) for p in pt["outer"]]
-    draw.polygon(outer, fill=(235, 208, 174), outline=(215, 22, 22))
-    draw.line(outer + [outer[0]], fill=(215, 22, 22), width=2)
-    for hole in pt["inners"]:
-        hp = [to_px(p) for p in hole]
-        draw.polygon(hp, fill=bg, outline=(215, 22, 22))
-        draw.line(hp + [hp[0]], fill=(215, 22, 22), width=2)
-    for el in pt["engraves"]:
-        if len(el) >= 2:
-            draw.line([to_px(p) for p in el], fill=(20, 70, 212), width=1)
-    if pt["labels"]:
-        lb = pt["labels"][0]
-        lx, ly = to_px((lb["x"], lb["y"]))
-        draw.text((lx - 22, ly - 6), lb["t"][:13], fill=(15, 52, 190), font=font_lbl)
-
-draw.rectangle([ox, oy + cell_h, ox + cell_w, oy + cell_h + cap_h], fill=(24, 29, 37))
-draw.text((ox + 12, oy + cell_h + 10), f"SHEET-RIG-01  |  3.0mm Plywood (300×200mm)  |  {len(sh['parts'])} Fittings (Tops, Caps, Crosstrees, Channels, Fife Rails & Jigs)", fill=(238, 224, 198), font=load_font(17))
-
-# Cells (0,1), (1,0), (1,1): Rasterized technical SVG plans
-for idx, (png_p, title) in enumerate(panels[:3], start=1):
+for idx, (png_p, title) in enumerate(panels[:4]):
     r, c = divmod(idx, 2)
     x = pad + c * (cell_w + pad)
     y = header_h + pad + r * (cell_h + cap_h + pad)
-    draw.rectangle([x, y, x + cell_w, y + cell_h], fill=(247, 243, 234), outline=(126, 98, 62), width=2)
+    bg_c = (255, 255, 255) if idx == 0 else (247, 243, 234)
+    draw.rectangle([x, y, x + cell_w, y + cell_h], fill=bg_c, outline=(126, 98, 62), width=2)
     im = Image.open(png_p).convert("RGB")
     im.thumbnail((cell_w - 8, cell_h - 8), Image.Resampling.LANCZOS)
     img.paste(im, (x + (cell_w - im.width) // 2, y + (cell_h - im.height) // 2))
     draw.rectangle([x, y + cell_h, x + cell_w, y + cell_h + cap_h], fill=(24, 29, 37))
-    draw.text((x + 12, y + cell_h + 10), title, fill=(238, 224, 198), font=load_font(18))
+    draw.text((x + 12, y + cell_h + 10), title, fill=(238, 224, 198), font=load_font(17))
 
 img.save(out_path, "PNG", optimize=True)
 print(f"Saved {out_path} ({canvas_w}x{canvas_h})")
 """
     try:
-        print(_run_pillow_script(script, [tmp_json, json.dumps(panel_files), out_path]))
+        print(_run_pillow_script(script, [json.dumps(panel_files), out_path, subtitle]))
     finally:
-        for p in [tmp_json] + [x[2] for x in svg_panels]:
-            if os.path.exists(p):
-                os.remove(p)
+        for _, png_p, _ in svg_panels:
+            if os.path.exists(png_p):
+                os.remove(png_p)
     return out_path
 
 

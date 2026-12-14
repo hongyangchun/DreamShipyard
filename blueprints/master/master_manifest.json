@@ -9,12 +9,12 @@
     "sprint1Sheets": 7,
     "sprint2Parts": 240,
     "sprint2Sheets": 3,
-    "sprint3Parts": 661,
+    "sprint3Parts": 677,
     "sprint3Sheets": 1,
-    "totalParts": 949,
+    "totalParts": 965,
     "totalLaserSheets": 11,
     "totalBomItems": 33,
-    "estimatedTotalCostCny": 792.48
+    "estimatedTotalCostCny": 789.8
   },
   "bomRows": [
     {
@@ -256,13 +256,13 @@
       "item_id": "BOM-S3-DOWELS-SPARS",
       "category": "spar_dowels_standard",
       "material": "Kiln-Dried Beech/Birch Dowel Rods (Topmasts, Yards, Boom & Gaff)",
-      "spec_mm": "dia 12, 10, 8, 6, 5, 4, 3 x 500mm",
+      "spec_mm": "dia 12, 10, 8, 6, 5, 4 x 500mm (opt. 3mm fids)",
       "net_qty": "14",
       "recommended_qty_with_spare": "16",
       "unit": "rods",
       "est_unit_cny": "1.80",
       "est_subtotal_cny": "28.80",
-      "notes": "All upper masts, jibboom, 10 square yards, 2 spritsail yards, dolphin striker, boom, gaff & fids"
+      "notes": "All upper masts, jibboom, 10 square yards, 2 spritsail yards, dolphin striker, boom & gaff (3mm optional for fids)"
     },
     {
       "sprint": 3,
@@ -283,12 +283,12 @@
       "category": "rigging_cordage",
       "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 1.2 mm)",
       "spec_mm": "dia 1.2 mm x 10m spool",
-      "net_qty": "7.45",
+      "net_qty": "7.48",
       "recommended_qty_with_spare": "1",
       "unit": "spools(10m)",
       "est_unit_cny": "5.00",
       "est_subtotal_cny": "5.00",
-      "notes": "Tarred black standing stays/shrouds; net 7.45m, w/ 1.25x waste = 9.31m"
+      "notes": "Tarred black standing stays/shrouds; net 7.48m, w/ 1.25x waste = 9.35m"
     },
     {
       "sprint": 3,
@@ -309,12 +309,12 @@
       "category": "rigging_cordage",
       "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.9 mm)",
       "spec_mm": "dia 0.9 mm x 10m spool",
-      "net_qty": "1.6",
+      "net_qty": "1.55",
       "recommended_qty_with_spare": "1",
       "unit": "spools(10m)",
       "est_unit_cny": "4.50",
       "est_subtotal_cny": "4.50",
-      "notes": "Tarred black standing stays/shrouds; net 1.60m, w/ 1.25x waste = 2.00m"
+      "notes": "Tarred black standing stays/shrouds; net 1.55m, w/ 1.25x waste = 1.94m"
     },
     {
       "sprint": 3,
@@ -322,12 +322,12 @@
       "category": "rigging_cordage",
       "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.8 mm)",
       "spec_mm": "dia 0.8 mm x 10m spool",
-      "net_qty": "6.94",
+      "net_qty": "6.89",
       "recommended_qty_with_spare": "1",
       "unit": "spools(10m)",
       "est_unit_cny": "4.00",
       "est_subtotal_cny": "4.00",
-      "notes": "Tarred black standing stays/shrouds; net 6.94m, w/ 1.25x waste = 8.68m"
+      "notes": "Tarred black standing stays/shrouds; net 6.89m, w/ 1.25x waste = 8.61m"
     },
     {
       "sprint": 3,
@@ -335,12 +335,12 @@
       "category": "rigging_cordage",
       "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.5 mm)",
       "spec_mm": "dia 0.5 mm x 10m spool",
-      "net_qty": "26.52",
+      "net_qty": "25.7",
       "recommended_qty_with_spare": "4",
       "unit": "spools(10m)",
       "est_unit_cny": "3.50",
       "est_subtotal_cny": "14.00",
-      "notes": "Tarred black & tan hemp lanyards/ratlines/running rigging; net 26.52m, w/ 1.25x waste = 33.15m"
+      "notes": "Tarred black & tan hemp lanyards/ratlines/running rigging; net 25.70m, w/ 1.25x waste = 32.12m"
     },
     {
       "sprint": 3,
@@ -348,12 +348,12 @@
       "category": "rigging_cordage",
       "material": "Waxed Polyester/Hemp Scale Rigging Rope (dia 0.25 mm)",
       "spec_mm": "dia 0.25 mm x 10m spool",
-      "net_qty": "28.2",
+      "net_qty": "31.59",
       "recommended_qty_with_spare": "4",
       "unit": "spools(10m)",
       "est_unit_cny": "3.50",
       "est_subtotal_cny": "14.00",
-      "notes": "Tarred black & tan hemp lanyards/ratlines/running rigging; net 28.20m, w/ 1.25x waste = 35.25m"
+      "notes": "Tarred black & tan hemp lanyards/ratlines/running rigging; net 31.59m, w/ 1.25x waste = 39.49m"
     },
     {
       "sprint": 3,
@@ -400,11 +400,11 @@
       "category": "rigging_hardware",
       "material": "Walnut/Boxwood Single & Double Pulley Blocks (3.5 mm, bore 0.75 mm)",
       "spec_mm": "3.5 x 2.6 (bore 0.75)",
-      "net_qty": "58",
-      "recommended_qty_with_spare": "67",
+      "net_qty": "66",
+      "recommended_qty_with_spare": "76",
       "unit": "pcs",
       "est_unit_cny": "0.28",
-      "est_subtotal_cny": "18.76",
+      "est_subtotal_cny": "21.28",
       "notes": "Upper yard lifts, topgallant/royal braces, jib halyards & spanker vangs"
     },
     {
@@ -412,13 +412,13 @@
       "item_id": "BOM-S3-CHAINPLATES",
       "category": "rigging_metalwork",
       "material": "Blackened Brass Chainplates, Mast Hoops, Eyebolts & Yard Slings",
-      "spec_mm": "0.5mm etched/wire + 22 fife-rail pins (from 68-pin lot)",
-      "net_qty": "68",
-      "recommended_qty_with_spare": "79",
+      "spec_mm": "0.5mm etched/wire (chainplates, hoops & slings)",
+      "net_qty": "46",
+      "recommended_qty_with_spare": "53",
       "unit": "pcs",
       "est_unit_cny": "0.20",
-      "est_subtotal_cny": "15.80",
-      "notes": "46 gunport-clearing chainplates + mast iron bands/parrels + 22 fife-rail belaying pins"
+      "est_subtotal_cny": "10.60",
+      "notes": "46 gunport-clearing chainplates + mast iron bands/parrels (22 fife-rail pins billed once in Sprint 2 BOM-S2-BRASSFIT)"
     },
     {
       "sprint": 3,
@@ -426,12 +426,12 @@
       "category": "sails_fabric",
       "material": "Fine-Weave Weathered Charcoal-Black Linen / Cotton Batiste + Black Thread",
       "spec_mm": "0.18mm thick, 1000 x 600mm sheet",
-      "net_qty": "0.291",
-      "recommended_qty_with_spare": "0.349",
+      "net_qty": "0.289",
+      "recommended_qty_with_spare": "0.347",
       "unit": "m2",
       "est_unit_cny": "20.00",
       "est_subtotal_cny": "20.00",
-      "notes": "All 14 sails w/ +5.0mm hem allowance (0.291 m2 net, 0.349 m2 w/ 1.20x waste)"
+      "notes": "All 14 sails w/ +5.0mm hem allowance (0.289 m2 net, 0.347 m2 w/ 1.20x waste)"
     },
     {
       "sprint": 3,
@@ -4015,6 +4015,13 @@
     },
     {
       "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-F2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
       "partId": "BLK-SHEET-SAIL-F3-P",
       "category": "block",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM",
@@ -4071,6 +4078,20 @@
     },
     {
       "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
       "partId": "BLK-SHEET-SAIL-M3-P",
       "category": "block",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM",
@@ -4079,6 +4100,20 @@
     {
       "sprint": 3,
       "partId": "BLK-SHEET-SAIL-M3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M3-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-M3-S",
       "category": "block",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM",
       "auxiliaryBomIds": []
@@ -4113,6 +4148,20 @@
     },
     {
       "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-Z2-P",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-Z2-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
       "partId": "BLK-SHEET-SAIL-Z3-P",
       "category": "block",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM",
@@ -4121,6 +4170,13 @@
     {
       "sprint": 3,
       "partId": "BLK-SHEET-SAIL-Z3-S",
+      "category": "block",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "BLK-CLEW-SAIL-Z3-S",
       "category": "block",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM",
       "auxiliaryBomIds": []
@@ -6647,6 +6703,13 @@
     },
     {
       "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-F2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
       "partId": "RIG-RN-SHEET-SAIL-F3-P",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.25",
@@ -6703,6 +6766,20 @@
     },
     {
       "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
       "partId": "RIG-RN-SHEET-SAIL-M3-P",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.25",
@@ -6711,6 +6788,20 @@
     {
       "sprint": 3,
       "partId": "RIG-RN-SHEET-SAIL-M3-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M3-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-M3-S",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.25",
       "auxiliaryBomIds": []
@@ -6745,6 +6836,20 @@
     },
     {
       "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-Z2-P",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-CLEW-SAIL-Z2-S",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
       "partId": "RIG-RN-SHEET-SAIL-Z3-P",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.25",
@@ -6759,9 +6864,9 @@
     },
     {
       "sprint": 3,
-      "partId": "RIG-RN-SHEET-SAIL-FORE-STAYSAIL",
+      "partId": "RIG-RN-CLEW-SAIL-Z3-S",
       "category": "rigging_running",
-      "bomItemId": "BOM-S3-CORD-0.5",
+      "bomItemId": "BOM-S3-CORD-0.25",
       "auxiliaryBomIds": []
     },
     {
@@ -6773,7 +6878,7 @@
     },
     {
       "sprint": 3,
-      "partId": "RIG-RN-SHEET-SAIL-OUTER-JIB",
+      "partId": "RIG-RN-SHEET-SAIL-FORE-STAYSAIL",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.5",
       "auxiliaryBomIds": []
@@ -6787,7 +6892,7 @@
     },
     {
       "sprint": 3,
-      "partId": "RIG-RN-SHEET-SAIL-FLYING-JIB",
+      "partId": "RIG-RN-SHEET-SAIL-OUTER-JIB",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.5",
       "auxiliaryBomIds": []
@@ -6797,6 +6902,13 @@
       "partId": "RIG-RN-HAL-SAIL-FLYING-JIB",
       "category": "rigging_running",
       "bomItemId": "BOM-S3-CORD-0.25",
+      "auxiliaryBomIds": []
+    },
+    {
+      "sprint": 3,
+      "partId": "RIG-RN-SHEET-SAIL-FLYING-JIB",
+      "category": "rigging_running",
+      "bomItemId": "BOM-S3-CORD-0.5",
       "auxiliaryBomIds": []
     },
     {
@@ -6943,154 +7055,154 @@
       "sprint": 3,
       "partId": "PIN-FIFE-F1",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F2",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F3",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F4",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F5",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F6",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F7",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-F8",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M1",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M2",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M3",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M4",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M5",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M6",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M7",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-M8",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-Z1",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-Z2",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-Z3",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-Z4",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-Z5",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {
       "sprint": 3,
       "partId": "PIN-FIFE-Z6",
       "category": "belaying_pin_fife",
-      "bomItemId": "BOM-S3-CHAINPLATES",
+      "bomItemId": "BOM-S2-BRASSFIT",
       "auxiliaryBomIds": []
     },
     {

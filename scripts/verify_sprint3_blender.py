@@ -7,11 +7,11 @@ dual-mode full/furled black sails) and mathematically verifies:
   1. Watertight manifold topology on ALL Sprint 3 primary solid & sail meshes
      (0 boundary edges, 0 non-manifold edges, 0 zero-area faces, 0 NaN/Inf verts).
   2. Exact overall 3D dimensions match SSOT (`LOA=1040mm`, `Height=840mm`, `Beam=215mm` +/- 1.5%).
-  3. Dual-Mode (`full` AND `furled`) BVHTree Collision Audit:
-     - 0 stay-vs-square-sail collisions in `full` mode (`RIG-STANDING-STAYS` vs `Full_SAIL-*`)
-     - 0 stay-vs-furled-bundle collisions in `furled` mode (`RIG-STANDING-STAYS` vs `SAIL-FURLED-BUNDLES-14`)
+  3. Dual-Mode (`full` AND `furled`) Comprehensive BVHTree Collision Audit:
+     - 0 stay, shroud, ratline, backstay & lanyard BVHTree hits vs ALL 14 sails (`full` & `furled`)
+     - 0 running-line ray/overlap hits vs ALL 14 non-attached sails (`full` & `furled`) & hull sheer
      - 0 chainplate-vs-gunport/lid/barrel collisions (`SPR-CHAINPLATES` vs ordnance meshes)
-     - Positive vertical clearance between spanker boom and all 3 glowing stern lanterns
+     - All topmast deadeyes (`DE-TM-*`) seated flush atop fighting top rims (0 embedded)
   4. 100% Part-ID registration against `blueprints/master/master_manifest.json`.
 """
 from __future__ import annotations
@@ -32,7 +32,14 @@ if BLENDER_DIR not in sys.path:
     sys.path.insert(0, BLENDER_DIR)
 
 from build_sprint3_rigging import build_sprint3_scene, set_sprint3_sail_mode
+from hull_lines import HullLines
 from ship_spec import BLUEPRINTS_MASTER_DIR, load_ship_spec
+from sprint3_rigging import (
+    _is_intentional_sail_line_pair,
+    build_rigging_topology,
+    check_topmast_deadeye_seating,
+    solve_all_sails,
+)
 
 SPRINT3_COLLECTIONS = (
     "Sprint3_MastsAndSpars",
@@ -75,6 +82,126 @@ def _bvh_of(obj: bpy.types.Object, shrink_m: float = 0.00005) -> BVHTree:
     bvh = BVHTree.FromBMesh(bm)
     bm.free()
     return bvh
+
+
+def _segment_hits_bvh(bvh: BVHTree, p0_m: Vector, p1_m: Vector, r_m: float) -> bool:
+    """Return True if a 3D line segment of radius r_m pierces or grazes the BVHTree surface."""
+    delta = p1_m - p0_m
+    seg_len = delta.length
+    if seg_len < 1e-7:
+        return False
+    hit_loc, _, _, hit_dist = bvh.ray_cast(p0_m, delta / seg_len, seg_len)
+    if hit_loc is not None and hit_dist <= seg_len:
+        return True
+    # Also test dense samples along segment against r_m envelope (catches tangential grazes)
+    n_s = max(3, int(seg_len / 0.008))
+    for k in range(n_s + 1):
+        pt = p0_m.lerp(p1_m, k / n_s)
+        loc, _, _, dist = bvh.find_nearest(pt, r_m)
+        if loc is not None and dist < r_m:
+            return True
+    return False
+
+
+def _audit_all_rigging_vs_sails_and_hull(
+    spec: dict,
+    hull_obj: bpy.types.Object | None,
+    errors: list[str],
+) -> tuple[int, int, int, int]:
+    """Run exhaustive 3D BVHTree collision audits for ALL standing & running rigging in full & furled modes."""
+    hull = HullLines(spec)
+    sails = solve_all_sails(spec)
+    topo = build_rigging_topology(spec, hull, sails)
+    sails_by_id = {s["id"]: s for s in sails}
+
+    # Build BVHTrees for all 14 Full sails & all 14 Furled bundles
+    set_sprint3_sail_mode("full")
+    bpy.context.view_layer.update()
+    full_bvhs: dict[str, BVHTree] = {}
+    for s in sails:
+        obj = bpy.data.objects.get(f"Full_{s['id']}")
+        if obj is not None:
+            full_bvhs[s["id"]] = _bvh_of(obj)
+
+    set_sprint3_sail_mode("furled")
+    bpy.context.view_layer.update()
+    furl_bvhs: dict[str, BVHTree] = {}
+    for s in sails:
+        obj = bpy.data.objects.get(f"Furled_{s['id']}")
+        if obj is not None:
+            furl_bvhs[s["id"]] = _bvh_of(obj)
+
+    # 1. Whole-mesh BVHTree overlaps: stays, shrouds/ratlines/backstays, lanyards vs ALL sails (full & furled)
+    bvh_stays = _bvh_of(bpy.data.objects["RIG-STANDING-STAYS"])
+    bvh_shrouds = _bvh_of(bpy.data.objects["RIG-STANDING-SHROUDS-RATLINES"])
+    bvh_lanyards = _bvh_of(bpy.data.objects["RIG-STANDING-LANYARDS"])
+    full_hits = 0
+    furl_hits = 0
+
+    for sid, bvh_full in full_bvhs.items():
+        bvh_furl = furl_bvhs[sid]
+        stype = sails_by_id[sid]["type"]
+        # Shrouds, ratlines, backstays & lanyards MUST clear ALL 14 sails in BOTH modes!
+        for rig_name, rig_bvh in (("RIG-STANDING-SHROUDS-RATLINES", bvh_shrouds), ("RIG-STANDING-LANYARDS", bvh_lanyards)):
+            hf = rig_bvh.overlap(bvh_full)
+            if hf:
+                full_hits += len(hf)
+                errors.append(f"FULL BVHTree clip: {rig_name} <-> Full_{sid} ({len(hf)} pairs)")
+            hu = rig_bvh.overlap(bvh_furl)
+            if hu:
+                furl_hits += len(hu)
+                errors.append(f"FURLED BVHTree clip: {rig_name} <-> Furled_{sid} ({len(hu)} pairs)")
+        # Stays MUST clear all square & spanker sails in BOTH modes (jibs checked per-stay below!)
+        if stype != "jib":
+            hf = bvh_stays.overlap(bvh_full)
+            if hf:
+                full_hits += len(hf)
+                errors.append(f"FULL BVHTree clip: RIG-STANDING-STAYS <-> Full_{sid} ({len(hf)} pairs)")
+            hu = bvh_stays.overlap(bvh_furl)
+            if hu:
+                furl_hits += len(hu)
+                errors.append(f"FURLED BVHTree clip: RIG-STANDING-STAYS <-> Furled_{sid} ({len(hu)} pairs)")
+
+    # 2. Per-line 3D ray/envelope BVHTree audit for ALL running lines & stays vs ALL non-attached sails + hull sheer!
+    bvh_hull = _bvh_of(hull_obj, shrink_m=0.0001) if hull_obj is not None else None
+    rn_sail_hits = 0
+    hull_hits = 0
+
+    for ln in topo["lines"]:
+        if ln["subCategory"] == "footrope":
+            continue
+        lid = ln["id"]
+        pts_m = [Vector((p[0] * 0.001, p[1] * 0.001, p[2] * 0.001)) for p in ln["waypointsMm"]]
+        r_m = max(0.00025, 0.5 * float(ln["diameterMm"]) * 0.001)
+
+        if ln["category"] == "running" or ln["subCategory"] in ("stay", "bobstay"):
+            for sid in full_bvhs:
+                if _is_intentional_sail_line_pair(ln, sails_by_id[sid]):
+                    continue
+                for i in range(len(pts_m) - 1):
+                    if _segment_hits_bvh(full_bvhs[sid], pts_m[i], pts_m[i + 1], r_m):
+                        rn_sail_hits += 1
+                        errors.append(f"3D FULL line-vs-sail clip: {lid} <-> Full_{sid}")
+                        break
+                for i in range(len(pts_m) - 1):
+                    if _segment_hits_bvh(furl_bvhs[sid], pts_m[i], pts_m[i + 1], r_m):
+                        rn_sail_hits += 1
+                        errors.append(f"3D FURLED line-vs-sail clip: {lid} <-> Furled_{sid}")
+                        break
+
+        # Running rigging MUST NEVER graze or pierce the hull shell!
+        if ln["category"] == "running" and bvh_hull is not None:
+            for i in range(len(pts_m) - 1):
+                if _segment_hits_bvh(bvh_hull, pts_m[i], pts_m[i + 1], r_m * 0.85):
+                    hull_hits += 1
+                    errors.append(f"3D running-line-vs-hull graze/clip: {lid} <-> Hull_DoublePlankedShell (seg {i})")
+                    break
+
+    # 3. Verify all topmast deadeyes sit flush atop fighting top rims (0 embedded)
+    _, tm_errs = check_topmast_deadeye_seating(spec, topo)
+    errors.extend(tm_errs)
+
+    return full_hits, furl_hits, rn_sail_hits, hull_hits
 
 
 def main() -> int:
@@ -132,45 +259,12 @@ def main() -> int:
         if abs(actual - target) / target > 0.015:
             errors.append(f"3D {label}={actual:.2f}mm deviates >1.5% from SSOT {target:.1f}mm")
 
-    # 3. Dual-Mode (Full & Furled) BVHTree Collision Audits
-    stays_obj = bpy.data.objects.get("RIG-STANDING-STAYS")
+    # 3. Exhaustive Dual-Mode Rigging vs Sails, Hull Sheer & Topmast Deadeyes Audit
+    full_hits, furl_hits, rn_hits, hull_hits = _audit_all_rigging_vs_sails_and_hull(spec, hull_obj, errors)
+
+    # 4. Chainplates vs ALL 28 gunports, lids & barrels
     cp_obj = bpy.data.objects.get("SPR-CHAINPLATES")
-    furl_obj = bpy.data.objects.get("SAIL-FURLED-BUNDLES-14")
-    bvh_stays = _bvh_of(stays_obj) if stays_obj else None
     bvh_cp = _bvh_of(cp_obj) if cp_obj else None
-
-    full_stay_hits = 0
-    set_sprint3_sail_mode("full")
-    bpy.context.view_layer.update()
-    if bvh_stays is not None:
-        for obj in bpy.data.collections["Sprint3_Sails_Full"].objects:
-            # Square sails (Full_SAIL-F1..Z3) must have ZERO stay intersections! (Jibs intentionally ride on their own forestay)
-            if obj.name.startswith("Full_SAIL-") and obj.name.split("-")[-1] in ("F1", "F2", "F3", "F4", "M1", "M2", "M3", "M4", "Z2", "Z3"):
-                hits = bvh_stays.overlap(_bvh_of(obj))
-                if hits:
-                    full_stay_hits += len(hits)
-                    errors.append(f"FULL mode BVHTree stay-vs-sail clip: RIG-STANDING-STAYS <-> {obj.name} ({len(hits)} pairs)")
-
-    furl_stay_hits = 0
-    set_sprint3_sail_mode("furled")
-    bpy.context.view_layer.update()
-    if bvh_stays is not None and furl_obj is not None:
-        hits = bvh_stays.overlap(_bvh_of(furl_obj))
-        # Note: jib furled bundles sit at the tack of their own forestay; check square bundles individually via pure-Python + inspect any hits
-        if hits:
-            # Verify whether any hit is against a square sail yard zone (X < 230mm)
-            bm_f = bmesh.new()
-            bm_f.from_mesh(furl_obj.data)
-            bm_f.transform(furl_obj.matrix_world)
-            bmesh.ops.triangulate(bm_f, faces=bm_f.faces)
-            bm_f.faces.ensure_lookup_table()
-            sq_hits = [h for h in hits if bm_f.faces[h[1]].calc_center_median().x * 1000.0 < 245.0]
-            bm_f.free()
-            if sq_hits:
-                furl_stay_hits = len(sq_hits)
-                errors.append(f"FURLED mode BVHTree stay-vs-square-bundle clip: {len(sq_hits)} pairs")
-
-    # Chainplates vs ALL 28 gunports, lids & barrels
     cp_hits = 0
     if bvh_cp is not None:
         ord_targets = [
@@ -193,8 +287,8 @@ def main() -> int:
         f"OK: Sprint 3 headless Blender 3D verification passed "
         f"({len(s3_objs)} watertight manifold Sprint 3 meshes, {total_v} verts, {total_f} faces; "
         f"LOA={loa_mm:.2f}mm, Height={height_mm:.2f}mm, Beam={beam_mm:.2f}mm; "
-        f"dual-mode verified [full stayHits={full_stay_hits}, furled stayHits={furl_stay_hits}]; "
-        f"chainplate-vs-ordnance hits={cp_hits}; 100% Master Part-IDs registered)."
+        f"dual-mode BVHTree verified [standingFullHits={full_hits}, standingFurlHits={furl_hits}, lineVsSailHits={rn_hits}, hullGrazeHits={hull_hits}]; "
+        f"chainplate-vs-ordnance hits={cp_hits}; 20/20 topmast deadeyes flush; 100% Master Part-IDs registered)."
     )
     return 0
 

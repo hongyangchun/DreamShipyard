@@ -430,8 +430,8 @@
         {
           "mastId": "SPR-MAST-FORE",
           "channelIdPrefix": "SPR-CHAN-FORE",
-          "channelXStartMm": 152.0,
-          "channelXEndMm": 226.0,
+          "channelXStartMm": 144.0,
+          "channelXEndMm": 208.0,
           "channelWidthMm": 13.0,
           "channelThicknessMm": 3.0,
           "channelZBelowSheerMm": 4.0,
@@ -441,14 +441,14 @@
           "topmastDeadeyeType": "DE-3.5MM",
           "topmastShroudPairs": 3,
           "topmastShroudDiaMm": 0.8,
-          "shroudChainplateXMm": [165.0, 174.5, 184.0, 193.5, 203.0, 212.5, 222.0],
-          "backstayChainplateXMm": [155.5]
+          "shroudChainplateXMm": [156.0, 164.0, 172.0, 180.0, 188.0, 196.0, 204.0],
+          "backstayChainplateXMm": [148.0]
         },
         {
           "mastId": "SPR-MAST-MAIN",
           "channelIdPrefix": "SPR-CHAN-MAIN",
-          "channelXStartMm": -71.0,
-          "channelXEndMm": 18.0,
+          "channelXStartMm": -79.0,
+          "channelXEndMm": -1.0,
           "channelWidthMm": 13.0,
           "channelThicknessMm": 3.0,
           "channelZBelowSheerMm": 4.0,
@@ -458,14 +458,14 @@
           "topmastDeadeyeType": "DE-3.5MM",
           "topmastShroudPairs": 4,
           "topmastShroudDiaMm": 0.8,
-          "shroudChainplateXMm": [-61.0, -38.5, -29.8, -21.1, -12.4, -3.7, 5.0, 13.8],
-          "backstayChainplateXMm": [-67.5]
+          "shroudChainplateXMm": [-68.0, -60.5, -39.0, -32.1, -25.2, -18.3, -11.4, -4.5],
+          "backstayChainplateXMm": [-75.5]
         },
         {
           "mastId": "SPR-MAST-MIZZEN",
           "channelIdPrefix": "SPR-CHAN-MIZZEN",
-          "channelXStartMm": -262.0,
-          "channelXEndMm": -200.0,
+          "channelXStartMm": -274.0,
+          "channelXEndMm": -218.0,
           "channelWidthMm": 11.5,
           "channelThicknessMm": 3.0,
           "channelZBelowSheerMm": 4.0,
@@ -475,8 +475,8 @@
           "topmastDeadeyeType": "DE-3.5MM",
           "topmastShroudPairs": 3,
           "topmastShroudDiaMm": 0.5,
-          "shroudChainplateXMm": [-252.0, -240.0, -228.0, -216.0, -204.0],
-          "backstayChainplateXMm": [-258.5]
+          "shroudChainplateXMm": [-262.0, -252.0, -242.0, -232.0, -222.0],
+          "backstayChainplateXMm": [-270.0]
         }
       ]
     },
@@ -485,10 +485,10 @@
         { "id": "RIG-ST-FORESTAY", "bowspritT": 0.54, "foreMastZMm": 399.0, "diameterMm": 1.4, "catenarySagMm": 2.4, "sailId": "SAIL-FORE-STAYSAIL", "footLengthMm": 108.0 },
         { "id": "RIG-ST-FORETOPSTAY", "bowspritT": 0.78, "foreMastZMm": 529.0, "diameterMm": 1.0, "catenarySagMm": 2.8, "sailId": "SAIL-OUTER-JIB", "footLengthMm": 116.0 },
         { "id": "RIG-ST-FORETOPGALSTAY", "bowspritT": 0.88, "foreMastZMm": 638.0, "diameterMm": 0.8, "catenarySagMm": 2.6, "sailId": null, "footLengthMm": 0.0 },
-        { "id": "RIG-ST-FLYINGJIBSTAY", "bowspritT": 0.97, "foreMastZMm": 716.0, "diameterMm": 0.8, "catenarySagMm": 3.0, "sailId": "SAIL-FLYING-JIB", "footLengthMm": 104.0 }
+        { "id": "RIG-ST-FLYINGJIBSTAY", "bowspritT": 0.97, "foreMastZMm": 728.0, "diameterMm": 0.8, "catenarySagMm": 3.0, "sailId": "SAIL-FLYING-JIB", "footLengthMm": 104.0 }
       ],
       "interMastStays": [
-        { "id": "RIG-ST-MAINSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 434.0, "toMastId": "SPR-MAST-FORE", "toZMm": 222.0, "diameterMm": 1.4, "catenarySagMm": 3.2 },
+        { "id": "RIG-ST-MAINSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 439.0, "toMastId": "SPR-MAST-FORE", "toZMm": 222.0, "diameterMm": 1.4, "catenarySagMm": 2.4 },
         { "id": "RIG-ST-MAINTOPSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 577.0, "toMastId": "SPR-MAST-FORE", "toZMm": 402.0, "diameterMm": 1.0, "catenarySagMm": 3.0 },
         { "id": "RIG-ST-MAINTOPGALSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 700.0, "toMastId": "SPR-MAST-FORE", "toZMm": 528.0, "diameterMm": 0.8, "catenarySagMm": 2.6 },
         { "id": "RIG-ST-MAINROYALSTAY", "fromMastId": "SPR-MAST-MAIN", "fromZMm": 796.0, "toMastId": "SPR-MAST-FORE", "toZMm": 602.0, "diameterMm": 0.5, "catenarySagMm": 2.4 },
@@ -508,10 +508,11 @@
       "boltRopeDiaMm": 0.5,
       "reefPointSpacingMm": 11.0,
       "linenThicknessMm": 0.18,
-      "yardBraceDeg": 10.0,
-      "furledBundleRadiusFactor": 0.052,
+      "yardBraceDeg": 3.0,
+      "furledBundleRadiusFactor": 0.048,
       "gasketSpacingMm": 26.0,
-      "minStayToSailClearanceMm": 1.5
+      "minStayToSailClearanceMm": 1.5,
+      "mizzenTopsailDropOverrideMm": 78.0
     }
   },
   "hullLines": {

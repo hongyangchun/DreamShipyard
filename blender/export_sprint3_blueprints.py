@@ -194,7 +194,7 @@ def build_mast_spar_taper_1to1_svg_and_sheet(spars: list[dict[str, Any]]) -> tup
         f'<rect x="6" y="6" width="{w_mm - 12:.1f}" height="{h_mm - 12:.1f}" fill="none" stroke="#2c241c" stroke-width="0.6"/>',
         f'<rect x="8" y="8" width="{w_mm - 16:.1f}" height="24" fill="#1e242c"/>',
         '<text x="16" y="18.5" font-size="6.8" font-weight="bold" fill="#f2dfc0">DREAMSHIPYARD OBSIDIAN PEARL (1:50) — TRUE 1:1 MAST, BOWSPRIT &amp; SPAR TAPER LOFTING CHART (mm)</text>',
-        '<text x="16" y="27.2" font-size="4.4" fill="#b8c8d8">Print at 100% Actual Size | Verify 100.0 mm Calibration Bar | Sand Beech/Birch Dowels (18..3 mm stock) to Exact Station Diameters</text>',
+        '<text x="16" y="27.2" font-size="4.4" fill="#b8c8d8">Print at 100% Actual Size | Verify 100.0 mm Calibration Bar | Sand Beech/Birch Dowels (18..4 mm stock) to Exact Station Diameters</text>',
     ]
     # Exact 100.0 mm calibration bar (top-right inside header strip)
     bx0, by0 = w_mm - 124.0, 13.0
@@ -332,11 +332,24 @@ def build_sail_cutting_patterns_1to1_svg_and_sheet(sails: list[dict[str, Any]]) 
                 els.append(f'<line x1="{rx0:.2f}" y1="{ry:.2f}" x2="{rx1:.2f}" y2="{ry:.2f}" stroke="#8d5524" stroke-width="0.35"/>')
                 engr.append([(rx0, h_mm - ry), (rx1, h_mm - ry)])
 
-        cx_lbl = 0.5 * (min(p[0] for p in fin_svg) + max(p[0] for p in fin_svg))
-        cy_lbl = 0.45 * min(p[1] for p in fin_svg) + 0.55 * max(p[1] for p in fin_svg)
-        els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl - 2.0:.2f}" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">{sail["id"]}</text>')
-        els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl + 3.4:.2f}" text-anchor="middle" font-size="3.2" fill="#3a404a">{_xml_escape(sail["name"])} | Bolt={sail["boltRopeLengthMm"]:.0f}mm</text>')
-        els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl + 7.6:.2f}" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | {sail["panelCount"]} panels</text>')
+        if sail["type"] == "jib" and len(fin_svg) == 3:
+            # Place jib label cleanly at exact triangle incenter (maximizes margin from all 3 edges!)
+            pa, pb, pc = fin_svg[0], fin_svg[1], fin_svg[2]
+            la = math.hypot(pc[0] - pb[0], pc[1] - pb[1])
+            lb = math.hypot(pc[0] - pa[0], pc[1] - pa[1])
+            lc = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
+            per = max(1e-6, la + lb + lc)
+            cx_lbl = (la * pa[0] + lb * pb[0] + lc * pc[0]) / per
+            cy_lbl = (la * pa[1] + lb * pb[1] + lc * pc[1]) / per
+            els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl - 2.6:.2f}" text-anchor="middle" font-size="3.4" font-weight="bold" fill="#14181e">{sail["id"]}</text>')
+            els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl + 1.4:.2f}" text-anchor="middle" font-size="2.5" fill="#3a404a">{_xml_escape(sail["name"])} | Bolt={sail["boltRopeLengthMm"]:.0f}mm</text>')
+            els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl + 4.8:.2f}" text-anchor="middle" font-size="2.4" fill="#5c2818">+5mm hem | {sail["panelCount"]} panels</text>')
+        else:
+            cx_lbl = 0.5 * (min(p[0] for p in fin_svg) + max(p[0] for p in fin_svg))
+            cy_lbl = 0.45 * min(p[1] for p in fin_svg) + 0.55 * max(p[1] for p in fin_svg)
+            els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl - 2.0:.2f}" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#14181e">{sail["id"]}</text>')
+            els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl + 3.4:.2f}" text-anchor="middle" font-size="3.2" fill="#3a404a">{_xml_escape(sail["name"])} | Bolt={sail["boltRopeLengthMm"]:.0f}mm</text>')
+            els.append(f'<text x="{cx_lbl:.2f}" y="{cy_lbl + 7.6:.2f}" text-anchor="middle" font-size="3.0" fill="#5c2818">+5mm hem | {sail["panelCount"]} panels</text>')
 
         part_obj = Part2D(part_id=sail["id"], category="sail_pattern", thickness_mm=0.0, material="linen_1to1", outer_loop=hem_pdf)
         placed.append(
@@ -465,20 +478,21 @@ def build_standing_rigging_plan_svg(
     els.append(f'<rect x="{rx:.0f}" y="514" width="330" height="320" rx="6" fill="#fcfaf5" stroke="#4a4036" stroke-width="1.4"/>')
     els.append(f'<text x="{rx + 16:.0f}" y="540" font-size="13" font-weight="bold" fill="#1e1a16">MAIN CHANNEL CHAINPLATE DETAIL</text>')
     els.append(f'<text x="{rx + 16:.0f}" y="558" font-size="10.2" fill="#4a4036">Straddles GUN-U4 (-50mm) &amp; clears GUN-U3 (+24.5mm)</text>')
-    ix0, iy0, isc = rx + 215.0, 790.0, 2.55
+    ix0, iy0, isc = rx + 228.0, 790.0, 2.38
     ix = lambda xm: ix0 + xm * isc
     iz = lambda zm: iy0 - (zm - 135.0) * isc
-    els.append(f'<rect x="{ix(-71.0):.1f}" y="{iz(178.5):.1f}" width="{89.0 * isc:.1f}" height="{3.5 * isc:.1f}" fill="#4a3828" stroke="#1e1a16" stroke-width="1.0"/>')
+    main_grp = next(g for g in spec["sprint3RiggingAndSails"]["chainplateLayoutMm"]["groups"] if g["mastId"] == "SPR-MAST-MAIN")
+    ch_x0, ch_x1 = float(main_grp["channelXStartMm"]), float(main_grp["channelXEndMm"])
+    els.append(f'<rect x="{ix(ch_x0):.1f}" y="{iz(178.5):.1f}" width="{(ch_x1 - ch_x0) * isc:.1f}" height="{3.5 * isc:.1f}" fill="#4a3828" stroke="#1e1a16" stroke-width="1.0"/>')
     for gid, gx, gz in (("GUN-U4", -50.0, 155.5), ("GUN-U3", 24.5, 154.5)):
         els.append(f'<rect x="{ix(gx - 8.0):.1f}" y="{iz(gz + 7.5):.1f}" width="{16.0 * isc:.1f}" height="{15.0 * isc:.1f}" fill="#1a1a1a" stroke="#d48814" stroke-width="1.6"/>')
         els.append(f'<text x="{ix(gx):.1f}" y="{iz(gz - 12.0):.1f}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9a5c08">{gid}</text>')
-    main_grp = next(g for g in spec["sprint3RiggingAndSails"]["chainplateLayoutMm"]["groups"] if g["mastId"] == "SPR-MAST-MAIN")
     for cx in list(main_grp["backstayChainplateXMm"]) + list(main_grp["shroudChainplateXMm"]):
         els.append(f'<line x1="{ix(cx):.1f}" y1="{iz(180.5):.1f}" x2="{ix(cx):.1f}" y2="{iz(158.0):.1f}" stroke="#222222" stroke-width="2.4"/>')
-        els.append(f'<circle cx="{ix(cx):.1f}" cy="{iz(182.0):.1f}" r="4.8" fill="#8b5e34" stroke="#1e1a16" stroke-width="1.0"/>')
-        els.append(f'<circle cx="{ix(cx):.1f}" cy="{iz(192.0):.1f}" r="4.8" fill="#8b5e34" stroke="#1e1a16" stroke-width="1.0"/>')
+        els.append(f'<circle cx="{ix(cx):.1f}" cy="{iz(182.0):.1f}" r="4.4" fill="#8b5e34" stroke="#1e1a16" stroke-width="1.0"/>')
+        els.append(f'<circle cx="{ix(cx):.1f}" cy="{iz(192.0):.1f}" r="4.4" fill="#8b5e34" stroke="#1e1a16" stroke-width="1.0"/>')
         els.append(f'<line x1="{ix(cx):.1f}" y1="{iz(182.0):.1f}" x2="{ix(cx):.1f}" y2="{iz(192.0):.1f}" stroke="#2b9348" stroke-width="1.5"/>')
-    els.append(f'<text x="{rx + 16:.0f}" y="818" font-size="10" font-weight="bold" fill="#1a4d2e">Min chainplate-to-lid clearance: &gt;= 2.20 mm (0 hits)</text>')
+    els.append(f'<text x="{rx + 16:.0f}" y="818" font-size="10" font-weight="bold" fill="#1a4d2e">Min chainplate-to-lid clearance: &gt;= 2.00 mm (0 hits)</text>')
 
     # Footer
     els.append('<rect x="34" y="1054" width="1532" height="32" fill="#1a222c"/>')
@@ -505,11 +519,11 @@ def build_running_rigging_plan_svg(
         f'<rect x="16" y="16" width="{w - 32:.0f}" height="{h - 32:.0f}" fill="none" stroke="#2c241c" stroke-width="2.2"/>',
         '<rect x="22" y="22" width="1556" height="58" fill="#1a222c"/>',
         '<text x="40" y="48" font-size="21" font-weight="bold" fill="#f2dfc0">DREAMSHIPYARD OBSIDIAN PEARL (1:50) — RUNNING RIGGING &amp; 68-PIN BELAYING PLAN</text>',
-        '<text x="40" y="69" font-size="12.5" fill="#b8c8d8">46 Bulwark Pins (Sprint 2) + 22 Mast Fife Rail Pins (Sprint 3) = 68 Total Pins  |  84 Wooden Pulley Blocks (bore &gt;= 1.15x line)  |  0 Dangling Ends</text>',
+        f'<text x="40" y="69" font-size="12.5" fill="#b8c8d8">46 Bulwark Pins (Sprint 2) + 22 Mast Fife Rail Pins (Sprint 3) = 68 Total Pins  |  {len(topology["blocks"])} Wooden Pulley Blocks (bore &gt;= 1.15x line)  |  0 Dangling Ends</text>',
     ]
 
-    # --- Panel 1 (Top): Color-Coded Running Rigging Elevation ---
-    ox, oy, sc = 470.0, 560.0, 0.56
+    # --- Panel 1 (Top): Color-Coded Running Rigging Elevation (strictly below heading y=106!) ---
+    ox, oy, sc = 470.0, 566.0, 0.49
     sx = lambda xm: ox + xm * sc
     sz = lambda zm: oy - zm * sc
     els.append('<text x="38" y="106" font-size="13.5" font-weight="bold" fill="#1e1a16">1. RUNNING RIGGING PROFILE — HALYARDS, LIFTS, BRACES, SHEETS &amp; SPANKER VANGS</text>')
@@ -554,9 +568,9 @@ def build_running_rigging_plan_svg(
         ("Pins 01–14  | Fore Bulwark Rail (7P + 7S)", "RAIL-BUL-FORE", "Fore lifts (F1–F4), Fore sheets/tacks, Jib sheets (S)"),
         ("Pins 15–34  | Main Bulwark Rail (10P + 10S)", "RAIL-BUL-MAIN", "Main lifts (M1–M4), Fore &amp; Mizzen braces, Main sheets/tacks"),
         ("Pins 35–46  | Quarterdeck Rail (6P + 6S)", "RAIL-BUL-MIZZEN", "Mizzen lifts (Z1–Z3), Main braces (M1–M4), Spanker sheets &amp; vangs"),
-        ("Pins 47–54  | Fore Mast Fife Rail (8 pins)", "SPR-FIFE-FORE", "Fore yard halyards (F1–F4) + 3 Jib halyards (Staysail, Outer, Flying)"),
-        ("Pins 55–62  | Main Mast Fife Rail (8 pins)", "SPR-FIFE-MAIN", "Main yard halyards (M1–M4) + topsail/topgallant clewlines"),
-        ("Pins 63–68  | Mizzen Mast Fife Rail (6 pins)", "SPR-FIFE-MIZZEN", "Mizzen yard halyards (Z1–Z3) + Spanker Throat &amp; Peak halyards"),
+        ("Pins 47–54  | Fore Mast Fife Rail (8 pins)", "SPR-FIFE-FORE", "Fore halyards (F1–F4), 3 Jib halyards (P/S) &amp; Fore Topsail clewline"),
+        ("Pins 55–62  | Main Mast Fife Rail (8 pins)", "SPR-FIFE-MAIN", "Main yard halyards (M1–M4) + Main Topsail &amp; Topgallant clewlines (P/S)"),
+        ("Pins 63–68  | Mizzen Mast Fife Rail (6 pins)", "SPR-FIFE-MIZZEN", "Mizzen halyards (Z1–Z3), Spanker Throat/Peak halyards &amp; Z2/Z3 clewlines"),
     ]
     for idx_g, (g_title, rid, g_desc) in enumerate(table_groups):
         gy = 204 + idx_g * 56
@@ -566,9 +580,9 @@ def build_running_rigging_plan_svg(
         els.append(f'<text x="{lx + 24:.0f}" y="{gy + 36:.0f}" font-size="10.0" fill="#4a4036">{g_desc}</text>')
         _ = rid
 
-    # --- Panel 3 (Bottom): Top-Down Deck Belaying-Pin Map (All 68 Pins Numbered!) ---
-    els.append('<text x="38" y="612" font-size="13.5" font-weight="bold" fill="#1e1a16">3. TOP-DOWN DECK BELAYING-PIN MAP — ALL 68 PINS NUMBERED (GOLD = 46 BULWARK PINS, RED = 22 MAST FIFE-RAIL PINS)</text>')
-    dox, doy, dsc = 810.0, 825.0, 1.88
+    # --- Panel 3 (Bottom): Top-Down Deck Belaying-Pin Map (All 68 Pins Numbered, generous clearance below heading!) ---
+    els.append('<text x="38" y="596" font-size="13.5" font-weight="bold" fill="#1e1a16">3. TOP-DOWN DECK BELAYING-PIN MAP — ALL 68 PINS NUMBERED (GOLD = 46 BULWARK PINS, RED = 22 MAST FIFE-RAIL PINS)</text>')
+    dox, doy, dsc = 810.0, 834.0, 1.74
     dx_m = lambda xm: dox + xm * dsc
     dy_m = lambda ym: doy - ym * dsc
 
@@ -629,7 +643,7 @@ def build_sprint3_tiled_pdf_bytes(sheets: list[NestedSheet]) -> bytes:
     for sh, n_rows, n_cols in sheet_grids:
         for row in range(n_rows):
             for col in range(n_cols):
-                streams.append(_render_tile_page_stream(sh, row, col, n_rows, n_cols, page_num, total_pages))
+                streams.append(_render_tile_page_stream(sh, row, col, n_rows, n_cols, page_num, total_pages, center_rotated_labels=True))
                 page_num += 1
     return _assemble_pdf_document(streams, "DreamShipyard Obsidian Pearl 1:50 - Sprint 3 Masts, Rigging & Sails (1:1 Tiled A4)")
 
@@ -663,12 +677,12 @@ def build_sprint3_readme(
 
 ## 1. Overview / 总览
 - **Ship / 船型**: *Obsidian Pearl* (`1:50`, `LOA=1040mm`, `Hull=760mm`, `Beam=215.0mm`, `Height=840.0mm`, rakes `2.5° / 4.0° / 6.0°`)
-- **Tapered Masts & Spars / 三段渐细桅杆与帆桁**: `{len(bundle['spars'])}` tapered spars (`SPR-*`) derived from off-the-shelf beech/birch dowel stock (`18, 16, 14, 12, 10, 8, 6, 5, 4, 3 mm`) with full 1:1 sanding templates (`diagrams/mast_spar_taper_1to1.svg`).
+- **Tapered Masts & Spars / 三段渐细桅杆与帆桁**: `{len(bundle['spars'])}` tapered spars (`SPR-*`) derived from off-the-shelf beech/birch dowel stock (`18, 16, 14, 12, 10, 8, 6, 5, 4 mm`; optional `3 mm` for fids) with full 1:1 sanding templates (`diagrams/mast_spar_taper_1to1.svg`).
 - **Directed Rigging Topology / 数学验证索具拓扑图**:
-  - `{st_cnt}` standing lines (`RIG-ST-*`: shrouds, ratlines, 3-hole deadeye lanyards, gunport-clearing chainplates, bobstays, sail-clearing stays, backstays & yard footropes) + `{rn_cnt}` running lines (`RIG-RN-*`: halyards, lifts, braces, sheets, tacks & spanker vangs) = **`{len(topo['lines'])}` total lines**, `0` dangling ends!
+  - `{st_cnt}` standing lines (`RIG-ST-*`: shrouds, ratlines, 3-hole deadeye lanyards, gunport-clearing chainplates, bobstays, sail-clearing stays, backstays & yard footropes) + `{rn_cnt}` running lines (`RIG-RN-*`: halyards, lifts, braces, sheets, tacks, clewlines & spanker vangs) = **`{len(topo['lines'])}` total lines**, `0` dangling ends!
   - `{len(topo['deadeyes'])}` wooden 3-hole deadeyes (`DE-5MM` & `DE-3.5MM`) + `{len(topo['blocks'])}` single/double pulley blocks (`BLK-5MM-*` & `BLK-3.5MM-*`), 100% satisfying `boreMm >= 1.15 × lineDiameterMm`.
-  - **68 Belaying Pins / 68根系索栓**: `46` Sprint 2 bulwark pins + `22` Sprint 3 mast fife rail pins (`8` Fore + `8` Main + `6` Mizzen).
-  - **Zero Collisions / 零穿模验证**: `0` stay-vs-sail intersections in BOTH `full` and `furled` sail modes, `0` chainplate-vs-gunport/lid hits (cleanly clearing both `GUN-U3` and `GUN-U4`), and positive spanker-boom clearance over all 3 stern lanterns.
+  - **68 Belaying Pins / 68根系索栓**: `46` Sprint 2 bulwark pins + `22` Sprint 3 mast fife rail pins (`8` Fore + `8` Main + `6` Mizzen), 100% utilized (`68/68`).
+  - **Zero Collisions / 零穿模验证**: `0` standing or running rigging intersections across ALL `14` sails in BOTH `full` and `furled` sail modes, `0` hull sheer grazes, `0` chainplate-vs-gunport/lid hits (cleanly clearing both `GUN-U3` and `GUN-U4`), all topmast deadeyes seated flush atop fighting tops, and positive spanker-boom clearance (`>= 11.8 mm`) over all 3 stern lanterns.
 - **Dual-Mode Weathered Charcoal-Black Linen Sails / 双模式风化炭黑亚麻帆 (`14` Sails)**:
   - `10` square sails + `3` stay/jib sails + `1` mizzen spanker (`{bundle['sailAreaNetM2']:.3f} m²` net / `{bundle['sailAreaGrossM2']:.3f} m²` w/ `1.20×` waste).
   - Full 1:1 cutting patterns with `+5.0 mm` hem seam allowance (`diagrams/sail_cutting_patterns_1to1.svg`).

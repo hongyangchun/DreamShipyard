@@ -2,9 +2,9 @@
 # 梦想船厂《黑曜珍珠号》(1:50) — 全套双语图文手工制作说明书
 
 > **Scale / 比例**: `1:50` | **LOA / 总长**: `1040.0 mm` | **Hull / 船体长**: `760.0 mm` | **Max Beam / 最大型宽**: `215.0 mm` | **Height / 总高**: `840.0 mm`
-> **Method / 工艺**: Plank-on-Bulkhead (POB) Double-Planked Museum Model (`17` Bulkheads, `28` Guns, `3` Brass Stern Lanterns, `14` Weathered Charcoal-Black Linen Sails, `68` Belaying Pins, `333` Rigging Lines)
+> **Method / 工艺**: Plank-on-Bulkhead (POB) Double-Planked Museum Model (`17` Bulkheads, `28` Guns, `3` Brass Stern Lanterns, `14` Weathered Charcoal-Black Linen Sails, `68` Belaying Pins, `341` Rigging Lines)
 > **Master SSOT / 单一权威数据源**: `shared/ship_spec.json` & `specs/bom_rules.json`
-> **Master Full-Ship BOM / 全船总物料清单**: `blueprints/master/MASTER_BOM.csv` (`949` registered Part IDs, `11` laser sheets, `33` BOM rows, estimated Taobao DIY budget **`¥792.48 RMB`**)
+> **Master Full-Ship BOM / 全船总物料清单**: `blueprints/master/MASTER_BOM.csv` (`965` registered Part IDs, `11` laser sheets, `33` BOM rows, estimated Taobao DIY budget **`¥789.80 RMB`**)
 
 ![Sprint 3 Full Sail Museum Hero](../renders/sprint3/01_full_sail_museum_hero_3q.png)
 
@@ -30,15 +30,15 @@
    - `4` sheets (`5` w/ spare) `600 × 400 × 5.0 mm` Baltic Birch Aircraft Plywood (`SHEET-5MM-01`..`SHEET-5MM-04`) -> Keel spine (`K-01A`, `K-01B`), `17` bulkheads (`BH-01`..`BH-17`), and longitudinal stringers (`STR-UP-PA`..`STR-LO-SB`).
    - `3` sheets (`4` w/ spare) `600 × 400 × 3.0 mm` Basswood/Birch Plywood (`SHEET-3MM-01`..`SHEET-3MM-03`) -> Interlocking building jig (`JIG-BASE-A`, `JIG-BASE-B`, gates) & 4 false sub-decks (`DK-SUB-FC`, `DK-SUB-MAIN`, `DK-SUB-QD`, `DK-SUB-POOP`).
    - `3` sheets (`4` w/ spare) `300 × 200 × 1.0 mm` Swiss Pearwood (`SHEET-1MM-01`..`SHEET-1MM-03`) -> `168` precision parts (28 stepped gun carriage cheeks `ORD-CHK-L01P-A`, stern gallery mullions `STN-WIN-UP`, 6 cutaway deck beams `BEAM-01`..`BEAM-06`, hatches `FIT-HATCH-MAIN`, ladders).
-   - `1` sheet (`2` w/ spare) `300 × 200 × 3.0 mm` Birch/Basswood (`SHEET-RIG-01`) -> `28` mast & rigging fittings (3 D-shaped fighting tops `SPR-TOP-FORE`, `SPR-TOP-MAIN`, `SPR-TOP-MIZZEN`, 4 mast caps `SPR-CAP-MAIN`, 3 crosstrees `SPR-CTREE-MAIN`, 6 shroud channels `SPR-CHAN-MAIN-S`, 3 U-shaped mast fife rails `SPR-FIFE-FORE`, `SPR-FIFE-MAIN`, `SPR-FIFE-MIZZEN`, and 3 rigging alignment jigs `SPR-JIG-DE-5MM`).
+   - `1` sheet (`2` w/ spare) `300 × 200 × 3.0 mm` Birch/Basswood (`SHEET-RIG-01`) -> `28` mast & rigging fittings (3 D-shaped fighting tops `SPR-TOP-FORE`, `SPR-TOP-MAIN`, `SPR-TOP-MIZZEN`, 4 mast caps `SPR-CAP-MAIN`, 3 crosstrees `SPR-CTREE-MAIN`, 6 trestletrees `SPR-TTREE-FORE-P`..`SPR-TTREE-MIZZEN-S`, 6 shroud channels `SPR-CHAN-MAIN-S`, 3 U-shaped mast fife rails `SPR-FIFE-FORE`, `SPR-FIFE-MAIN`, `SPR-FIFE-MIZZEN`, and 3 rigging alignment jigs `SPR-JIG-DE-5MM`).
 2. **Planking Strips & Dowels / 蒙皮木条与桅杆圆棒**:
    - First hull planking: `88` strips `1000 × 5.0 × 1.5 mm` basswood/limewood (`PLK-1-LOWER`).
    - Second hull planking: `109` strips `1000 × 4.0 × 0.6 mm` charred-oak/walnut veneer (`PLK-2-LOWER`) + `4` rubbing wale strips `1000 × 4.5 × 1.2 mm` (`WALE-1`, `WALE-2`).
    - Cambered decks: `90` strips `1000 × 3.5 × 0.5 mm` weathered teak + black caulk thread (`DK-PLK-MAIN`).
-   - Masts & spars: Kiln-dried beech/birch dowel rods (`18, 16, 14 mm` for lower masts/bowsprit + `12, 10, 8, 6, 5, 4, 3 mm` for topmasts, yards, boom & gaff).
+   - Masts & spars: Kiln-dried beech/birch dowel rods (`18, 16, 14 mm` for lower masts/bowsprit + `12, 10, 8, 6, 5, 4 mm` for topmasts, yards, boom & gaff; optional `3 mm` dowel for mast fids).
 3. **Ordnance, Hardware, Cordage & Sailcloth / 舰炮、索具五金、缆绳与黑帆布**:
-   - `16` lower 24-pdr barrels (`ORD-BARREL-L01P`) + `12` upper 12-pdr barrels + `68` antique-brass belaying pins (`46` bulwark + `22` mast fife rails) + `3` hexagonal pierced brass stern lanterns (`STN-LANTERN-PORT`, `STN-LANTERN-CENTER`, `STN-LANTERN-STBD`) + `3V` warm-white micro-LED kit.
-   - `106` 3-hole wooden deadeyes (`DE-5MM` & `DE-3.5MM`, order `92 + 30` w/ spares), `84` wooden single/double pulley blocks (`BLK-5MM-*` & `BLK-3.5MM-*`, order `30 + 67` w/ spares), and waxed rigging cordage in all 7 SSOT diameters (`1.4, 1.2, 1.0, 0.9, 0.8, 0.5, 0.25 mm`, `1.25×` waste factor).
+   - `16` lower 24-pdr barrels (`ORD-BARREL-L01P`) + `12` upper 12-pdr barrels + `68` antique-brass belaying pins (`46` bulwark + `22` mast fife rails, billed once in `BOM-S2-BRASSFIT`) + `3` hexagonal pierced brass stern lanterns (`STN-LANTERN-PORT`, `STN-LANTERN-CENTER`, `STN-LANTERN-STBD`) + `3V` warm-white micro-LED kit.
+   - `106` 3-hole wooden deadeyes (`DE-5MM` & `DE-3.5MM`, order `92 + 30` w/ spares), `92` wooden single/double pulley blocks (`BLK-5MM-*` & `BLK-3.5MM-*`, order `30 + 76` w/ spares), and waxed rigging cordage in all 7 SSOT diameters (`1.4, 1.2, 1.0, 0.9, 0.8, 0.5, 0.25 mm`, `1.25×` waste factor).
    - Fine-weave weathered charcoal-black linen (`0.18 mm`, `1000 × 600 mm`, covers all 14 sails with `+5.0 mm` hem allowance).
 
 ### 0.2 Essential Tools & Mandatory `100.0 mm` Calibration Gate / 必备工具与 100.0 mm 比例校准铁律
@@ -109,7 +109,7 @@
 
 1. **Cut & Frame All 28 Gunports / 开凿并镶框28个炮门**:
    - Cut `16` lower-deck ports (`GUN-L1`..`GUN-L8` P/S, `16 × 15 mm`) and `12` upper-deck ports (`GUN-U1`..`GUN-U6` P/S).
-   - **Critical Alignment Check (`GUN-U3` Polish)**: Verify `GUN-U3` is centered at **`X = +24.5 mm`** (refined from Sprint 0 so its raised lid clears Mainmast 7th and 8th chainplates cleanly by `>= 2.2 mm`). Line all 28 openings with `1.0 mm` pearwood frames (`ORD-PORT-L01P`..`ORD-PORT-U06S`) and fit brass-hinged open lids (`ORD-LID-L01P`..`ORD-LID-U06S`).
+   - **Critical Alignment Check (`GUN-U3` Polish)**: Verify `GUN-U3` is centered at **`X = +24.5 mm`** (refined from Sprint 0 so its raised lid clears Mainmast chainplates cleanly by `>= 20.5 mm`, while all 46 chainplates across all 3 channels clear every gunport/lid by `>= 2.0 mm`). Line all 28 openings with `1.0 mm` pearwood frames (`ORD-PORT-L01P`..`ORD-PORT-U06S`) and fit brass-hinged open lids (`ORD-LID-L01P`..`ORD-LID-U06S`).
 2. **Assemble 28 Stepped Naval Carriages & Breeching Ropes / 组装28座阶梯炮车与制退索**:
    - Pop `56` stepped carriage cheeks (`ORD-CHK-L01P-A/B`..`ORD-CHK-U06S-A/B`) and transoms from `SHEET-1MM-01`..`SHEET-1MM-03`. Assemble with wooden axles, `112` turned truck wheels, and elevation quoins.
    - Seat all 28 blackened-brass barrels (`ORD-BARREL-L01P`..`ORD-BARREL-U06S`) cleanly into their open trunnion cradles, glue all 4 wheels flush onto the cambered decks, and rig curved `1.1 / 0.9 mm` hemp breeching ropes (`ORD-BREECHING-28`) cleanly outboard of the carriage cheeks to bulwark ringbolts.
@@ -126,7 +126,7 @@
 
 1. **Sand Exact Naval Tapers from Dowel Stock / 按 1:1 放样图打磨渐细桅杆与帆桁**:
    - Print `blueprints/sprint3/diagrams/mast_spar_taper_1to1.svg` (or `blueprints/sprint3/pdf/sprint3_masts_rigging_A4_1to1.pdf`) at `100%` scale.
-   - Chuck each beech/birch dowel (`18 / 16 / 14 / 12 / 10 / 8 / 6 / 5 / 4 / 3 mm`) into a slow variable-speed drill and wrap `150 -> 240 -> 400` grit sandpaper strips around the spinning dowel, checking diameters at all 5 taper stations against the 1:1 chart with calipers:
+   - Chuck each beech/birch dowel (`18 / 16 / 14 / 12 / 10 / 8 / 6 / 5 / 4 mm`) into a slow variable-speed drill and wrap `150 -> 240 -> 400` grit sandpaper strips around the spinning dowel, checking diameters at all 5 taper stations against the 1:1 chart with calipers:
      - **Lower Masts**: `SPR-MAST-FORE-LO` (`15.0 -> 11.8 mm`, `16 mm` dowel), `SPR-MAST-MAIN-LO` (`17.0 -> 13.5 mm`, `18 mm` dowel), `SPR-MAST-MIZZEN-LO` (`13.0 -> 10.0 mm`, `14 mm` dowel). File square masthead tenons at the top to key tightly into the mast caps.
      - **Topmasts & Topgallants**: `SPR-MAST-FORE-TM`, `SPR-MAST-MAIN-TM`, `SPR-MAST-MIZZEN-TM` and `SPR-MAST-FORE-TG`, `SPR-MAST-MAIN-TG`, `SPR-MAST-MIZZEN-TG` topped with brass mast trucks.
      - **Bowsprit Assembly**: `SPR-BOWSPRIT` (`14.0 -> 9.5 mm`, steeved at `22.4°`), `SPR-JIBBOOM` (`8.55 -> 4.2 mm`), `SPR-DOLPHIN-STRIKER`, and spritsail yards `SPR-YARD-SPRITSAIL` & `SPR-YARD-SPRITTOP`.
@@ -151,7 +151,7 @@
 1. **Mount Shroud Channels & Gunport-Clearing Chainplates / 安装桅链板与避炮门铁链条**:
    - Glue the 6 laser-cut shroud channels (`SPR-CHAN-FORE-P/S`, `SPR-CHAN-MAIN-P/S`, `SPR-CHAN-MIZZEN-P/S`) flush `4.0 mm` below sheer.
    - Follow `blueprints/sprint3/diagrams/standing_rigging_plan.svg` (Inset 2) and the laser-engraved channel ticks when pinning the lower `5.0 mm` 3-hole deadeyes (`DE-F01P-LO`..`DE-Z05S-LO`) and blackened-brass chainplates (`SPR-CHAINPLATE-01`..):
-     - **Main Channel Straddle Check**: Chainplate #1 (`X = -61.0 mm`) and #2 (`X = -38.5 mm`) cleanly straddle `GUN-U4` (`X = -50.0 mm`), and #8 (`X = +13.8 mm`) clears `GUN-U3` (`X = +24.5 mm`) by `2.2 mm` — **zero gunport or lid interference!**
+     - **Main Channel Straddle Check**: Chainplate #2 (`X = -60.5 mm`) and #3 (`X = -39.0 mm`) cleanly straddle `GUN-U4` (`X = -50.0 mm`), and #8 (`X = -4.5 mm`) sits cleanly aft of `GUN-U3` (`X = +24.5 mm`, `20.5 mm` clearance) — **zero gunport or lid interference across all 46 chainplates (`>= 2.0 mm` min clearance)!**
 2. **Seize Lower Shrouds & Reeve Lanyards / 绑扎下桅侧支索与穿绕张紧索**:
    - Loop `1.2 mm` tarred black shrouds (Fore/Main) and `0.9 mm` (Mizzen) in pairs over the mastheads (`RIG-ST-SHROUD-M01S`..).
    - Use the laser-cut alignment jig **`SPR-JIG-DE-5MM`** (`8.8 mm` exact center-to-center spacing) to hold each upper deadeye (`DE-M01S-UP`) in a crisp horizontal line above its lower deadeye (`DE-M01S-LO`), seize the shroud around the upper deadeye, then reeve `0.5 mm` tan hemp lanyard (`RIG-ST-LANYARD-M01S`, `bore = 0.70 mm = 1.40×` line dia) cleanly through all 3 holes!
@@ -159,8 +159,8 @@
    - Tape a printed `9.5 mm` spacing grid (or hold `SPR-JIG-RATLINE`) behind each shroud fan and tie `0.25 mm` tarred black ratlines (`RIG-ST-RAT-MS-01`..`14`) using clove hitches with a tiny drop of diluted PVA on each knot.
 4. **Rig Bobstays, Fore Stays, Inter-Mast Stays & Backstays / 架设首斜桅拉索与零穿帆桅间支索**:
    - Rig heavy `1.4 / 1.0 / 0.8 mm` bobstay and martingale stays (`RIG-ST-BOBSTAY`, `RIG-ST-MARTINGALE-BACK`, `RIG-ST-MARTINGALE-FORE`) under the bowsprit and dolphin striker first to counterbalance the foremast pull.
-   - Rig ALL 4 fore stays (`RIG-ST-FORESTAY` at `Z=399`, `RIG-ST-FORETOPSTAY` at `Z=529`, `RIG-ST-FORETOPGALSTAY` at `Z=638`, `RIG-ST-FLYINGJIBSTAY` at `Z=716`) and ALL 7 inter-mast stays (`RIG-ST-MAINSTAY`, `RIG-ST-MAINTOPSTAY`, `RIG-ST-MAINTOPGALSTAY`, `RIG-ST-MAINROYALSTAY`, `RIG-ST-MIZZENSTAY`, `RIG-ST-MIZZENTOPSTAY`, `RIG-ST-MIZZENROYALSTAY`) strictly to the exact collar heights in `blueprints/sprint3/diagrams/standing_rigging_plan.svg`. Every stay passes cleanly through an open inter-sail corridor (**`>= 5.89 mm` clearance in full sail, `>= 3.95 mm` in furled mode — 0 sail clips!**).
-   - Finish with topmast shrouds (`3.5 mm` deadeyes `DE-TM-M1S` with `SPR-JIG-DE-3.5MM` & `0.25 mm` lanyards), crosstree standing backstays (`0.8 mm`), and yard footropes (`0.25 mm`).
+   - Rig ALL 4 fore stays (`RIG-ST-FORESTAY` at `Z=399`, `RIG-ST-FORETOPSTAY` at `Z=529`, `RIG-ST-FORETOPGALSTAY` at `Z=638`, `RIG-ST-FLYINGJIBSTAY` at `Z=728`) and ALL 7 inter-mast stays (`RIG-ST-MAINSTAY`, `RIG-ST-MAINTOPSTAY`, `RIG-ST-MAINTOPGALSTAY`, `RIG-ST-MAINROYALSTAY`, `RIG-ST-MIZZENSTAY`, `RIG-ST-MIZZENTOPSTAY`, `RIG-ST-MIZZENROYALSTAY`) strictly to the exact collar heights in `blueprints/sprint3/diagrams/standing_rigging_plan.svg`. Every standing AND running rigging line clears ALL `14` sails cleanly in BOTH `full` and `furled` modes (**`0` sail clips!**).
+   - Finish with topmast shrouds (`3.5 mm` deadeyes `DE-TM-M1S` seated flush atop the fighting top rims with `SPR-JIG-DE-3.5MM` & `0.25 mm` lanyards), crosstree standing backstays (`0.8 mm`), and yard footropes (`0.25 mm`).
 
 ---
 
@@ -171,20 +171,20 @@
 
 ### 7.1 Choose Your Display Mode: Full Sail vs. Furled (Brailed) / 展示模式选择：满帆 vs 收帆
 - **Mode A — Full Weathered Charcoal-Black Sails (`full`)**: Dramatic museum silhouette showcasing all `14` billowed weathered charcoal-black linen sails (`SAIL-F1`..`SAIL-F4`, `SAIL-M1`..`SAIL-M4`, `SAIL-Z2`, `SAIL-Z3`, `SAIL-FORE-STAYSAIL`, `SAIL-OUTER-JIB`, `SAIL-FLYING-JIB`, `SAIL-SPANKER`).
-- **Mode B — Furled / Brailed Rigging Showcase (`furled`)**: Sails neatly folded, bunted, and lashed with gasket bands tightly under each yard and along the spanker boom (`renders/sprint3/02_furled_sail_rigging_showcase_3q.png`), leaving the entire deck, `28` guns, cutaway, fighting tops, `84` wooden blocks, and `333`-line rigging spiderweb 100% unobstructed!
+- **Mode B — Furled / Brailed Rigging Showcase (`furled`)**: Sails neatly folded, bunted, and lashed with gasket bands tightly under each yard and along the spanker boom (`renders/sprint3/02_furled_sail_rigging_showcase_3q.png`), leaving the entire deck, `28` guns, cutaway, fighting tops, `92` wooden blocks, and `341`-line rigging spiderweb 100% unobstructed!
 
 ### 7.2 Sewing & Bending the 14 Black Linen Sails / 缝制与挂装14面炭黑亚麻帆
 1. Print `blueprints/sprint3/diagrams/sail_cutting_patterns_1to1.svg` (or `blueprints/sprint3/pdf/sprint3_masts_rigging_A4_1to1.pdf`) at `100%` scale.
 2. Trace each of the 14 sails onto fine-weave charcoal-black linen along the **dashed `+5.0 mm` outer hem cut line**, fold and press a crisp `5.0 mm` perimeter hem (sealed lightly with diluted PVA to prevent fraying), machine- or hand-stitch vertical cloth panel lines every `18.0 mm`, add reef-point rows, and whip a `0.5 mm` bolt-rope tightly around all edges (forming small cringle eyes at the corners).
 3. **Full Mode Billowing Trick / 满帆鼓风定型秘诀**: Mist each completed sail with diluted white glue (`1:4` PVA:water) and drape over a gently curved foam cylinder until dry so the sail holds a permanent, lifelike wind-filled belly!
-4. Bend the 10 square sails flush under their yards with jackstay robands (zero daylight gap), clip the 3 jibs (`SAIL-FORE-STAYSAIL`, `SAIL-OUTER-JIB`, `SAIL-FLYING-JIB`) directly to their fore stays with wire/thread hanks, and lace `SAIL-SPANKER` along the mizzen mast hoops, gaff, and boom (confirming the spanker boom clears the center stern lantern `STN-LANTERN-CENTER` by `>= 14 mm`!).
+4. Bend the 10 square sails flush under their yards with jackstay robands (zero daylight gap), clip the 3 jibs (`SAIL-FORE-STAYSAIL`, `SAIL-OUTER-JIB`, `SAIL-FLYING-JIB`) directly to their fore stays with wire/thread hanks, and lace `SAIL-SPANKER` along the mizzen mast hoops, gaff, and boom (confirming the spanker boom clears the center stern lantern `STN-LANTERN-CENTER` by `>= 11.8 mm` (`~12–13 mm`)!).
 
 ### 7.3 Running Rigging & 68-Pin Belaying Chart / 动索穿绕与68根系索栓分布图
-- Follow `blueprints/sprint3/diagrams/running_rigging_plan.svg` step by step, pre-strop all `84` wooden pulley blocks (`BLK-5MM-S/D` bore `1.10 mm` for `0.5–0.8 mm` lines, `BLK-3.5MM-S/D` bore `0.75 mm` for `0.25–0.5 mm` lines — every block satisfies `boreMm >= 1.15 × lineDia`):
-  1. **Halyards (`RIG-RN-HAL-SPR-YARD-M1`..)** -> Hoist yards through masthead blocks (`BLK-HAL-SPR-YARD-M1`) and belay to the **`22` Mast Fife Rail pins** (`PIN-FIFE-F1`..`PIN-FIFE-Z6`, pins `#47–#68`).
+- Follow `blueprints/sprint3/diagrams/running_rigging_plan.svg` step by step, pre-strop all `92` wooden pulley blocks (`BLK-5MM-S/D` bore `1.10 mm` for `0.5–0.8 mm` lines, `BLK-3.5MM-S/D` bore `0.75 mm` for `0.25–0.5 mm` lines — every block satisfies `boreMm >= 1.15 × lineDia`):
+  1. **Halyards & Clewlines (`RIG-RN-HAL-SPR-YARD-M1`..)** -> Hoist yards, jibs (distributed across both port & starboard fore fife pins), and square-sail clewlines through masthead blocks (`BLK-HAL-SPR-YARD-M1`) and belay to all **`22` Mast Fife Rail pins** (`PIN-FIFE-F1`..`PIN-FIFE-Z6`, pins `#47–#68`).
   2. **Yard Lifts (`RIG-RN-LIFT-SPR-YARD-M1-S`..)** -> Level every yardarm symmetrically through masthead lift blocks to own-mast bulwark pinrails (`PIN-BUL-FP1`..`PIN-BUL-ZS6`).
-  3. **Yard Braces (`RIG-RN-BRACE-SPR-YARD-M1-S`..)** -> Brace all 11 square yards uniformly at **`10.0°`** to catch the quartering breeze, leading through adjacent-mast brace blocks to bulwark pinrails.
-  4. **Sheets, Tacks, Jib Sheets & Spanker Vangs (`RIG-RN-SHEET-SAIL-M1-S`, `RIG-RN-SPANKER-VANG-S`)** -> Lead sail clews and gaff vangs cleanly to their numbered bulwark pins (`#1–#46`). Finish every belayed pin with a realistic pre-coiled miniature rope hank draped neatly over the pin head!
+  3. **Yard Braces (`RIG-RN-BRACE-SPR-YARD-M1-S`..)** -> Brace all 11 square yards uniformly at **`3.0°`** to catch the quartering breeze while preserving crisp positive clearance from every shroud and backstay, leading through adjacent-mast brace blocks to bulwark pinrails.
+  4. **Sheets, Tacks, Jib Sheets & Spanker Vangs (`RIG-RN-SHEET-SAIL-M1-S`, `RIG-RN-SPANKER-VANG-S`)** -> Lead sail clews and gaff vangs cleanly over caprail fairleads (zero hull sheer grazing) to their numbered bulwark pins (`#1–#46`). Finish every belayed pin with a realistic pre-coiled miniature rope hank draped neatly over the pin head!
 
 ---
 

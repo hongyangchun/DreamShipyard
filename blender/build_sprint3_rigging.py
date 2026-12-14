@@ -378,22 +378,24 @@ def _build_rigging_hardware_and_lines(
         px, py, pz = pin["posMm"]
         append_tapered_cylinder_bm(bm_coil, Vector(pt_mm_to_m(px, py, pz - 1.0)), Vector(pt_mm_to_m(px, py, pz + 0.8)), mm_to_m(1.35), mm_to_m(1.15), segments=8)
 
-    o_de = finish_bmesh_object(bm_de, "DE-DEADEYES-106", col_hw, mats["Mat_S3_BlockWood"], smooth=False)
+    o_de = finish_bmesh_object(bm_de, f"DE-DEADEYES-{len(de_ids)}", col_hw, mats["Mat_S3_BlockWood"], smooth=False)
     _tag_part_ids(o_de, de_ids)
-    o_blk = finish_bmesh_object(bm_blk, "BLK-BLOCKS-84", col_hw, mats["Mat_S3_BlockWood"], smooth=False)
+    o_blk = finish_bmesh_object(bm_blk, f"BLK-BLOCKS-{len(blk_ids)}", col_hw, mats["Mat_S3_BlockWood"], smooth=False)
     _tag_part_ids(o_blk, blk_ids)
     o_cp = finish_bmesh_object(bm_cp, "SPR-CHAINPLATES", col_hw, mats["Mat_S3_BlackIron"], smooth=False)
     _tag_part_ids(o_cp, cp_ids)
     o_cl = finish_bmesh_object(bm_coil, "RIG-BELAYING-COILS", col_hw, mats["Mat_S3_RunningRope"], smooth=True)
     _tag_part_ids(o_cl, ["RIG-RN-HAL-SPR-YARD-M1"])
 
-    # 4. Standing Rigging (split into Stays, Shrouds/Ratlines/Backstays, and 3-Strand Tan Lanyards!)
+    # 4. Standing Rigging (split into Stays, Shrouds/Ratlines/Backstays, Footropes, and 3-Strand Tan Lanyards!)
     bm_stays = bmesh.new()
     bm_shrouds = bmesh.new()
+    bm_footropes = bmesh.new()
     bm_lanyards = bmesh.new()
     bm_running = bmesh.new()
     stay_ids: list[str] = []
     shroud_ids: list[str] = []
+    footrope_ids: list[str] = []
     lanyard_ids: list[str] = []
     running_ids: list[str] = []
 
@@ -412,6 +414,9 @@ def _build_rigging_hardware_and_lines(
             elif sub in ("stay", "bobstay"):
                 append_tube_along_points_bm(bm_stays, pts_m, r_m, r_m, segments=6, cap_ends=True)
                 stay_ids.append(ln["id"])
+            elif sub == "footrope":
+                append_tube_along_points_bm(bm_footropes, pts_m, r_m, r_m, segments=5, cap_ends=True)
+                footrope_ids.append(ln["id"])
             else:
                 append_tube_along_points_bm(bm_shrouds, pts_m, r_m, r_m, segments=5, cap_ends=True)
                 shroud_ids.append(ln["id"])
@@ -423,6 +428,8 @@ def _build_rigging_hardware_and_lines(
     _tag_part_ids(o_st, stay_ids)
     o_sh = finish_bmesh_object(bm_shrouds, "RIG-STANDING-SHROUDS-RATLINES", col_st, mats["Mat_S3_StandingRope"], smooth=True)
     _tag_part_ids(o_sh, shroud_ids)
+    o_fr = finish_bmesh_object(bm_footropes, "RIG-STANDING-FOOTROPES", col_st, mats["Mat_S3_StandingRope"], smooth=True)
+    _tag_part_ids(o_fr, footrope_ids)
     o_ln = finish_bmesh_object(bm_lanyards, "RIG-STANDING-LANYARDS", col_st, mats["Mat_S3_RunningRope"], smooth=True)
     _tag_part_ids(o_ln, lanyard_ids)
     o_rn = finish_bmesh_object(bm_running, "RIG-RUNNING-ALL", col_rn, mats["Mat_S3_RunningRope"], smooth=True)
@@ -510,7 +517,6 @@ def _build_dual_mode_sails(
     cb, sb = math.cos(brace_rad), math.sin(brace_rad)
 
     bm_full_trim = bmesh.new()
-    bm_furl_cloth = bmesh.new()
     bm_furl_gaskets = bmesh.new()
     all_sail_ids = [s["id"] for s in sails]
 
@@ -535,38 +541,15 @@ def _build_dual_mode_sails(
             for edge_pts in (grid[0], grid[-1], [r[0] for r in grid], [r[-1] for r in grid]):
                 append_tube_along_points_bm(bm_full_trim, [pt_mm_to_m(*p) for p in edge_pts], mm_to_m(0.32), mm_to_m(0.32), segments=5, cap_ends=True)
         elif stype == "jib":
-            p_t, p_h, p_c = Vector(sl["tackMm"]), Vector(sl["headMm"]), Vector(sl["clewMm"])
-            nu, nv = 10, 9
-            grid_j: list[list[tuple[float, float, float]]] = []
-            for iv in range(nv):
-                v = iv / (nv - 1)
-                row = []
-                for iu in range(nu):
-                    u = iu / (nu - 1)
-                    # Keep slight 0.4mm nonzero width at head so tip is non-degenerate manifold!
-                    base = (1.0 - v * 0.96) * p_t.lerp(p_c, u) + (v * 0.96) * p_h
-                    belly_y = -15.0 * math.sin(math.pi * u) * math.sin(math.pi * v) * (1.0 - 0.35 * v)
-                    row.append((base.x, base.y + belly_y, base.z))
-                grid_j.append(row)
-            _create_manifold_uv_cloth_object(f"Full_{sid}", grid_j, 0.50, col_full, mat_sail, sid)
+            p_t, p_h = Vector(sl["tackMm"]), Vector(sl["headMm"])
+            _create_manifold_uv_cloth_object(f"Full_{sid}", sl["fullGridMm"], 0.50, col_full, mat_sail, sid)
             s_dir = (p_h - p_t).normalized()
             for k in range(7):
                 pk = p_t.lerp(p_h, 0.08 + 0.84 * (k / 6.0))
                 append_tapered_cylinder_bm(bm_full_trim, Vector(pt_mm_to_m(*(pk - s_dir * 0.8))), Vector(pt_mm_to_m(*(pk + s_dir * 0.8))), mm_to_m(1.3), mm_to_m(1.3), segments=6)
         elif stype == "spanker":
-            p_t, p_c, p_th, p_pk = Vector(sl["tackMm"]), Vector(sl["clewMm"]), Vector(sl["throatMm"]), Vector(sl["peakMm"])
-            nu, nv = 11, 9
-            grid_s: list[list[tuple[float, float, float]]] = []
-            for iv in range(nv):
-                v = iv / (nv - 1)
-                row = []
-                pl, pr = p_t.lerp(p_th, v), p_c.lerp(p_pk, v)
-                for iu in range(nu):
-                    u = iu / (nu - 1)
-                    pt = pl.lerp(pr, u)
-                    row.append((pt.x, pt.y - 20.0 * math.sin(math.pi * u) * math.sin(math.pi * v), pt.z))
-                grid_s.append(row)
-            _create_manifold_uv_cloth_object(f"Full_{sid}", grid_s, 0.55, col_full, mat_sail, sid)
+            p_t, p_th = Vector(sl["tackMm"]), Vector(sl["throatMm"])
+            _create_manifold_uv_cloth_object(f"Full_{sid}", sl["fullGridMm"], 0.55, col_full, mat_sail, sid)
             miz = next(m for m in spec["mastsAndSpars"]["masts"] if m["id"] == "SPR-MAST-MIZZEN")
             for k in range(6):
                 zk = lerp(p_t.z + 6.0, p_th.z - 6.0, k / 5.0)
@@ -585,12 +568,15 @@ def _build_dual_mode_sails(
             # Slight authentic bunt bulge toward center of yard
             bunt_z = -0.35 * rf * math.sin(math.pi * t)
             f_pts.append(pt_mm_to_m(pt.x, pt.y, pt.z + bunt_z))
-        # Tapered ends + fuller center bunt
+        # Tapered ends + fuller center bunt (individual watertight mesh per sail for exact BVHTree QA)
+        bm_furl_one = bmesh.new()
         for k in range(seg_n - 1):
             t0, t1 = k / (seg_n - 1), (k + 1) / (seg_n - 1)
-            r0 = rf * (0.58 + 0.48 * math.sin(math.pi * t0))
-            r1 = rf * (0.58 + 0.48 * math.sin(math.pi * t1))
-            append_tapered_cylinder_bm(bm_furl_cloth, Vector(f_pts[k]), Vector(f_pts[k + 1]), mm_to_m(r0), mm_to_m(r1), segments=10, cap_ends=True)
+            r0 = rf * (0.58 + 0.42 * math.sin(math.pi * t0))
+            r1 = rf * (0.58 + 0.42 * math.sin(math.pi * t1))
+            append_tapered_cylinder_bm(bm_furl_one, Vector(f_pts[k]), Vector(f_pts[k + 1]), mm_to_m(r0), mm_to_m(r1), segments=10, cap_ends=True)
+        o_f_one = finish_bmesh_object(bm_furl_one, f"Furled_{sid}", col_furl, mat_sail, smooth=True)
+        _tag_part_ids(o_f_one, [sid])
         # Crisp tan hemp gasket bands lashing the furled bundle cleanly onto its spar
         dir_v = (p1 - p0)
         b_len = dir_v.length
@@ -600,13 +586,11 @@ def _build_dual_mode_sails(
             for g in range(n_gask):
                 tg = 0.10 + 0.80 * (g / max(1, n_gask - 1))
                 pg = p0.lerp(p1, tg)
-                rg = rf * (0.58 + 0.48 * math.sin(math.pi * tg)) + 0.45
+                rg = rf * (0.58 + 0.42 * math.sin(math.pi * tg)) + 0.40
                 append_tapered_cylinder_bm(bm_furl_gaskets, Vector(pt_mm_to_m(*(pg - u_dir * 0.8))), Vector(pt_mm_to_m(*(pg + u_dir * 0.8))), mm_to_m(rg), mm_to_m(rg), segments=10, cap_ends=True)
 
     o_ft = finish_bmesh_object(bm_full_trim, "SAIL-FULL-BOLTROPES-AND-TIES", col_full, mat_rope, smooth=False)
     _tag_part_ids(o_ft, all_sail_ids)
-    o_fc = finish_bmesh_object(bm_furl_cloth, "SAIL-FURLED-BUNDLES-14", col_furl, mat_sail, smooth=True)
-    _tag_part_ids(o_fc, all_sail_ids)
     o_fg = finish_bmesh_object(bm_furl_gaskets, "SAIL-FURLED-GASKETS", col_furl, mat_rope, smooth=False)
     _tag_part_ids(o_fg, all_sail_ids)
     _ = mat_iron

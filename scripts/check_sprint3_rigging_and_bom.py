@@ -66,7 +66,9 @@ from sprint3_rigging import (
     build_rigging_topology,
     check_chainplate_vs_gunport_clearances,
     check_mast_subdeck_and_partner_concentricity,
+    check_sail_2d_vs_3d_patterns,
     check_stay_vs_sail_clearances,
+    check_topmast_deadeye_seating,
     nest_sprint3_rigging_sheet,
     solve_all_sails,
     solve_spar_taper_tables,
@@ -130,6 +132,11 @@ def _audit_topology_and_bores(spec: dict[str, Any], topo: dict[str, Any], errors
                 if ratio < min_ratio - 1e-6:
                     errors.append(f"Deadeye `{did}` bore {de['boreMm']}mm too tight for lanyard `{lid}` dia {dia}mm")
 
+    used_pins = {ln["toNode"] for ln in topo["lines"] if ln["category"] == "running"}
+    unused_pins = sorted(pin_ids - used_pins)
+    if unused_pins:
+        errors.append(f"Unused belaying pins with zero running lines attached: {unused_pins}")
+
     return {
         "standingLines": standing_cnt,
         "runningLines": running_cnt,
@@ -137,6 +144,7 @@ def _audit_topology_and_bores(spec: dict[str, Any], topo: dict[str, Any], errors
         "deadeyes": len(topo["deadeyes"]),
         "blocks": len(topo["blocks"]),
         "pins": len(pins),
+        "usedPins": len(used_pins),
         "minBoreRatio": round(min_bore_ratio, 3),
     }
 
@@ -154,6 +162,12 @@ def _audit_clearances_and_spars(
 
     min_cp, cv = check_chainplate_vs_gunport_clearances(spec, hull, topo)
     errors.extend(cv)
+
+    max_tm_err, tmv = check_topmast_deadeye_seating(spec, topo)
+    errors.extend(tmv)
+
+    max_pat_err, pv = check_sail_2d_vs_3d_patterns(sails)
+    errors.extend(pv)
 
     max_ecc, ev = check_mast_subdeck_and_partner_concentricity(spec, hull)
     errors.extend(ev)
@@ -187,6 +201,8 @@ def _audit_clearances_and_spars(
         "minStayFullMm": min_full,
         "minStayFurledMm": min_furl,
         "minChainplateMm": min_cp,
+        "maxTopmastDeErrMm": max_tm_err,
+        "maxSailPatternErrMm": max_pat_err,
         "minBoomLanternMm": round(min_lan_clr, 2),
         "maxMastEccMm": max_ecc,
         "sparCount": len(spars),
@@ -319,14 +335,22 @@ def _audit_master_bom_and_manual(topo: dict[str, Any], errors: list[str]) -> dic
     with open(m_json, "r", encoding="utf-8") as h:
         man = json.load(h)
     bom_ids: set[str] = set()
+    bom_rows_by_id: dict[str, dict[str, str]] = {}
     total_cny = 0.0
     with open(m_csv, "r", encoding="utf-8", newline="") as h:
         for row in csv.DictReader(h):
             iid = row["item_id"].strip()
             bom_ids.add(iid)
+            bom_rows_by_id[iid] = row
             total_cny += float(row["est_subtotal_cny"])
             if float(row["net_qty"]) <= 0 or float(row["recommended_qty_with_spare"]) <= 0:
                 errors.append(f"MASTER_BOM {iid} has non-positive quantity")
+
+    # P1-3 Zero Double-Counting Guardrail: 22 fife-rail belaying pins are billed once in BOM-S2-BRASSFIT
+    cp_cnt = sum(1 for d in topo["deadeyes"] if d.get("chainplateXMm") is not None and d["role"] in ("lower_channel_deadeye", "backstay_deadeye"))
+    cp_row = bom_rows_by_id.get("BOM-S3-CHAINPLATES")
+    if cp_row is None or int(round(float(cp_row["net_qty"]))) != cp_cnt:
+        errors.append(f"MASTER_BOM BOM-S3-CHAINPLATES net_qty must equal {cp_cnt} (no duplicate fife-rail pins), got {cp_row['net_qty'] if cp_row else None}")
 
     if not (500.0 <= total_cny <= 900.0):
         errors.append(f"MASTER_BOM estimated Taobao cost {total_cny:.2f} RMB outside target [500, 900] RMB")
@@ -339,6 +363,8 @@ def _audit_master_bom_and_manual(topo: dict[str, Any], errors: list[str]) -> dic
             errors.append(f"Duplicate Part ID in master_manifest.json: {pid}")
         all_part_ids.add(pid)
         bid = str(p["bomItemId"])
+        if pid.startswith("PIN-FIFE-") and bid != "BOM-S2-BRASSFIT":
+            errors.append(f"Fife-rail pin `{pid}` must map to BOM-S2-BRASSFIT (no double-count), got `{bid}`")
         if bid not in bom_ids:
             errors.append(f"Master part `{pid}` maps to unknown BOM ID `{bid}`")
         used_boms.add(bid)
@@ -426,8 +452,9 @@ def main() -> int:
     print(
         f"OK: Sprint 3 rigging, sails, SHEET-RIG-01, Master BOM & Build Manual audit passed "
         f"({t['totalLines']} lines [{t['standingLines']}st/{t['runningLines']}rn], {t['deadeyes']} DE, {t['blocks']} BLK, "
-        f"{t['pins']} pins [46+22], minBoreRatio={t['minBoreRatio']:.2f}x; "
-        f"stayClr(full={c['minStayFullMm']:.2f}mm/furl={c['minStayFurledMm']:.2f}mm), cpClr={c['minChainplateMm']:.2f}mm, "
+        f"{t['usedPins']}/{t['pins']} pins [46+22], minBoreRatio={t['minBoreRatio']:.2f}x; "
+        f"rigClr(full={c['minStayFullMm']:.2f}mm/furl={c['minStayFurledMm']:.2f}mm), cpClr={c['minChainplateMm']:.2f}mm, "
+        f"tmDeErr={c['maxTopmastDeErrMm']:.4f}mm, sailPatErr={c['maxSailPatternErrMm']:.4f}mm, "
         f"boomLanClr={c['minBoomLanternMm']:.2f}mm, mastEcc={c['maxMastEccMm']:.4f}mm; "
         f"SHEET-RIG-01={sh['sheetParts']} parts minGap={sh['minGapMm']:.2f}mm minBr={sh['minBridgeMm']:.2f}mm err={sh['max1to1ErrMm']:.4f}mm; "
         f"Master={ma['totalParts']} parts / {ma['totalBom']} BOM / ¥{ma['totalCny']:.2f} RMB; Manual={ma['manualFiles']} files & {ma['manualPartIds']} IDs verified)."

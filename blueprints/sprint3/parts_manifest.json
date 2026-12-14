@@ -11,32 +11,32 @@
   "sparCount": 27,
   "sailCount": 14,
   "standingLineCount": 246,
-  "runningLineCount": 87,
+  "runningLineCount": 95,
   "deadeyeCount": 106,
-  "blockCount": 84,
+  "blockCount": 92,
   "belayingPinCounts": {
     "bulwark": 46,
     "fifeRail": 22,
     "total": 68
   },
   "clearancesMm": {
-    "minStayVsSailFullMm": 5.89,
-    "minStayVsSailFurledMm": 3.95,
-    "minChainplateVsGunportMm": 2.2,
+    "minStayVsSailFullMm": 1.93,
+    "minStayVsSailFurledMm": 2.07,
+    "minChainplateVsGunportMm": 2.0,
     "maxMastConcentricityErrMm": 0.0004
   },
   "cordageMetersByDia": {
     "1.4": 0.75,
-    "1.2": 7.45,
+    "1.2": 7.48,
     "1.0": 1.08,
-    "0.9": 1.6,
-    "0.8": 6.94,
-    "0.5": 26.52,
-    "0.25": 28.2
+    "0.9": 1.55,
+    "0.8": 6.89,
+    "0.5": 25.7,
+    "0.25": 31.59
   },
-  "sailAreaNetM2": 0.291,
-  "sailAreaGrossM2": 0.349,
-  "totalRegisteredPartIds": 661,
+  "sailAreaNetM2": 0.289,
+  "sailAreaGrossM2": 0.347,
+  "totalRegisteredPartIds": 677,
   "totalBomItems": 17,
   "sheets": [
     {
@@ -48,7 +48,7 @@
       "marginMm": 6.0,
       "partSpacingMm": 3.0,
       "partCount": 28,
-      "utilizationPct": 36.66,
+      "utilizationPct": 35.52,
       "calibrationBoxMm": [
         194.0,
         172.0,
@@ -1493,6 +1493,12 @@
       "bomItemId": "BOM-S3-BLOCKS-3.5MM"
     },
     {
+      "partId": "BLK-CLEW-SAIL-F2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
       "partId": "BLK-SHEET-SAIL-F3-P",
       "category": "block",
       "source": "BLK-3.5MM-S",
@@ -1541,6 +1547,18 @@
       "bomItemId": "BOM-S3-BLOCKS-3.5MM"
     },
     {
+      "partId": "BLK-CLEW-SAIL-M2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-CLEW-SAIL-M2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
       "partId": "BLK-SHEET-SAIL-M3-P",
       "category": "block",
       "source": "BLK-3.5MM-S",
@@ -1548,6 +1566,18 @@
     },
     {
       "partId": "BLK-SHEET-SAIL-M3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-CLEW-SAIL-M3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-CLEW-SAIL-M3-S",
       "category": "block",
       "source": "BLK-3.5MM-S",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM"
@@ -1577,6 +1607,18 @@
       "bomItemId": "BOM-S3-BLOCKS-3.5MM"
     },
     {
+      "partId": "BLK-CLEW-SAIL-Z2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-CLEW-SAIL-Z2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
       "partId": "BLK-SHEET-SAIL-Z3-P",
       "category": "block",
       "source": "BLK-3.5MM-S",
@@ -1584,6 +1626,12 @@
     },
     {
       "partId": "BLK-SHEET-SAIL-Z3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-CLEW-SAIL-Z3-S",
       "category": "block",
       "source": "BLK-3.5MM-S",
       "bomItemId": "BOM-S3-BLOCKS-3.5MM"
@@ -1931,7 +1979,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 227.29,
+      "lengthMm": 229.63,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -1947,7 +1995,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 224.56,
+      "lengthMm": 227.35,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -1963,7 +2011,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 221.85,
+      "lengthMm": 225.07,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -1979,7 +2027,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 219.29,
+      "lengthMm": 222.8,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -1995,7 +2043,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 217.06,
+      "lengthMm": 220.64,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2011,7 +2059,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 215.19,
+      "lengthMm": 218.67,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2027,7 +2075,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 213.53,
+      "lengthMm": 217.0,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2035,7 +2083,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 53.96,
+      "lengthMm": 45.07,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2043,7 +2091,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 51.06,
+      "lengthMm": 42.41,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2051,7 +2099,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 48.15,
+      "lengthMm": 39.75,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2059,7 +2107,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 45.24,
+      "lengthMm": 37.1,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2067,7 +2115,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 42.34,
+      "lengthMm": 34.44,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2075,7 +2123,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 39.43,
+      "lengthMm": 31.78,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2083,7 +2131,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 36.53,
+      "lengthMm": 29.13,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2091,7 +2139,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 33.63,
+      "lengthMm": 26.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2099,7 +2147,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 30.74,
+      "lengthMm": 23.82,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2107,7 +2155,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 27.85,
+      "lengthMm": 21.17,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2115,7 +2163,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 24.96,
+      "lengthMm": 18.52,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2123,7 +2171,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 22.09,
+      "lengthMm": 15.88,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2131,7 +2179,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 19.22,
+      "lengthMm": 13.24,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2139,7 +2187,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 16.38,
+      "lengthMm": 10.62,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2155,7 +2203,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 184.29,
+      "lengthMm": 181.24,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2171,7 +2219,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 184.37,
+      "lengthMm": 181.24,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2187,7 +2235,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 184.6,
+      "lengthMm": 181.28,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2195,7 +2243,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 422.48,
+      "lengthMm": 423.89,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2211,7 +2259,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 227.29,
+      "lengthMm": 229.63,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2227,7 +2275,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 224.56,
+      "lengthMm": 227.35,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2243,7 +2291,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 221.85,
+      "lengthMm": 225.07,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2259,7 +2307,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 219.29,
+      "lengthMm": 222.8,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2275,7 +2323,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 217.06,
+      "lengthMm": 220.64,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2291,7 +2339,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 215.19,
+      "lengthMm": 218.67,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2307,7 +2355,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 213.53,
+      "lengthMm": 217.0,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2315,7 +2363,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 53.96,
+      "lengthMm": 45.07,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2323,7 +2371,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 51.06,
+      "lengthMm": 42.41,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2331,7 +2379,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 48.15,
+      "lengthMm": 39.75,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2339,7 +2387,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 45.24,
+      "lengthMm": 37.1,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2347,7 +2395,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 42.34,
+      "lengthMm": 34.44,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2355,7 +2403,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 39.43,
+      "lengthMm": 31.78,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2363,7 +2411,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 36.53,
+      "lengthMm": 29.13,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2371,7 +2419,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 33.63,
+      "lengthMm": 26.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2379,7 +2427,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 30.74,
+      "lengthMm": 23.82,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2387,7 +2435,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 27.85,
+      "lengthMm": 21.17,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2395,7 +2443,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 24.96,
+      "lengthMm": 18.52,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2403,7 +2451,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 22.09,
+      "lengthMm": 15.88,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2411,7 +2459,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 19.22,
+      "lengthMm": 13.24,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2419,7 +2467,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 16.38,
+      "lengthMm": 10.62,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2435,7 +2483,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 184.29,
+      "lengthMm": 181.24,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2451,7 +2499,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 184.37,
+      "lengthMm": 181.24,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2467,7 +2515,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 184.6,
+      "lengthMm": 181.28,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2475,7 +2523,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 422.48,
+      "lengthMm": 423.89,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2491,7 +2539,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 270.85,
+      "lengthMm": 270.15,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2507,7 +2555,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 271.77,
+      "lengthMm": 270.59,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2523,7 +2571,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 272.32,
+      "lengthMm": 271.61,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2539,7 +2587,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 272.83,
+      "lengthMm": 272.11,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2555,7 +2603,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 273.25,
+      "lengthMm": 272.6,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2571,7 +2619,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 273.73,
+      "lengthMm": 273.06,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2587,7 +2635,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 274.34,
+      "lengthMm": 273.49,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2603,7 +2651,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 275.1,
+      "lengthMm": 273.99,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2611,7 +2659,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 69.07,
+      "lengthMm": 58.4,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2619,7 +2667,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 65.12,
+      "lengthMm": 54.82,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2627,7 +2675,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 61.17,
+      "lengthMm": 51.23,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2635,7 +2683,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 57.22,
+      "lengthMm": 47.64,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2643,7 +2691,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 53.27,
+      "lengthMm": 44.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2651,7 +2699,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 49.32,
+      "lengthMm": 40.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2659,7 +2707,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 45.37,
+      "lengthMm": 36.88,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2667,7 +2715,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 41.42,
+      "lengthMm": 33.3,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2675,7 +2723,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 37.47,
+      "lengthMm": 29.71,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2683,7 +2731,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 33.52,
+      "lengthMm": 26.13,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2691,7 +2739,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 29.57,
+      "lengthMm": 22.54,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2699,7 +2747,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 25.63,
+      "lengthMm": 18.96,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2707,7 +2755,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 21.68,
+      "lengthMm": 15.38,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2715,7 +2763,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 17.74,
+      "lengthMm": 11.8,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2731,7 +2779,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 208.65,
+      "lengthMm": 205.34,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2747,7 +2795,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 208.79,
+      "lengthMm": 205.39,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2763,7 +2811,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 209.0,
+      "lengthMm": 205.46,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2779,7 +2827,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 209.27,
+      "lengthMm": 205.53,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2787,7 +2835,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 487.88,
+      "lengthMm": 486.37,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -2803,7 +2851,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 270.85,
+      "lengthMm": 270.15,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2819,7 +2867,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 271.77,
+      "lengthMm": 270.59,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2835,7 +2883,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 272.32,
+      "lengthMm": 271.61,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2851,7 +2899,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 272.83,
+      "lengthMm": 272.11,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2867,7 +2915,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 273.25,
+      "lengthMm": 272.6,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2883,7 +2931,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 273.73,
+      "lengthMm": 273.06,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2899,7 +2947,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 274.34,
+      "lengthMm": 273.49,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2915,7 +2963,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.2mm",
       "diameterMm": 1.2,
-      "lengthMm": 275.1,
+      "lengthMm": 273.99,
       "bomItemId": "BOM-S3-CORD-1.2"
     },
     {
@@ -2923,7 +2971,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 69.07,
+      "lengthMm": 58.4,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2931,7 +2979,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 65.12,
+      "lengthMm": 54.82,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2939,7 +2987,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 61.17,
+      "lengthMm": 51.23,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2947,7 +2995,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 57.22,
+      "lengthMm": 47.64,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2955,7 +3003,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 53.27,
+      "lengthMm": 44.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2963,7 +3011,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 49.32,
+      "lengthMm": 40.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2971,7 +3019,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 45.37,
+      "lengthMm": 36.88,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2979,7 +3027,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 41.42,
+      "lengthMm": 33.3,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2987,7 +3035,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 37.47,
+      "lengthMm": 29.71,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -2995,7 +3043,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 33.52,
+      "lengthMm": 26.13,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3003,7 +3051,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 29.57,
+      "lengthMm": 22.54,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3011,7 +3059,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 25.63,
+      "lengthMm": 18.96,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3019,7 +3067,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 21.68,
+      "lengthMm": 15.38,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3027,7 +3075,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 17.74,
+      "lengthMm": 11.8,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3043,7 +3091,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 208.65,
+      "lengthMm": 205.34,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3059,7 +3107,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 208.79,
+      "lengthMm": 205.39,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3075,7 +3123,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 209.0,
+      "lengthMm": 205.46,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3091,7 +3139,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 209.27,
+      "lengthMm": 205.53,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3099,7 +3147,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 487.88,
+      "lengthMm": 486.37,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3115,7 +3163,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 151.07,
+      "lengthMm": 147.92,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3131,7 +3179,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 155.23,
+      "lengthMm": 150.99,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3147,7 +3195,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 159.93,
+      "lengthMm": 154.5,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3163,7 +3211,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 165.14,
+      "lengthMm": 158.46,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3179,7 +3227,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 170.76,
+      "lengthMm": 162.85,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3187,7 +3235,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 47.15,
+      "lengthMm": 38.77,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3195,7 +3243,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 44.69,
+      "lengthMm": 36.53,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3203,7 +3251,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 42.23,
+      "lengthMm": 34.3,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3211,7 +3259,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 39.77,
+      "lengthMm": 32.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3219,7 +3267,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 37.32,
+      "lengthMm": 29.83,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3227,7 +3275,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 34.86,
+      "lengthMm": 27.6,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3235,7 +3283,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 32.42,
+      "lengthMm": 25.38,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3243,7 +3291,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 29.98,
+      "lengthMm": 23.15,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3251,7 +3299,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 27.56,
+      "lengthMm": 20.93,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3259,7 +3307,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 25.14,
+      "lengthMm": 18.72,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3267,7 +3315,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 22.74,
+      "lengthMm": 16.51,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3275,7 +3323,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 20.36,
+      "lengthMm": 14.32,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3283,7 +3331,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 18.0,
+      "lengthMm": 12.15,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3291,7 +3339,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 15.69,
+      "lengthMm": 10.0,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3307,7 +3355,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 154.08,
+      "lengthMm": 151.14,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3323,7 +3371,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 154.47,
+      "lengthMm": 151.27,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3339,7 +3387,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 155.04,
+      "lengthMm": 151.45,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3347,7 +3395,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 312.77,
+      "lengthMm": 308.84,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3363,7 +3411,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 151.07,
+      "lengthMm": 147.92,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3379,7 +3427,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 155.23,
+      "lengthMm": 150.99,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3395,7 +3443,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 159.93,
+      "lengthMm": 154.5,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3411,7 +3459,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 165.14,
+      "lengthMm": 158.46,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3427,7 +3475,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.9mm",
       "diameterMm": 0.9,
-      "lengthMm": 170.76,
+      "lengthMm": 162.85,
       "bomItemId": "BOM-S3-CORD-0.9"
     },
     {
@@ -3435,7 +3483,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 47.15,
+      "lengthMm": 38.77,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3443,7 +3491,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 44.69,
+      "lengthMm": 36.53,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3451,7 +3499,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 42.23,
+      "lengthMm": 34.3,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3459,7 +3507,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 39.77,
+      "lengthMm": 32.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3467,7 +3515,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 37.32,
+      "lengthMm": 29.83,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3475,7 +3523,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 34.86,
+      "lengthMm": 27.6,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3483,7 +3531,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 32.42,
+      "lengthMm": 25.38,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3491,7 +3539,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 29.98,
+      "lengthMm": 23.15,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3499,7 +3547,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 27.56,
+      "lengthMm": 20.93,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3507,7 +3555,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 25.14,
+      "lengthMm": 18.72,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3515,7 +3563,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 22.74,
+      "lengthMm": 16.51,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3523,7 +3571,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 20.36,
+      "lengthMm": 14.32,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3531,7 +3579,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 18.0,
+      "lengthMm": 12.15,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3539,7 +3587,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 15.69,
+      "lengthMm": 10.0,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3555,7 +3603,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 154.08,
+      "lengthMm": 151.14,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3571,7 +3619,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 154.47,
+      "lengthMm": 151.27,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3587,7 +3635,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 155.04,
+      "lengthMm": 151.45,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3595,7 +3643,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 312.77,
+      "lengthMm": 308.84,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3651,7 +3699,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.8mm",
       "diameterMm": 0.8,
-      "lengthMm": 570.29,
+      "lengthMm": 579.25,
       "bomItemId": "BOM-S3-CORD-0.8"
     },
     {
@@ -3659,7 +3707,7 @@
       "category": "rigging_standing",
       "source": "cordage_1.4mm",
       "diameterMm": 1.4,
-      "lengthMm": 302.46,
+      "lengthMm": 306.21,
       "bomItemId": "BOM-S3-CORD-1.4"
     },
     {
@@ -3715,7 +3763,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 119.15,
+      "lengthMm": 119.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3723,7 +3771,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 119.15,
+      "lengthMm": 119.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3731,7 +3779,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 93.87,
+      "lengthMm": 93.78,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3739,7 +3787,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 93.87,
+      "lengthMm": 93.78,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3747,7 +3795,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 65.7,
+      "lengthMm": 65.61,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3755,7 +3803,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 65.7,
+      "lengthMm": 65.61,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3763,7 +3811,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 44.44,
+      "lengthMm": 44.35,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3771,7 +3819,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 44.44,
+      "lengthMm": 44.35,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3779,7 +3827,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 137.31,
+      "lengthMm": 137.23,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3787,7 +3835,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 137.31,
+      "lengthMm": 137.23,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3795,7 +3843,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 109.19,
+      "lengthMm": 109.1,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3803,7 +3851,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 109.19,
+      "lengthMm": 109.1,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3811,7 +3859,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 77.4,
+      "lengthMm": 77.32,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3819,7 +3867,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 77.4,
+      "lengthMm": 77.32,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3827,7 +3875,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 51.45,
+      "lengthMm": 51.36,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3835,7 +3883,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 51.45,
+      "lengthMm": 51.36,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3843,7 +3891,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 92.07,
+      "lengthMm": 91.99,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3851,7 +3899,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 92.07,
+      "lengthMm": 91.99,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3859,7 +3907,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 71.09,
+      "lengthMm": 71.0,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3867,7 +3915,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 71.09,
+      "lengthMm": 71.0,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3875,7 +3923,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 49.69,
+      "lengthMm": 49.6,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3883,7 +3931,7 @@
       "category": "rigging_standing",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 49.69,
+      "lengthMm": 49.6,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3891,7 +3939,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 236.63,
+      "lengthMm": 230.79,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3899,7 +3947,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 413.06,
+      "lengthMm": 389.25,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3907,7 +3955,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 472.08,
+      "lengthMm": 369.4,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3915,7 +3963,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 410.98,
+      "lengthMm": 387.04,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3923,7 +3971,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 432.62,
+      "lengthMm": 358.37,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3931,7 +3979,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 367.01,
+      "lengthMm": 361.7,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3939,7 +3987,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 500.62,
+      "lengthMm": 487.48,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3947,7 +3995,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 586.34,
+      "lengthMm": 545.29,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3955,7 +4003,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 497.88,
+      "lengthMm": 485.16,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3963,7 +4011,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 553.58,
+      "lengthMm": 535.71,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -3971,7 +4019,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 477.65,
+      "lengthMm": 472.77,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3979,7 +4027,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 576.68,
+      "lengthMm": 568.89,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3987,7 +4035,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 685.95,
+      "lengthMm": 634.54,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -3995,7 +4043,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 573.39,
+      "lengthMm": 566.49,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4003,7 +4051,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 661.55,
+      "lengthMm": 627.26,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4011,7 +4059,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 557.7,
+      "lengthMm": 552.84,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4019,7 +4067,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 633.04,
+      "lengthMm": 626.86,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4027,7 +4075,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 758.93,
+      "lengthMm": 668.22,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4035,7 +4083,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 630.01,
+      "lengthMm": 624.56,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4043,7 +4091,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 741.9,
+      "lengthMm": 663.97,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4051,7 +4099,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 303.3,
+      "lengthMm": 298.04,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4059,7 +4107,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 434.75,
+      "lengthMm": 413.68,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4067,7 +4115,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 509.39,
+      "lengthMm": 452.42,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4075,7 +4123,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 432.35,
+      "lengthMm": 411.43,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4083,7 +4131,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 465.41,
+      "lengthMm": 438.46,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4091,7 +4139,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 448.05,
+      "lengthMm": 443.19,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4099,7 +4147,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 547.11,
+      "lengthMm": 527.97,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4107,7 +4155,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 636.91,
+      "lengthMm": 509.89,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4115,7 +4163,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 544.04,
+      "lengthMm": 525.61,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4123,7 +4171,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 599.65,
+      "lengthMm": 500.47,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4131,7 +4179,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 573.37,
+      "lengthMm": 568.84,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4139,7 +4187,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 639.84,
+      "lengthMm": 621.72,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4147,7 +4195,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 742.66,
+      "lengthMm": 520.77,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4155,7 +4203,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 636.18,
+      "lengthMm": 619.26,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4163,7 +4211,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 714.47,
+      "lengthMm": 516.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4171,7 +4219,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 663.56,
+      "lengthMm": 659.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4179,7 +4227,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 704.99,
+      "lengthMm": 687.12,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4187,7 +4235,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 752.15,
+      "lengthMm": 606.73,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4195,7 +4243,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 701.57,
+      "lengthMm": 684.73,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4203,7 +4251,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 734.58,
+      "lengthMm": 603.75,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4211,7 +4259,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 220.2,
+      "lengthMm": 212.54,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4219,7 +4267,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 333.41,
+      "lengthMm": 309.68,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4227,7 +4275,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 396.29,
+      "lengthMm": 395.6,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4235,7 +4283,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 330.64,
+      "lengthMm": 307.71,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4243,7 +4291,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 428.17,
+      "lengthMm": 405.15,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4251,7 +4299,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 331.25,
+      "lengthMm": 324.34,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4259,7 +4307,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 418.25,
+      "lengthMm": 400.68,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4267,7 +4315,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 498.61,
+      "lengthMm": 501.13,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4275,7 +4323,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 414.89,
+      "lengthMm": 398.57,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4283,7 +4331,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 524.57,
+      "lengthMm": 508.95,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4291,7 +4339,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 433.28,
+      "lengthMm": 426.08,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4299,7 +4347,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 489.04,
+      "lengthMm": 470.67,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4307,7 +4355,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 593.49,
+      "lengthMm": 592.9,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4315,7 +4363,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 485.29,
+      "lengthMm": 468.48,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4323,7 +4371,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 612.34,
+      "lengthMm": 598.59,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4331,7 +4379,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 164.37,
+      "lengthMm": 159.84,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4339,7 +4387,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 127.3,
+      "lengthMm": 148.18,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4347,7 +4395,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 257.62,
+      "lengthMm": 405.55,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4355,7 +4403,15 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 241.61,
+      "lengthMm": 402.58,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-F2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 317.26,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4363,7 +4419,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 373.5,
+      "lengthMm": 495.11,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4371,7 +4427,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 366.21,
+      "lengthMm": 492.07,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4379,7 +4435,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 483.71,
+      "lengthMm": 570.24,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4387,7 +4443,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 478.97,
+      "lengthMm": 567.07,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4395,7 +4451,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 116.89,
+      "lengthMm": 114.85,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4403,7 +4459,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 108.71,
+      "lengthMm": 111.43,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4411,7 +4467,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 263.21,
+      "lengthMm": 442.28,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4419,7 +4475,23 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 262.4,
+      "lengthMm": 438.91,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-M2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 399.14,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-M2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 399.14,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4427,7 +4499,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 404.14,
+      "lengthMm": 554.29,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4435,7 +4507,23 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 404.56,
+      "lengthMm": 550.9,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-M3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 524.22,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-M3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 524.22,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4443,7 +4531,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 529.06,
+      "lengthMm": 639.3,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4451,7 +4539,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 529.66,
+      "lengthMm": 635.88,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4459,7 +4547,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 190.56,
+      "lengthMm": 250.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4467,7 +4555,23 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 202.52,
+      "lengthMm": 248.91,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-Z2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 282.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-Z2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 281.47,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4475,7 +4579,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 302.96,
+      "lengthMm": 335.06,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4483,7 +4587,23 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 309.17,
+      "lengthMm": 333.55,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-CLEW-SAIL-Z3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 383.29,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-HAL-SAIL-FORE-STAYSAIL",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 238.72,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4491,23 +4611,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 307.36,
-      "bomItemId": "BOM-S3-CORD-0.5"
-    },
-    {
-      "partId": "RIG-RN-HAL-SAIL-FORE-STAYSAIL",
-      "category": "rigging_running",
-      "source": "cordage_0.25mm",
-      "diameterMm": 0.25,
-      "lengthMm": 197.74,
-      "bomItemId": "BOM-S3-CORD-0.25"
-    },
-    {
-      "partId": "RIG-RN-SHEET-SAIL-OUTER-JIB",
-      "category": "rigging_running",
-      "source": "cordage_0.5mm",
-      "diameterMm": 0.5,
-      "lengthMm": 376.22,
+      "lengthMm": 327.85,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4515,15 +4619,15 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 320.25,
+      "lengthMm": 378.66,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
-      "partId": "RIG-RN-SHEET-SAIL-FLYING-JIB",
+      "partId": "RIG-RN-SHEET-SAIL-OUTER-JIB",
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 443.99,
+      "lengthMm": 393.13,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4531,15 +4635,23 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 496.79,
+      "lengthMm": 589.32,
       "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-FLYING-JIB",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 458.72,
+      "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
       "partId": "RIG-RN-SPANKER-PEAKHAL",
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 487.32,
+      "lengthMm": 486.82,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4547,7 +4659,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 188.19,
+      "lengthMm": 197.78,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4555,7 +4667,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 385.55,
+      "lengthMm": 429.32,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4563,7 +4675,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 323.96,
+      "lengthMm": 337.29,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4571,7 +4683,7 @@
       "category": "rigging_running",
       "source": "cordage_0.25mm",
       "diameterMm": 0.25,
-      "lengthMm": 385.55,
+      "lengthMm": 429.32,
       "bomItemId": "BOM-S3-CORD-0.25"
     },
     {
@@ -4579,7 +4691,7 @@
       "category": "rigging_running",
       "source": "cordage_0.5mm",
       "diameterMm": 0.5,
-      "lengthMm": 323.96,
+      "lengthMm": 337.29,
       "bomItemId": "BOM-S3-CORD-0.5"
     },
     {
@@ -4642,7 +4754,7 @@
       "partId": "SAIL-Z2",
       "category": "sail_square",
       "source": "charcoal_black_linen",
-      "cutAreaMm2": 17072.6,
+      "cutAreaMm2": 14446.1,
       "bomItemId": "BOM-S3-SAILCLOTH"
     },
     {
@@ -4670,7 +4782,7 @@
       "partId": "SAIL-FLYING-JIB",
       "category": "sail_jib",
       "source": "charcoal_black_linen",
-      "cutAreaMm2": 21122.4,
+      "cutAreaMm2": 21669.2,
       "bomItemId": "BOM-S3-SAILCLOTH"
     },
     {
@@ -4683,134 +4795,134 @@
     {
       "partId": "PIN-FIFE-F1",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F2",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F3",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F4",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F5",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F6",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F7",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-F8",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M1",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M2",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M3",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M4",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M5",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M6",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M7",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-M8",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-Z1",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-Z2",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-Z3",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-Z4",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-Z5",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "PIN-FIFE-Z6",
       "category": "belaying_pin_fife",
-      "source": "antique_brass_pin_from_68_lot",
-      "bomItemId": "BOM-S3-CHAINPLATES"
+      "source": "antique_brass_pin_from_sprint2_68_lot",
+      "bomItemId": "BOM-S2-BRASSFIT"
     },
     {
       "partId": "SPR-PATINA-KIT",
