@@ -4,202 +4,208 @@
 <rect width="1600" height="1060" fill="#f5efe2"/>
 <rect x="28" y="18" width="1544" height="58" rx="8" fill="#16202e"/>
 <text x="46" y="44" font-size="20" font-weight="bold" fill="#f4d89b">DREAMSHIPYARD OBSIDIAN PEARL (1:50)  |  EXTENSION PACK B: 3 MUSEUM PAINT &amp; WEATHERING SCHEMES</text>
-<text x="46" y="65" font-size="12" fill="#cbd5e1">Canonical 14-Slot PBR Palette  ·  Authentic Wood-Grain &amp; Patina Philosophy (Never Flat #000000)  ·  Tamiya / Vallejo / Wood Dye Recipes</text>
-<rect x="28" y="90" width="500" height="556" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
-<rect x="28" y="90" width="500" height="52" rx="10" fill="#1e1c1b"/>
-<text x="44" y="114" font-size="14.5" font-weight="bold" fill="#f5dca4">Obsidian Weathered (Default)</text>
-<text x="44" y="133" font-size="10.2" fill="#d8dee9">Charred-oak &amp; India-ink ebony grain + warm drybrush highlights</text>
-<rect x="42" y="154" width="150" height="56" rx="6" fill="#1e1c1b" stroke="#64748b" stroke-width="1.1"/>
-<text x="50" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Hull Outer</text>
-<text x="50" y="188" font-size="9.8" fill="#f8fafc">#1E1C1B</text>
-<text x="50" y="202" font-size="9.0" fill="#f8fafc">R=0.56  M=0.02</text>
-<rect x="203" y="154" width="150" height="56" rx="6" fill="#171514" stroke="#64748b" stroke-width="1.1"/>
-<text x="211" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Wales/Trim</text>
-<text x="211" y="188" font-size="9.8" fill="#f8fafc">#171514</text>
-<text x="211" y="202" font-size="9.0" fill="#f8fafc">R=0.44  M=0.02</text>
-<rect x="364" y="154" width="150" height="56" rx="6" fill="#8c633f" stroke="#64748b" stroke-width="1.1"/>
-<text x="372" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Deck Planks</text>
-<text x="372" y="188" font-size="9.8" fill="#f8fafc">#8C633F</text>
-<text x="372" y="202" font-size="9.0" fill="#f8fafc">R=0.50  M=0.00</text>
-<rect x="42" y="220" width="150" height="56" rx="6" fill="#4f1d18" stroke="#64748b" stroke-width="1.1"/>
-<text x="50" y="238" font-size="10.5" font-weight="bold" fill="#f8fafc">Inner Bulw.</text>
-<text x="50" y="254" font-size="9.8" fill="#f8fafc">#4F1D18</text>
-<text x="50" y="268" font-size="9.0" fill="#f8fafc">R=0.56  M=0.00</text>
-<rect x="203" y="220" width="150" height="56" rx="6" fill="#3d3228" stroke="#64748b" stroke-width="1.1"/>
-<text x="211" y="238" font-size="10.5" font-weight="bold" fill="#f8fafc">Reliefs</text>
-<text x="211" y="254" font-size="9.8" fill="#f8fafc">#3D3228</text>
-<text x="211" y="268" font-size="9.0" fill="#f8fafc">R=0.38  M=0.24</text>
-<rect x="364" y="220" width="150" height="56" rx="6" fill="#c69848" stroke="#64748b" stroke-width="1.1"/>
-<text x="372" y="238" font-size="10.5" font-weight="bold" fill="#111827">Brass / PE</text>
-<text x="372" y="254" font-size="9.8" fill="#111827">#C69848</text>
-<text x="372" y="268" font-size="9.0" fill="#111827">R=0.30  M=0.90</text>
-<rect x="42" y="286" width="150" height="56" rx="6" fill="#2b2d32" stroke="#64748b" stroke-width="1.1"/>
-<text x="50" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">Linen Sails</text>
-<text x="50" y="320" font-size="9.8" fill="#f8fafc">#2B2D32</text>
-<text x="50" y="334" font-size="9.0" fill="#f8fafc">R=0.88  M=0.00</text>
-<rect x="203" y="286" width="150" height="56" rx="6" fill="#593e28" stroke="#64748b" stroke-width="1.1"/>
-<text x="211" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">Masts/Spars</text>
-<text x="211" y="320" font-size="9.8" fill="#f8fafc">#593E28</text>
-<text x="211" y="334" font-size="9.0" fill="#f8fafc">R=0.48  M=0.00</text>
-<rect x="364" y="286" width="150" height="56" rx="6" fill="#343230" stroke="#64748b" stroke-width="1.1"/>
-<text x="372" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">28 Cannons</text>
-<text x="372" y="320" font-size="9.8" fill="#f8fafc">#343230</text>
-<text x="372" y="334" font-size="9.0" fill="#f8fafc">R=0.38  M=0.82</text>
-<rect x="42" y="352" width="150" height="56" rx="6" fill="#3d281a" stroke="#64748b" stroke-width="1.1"/>
-<text x="50" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Plinth</text>
-<text x="50" y="386" font-size="9.8" fill="#f8fafc">#3D281A</text>
-<text x="50" y="400" font-size="9.0" fill="#f8fafc">R=0.38  M=0.02</text>
-<rect x="203" y="352" width="150" height="56" rx="6" fill="#2b313a" stroke="#64748b" stroke-width="1.1"/>
-<text x="211" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Capt. Coat</text>
-<text x="211" y="386" font-size="9.8" fill="#f8fafc">#2B313A</text>
-<text x="211" y="400" font-size="9.0" fill="#f8fafc">R=0.72  M=0.00</text>
-<rect x="364" y="352" width="150" height="56" rx="6" fill="#9e2a22" stroke="#64748b" stroke-width="1.1"/>
-<text x="372" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Capt. Accent</text>
-<text x="372" y="386" font-size="9.8" fill="#f8fafc">#9E2A22</text>
-<text x="372" y="400" font-size="9.0" fill="#f8fafc">R=0.68  M=0.00</text>
-<rect x="42" y="422" width="472" height="212" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>
-<text x="52" y="441" font-size="10.8" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES</text>
-<text x="52" y="460" font-size="9.6" font-weight="bold" fill="#7c2d12">Outer Hull Planking  (hull_outer)</text>
-<text x="52" y="473" font-size="8.6" fill="#334155">India Ink (1:1 IPA) + Vallejo 70.822 German Camo Black Brown + 70.872 Chocolate B...</text>
-<text x="52" y="495" font-size="9.6" font-weight="bold" fill="#7c2d12">Cambered Teak Decks  (deck_planks)</text>
-<text x="52" y="508" font-size="8.6" fill="#334155">Raw Umber Wood Dye + 0.25mm black caulk + Tamiya XF-57 Buff drybrush + Vallejo 73...</text>
-<text x="52" y="530" font-size="9.6" font-weight="bold" fill="#7c2d12">Antique Brass &amp; PE  (brass_pe)</text>
-<text x="52" y="543" font-size="8.6" fill="#334155">Tamiya Metal Primer + Vallejo 70.801 Brass + 73.201 Black/Umber recess wash</text>
-<text x="52" y="565" font-size="9.6" font-weight="bold" fill="#7c2d12">Charcoal Linen Sails  (sails)</text>
-<text x="52" y="578" font-size="8.6" fill="#334155">Diluted Charcoal Fabric Dye + Black Tea bath + Vallejo 70.995 German Grey edge dr...</text>
-<text x="52" y="600" font-size="9.6" font-weight="bold" fill="#7c2d12">Captain Jackdaw &amp; Monkey  (captain_coat)</text>
-<text x="52" y="613" font-size="8.6" fill="#334155">Vallejo 70.601 Grey Primer -&gt; 70.815 Skin / 70.957 Flat Red / 70.898 Dark Sea Blu...</text>
-<rect x="550" y="90" width="500" height="556" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
-<rect x="550" y="90" width="500" height="52" rx="10" fill="#6d4528"/>
-<text x="566" y="114" font-size="14.5" font-weight="bold" fill="#f5dca4">Admiralty Natural Wood</text>
-<text x="566" y="133" font-size="10.2" fill="#d8dee9">Oiled pearwood, dark walnut wales, pale holly deck &amp; boxwood reliefs</text>
-<rect x="564" y="154" width="150" height="56" rx="6" fill="#9b6941" stroke="#64748b" stroke-width="1.1"/>
-<text x="572" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Hull Outer</text>
-<text x="572" y="188" font-size="9.8" fill="#f8fafc">#9B6941</text>
-<text x="572" y="202" font-size="9.0" fill="#f8fafc">R=0.44  M=0.00</text>
-<rect x="725" y="154" width="150" height="56" rx="6" fill="#4a2d1b" stroke="#64748b" stroke-width="1.1"/>
-<text x="733" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Wales/Trim</text>
-<text x="733" y="188" font-size="9.8" fill="#f8fafc">#4A2D1B</text>
-<text x="733" y="202" font-size="9.0" fill="#f8fafc">R=0.38  M=0.00</text>
-<rect x="886" y="154" width="150" height="56" rx="6" fill="#d2b992" stroke="#64748b" stroke-width="1.1"/>
-<text x="894" y="172" font-size="10.5" font-weight="bold" fill="#111827">Deck Planks</text>
-<text x="894" y="188" font-size="9.8" fill="#111827">#D2B992</text>
-<text x="894" y="202" font-size="9.0" fill="#111827">R=0.42  M=0.00</text>
-<rect x="564" y="220" width="150" height="56" rx="6" fill="#7c3424" stroke="#64748b" stroke-width="1.1"/>
-<text x="572" y="238" font-size="10.5" font-weight="bold" fill="#f8fafc">Inner Bulw.</text>
-<text x="572" y="254" font-size="9.8" fill="#f8fafc">#7C3424</text>
-<text x="572" y="268" font-size="9.0" fill="#f8fafc">R=0.48  M=0.00</text>
-<rect x="725" y="220" width="150" height="56" rx="6" fill="#c89d58" stroke="#64748b" stroke-width="1.1"/>
-<text x="733" y="238" font-size="10.5" font-weight="bold" fill="#111827">Reliefs</text>
-<text x="733" y="254" font-size="9.8" fill="#111827">#C89D58</text>
-<text x="733" y="268" font-size="9.0" fill="#111827">R=0.34  M=0.04</text>
-<rect x="886" y="220" width="150" height="56" rx="6" fill="#ddb158" stroke="#64748b" stroke-width="1.1"/>
-<text x="894" y="238" font-size="10.5" font-weight="bold" fill="#111827">Brass / PE</text>
-<text x="894" y="254" font-size="9.8" fill="#111827">#DDB158</text>
-<text x="894" y="268" font-size="9.0" fill="#111827">R=0.24  M=0.94</text>
-<rect x="564" y="286" width="150" height="56" rx="6" fill="#dfd4be" stroke="#64748b" stroke-width="1.1"/>
-<text x="572" y="304" font-size="10.5" font-weight="bold" fill="#111827">Linen Sails</text>
-<text x="572" y="320" font-size="9.8" fill="#111827">#DFD4BE</text>
-<text x="572" y="334" font-size="9.0" fill="#111827">R=0.86  M=0.00</text>
-<rect x="725" y="286" width="150" height="56" rx="6" fill="#b6844c" stroke="#64748b" stroke-width="1.1"/>
-<text x="733" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">Masts/Spars</text>
-<text x="733" y="320" font-size="9.8" fill="#f8fafc">#B6844C</text>
-<text x="733" y="334" font-size="9.0" fill="#f8fafc">R=0.40  M=0.00</text>
-<rect x="886" y="286" width="150" height="56" rx="6" fill="#3d3935" stroke="#64748b" stroke-width="1.1"/>
-<text x="894" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">28 Cannons</text>
-<text x="894" y="320" font-size="9.8" fill="#f8fafc">#3D3935</text>
-<text x="894" y="334" font-size="9.0" fill="#f8fafc">R=0.32  M=0.86</text>
-<rect x="564" y="352" width="150" height="56" rx="6" fill="#6d4528" stroke="#64748b" stroke-width="1.1"/>
-<text x="572" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Plinth</text>
-<text x="572" y="386" font-size="9.8" fill="#f8fafc">#6D4528</text>
-<text x="572" y="400" font-size="9.0" fill="#f8fafc">R=0.34  M=0.02</text>
-<rect x="725" y="352" width="150" height="56" rx="6" fill="#8c633b" stroke="#64748b" stroke-width="1.1"/>
-<text x="733" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Capt. Coat</text>
-<text x="733" y="386" font-size="9.8" fill="#f8fafc">#8C633B</text>
-<text x="733" y="400" font-size="9.0" fill="#f8fafc">R=0.46  M=0.00</text>
-<rect x="886" y="352" width="150" height="56" rx="6" fill="#b5854b" stroke="#64748b" stroke-width="1.1"/>
-<text x="894" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Capt. Accent</text>
-<text x="894" y="386" font-size="9.8" fill="#f8fafc">#B5854B</text>
-<text x="894" y="400" font-size="9.0" fill="#f8fafc">R=0.42  M=0.00</text>
-<rect x="564" y="422" width="472" height="212" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>
-<text x="574" y="441" font-size="10.8" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES</text>
-<text x="574" y="460" font-size="9.6" font-weight="bold" fill="#7c2d12">Oiled Pearwood Hull  (hull_outer)</text>
-<text x="574" y="473" font-size="8.6" fill="#334155">Swiss Pearwood veneer sanded 400#-&gt;1200# + Pure Tung Oil (2 wiped coats)</text>
-<text x="574" y="495" font-size="9.6" font-weight="bold" fill="#7c2d12">Dark Walnut Wales  (wales_trim)</text>
-<text x="574" y="508" font-size="8.6" fill="#334155">American Black Walnut strips + Boiled Linseed Oil (no opaque pigment)</text>
-<text x="574" y="530" font-size="9.6" font-weight="bold" fill="#7c2d12">Pale Holly / Maple Deck  (deck_planks)</text>
-<text x="574" y="543" font-size="8.6" fill="#334155">Holly/Maple 3.5mm strips + 4B graphite edge caulk + Clear Water-Based Sanding Sealer</text>
-<text x="574" y="565" font-size="9.6" font-weight="bold" fill="#7c2d12">Boxwood Carved Reliefs  (sculpt_relief)</text>
-<text x="574" y="578" font-size="8.6" fill="#334155">Vallejo 70.914 Green Ochre + 70.876 Brown Sand base + Raw Sienna oil pin-wash</text>
-<text x="574" y="600" font-size="9.6" font-weight="bold" fill="#7c2d12">Unbleached Cream Linen  (sails)</text>
-<text x="574" y="613" font-size="8.6" fill="#334155">Unbleached 0.18mm Belgian Linen steeped 5 min in weak chamomile/green tea</text>
-<rect x="1072" y="90" width="500" height="556" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
-<rect x="1072" y="90" width="500" height="52" rx="10" fill="#182433"/>
-<text x="1088" y="114" font-size="14.5" font-weight="bold" fill="#f5dca4">Storm &amp; Battleworn</text>
-<text x="1088" y="133" font-size="10.2" fill="#d8dee9">Wet tarred hull sheen, salt-crusted waterline &amp; amber lantern glow</text>
-<rect x="1086" y="154" width="150" height="56" rx="6" fill="#171a1e" stroke="#64748b" stroke-width="1.1"/>
-<text x="1094" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Hull Outer</text>
-<text x="1094" y="188" font-size="9.8" fill="#f8fafc">#171A1E</text>
-<text x="1094" y="202" font-size="9.0" fill="#f8fafc">R=0.24  M=0.06</text>
-<rect x="1247" y="154" width="150" height="56" rx="6" fill="#121518" stroke="#64748b" stroke-width="1.1"/>
-<text x="1255" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Wales/Trim</text>
-<text x="1255" y="188" font-size="9.8" fill="#f8fafc">#121518</text>
-<text x="1255" y="202" font-size="9.0" fill="#f8fafc">R=0.20  M=0.08</text>
-<rect x="1408" y="154" width="150" height="56" rx="6" fill="#5a493b" stroke="#64748b" stroke-width="1.1"/>
-<text x="1416" y="172" font-size="10.5" font-weight="bold" fill="#f8fafc">Deck Planks</text>
-<text x="1416" y="188" font-size="9.8" fill="#f8fafc">#5A493B</text>
-<text x="1416" y="202" font-size="9.0" fill="#f8fafc">R=0.28  M=0.04</text>
-<rect x="1086" y="220" width="150" height="56" rx="6" fill="#381614" stroke="#64748b" stroke-width="1.1"/>
-<text x="1094" y="238" font-size="10.5" font-weight="bold" fill="#f8fafc">Inner Bulw.</text>
-<text x="1094" y="254" font-size="9.8" fill="#f8fafc">#381614</text>
-<text x="1094" y="268" font-size="9.0" fill="#f8fafc">R=0.34  M=0.04</text>
-<rect x="1247" y="220" width="150" height="56" rx="6" fill="#2c2925" stroke="#64748b" stroke-width="1.1"/>
-<text x="1255" y="238" font-size="10.5" font-weight="bold" fill="#f8fafc">Reliefs</text>
-<text x="1255" y="254" font-size="9.8" fill="#f8fafc">#2C2925</text>
-<text x="1255" y="268" font-size="9.0" fill="#f8fafc">R=0.28  M=0.48</text>
-<rect x="1408" y="220" width="150" height="56" rx="6" fill="#8f6c36" stroke="#64748b" stroke-width="1.1"/>
-<text x="1416" y="238" font-size="10.5" font-weight="bold" fill="#f8fafc">Brass / PE</text>
-<text x="1416" y="254" font-size="9.8" fill="#f8fafc">#8F6C36</text>
-<text x="1416" y="268" font-size="9.0" fill="#f8fafc">R=0.36  M=0.86</text>
-<rect x="1086" y="286" width="150" height="56" rx="6" fill="#1b1e24" stroke="#64748b" stroke-width="1.1"/>
-<text x="1094" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">Linen Sails</text>
-<text x="1094" y="320" font-size="9.8" fill="#f8fafc">#1B1E24</text>
-<text x="1094" y="334" font-size="9.0" fill="#f8fafc">R=0.62  M=0.02</text>
-<rect x="1247" y="286" width="150" height="56" rx="6" fill="#3b2d22" stroke="#64748b" stroke-width="1.1"/>
-<text x="1255" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">Masts/Spars</text>
-<text x="1255" y="320" font-size="9.8" fill="#f8fafc">#3B2D22</text>
-<text x="1255" y="334" font-size="9.0" fill="#f8fafc">R=0.30  M=0.03</text>
-<rect x="1408" y="286" width="150" height="56" rx="6" fill="#222428" stroke="#64748b" stroke-width="1.1"/>
-<text x="1416" y="304" font-size="10.5" font-weight="bold" fill="#f8fafc">28 Cannons</text>
-<text x="1416" y="320" font-size="9.8" fill="#f8fafc">#222428</text>
-<text x="1416" y="334" font-size="9.0" fill="#f8fafc">R=0.28  M=0.88</text>
-<rect x="1086" y="352" width="150" height="56" rx="6" fill="#251c16" stroke="#64748b" stroke-width="1.1"/>
-<text x="1094" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Plinth</text>
-<text x="1094" y="386" font-size="9.8" fill="#f8fafc">#251C16</text>
-<text x="1094" y="400" font-size="9.0" fill="#f8fafc">R=0.32  M=0.04</text>
-<rect x="1247" y="352" width="150" height="56" rx="6" fill="#1e242d" stroke="#64748b" stroke-width="1.1"/>
-<text x="1255" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Capt. Coat</text>
-<text x="1255" y="386" font-size="9.8" fill="#f8fafc">#1E242D</text>
-<text x="1255" y="400" font-size="9.0" fill="#f8fafc">R=0.42  M=0.02</text>
-<rect x="1408" y="352" width="150" height="56" rx="6" fill="#7d1e18" stroke="#64748b" stroke-width="1.1"/>
-<text x="1416" y="370" font-size="10.5" font-weight="bold" fill="#f8fafc">Capt. Accent</text>
-<text x="1416" y="386" font-size="9.8" fill="#f8fafc">#7D1E18</text>
-<text x="1416" y="400" font-size="9.0" fill="#f8fafc">R=0.44  M=0.02</text>
-<rect x="1086" y="422" width="472" height="212" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>
-<text x="1096" y="441" font-size="10.8" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES</text>
-<text x="1096" y="460" font-size="9.6" font-weight="bold" fill="#7c2d12">Wet-Tar Hull &amp; Salt Waterline  (hull_outer)</text>
-<text x="1096" y="473" font-size="8.6" fill="#334155">Tamiya XF-69 NATO Black + Vallejo 70.992 Neutral Grey salt-spray stipple + Wet Ef...</text>
-<text x="1096" y="495" font-size="9.6" font-weight="bold" fill="#7c2d12">Rain-Soaked Weathered Deck  (deck_planks)</text>
-<text x="1096" y="508" font-size="8.6" fill="#334155">Dark Driftwood Wash (Vallejo 70.871 + 70.995) + AK Wet Effects pooled along water...</text>
-<text x="1096" y="530" font-size="9.6" font-weight="bold" fill="#7c2d12">Soot-Darkened Gunports  (bulwark_inner)</text>
-<text x="1096" y="543" font-size="8.6" fill="#334155">Tamiya Weathering Master B (Soot) + Vallejo 70.950 Black dry-stipple above upper ...</text>
-<text x="1096" y="565" font-size="9.6" font-weight="bold" fill="#7c2d12">Patinated Sea-Salt Bronze  (brass_pe)</text>
-<text x="1096" y="578" font-size="8.6" fill="#334155">Vallejo 70.998 Bronze + 72.135 Verdigris Glaze micro-dots + Dark Umber wash</text>
-<text x="1096" y="600" font-size="9.6" font-weight="bold" fill="#7c2d12">Rain-Soaked Heavy Storm Sails  (sails)</text>
-<text x="1096" y="613" font-size="8.6" fill="#334155">Deep Charcoal Dye + Tamiya XF-1/XF-63 mist at lower clews + frayed reef-point edges</text>
-<rect x="28" y="662" width="1544" height="338" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
-<rect x="28" y="662" width="1544" height="32" rx="10" fill="#233042"/>
-<text x="46" y="683" font-size="13.5" font-weight="bold" fill="#f2d59a">SHIP MATERIAL-SLOT CALLOUT MAP (14 CANONICAL GLB/WEBGL2 SLOTS) &amp; ANTI-FLAT-BLACK PHILOSOPHY</text>
+<text x="46" y="65" font-size="12" fill="#cbd5e1">Canonical 15-Slot PBR Palette (incl. Tan Hemp Running Rigging vs Tarred Standing)  ·  Never Flat #000000  ·  Tamiya / Vallejo / Wood Dye Recipes</text>
+<rect x="28" y="86" width="500" height="584" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
+<rect x="28" y="86" width="500" height="48" rx="10" fill="#1e1c1b"/>
+<text x="44" y="108" font-size="14.2" font-weight="bold" fill="#f5dca4">Obsidian Weathered (Default)</text>
+<text x="44" y="126" font-size="10.0" fill="#d8dee9">Charred-oak &amp; India-ink ebony grain + warm drybrush highlights</text>
+<rect x="42" y="142" width="150" height="44" rx="5" fill="#1e1c1b" stroke="#64748b" stroke-width="1.1"/>
+<text x="50" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Hull Outer</text>
+<text x="50" y="176" font-size="8.6" fill="#f8fafc">#1E1C1B · R=0.56 M=0.02</text>
+<rect x="203" y="142" width="150" height="44" rx="5" fill="#171514" stroke="#64748b" stroke-width="1.1"/>
+<text x="211" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Wales / Trim</text>
+<text x="211" y="176" font-size="8.6" fill="#f8fafc">#171514 · R=0.44 M=0.02</text>
+<rect x="364" y="142" width="150" height="44" rx="5" fill="#8c633f" stroke="#64748b" stroke-width="1.1"/>
+<text x="372" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Deck Planks</text>
+<text x="372" y="176" font-size="8.6" fill="#f8fafc">#8C633F · R=0.50 M=0.00</text>
+<rect x="42" y="192" width="150" height="44" rx="5" fill="#4f1d18" stroke="#64748b" stroke-width="1.1"/>
+<text x="50" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Inner Bulw.</text>
+<text x="50" y="226" font-size="8.6" fill="#f8fafc">#4F1D18 · R=0.56 M=0.00</text>
+<rect x="203" y="192" width="150" height="44" rx="5" fill="#231f1d" stroke="#64748b" stroke-width="1.1"/>
+<text x="211" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Keel / Rudder</text>
+<text x="211" y="226" font-size="8.6" fill="#f8fafc">#231F1D · R=0.54 M=0.02</text>
+<rect x="364" y="192" width="150" height="44" rx="5" fill="#3d3228" stroke="#64748b" stroke-width="1.1"/>
+<text x="372" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Reliefs</text>
+<text x="372" y="226" font-size="8.6" fill="#f8fafc">#3D3228 · R=0.38 M=0.24</text>
+<rect x="42" y="242" width="150" height="44" rx="5" fill="#c69848" stroke="#64748b" stroke-width="1.1"/>
+<text x="50" y="259" font-size="10.0" font-weight="bold" fill="#111827">Brass / PE</text>
+<text x="50" y="276" font-size="8.6" fill="#111827">#C69848 · R=0.30 M=0.90</text>
+<rect x="203" y="242" width="150" height="44" rx="5" fill="#2b2d32" stroke="#64748b" stroke-width="1.1"/>
+<text x="211" y="259" font-size="10.0" font-weight="bold" fill="#f8fafc">Linen Sails</text>
+<text x="211" y="276" font-size="8.6" fill="#f8fafc">#2B2D32 · R=0.88 M=0.00</text>
+<rect x="364" y="242" width="150" height="44" rx="5" fill="#593e28" stroke="#64748b" stroke-width="1.1"/>
+<text x="372" y="259" font-size="10.0" font-weight="bold" fill="#f8fafc">Masts / Spars</text>
+<text x="372" y="276" font-size="8.6" fill="#f8fafc">#593E28 · R=0.48 M=0.00</text>
+<rect x="42" y="292" width="150" height="44" rx="5" fill="#2a241e" stroke="#64748b" stroke-width="1.1"/>
+<text x="50" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">Standing Rig</text>
+<text x="50" y="326" font-size="8.6" fill="#f8fafc">#2A241E · R=0.84 M=0.00</text>
+<rect x="203" y="292" width="150" height="44" rx="5" fill="#9a7d52" stroke="#64748b" stroke-width="1.1"/>
+<text x="211" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">Running Hemp</text>
+<text x="211" y="326" font-size="8.6" fill="#f8fafc">#9A7D52 · R=0.84 M=0.00</text>
+<rect x="364" y="292" width="150" height="44" rx="5" fill="#343230" stroke="#64748b" stroke-width="1.1"/>
+<text x="372" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">28 Cannons</text>
+<text x="372" y="326" font-size="8.6" fill="#f8fafc">#343230 · R=0.38 M=0.82</text>
+<rect x="42" y="342" width="150" height="44" rx="5" fill="#3d281a" stroke="#64748b" stroke-width="1.1"/>
+<text x="50" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Walnut Plinth</text>
+<text x="50" y="376" font-size="8.6" fill="#f8fafc">#3D281A · R=0.38 M=0.02</text>
+<rect x="203" y="342" width="150" height="44" rx="5" fill="#2b313a" stroke="#64748b" stroke-width="1.1"/>
+<text x="211" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Capt. Coat</text>
+<text x="211" y="376" font-size="8.6" fill="#f8fafc">#2B313A · R=0.72 M=0.00</text>
+<rect x="364" y="342" width="150" height="44" rx="5" fill="#9e2a22" stroke="#64748b" stroke-width="1.1"/>
+<text x="372" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Capt. Accent</text>
+<text x="372" y="376" font-size="8.6" fill="#f8fafc">#9E2A22 · R=0.68 M=0.00</text>
+<rect x="42" y="398" width="472" height="262" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>
+<text x="52" y="416" font-size="10.4" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES (COMPLETE CODES)</text>
+<text x="52" y="435" font-size="9.4" font-weight="bold" fill="#7c2d12">Outer Hull Planking  (hull_outer)</text>
+<text x="52" y="447.5" font-size="8.3" fill="#334155">India Ink (1:1 IPA) + Vallejo 70.822 German Camo Black Brown + 70.872</text>
+<text x="52" y="459.0" font-size="8.3" fill="#334155">Chocolate Brown drybrush</text>
+<text x="52" y="481" font-size="9.4" font-weight="bold" fill="#7c2d12">Cambered Teak Decks  (deck_planks)</text>
+<text x="52" y="493.5" font-size="8.3" fill="#334155">Raw Umber Wood Dye + 0.25mm black caulk + Tamiya XF-57 Buff drybrush +</text>
+<text x="52" y="505.0" font-size="8.3" fill="#334155">Vallejo 73.200 Sepia Wash</text>
+<text x="52" y="527" font-size="9.4" font-weight="bold" fill="#7c2d12">Antique Brass &amp; PE  (brass_pe)</text>
+<text x="52" y="539.5" font-size="8.3" fill="#334155">Tamiya Metal Primer + Vallejo 70.801 Brass + 73.201 Black/Umber recess</text>
+<text x="52" y="551.0" font-size="8.3" fill="#334155">wash</text>
+<text x="52" y="573" font-size="9.4" font-weight="bold" fill="#7c2d12">Charcoal Linen Sails  (sails)</text>
+<text x="52" y="585.5" font-size="8.3" fill="#334155">Diluted Charcoal Fabric Dye + Black Tea bath + Vallejo 70.995 German</text>
+<text x="52" y="597.0" font-size="8.3" fill="#334155">Grey edge drybrush</text>
+<text x="52" y="619" font-size="9.4" font-weight="bold" fill="#7c2d12">Captain Jackdaw &amp; Monkey  (captain_coat)</text>
+<text x="52" y="631.5" font-size="8.3" fill="#334155">Vallejo 70.601 Grey Primer -&gt; 70.815 Skin / 70.957 Flat Red / 70.898</text>
+<text x="52" y="643.0" font-size="8.3" fill="#334155">Dark Sea Blue / 70.871 Leather</text>
+<rect x="550" y="86" width="500" height="584" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
+<rect x="550" y="86" width="500" height="48" rx="10" fill="#6d4528"/>
+<text x="566" y="108" font-size="14.2" font-weight="bold" fill="#f5dca4">Admiralty Natural Wood</text>
+<text x="566" y="126" font-size="10.0" fill="#d8dee9">Oiled pearwood, dark walnut wales, pale holly deck &amp; boxwood reliefs</text>
+<rect x="564" y="142" width="150" height="44" rx="5" fill="#9b6941" stroke="#64748b" stroke-width="1.1"/>
+<text x="572" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Hull Outer</text>
+<text x="572" y="176" font-size="8.6" fill="#f8fafc">#9B6941 · R=0.44 M=0.00</text>
+<rect x="725" y="142" width="150" height="44" rx="5" fill="#4a2d1b" stroke="#64748b" stroke-width="1.1"/>
+<text x="733" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Wales / Trim</text>
+<text x="733" y="176" font-size="8.6" fill="#f8fafc">#4A2D1B · R=0.38 M=0.00</text>
+<rect x="886" y="142" width="150" height="44" rx="5" fill="#d2b992" stroke="#64748b" stroke-width="1.1"/>
+<text x="894" y="159" font-size="10.0" font-weight="bold" fill="#111827">Deck Planks</text>
+<text x="894" y="176" font-size="8.6" fill="#111827">#D2B992 · R=0.42 M=0.00</text>
+<rect x="564" y="192" width="150" height="44" rx="5" fill="#7c3424" stroke="#64748b" stroke-width="1.1"/>
+<text x="572" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Inner Bulw.</text>
+<text x="572" y="226" font-size="8.6" fill="#f8fafc">#7C3424 · R=0.48 M=0.00</text>
+<rect x="725" y="192" width="150" height="44" rx="5" fill="#5f3b22" stroke="#64748b" stroke-width="1.1"/>
+<text x="733" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Keel / Rudder</text>
+<text x="733" y="226" font-size="8.6" fill="#f8fafc">#5F3B22 · R=0.42 M=0.00</text>
+<rect x="886" y="192" width="150" height="44" rx="5" fill="#c89d58" stroke="#64748b" stroke-width="1.1"/>
+<text x="894" y="209" font-size="10.0" font-weight="bold" fill="#111827">Reliefs</text>
+<text x="894" y="226" font-size="8.6" fill="#111827">#C89D58 · R=0.34 M=0.04</text>
+<rect x="564" y="242" width="150" height="44" rx="5" fill="#ddb158" stroke="#64748b" stroke-width="1.1"/>
+<text x="572" y="259" font-size="10.0" font-weight="bold" fill="#111827">Brass / PE</text>
+<text x="572" y="276" font-size="8.6" fill="#111827">#DDB158 · R=0.24 M=0.94</text>
+<rect x="725" y="242" width="150" height="44" rx="5" fill="#dfd4be" stroke="#64748b" stroke-width="1.1"/>
+<text x="733" y="259" font-size="10.0" font-weight="bold" fill="#111827">Linen Sails</text>
+<text x="733" y="276" font-size="8.6" fill="#111827">#DFD4BE · R=0.86 M=0.00</text>
+<rect x="886" y="242" width="150" height="44" rx="5" fill="#b6844c" stroke="#64748b" stroke-width="1.1"/>
+<text x="894" y="259" font-size="10.0" font-weight="bold" fill="#f8fafc">Masts / Spars</text>
+<text x="894" y="276" font-size="8.6" fill="#f8fafc">#B6844C · R=0.40 M=0.00</text>
+<rect x="564" y="292" width="150" height="44" rx="5" fill="#5c4632" stroke="#64748b" stroke-width="1.1"/>
+<text x="572" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">Standing Rig</text>
+<text x="572" y="326" font-size="8.6" fill="#f8fafc">#5C4632 · R=0.82 M=0.00</text>
+<rect x="725" y="292" width="150" height="44" rx="5" fill="#b49669" stroke="#64748b" stroke-width="1.1"/>
+<text x="733" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">Running Hemp</text>
+<text x="733" y="326" font-size="8.6" fill="#f8fafc">#B49669 · R=0.82 M=0.00</text>
+<rect x="886" y="292" width="150" height="44" rx="5" fill="#3d3935" stroke="#64748b" stroke-width="1.1"/>
+<text x="894" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">28 Cannons</text>
+<text x="894" y="326" font-size="8.6" fill="#f8fafc">#3D3935 · R=0.32 M=0.86</text>
+<rect x="564" y="342" width="150" height="44" rx="5" fill="#6d4528" stroke="#64748b" stroke-width="1.1"/>
+<text x="572" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Walnut Plinth</text>
+<text x="572" y="376" font-size="8.6" fill="#f8fafc">#6D4528 · R=0.34 M=0.02</text>
+<rect x="725" y="342" width="150" height="44" rx="5" fill="#8c633b" stroke="#64748b" stroke-width="1.1"/>
+<text x="733" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Capt. Coat</text>
+<text x="733" y="376" font-size="8.6" fill="#f8fafc">#8C633B · R=0.46 M=0.00</text>
+<rect x="886" y="342" width="150" height="44" rx="5" fill="#b5854b" stroke="#64748b" stroke-width="1.1"/>
+<text x="894" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Capt. Accent</text>
+<text x="894" y="376" font-size="8.6" fill="#f8fafc">#B5854B · R=0.42 M=0.00</text>
+<rect x="564" y="398" width="472" height="262" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>
+<text x="574" y="416" font-size="10.4" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES (COMPLETE CODES)</text>
+<text x="574" y="435" font-size="9.4" font-weight="bold" fill="#7c2d12">Oiled Pearwood Hull  (hull_outer)</text>
+<text x="574" y="447.5" font-size="8.3" fill="#334155">Swiss Pearwood veneer sanded 400#-&gt;1200# + Pure Tung Oil (2 wiped</text>
+<text x="574" y="459.0" font-size="8.3" fill="#334155">coats)</text>
+<text x="574" y="481" font-size="9.4" font-weight="bold" fill="#7c2d12">Dark Walnut Wales  (wales_trim)</text>
+<text x="574" y="493.5" font-size="8.3" fill="#334155">American Black Walnut strips + Boiled Linseed Oil (no opaque pigment)</text>
+<text x="574" y="505.0" font-size="8.1" fill="#64748b">Seal: Hand-rubbed Satin Wax</text>
+<text x="574" y="527" font-size="9.4" font-weight="bold" fill="#7c2d12">Pale Holly / Maple Deck  (deck_planks)</text>
+<text x="574" y="539.5" font-size="8.3" fill="#334155">Holly/Maple 3.5mm strips + 4B graphite edge caulk + Clear Water-Based</text>
+<text x="574" y="551.0" font-size="8.3" fill="#334155">Sanding Sealer</text>
+<text x="574" y="573" font-size="9.4" font-weight="bold" fill="#7c2d12">Boxwood Carved Reliefs  (sculpt_relief)</text>
+<text x="574" y="585.5" font-size="8.3" fill="#334155">Vallejo 70.914 Green Ochre + 70.876 Brown Sand base + Raw Sienna oil</text>
+<text x="574" y="597.0" font-size="8.3" fill="#334155">pin-wash</text>
+<text x="574" y="619" font-size="9.4" font-weight="bold" fill="#7c2d12">Unbleached Cream Linen  (sails)</text>
+<text x="574" y="631.5" font-size="8.3" fill="#334155">Unbleached 0.18mm Belgian Linen steeped 5 min in weak chamomile/green</text>
+<text x="574" y="643.0" font-size="8.3" fill="#334155">tea</text>
+<rect x="1072" y="86" width="500" height="584" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
+<rect x="1072" y="86" width="500" height="48" rx="10" fill="#182433"/>
+<text x="1088" y="108" font-size="14.2" font-weight="bold" fill="#f5dca4">Storm &amp; Battleworn</text>
+<text x="1088" y="126" font-size="10.0" fill="#d8dee9">Wet tarred hull sheen, salt-crusted waterline &amp; amber lantern glow</text>
+<rect x="1086" y="142" width="150" height="44" rx="5" fill="#171a1e" stroke="#64748b" stroke-width="1.1"/>
+<text x="1094" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Hull Outer</text>
+<text x="1094" y="176" font-size="8.6" fill="#f8fafc">#171A1E · R=0.24 M=0.06</text>
+<rect x="1247" y="142" width="150" height="44" rx="5" fill="#121518" stroke="#64748b" stroke-width="1.1"/>
+<text x="1255" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Wales / Trim</text>
+<text x="1255" y="176" font-size="8.6" fill="#f8fafc">#121518 · R=0.20 M=0.08</text>
+<rect x="1408" y="142" width="150" height="44" rx="5" fill="#5a493b" stroke="#64748b" stroke-width="1.1"/>
+<text x="1416" y="159" font-size="10.0" font-weight="bold" fill="#f8fafc">Deck Planks</text>
+<text x="1416" y="176" font-size="8.6" fill="#f8fafc">#5A493B · R=0.28 M=0.04</text>
+<rect x="1086" y="192" width="150" height="44" rx="5" fill="#381614" stroke="#64748b" stroke-width="1.1"/>
+<text x="1094" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Inner Bulw.</text>
+<text x="1094" y="226" font-size="8.6" fill="#f8fafc">#381614 · R=0.34 M=0.04</text>
+<rect x="1247" y="192" width="150" height="44" rx="5" fill="#1e2427" stroke="#64748b" stroke-width="1.1"/>
+<text x="1255" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Keel / Rudder</text>
+<text x="1255" y="226" font-size="8.6" fill="#f8fafc">#1E2427 · R=0.30 M=0.05</text>
+<rect x="1408" y="192" width="150" height="44" rx="5" fill="#2c2925" stroke="#64748b" stroke-width="1.1"/>
+<text x="1416" y="209" font-size="10.0" font-weight="bold" fill="#f8fafc">Reliefs</text>
+<text x="1416" y="226" font-size="8.6" fill="#f8fafc">#2C2925 · R=0.28 M=0.48</text>
+<rect x="1086" y="242" width="150" height="44" rx="5" fill="#8f6c36" stroke="#64748b" stroke-width="1.1"/>
+<text x="1094" y="259" font-size="10.0" font-weight="bold" fill="#f8fafc">Brass / PE</text>
+<text x="1094" y="276" font-size="8.6" fill="#f8fafc">#8F6C36 · R=0.36 M=0.86</text>
+<rect x="1247" y="242" width="150" height="44" rx="5" fill="#1b1e24" stroke="#64748b" stroke-width="1.1"/>
+<text x="1255" y="259" font-size="10.0" font-weight="bold" fill="#f8fafc">Linen Sails</text>
+<text x="1255" y="276" font-size="8.6" fill="#f8fafc">#1B1E24 · R=0.62 M=0.02</text>
+<rect x="1408" y="242" width="150" height="44" rx="5" fill="#3b2d22" stroke="#64748b" stroke-width="1.1"/>
+<text x="1416" y="259" font-size="10.0" font-weight="bold" fill="#f8fafc">Masts / Spars</text>
+<text x="1416" y="276" font-size="8.6" fill="#f8fafc">#3B2D22 · R=0.30 M=0.03</text>
+<rect x="1086" y="292" width="150" height="44" rx="5" fill="#1e1c1a" stroke="#64748b" stroke-width="1.1"/>
+<text x="1094" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">Standing Rig</text>
+<text x="1094" y="326" font-size="8.6" fill="#f8fafc">#1E1C1A · R=0.58 M=0.02</text>
+<rect x="1247" y="292" width="150" height="44" rx="5" fill="#6c5940" stroke="#64748b" stroke-width="1.1"/>
+<text x="1255" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">Running Hemp</text>
+<text x="1255" y="326" font-size="8.6" fill="#f8fafc">#6C5940 · R=0.64 M=0.02</text>
+<rect x="1408" y="292" width="150" height="44" rx="5" fill="#222428" stroke="#64748b" stroke-width="1.1"/>
+<text x="1416" y="309" font-size="10.0" font-weight="bold" fill="#f8fafc">28 Cannons</text>
+<text x="1416" y="326" font-size="8.6" fill="#f8fafc">#222428 · R=0.28 M=0.88</text>
+<rect x="1086" y="342" width="150" height="44" rx="5" fill="#251c16" stroke="#64748b" stroke-width="1.1"/>
+<text x="1094" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Walnut Plinth</text>
+<text x="1094" y="376" font-size="8.6" fill="#f8fafc">#251C16 · R=0.32 M=0.04</text>
+<rect x="1247" y="342" width="150" height="44" rx="5" fill="#1e242d" stroke="#64748b" stroke-width="1.1"/>
+<text x="1255" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Capt. Coat</text>
+<text x="1255" y="376" font-size="8.6" fill="#f8fafc">#1E242D · R=0.42 M=0.02</text>
+<rect x="1408" y="342" width="150" height="44" rx="5" fill="#7d1e18" stroke="#64748b" stroke-width="1.1"/>
+<text x="1416" y="359" font-size="10.0" font-weight="bold" fill="#f8fafc">Capt. Accent</text>
+<text x="1416" y="376" font-size="8.6" fill="#f8fafc">#7D1E18 · R=0.44 M=0.02</text>
+<rect x="1086" y="398" width="472" height="262" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>
+<text x="1096" y="416" font-size="10.4" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES (COMPLETE CODES)</text>
+<text x="1096" y="435" font-size="9.4" font-weight="bold" fill="#7c2d12">Wet-Tar Hull &amp; Salt Waterline  (hull_outer)</text>
+<text x="1096" y="447.5" font-size="8.3" fill="#334155">Tamiya XF-69 NATO Black + Vallejo 70.992 Neutral Grey salt-spray</text>
+<text x="1096" y="459.0" font-size="8.3" fill="#334155">stipple + Wet Effects fluid</text>
+<text x="1096" y="481" font-size="9.4" font-weight="bold" fill="#7c2d12">Rain-Soaked Weathered Deck  (deck_planks)</text>
+<text x="1096" y="493.5" font-size="8.3" fill="#334155">Dark Driftwood Wash (Vallejo 70.871 + 70.995) + AK Wet Effects pooled</text>
+<text x="1096" y="505.0" font-size="8.3" fill="#334155">along waterways</text>
+<text x="1096" y="527" font-size="9.4" font-weight="bold" fill="#7c2d12">Soot-Darkened Gunports  (bulwark_inner)</text>
+<text x="1096" y="539.5" font-size="8.3" fill="#334155">Tamiya Weathering Master B (Soot) + Vallejo 70.950 Black dry-stipple</text>
+<text x="1096" y="551.0" font-size="8.3" fill="#334155">above upper gunport lintels</text>
+<text x="1096" y="573" font-size="9.4" font-weight="bold" fill="#7c2d12">Patinated Sea-Salt Bronze  (brass_pe)</text>
+<text x="1096" y="585.5" font-size="8.3" fill="#334155">Vallejo 70.998 Bronze + 72.135 Verdigris Glaze micro-dots + Dark Umber</text>
+<text x="1096" y="597.0" font-size="8.3" fill="#334155">wash</text>
+<text x="1096" y="619" font-size="9.4" font-weight="bold" fill="#7c2d12">Rain-Soaked Heavy Storm Sails  (sails)</text>
+<text x="1096" y="631.5" font-size="8.3" fill="#334155">Deep Charcoal Dye + Tamiya XF-1/XF-63 mist at lower clews + frayed</text>
+<text x="1096" y="643.0" font-size="8.3" fill="#334155">reef-point edges</text>
+<rect x="28" y="680" width="1544" height="322" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>
+<rect x="28" y="680" width="1544" height="30" rx="10" fill="#233042"/>
+<text x="46" y="700" font-size="13.2" font-weight="bold" fill="#f2d59a">SHIP MATERIAL-SLOT CALLOUT MAP (15 CANONICAL GLB/WEBGL2 SLOTS) &amp; ANTI-FLAT-BLACK PHILOSOPHY</text>
 <polygon points="242.1,870.9 270.5,873.1 287.2,875.8 305.8,879.0 327.3,882.8 348.9,886.9 370.5,890.9 392.0,894.4 413.6,896.9 435.1,897.8 456.7,897.9 478.3,897.5 499.8,896.6 521.4,894.7 542.5,892.3 563.5,890.4 584.1,888.8 603.7,887.7 628.2,887.1 628.2,930.3 603.7,932.0 584.1,940.1 563.5,942.2 542.5,942.2 521.4,942.2 499.8,942.2 478.3,942.2 456.7,942.2 435.1,942.2 413.6,942.2 392.0,942.2 370.5,942.2 348.9,942.2 327.3,942.2 305.8,942.2 287.2,942.2 270.5,942.2 255.8,946.0 255.8,908.7" fill="#262321" stroke="#0f172a" stroke-width="1.8"/>
 <line x1="270.5" y1="903.3" x2="603.7" y2="900.6" stroke="#9b6f47" stroke-width="4.2"/>
 <line x1="265.6" y1="917.9" x2="613.5" y2="915.2" stroke="#121010" stroke-width="3.6"/>
@@ -218,54 +224,54 @@
 <rect x="327.4" y="766.5" width="22.0" height="24.3" rx="3" fill="#32363d" fill-opacity="0.82" stroke="#1e293b" stroke-width="1.0"/>
 <line x1="581.6" y1="896.9" x2="736.0" y2="861.8" stroke="#6b4b30" stroke-width="3.2"/>
 <circle cx="236.2" cy="867.2" r="6.5" fill="#ff9b30" stroke="#78350f" stroke-width="1.2"/>
-<line x1="236.2" y1="867.2" x2="206.0" y2="731.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="44" y="714" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="52" y="729" font-size="10" font-weight="bold" fill="#7c2d12">brass_pe</text>
-<text x="52" y="742" font-size="9.0" fill="#334155">Stern Lanterns &amp; PE</text>
-<line x1="251.9" y1="885.5" x2="206.0" y2="783.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="44" y="766" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="52" y="781" font-size="10" font-weight="bold" fill="#7c2d12">sculpt_relief</text>
-<text x="52" y="794" font-size="9.0" fill="#334155">Stern &amp; Bow Carvings</text>
-<line x1="356.2" y1="893.4" x2="206.0" y2="835.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="44" y="818" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="52" y="833" font-size="10" font-weight="bold" fill="#7c2d12">captain_coat</text>
-<text x="52" y="846" font-size="9.0" fill="#334155">Captain &amp; Accent</text>
-<line x1="304.8" y1="926.6" x2="206.0" y2="887.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="44" y="870" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="52" y="885" font-size="10" font-weight="bold" fill="#7c2d12">keel_rudder</text>
-<text x="52" y="898" font-size="9.0" fill="#334155">Keel &amp; Rudder</text>
-<line x1="444.9" y1="740.8" x2="768.0" y2="727.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="768" y="710" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="776" y="725" font-size="10" font-weight="bold" fill="#7c2d12">spars</text>
-<text x="776" y="738" font-size="9.0" fill="#334155">Tapered Masts &amp; Spars</text>
-<line x1="542.5" y1="813.7" x2="768.0" y2="779.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="768" y="762" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="776" y="777" font-size="10" font-weight="bold" fill="#7c2d12">sails</text>
-<text x="776" y="790" font-size="9.0" fill="#334155">14 Linen Sails</text>
-<line x1="520.4" y1="901.2" x2="768.0" y2="831.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="768" y="814" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="776" y="829" font-size="10" font-weight="bold" fill="#7c2d12">deck_planks</text>
-<text x="776" y="842" font-size="9.0" fill="#334155">5 Cambered Decks</text>
-<line x1="535.1" y1="913.1" x2="768.0" y2="883.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="768" y="866" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="776" y="881" font-size="10" font-weight="bold" fill="#7c2d12">hull_outer</text>
-<text x="776" y="894" font-size="9.0" fill="#334155">Planking / Wales / Guns</text>
-<line x1="510.6" y1="950.9" x2="768.0" y2="935.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="768" y="918" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
-<text x="776" y="933" font-size="10" font-weight="bold" fill="#7c2d12">plinth</text>
-<text x="776" y="946" font-size="9.0" fill="#334155">Walnut Plinth &amp; LED Bay</text>
-<rect x="960" y="710" width="590" height="272" rx="8" fill="#1b2432" stroke="#d4a44e" stroke-width="1.6"/>
-<text x="980" y="738" font-size="13.2" font-weight="bold" fill="#f5dca4">WHY NEVER FLAT #000000 BLACK ON A WOODEN SHIP?</text>
-<text x="980" y="764" font-size="10.6" fill="#e2e8f0">1. Real charred-oak &amp; pine-tar timber reflects warm umber/charcoal light (#1E1C1B).</text>
-<text x="980" y="785" font-size="10.6" fill="#e2e8f0">   Pure #000000 kills wood-grain relief, plank bevels &amp; 1:50 museum scale depth.</text>
-<text x="980" y="806" font-size="10.6" fill="#e2e8f0">2. Layering Method: Stain first with diluted India Ink (1:1 IPA) so walnut/oak pores</text>
-<text x="980" y="827" font-size="10.6" fill="#e2e8f0">   drink the dark pigment while raised grain ridges stay subtly warm.</text>
-<text x="980" y="848" font-size="10.6" fill="#e2e8f0">3. Edge Highlights: Ultra-light drybrush of Vallejo 70.872 Chocolate Brown + 70.995</text>
-<text x="980" y="869" font-size="10.6" fill="#e2e8f0">   German Grey along wales, gunport frames &amp; moldings catches gallery rim lighting.</text>
-<text x="980" y="890" font-size="10.6" fill="#e2e8f0">4. Surface Sheen Separation: Sails stay dead-matte (R=0.88), hull is satin-matte</text>
-<text x="980" y="911" font-size="10.6" fill="#e2e8f0">   (R=0.56), oiled teak decks glow warmly (R=0.50), brass catches specular highlights.</text>
-<text x="980" y="932" font-size="10.6" fill="#e2e8f0">5. Storm Variant: Wet tar coat lowers roughness to R=0.20–0.28 while salt-spray</text>
-<text x="980" y="953" font-size="10.6" fill="#e2e8f0">   waterline stippling &amp; 2200K warm LEDs create high-contrast Atlantic drama.</text>
+<line x1="236.2" y1="867.2" x2="218.0" y2="741.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="44" y="724" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="52" y="739" font-size="9.5" font-weight="bold" fill="#7c2d12">brass_pe</text>
+<text x="52" y="752" font-size="8.8" fill="#334155">Stern Lanterns &amp; PE</text>
+<line x1="251.9" y1="885.5" x2="218.0" y2="791.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="44" y="774" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="52" y="789" font-size="9.5" font-weight="bold" fill="#7c2d12">sculpt_relief</text>
+<text x="52" y="802" font-size="8.8" fill="#334155">Stern &amp; Bow Carvings</text>
+<line x1="356.2" y1="893.4" x2="218.0" y2="841.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="44" y="824" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="52" y="839" font-size="9.5" font-weight="bold" fill="#7c2d12">captain_coat</text>
+<text x="52" y="852" font-size="8.8" fill="#334155">Captain &amp; Accent</text>
+<line x1="304.8" y1="926.6" x2="218.0" y2="891.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="44" y="874" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="52" y="889" font-size="9.5" font-weight="bold" fill="#7c2d12">keel_rudder</text>
+<text x="52" y="902" font-size="8.8" fill="#334155">Keel &amp; Rudder</text>
+<line x1="444.9" y1="740.8" x2="768.0" y2="737.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="768" y="720" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="776" y="735" font-size="9.5" font-weight="bold" fill="#7c2d12">spars</text>
+<text x="776" y="748" font-size="8.8" fill="#334155">Tapered Masts &amp; Spars</text>
+<line x1="495.9" y1="794.8" x2="768.0" y2="787.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="768" y="770" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="776" y="785" font-size="9.5" font-weight="bold" fill="#7c2d12">rigging / running_rigging</text>
+<text x="776" y="798" font-size="8.8" fill="#334155">Tarred vs Tan Hemp</text>
+<line x1="542.5" y1="824.5" x2="768.0" y2="837.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="768" y="820" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="776" y="835" font-size="9.5" font-weight="bold" fill="#7c2d12">sails</text>
+<text x="776" y="848" font-size="8.8" fill="#334155">14 Linen Sails</text>
+<line x1="525.3" y1="901.2" x2="768.0" y2="887.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="768" y="870" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="776" y="885" font-size="9.5" font-weight="bold" fill="#7c2d12">deck_planks / hull_outer</text>
+<text x="776" y="898" font-size="8.8" fill="#334155">Decks, Planking &amp; Guns</text>
+<line x1="510.6" y1="950.9" x2="768.0" y2="937.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="768" y="920" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>
+<text x="776" y="935" font-size="9.5" font-weight="bold" fill="#7c2d12">plinth</text>
+<text x="776" y="948" font-size="8.8" fill="#334155">Walnut Plinth &amp; LED Bay</text>
+<rect x="960" y="720" width="590" height="268" rx="8" fill="#1b2432" stroke="#d4a44e" stroke-width="1.6"/>
+<text x="980" y="746" font-size="13.0" font-weight="bold" fill="#f5dca4">WHY NEVER FLAT #000000 BLACK ON A WOODEN SHIP?</text>
+<text x="980" y="771.0" font-size="10.4" fill="#e2e8f0">1. Real charred-oak &amp; pine-tar timber reflects warm umber/charcoal light (#1E1C1B).</text>
+<text x="980" y="791.5" font-size="10.4" fill="#e2e8f0">   Pure #000000 kills wood-grain relief, plank bevels &amp; 1:50 museum scale depth.</text>
+<text x="980" y="812.0" font-size="10.4" fill="#e2e8f0">2. Layering Method: Stain first with diluted India Ink (1:1 IPA) so walnut/oak pores</text>
+<text x="980" y="832.5" font-size="10.4" fill="#e2e8f0">   drink the dark pigment while raised grain ridges stay subtly warm.</text>
+<text x="980" y="853.0" font-size="10.4" fill="#e2e8f0">3. Edge Highlights: Ultra-light drybrush of Vallejo 70.872 Chocolate Brown + 70.995</text>
+<text x="980" y="873.5" font-size="10.4" fill="#e2e8f0">   German Grey along wales, gunport frames &amp; moldings catches gallery rim lighting.</text>
+<text x="980" y="894.0" font-size="10.4" fill="#e2e8f0">4. Surface Sheen &amp; Cordage Separation: Tarred standing shrouds (#2A241E) contrast</text>
+<text x="980" y="914.5" font-size="10.4" fill="#e2e8f0">   sharply against natural tan hemp running lines &amp; breeching ropes (#9A7D52).</text>
+<text x="980" y="935.0" font-size="10.4" fill="#e2e8f0">5. Storm Variant: Wet tar coat lowers roughness to R=0.20–0.28 while salt-spray</text>
+<text x="980" y="955.5" font-size="10.4" fill="#e2e8f0">   waterline stippling &amp; 2200K warm LEDs create high-contrast Atlantic drama.</text>
 <rect x="28" y="1012" width="1544" height="32" rx="6" fill="#16202e"/>
 <text x="46" y="1032" font-size="11.5" font-weight="bold" fill="#e6cfa0">FULL BILINGUAL PAINTING, MINIATURE &amp; LED WALKTHROUGH: docs/PAINTING_GUIDE.md  |  ALL 3 SCHEMES LIVE IN WEBGL2 WORKBENCH</text>
 </svg>

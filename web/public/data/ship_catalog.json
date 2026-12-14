@@ -185,6 +185,14 @@
           "coatWeight": 0.0,
           "coatRoughness": 0.8
         },
+        "running_rigging": {
+          "baseColorHex": "#9a7d52",
+          "roughness": 0.84,
+          "metalness": 0.0,
+          "envMapIntensity": 0.68,
+          "coatWeight": 0.0,
+          "coatRoughness": 0.8
+        },
         "iron_guns": {
           "baseColorHex": "#343230",
           "roughness": 0.38,
@@ -351,6 +359,14 @@
           "envMapIntensity": 0.7,
           "coatWeight": 0.0,
           "coatRoughness": 0.8
+        },
+        "running_rigging": {
+          "baseColorHex": "#b49669",
+          "roughness": 0.82,
+          "metalness": 0.0,
+          "envMapIntensity": 0.74,
+          "coatWeight": 0.0,
+          "coatRoughness": 0.78
         },
         "iron_guns": {
           "baseColorHex": "#3d3935",
@@ -519,6 +535,14 @@
           "coatWeight": 0.2,
           "coatRoughness": 0.38
         },
+        "running_rigging": {
+          "baseColorHex": "#6c5940",
+          "roughness": 0.64,
+          "metalness": 0.02,
+          "envMapIntensity": 0.88,
+          "coatWeight": 0.16,
+          "coatRoughness": 0.42
+        },
         "iron_guns": {
           "baseColorHex": "#222428",
           "roughness": 0.28,
@@ -603,6 +627,7 @@
     "sails",
     "spars",
     "rigging",
+    "running_rigging",
     "iron_guns",
     "plinth",
     "captain_coat",
@@ -635,8 +660,16 @@
       "usbCPortPosMm": [
         -110.0,
         0.0,
-        -34.0
+        -41.0
       ],
+      "usbCCableExitGrooveMm": {
+        "xStartMm": -110.0,
+        "xEndMm": -270.0,
+        "yCenterMm": 0.0,
+        "widthMm": 8.0,
+        "zCenterMm": -42.0,
+        "clearanceAboveFeltMm": 4.0
+      },
       "reedSwitchPosMm": [
         0.0,
         -78.0,
@@ -887,14 +920,34 @@
           -34.0
         ],
         [
-          -260.0,
+          -155.0,
           0.0,
-          -28.0
+          -34.0
         ],
         [
-          -340.0,
-          0.0,
-          14.0
+          -155.0,
+          -14.0,
+          -34.0
+        ],
+        [
+          -155.0,
+          -14.0,
+          26.0
+        ],
+        [
+          -155.0,
+          -14.0,
+          92.0
+        ],
+        [
+          -218.0,
+          -14.0,
+          92.0
+        ],
+        [
+          -278.0,
+          -14.0,
+          92.0
         ],
         [
           -340.0,
@@ -934,41 +987,107 @@
           274.0
         ]
       ],
-      "pobHullTrunkToBinnacleAndCutaway": [
+      "binnacleBranchZone03": [
         [
-          -340.0,
-          0.0,
+          -218.0,
+          -14.0,
           92.0
         ],
         [
-          -278.0,
-          16.0,
-          92.0
+          -218.0,
+          -14.0,
+          166.0
         ],
         [
           -191.0,
-          14.0,
+          0.0,
+          174.0
+        ],
+        [
+          -191.0,
+          0.0,
+          198.6
+        ]
+      ],
+      "pobHullTrunkToBinnacleAndCutaway": [
+        [
+          -218.0,
+          -14.0,
           92.0
         ],
         [
-          -102.0,
-          44.0,
-          96.0
+          -218.0,
+          -14.0,
+          140.5
         ],
         [
-          -58.0,
-          -52.0,
-          134.0
+          -218.0,
+          -68.0,
+          140.5
+        ],
+        [
+          -155.0,
+          -68.0,
+          140.5
+        ],
+        [
+          -102.0,
+          -68.0,
+          140.5
+        ],
+        [
+          -44.0,
+          -68.0,
+          140.5
+        ],
+        [
+          42.0,
+          -68.0,
+          140.5
+        ]
+      ],
+      "cutawayBranchAftZone04": [
+        [
+          -44.0,
+          -68.0,
+          140.5
+        ],
+        [
+          -44.0,
+          -68.0,
+          130.8
+        ],
+        [
+          -44.0,
+          -56.0,
+          130.8
         ],
         [
           -44.0,
           -34.0,
-          137.0
+          137.65
+        ]
+      ],
+      "cutawayBranchForeZone04": [
+        [
+          42.0,
+          -68.0,
+          140.5
+        ],
+        [
+          42.0,
+          -68.0,
+          130.8
+        ],
+        [
+          42.0,
+          -56.0,
+          130.8
         ],
         [
           42.0,
           -8.0,
-          138.0
+          138.45
         ]
       ]
     },

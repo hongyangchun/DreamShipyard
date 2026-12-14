@@ -61,6 +61,8 @@ class TestSprint6PaintingAndLed(unittest.TestCase):
         stats, errors = s6.validate_paint_schemes()
         self.assertEqual(errors, [], f"Paint scheme errors: {errors}")
         self.assertEqual(set(stats["schemes"].keys()), set(s6.REQUIRED_SCHEME_IDS))
+        for sid in s6.REQUIRED_SCHEME_IDS:
+            self.assertEqual(stats["schemes"][sid]["slotCount"], 15)
         self.assertEqual(stats["schemes"]["obsidian_weathered"]["hullHex"].lower(), "#1e1c1b")
         self.assertLess(
             stats["schemes"]["storm_battleworn"]["hullRoughness"],
@@ -70,7 +72,8 @@ class TestSprint6PaintingAndLed(unittest.TestCase):
     def test_wire_routing_and_deterministic_svg_exports(self) -> None:
         route_stats, route_errs = s6.validate_wire_routing()
         self.assertEqual(route_errs, [], f"Wire routing errors: {route_errs}")
-        self.assertGreater(route_stats["totalWireRunMm"], 400.0)
+        self.assertEqual(route_stats["routeCount"], 6)
+        self.assertGreater(route_stats["totalWireRunMm"], 600.0)
 
         ok, msgs = s6_exp.export_sprint6_blueprints(check=True)
         self.assertTrue(ok, f"Sprint 6 export drift detected: {msgs}")

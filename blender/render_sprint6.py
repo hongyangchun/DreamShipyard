@@ -194,7 +194,7 @@ def load_font(sz):
     return ImageFont.load_default()
 
 draw.text((22, 14), "DreamShipyard Sprint 6 (Extension Pack B) | Museum Paint Swatch Matrix & 4-Zone 5V LED Schematic Blueprints", fill=(242, 224, 186), font=load_font(22))
-draw.text((22, 46), "Left: blueprints/sprint6/diagrams/paint_swatch_and_weathering_map.svg (3 Schemes x 14 Slots)   |   Right: blueprints/sprint6/diagrams/led_wiring_schematic.svg (135.45 mA @ 5.0V)", fill=(166, 186, 208), font=load_font(14))
+draw.text((22, 46), "Left: blueprints/sprint6/diagrams/paint_swatch_and_weathering_map.svg (3 Schemes x 15 Slots)   |   Right: blueprints/sprint6/diagrams/led_wiring_schematic.svg (135.45 mA @ 5.0V)", fill=(166, 186, 208), font=load_font(14))
 
 for idx, (src, title) in enumerate([(p_png, "Paint Swatch & Weathering Recipe Map (Obsidian / Admiralty / Storm)"), (l_png, "4-Zone 5V USB-C / Magnetic Reed Switch LED Circuit & Hull Conduit Plan")]):
     x0 = 20 + idx * 790
@@ -224,7 +224,7 @@ def generate_sprint6_overview_sheet(obs_hero_path: str, out_dir: str = RENDERS_S
     ]
     out_path = os.path.join(out_dir, "sprint6_overview_sheet.png")
     subtitle = (
-        "Optional Museum Upgrade Pack B  |  3 Museum Paint Schemes (14 Canonical PBR Slots)  |  "
+        "Optional Museum Upgrade Pack B  |  3 Museum Paint Schemes (15 Canonical PBR Slots)  |  "
         "4-Zone 5V USB-C / Magnetic Reed Flicker LED Circuit (10 SMDs, 135.45 mA <= 180 mA, Max 0.045 W/Resistor)  |  Est. +¥242.00 RMB"
     )
     script = r"""

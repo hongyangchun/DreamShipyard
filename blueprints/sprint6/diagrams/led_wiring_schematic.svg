@@ -153,10 +153,17 @@
 <text x="46" y="582" font-size="14" font-weight="bold" fill="#f2d59a">B. HULL CONDUIT &amp; PLINTH CAVITY ROUTING ELEVATION  (SSOT mm · CLEARS REMOVABLE CUTAWAY DK-CUTAWAY-MAIN)</text>
 <line x1="80" y1="830.2" x2="1520" y2="830.2" stroke="#2b6cb0" stroke-width="1.0" stroke-dasharray="7,5" opacity="0.65"/>
 <text x="1516" y="825.2" text-anchor="end" font-size="10" fill="#2b6cb0">DWL Z=95.0mm</text>
-<rect x="409.3" y="922.1" width="822.3" height="39.3" rx="4" fill="#5b3d28" stroke="#2d1c10" stroke-width="1.6"/>
-<rect x="625.0" y="927.4" width="391.0" height="30.3" rx="3" fill="#fff7df" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,2"/>
-<text x="820.5" y="938.1" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c2d12">PLINTH-BASE-01 HOLLOW CAVITY</text>
-<text x="820.5" y="951.5" text-anchor="middle" font-size="9.0" fill="#9a3412">USB-C 5.0V + LED-SW-MAG + LED-DRV-PWM</text>
+<rect x="409.3" y="937.2" width="822.3" height="20.5" rx="4" fill="#5b3d28" stroke="#2d1c10" stroke-width="1.6"/>
+<rect x="573.8" y="891.7" width="21.3" height="45.5" rx="2" fill="#6b482e" stroke="#2d1c10" stroke-width="1.4"/>
+<rect x="1045.8" y="891.7" width="21.3" height="45.5" rx="2" fill="#6b482e" stroke="#2d1c10" stroke-width="1.4"/>
+<text x="596.4" y="922.1" font-size="8.6" font-weight="bold" fill="#7c2d12">AFT PEDESTAL (X=-155)</text>
+<text x="1068.5" y="922.1" font-size="8.6" fill="#64748b">FORE PEDESTAL (X=+155)</text>
+<rect x="653.0" y="941.7" width="335.0" height="15.2" rx="3" fill="#fff7df" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="820.5" y="952.5" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#7c2d12">PLINTH-BASE-01 CAVITY (USB-C + REED + PWM)</text>
+<line x1="653.0" y1="952.4" x2="409.3" y2="952.4" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="4,2"/>
+<line x1="409.3" y1="952.4" x2="362.0" y2="952.4" stroke="#0284c7" stroke-width="2.0"/>
+<rect x="44" y="938.4" width="318" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+<text x="52" y="955.4" font-size="9.0" font-weight="bold" fill="#0369a1">USB-C EXIT GROOVE: X=-110→-270, Z=-42mm (8mm W)</text>
 <polygon points="199.2,666.9 287.5,674.0 339.3,682.9 397.1,693.6 464.1,706.1 531.1,719.5 598.1,732.9 665.1,744.5 732.1,752.5 799.1,755.6 866.1,756.1 933.1,754.8 1000.1,751.6 1067.1,745.4 1132.6,737.4 1198.1,731.1 1262.0,725.8 1323.0,722.2 1399.1,720.4 1399.1,859.6 1323.0,868.5 1262.0,895.3 1198.1,902.4 1132.6,902.4 1067.1,902.4 1000.1,902.4 933.1,902.4 866.1,902.4 799.1,902.4 732.1,902.4 665.1,902.4 598.1,902.4 531.1,902.4 464.1,902.4 397.1,902.4 339.3,902.4 287.5,902.4 241.8,914.9 241.8,791.8" fill="#e6dfd1" fill-opacity="0.72" stroke="#334155" stroke-width="1.8"/>
 <line x1="1323.0" y1="868.5" x2="1323.0" y2="722.2" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,3"/>
 <text x="1323.0" y="716.2" text-anchor="middle" font-size="8.5" fill="#64748b">BH-01</text>
@@ -186,15 +193,18 @@
 <text x="287.5" y="668.0" text-anchor="middle" font-size="8.5" fill="#64748b">BH-17</text>
 <rect x="738.2" y="781.1" width="188.8" height="37.5" fill="#fef3c7" fill-opacity="0.55" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
 <text x="832.6" y="828.4" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">DK-CUTAWAY-MAIN (LIFT-OFF BAY)</text>
-<polyline points="610.3,941.7 424.5,939.9 302.7,902.4 302.7,832.8" fill="none" stroke="#c81e1e" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="653.0,945.3 584.4,945.3 584.4,945.3 584.4,891.7 584.4,832.8 488.5,832.8 397.1,832.8 302.7,832.8" fill="none" stroke="#c81e1e" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
 <polyline points="302.7,832.8 263.1,809.6 247.9,765.0 223.5,700.8 205.3,675.8 187.0,670.4" fill="none" stroke="#ea580c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="302.7,832.8 397.1,832.8 529.6,832.8 665.1,829.3 732.1,795.4 753.5,792.7 884.4,791.8" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,3"/>
+<polyline points="488.5,832.8 488.5,766.8 529.6,759.7 529.6,737.7" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="488.5,832.8 488.5,789.6 488.5,789.6 584.4,789.6 665.1,789.6 753.5,789.6 884.4,789.6" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,3"/>
+<polyline points="753.5,789.6 753.5,798.2 753.5,798.2 753.5,792.1" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="884.4,789.6 884.4,798.2 884.4,798.2 884.4,791.4" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="180.9" cy="659.7" r="9" fill="#f59e0b" fill-opacity="0.35"/>
 <circle cx="180.9" cy="659.7" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
-<line x1="180.9" y1="659.7" x2="326.0" y2="646.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="224.0" y="610.0" width="204.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-<text x="232.0" y="624.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-01</text>
-<text x="232.0" y="638.0" font-size="9.0" fill="#475569">3x 0603 Stern Lanterns</text>
+<line x1="180.9" y1="659.7" x2="326.0" y2="644.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="224.0" y="608.0" width="204.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="232.0" y="622.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-01</text>
+<text x="232.0" y="636.0" font-size="9.0" fill="#475569">3x 0603 Stern Lanterns</text>
 <circle cx="219.0" cy="732.9" r="9" fill="#f59e0b" fill-opacity="0.35"/>
 <circle cx="219.0" cy="732.9" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
 <line x1="219.0" y1="732.9" x2="210.0" y2="738.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
@@ -203,27 +213,28 @@
 <text x="50.0" y="748.0" font-size="9.0" fill="#475569">4x 0805 Stern &amp; Q-Galleries</text>
 <circle cx="529.6" cy="737.7" r="9" fill="#f59e0b" fill-opacity="0.35"/>
 <circle cx="529.6" cy="737.7" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
-<line x1="529.6" y1="737.7" x2="576.0" y2="646.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="474.0" y="610.0" width="204.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-<text x="482.0" y="624.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-03</text>
-<text x="482.0" y="638.0" font-size="9.0" fill="#475569">1x 0402 Binnacle Lamp (X=-191)</text>
+<line x1="529.6" y1="737.7" x2="578.0" y2="644.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="474.0" y="608.0" width="208.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="482.0" y="622.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-03</text>
+<text x="482.0" y="636.0" font-size="9.0" fill="#475569">1x 0402 Binnacle Riser (X=-191)</text>
 <circle cx="753.5" cy="795.9" r="9" fill="#f59e0b" fill-opacity="0.35"/>
 <circle cx="753.5" cy="795.9" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
-<line x1="753.5" y1="795.9" x2="830.0" y2="646.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="724.0" y="610.0" width="212.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-<text x="732.0" y="624.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-04 (Aft)</text>
-<text x="732.0" y="638.0" font-size="9.0" fill="#475569">BEAM-06 Hanging Lantern (X=-44)</text>
+<line x1="753.5" y1="795.9" x2="830.0" y2="644.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="724.0" y="608.0" width="212.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="732.0" y="622.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-04 (Aft)</text>
+<text x="732.0" y="636.0" font-size="9.0" fill="#475569">BEAM-06 Branch (X=-44, Y=-34)</text>
 <circle cx="884.4" cy="795.4" r="9" fill="#f59e0b" fill-opacity="0.35"/>
 <circle cx="884.4" cy="795.4" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.4"/>
-<line x1="884.4" y1="795.4" x2="1086.0" y2="646.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
-<rect x="980.0" y="610.0" width="212.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
-<text x="988.0" y="624.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-04 (Fore)</text>
-<text x="988.0" y="638.0" font-size="9.0" fill="#475569">BEAM-02 Hanging Lantern (X=+42)</text>
-<rect x="1222" y="610" width="332" height="84" rx="6" fill="#f8f2e4" stroke="#b9a582" stroke-width="1.2"/>
-<text x="1234" y="630" font-size="10.5" font-weight="bold" fill="#1e293b">ROUTING CHECKLIST (ZERO CUTAWAY CONFLICT)</text>
-<text x="1234" y="649" font-size="9.6" fill="#334155">1. Sternpost 3.0mm chase feeds Zone 1 &amp; Zone 2.</text>
-<text x="1234" y="666" font-size="9.6" fill="#334155">2. POB trunk runs via BH-17..BH-11 lightening holes.</text>
-<text x="1234" y="683" font-size="9.6" fill="#334155">3. Zone 4 wires hug BEAM-02/06 under cutaway lid.</text>
+<line x1="884.4" y1="795.4" x2="1086.0" y2="644.0" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>
+<rect x="980.0" y="608.0" width="212.0" height="36" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="988.0" y="622.0" font-size="10" font-weight="bold" fill="#78350f">LED-ZONE-04 (Fore)</text>
+<text x="988.0" y="636.0" font-size="9.0" fill="#475569">BEAM-02 Branch (X=+42, Y=-8)</text>
+<rect x="1220" y="608" width="336" height="100" rx="6" fill="#f8f2e4" stroke="#b9a582" stroke-width="1.2"/>
+<text x="1232" y="627" font-size="10.2" font-weight="bold" fill="#1e293b">3D-VERIFIED ROUTING (ZERO INTERSECTION)</text>
+<text x="1232" y="645" font-size="9.2" fill="#334155">1. Power enters via real X=-155mm aft pedestal.</text>
+<text x="1232" y="661" font-size="9.2" fill="#334155">2. Aft bus feeds 3.0mm sternpost chase (Z1+Z2).</text>
+<text x="1232" y="677" font-size="9.2" fill="#334155">3. Teal vertical riser feeds Binnacle (Z3, X=-191).</text>
+<text x="1232" y="693" font-size="9.2" fill="#334155">4. Stbd clamp (Y=-68) clears cutaway &amp; feeds Z4.</text>
 <rect x="28" y="1012" width="1544" height="32" rx="6" fill="#16202e"/>
 <text x="46" y="1032" font-size="11.5" font-weight="bold" fill="#e6cfa0">SSOT VERIFIED: Every branch 5.0–20.0 mA  |  Every 1/8W resistor &lt; 0.08 W (max 0.045 W)  |  Conduit 3.0 mm sternpost chase (Sprint 2 matched)</text>
 </svg>

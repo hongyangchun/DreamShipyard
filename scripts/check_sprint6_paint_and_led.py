@@ -9,7 +9,7 @@ Runs in GitHub Actions CI without Blender installed and enforces:
   2. Conduit parity with Sprint 2 `3.0 mm` sternpost chase (`ledWireChannelDiaMm == 3.0`)
      and wire routing clearance below removable cutaway `DK-CUTAWAY-MAIN`.
   3. All 3 museum paint schemes (`obsidian_weathered`, `admiralty_natural`, `storm_battleworn`):
-     - Complete 14 canonical PBR material slots, valid `#RRGGBB`, roughness/metalness bounds
+     - Complete 15 canonical PBR material slots (incl. tan hemp `running_rigging` vs tarred `rigging`), valid `#RRGGBB`, roughness/metalness bounds
      - Non-dead-black rule (NEVER `#000000`; `obsidian_weathered.hull_outer == #1e1c1b`)
      - Real hobbyist paint recipes present for every scheme.
   4. Deterministic Sprint 6 SVGs & BOM/manifest (`--check-exports`), valid XML.
@@ -182,11 +182,17 @@ def _audit_bom_and_web_contract(spec: dict[str, Any], errors: list[str]) -> dict
     if float(cat_led.get("summary", {}).get("totalSystemCurrentMa", 999.0)) > 180.0:
         errors.append("ship_catalog.json ledLightingSystem totalSystemCurrentMa > 180.0 mA")
 
-    # 3. Verify GLB carries all 14 materialSlots and all 4 ledZones + <= 11 MiB compact target
+    # 3. Verify GLB carries all 15 materialSlots (node + material extras) and all 4 ledZones + <= 11 MiB compact target
     size_bytes, gltf = parse_glb_json(GLB_PATH)
     glb_mb = round(size_bytes / (1024 * 1024), 2)
     nodes = _collect_mesh_node_extras(gltf)
-    found_slots = {ex.get("materialSlot") for _, ex in nodes if ex.get("materialSlot")}
+    node_slots = {ex.get("materialSlot") for _, ex in nodes if ex.get("materialSlot")}
+    mat_slots = {
+        m.get("extras", {}).get("materialSlot")
+        for m in gltf.get("materials", [])
+        if m.get("extras", {}).get("materialSlot")
+    }
+    found_slots = node_slots | mat_slots
     found_zones = {ex.get("ledZone") for _, ex in nodes if ex.get("ledZone")}
     req_slots = set(spec["sprint6PaintingAndLighting"]["canonicalMaterialSlots"])
     if req_slots - found_slots:
@@ -247,13 +253,13 @@ def main() -> int:
     led, ct, gd = st["led"], st["contract"], st["guide"]
     print(
         f"OK: Sprint 6 Painting, Weathering & 4-Zone 5V LED audit passed "
-        f"(3 schemes x 14 slots, non-dead-black #1E1C1B verified; "
+        f"(3 schemes x 15 slots, non-dead-black #1E1C1B + tan hemp running_rigging verified; "
         f"LED={led['totalLedCount']} SMDs / 4 zones / {led['totalSystemCurrentMa']:.2f} mA @ 5.0V <= 180mA, "
         f"conduit={led['conduitDiameterMm']:.1f}mm [{led['conduitFillPct']:.1f}% fill]; "
         f"BOM Base={ct['baseKit']['rows']}/¥{ct['baseKit']['costCny']:.2f} + "
         f"PackA={ct['packA']['rows']}/¥{ct['packA']['costCny']:.2f} + "
         f"PackB={ct['packB']['rows']}/¥{ct['packB']['costCny']:.2f}; "
-        f"GLB={ct['glbSizeMiB']:.2f} MiB [{ct['glbSlots']}/14 slots, {ct['glbZones']}/4 zones]; "
+        f"GLB={ct['glbSizeMiB']:.2f} MiB [{ct['glbSlots']}/15 slots, {ct['glbZones']}/4 zones]; "
         f"Guide={gd['linksVerified']} links verified)."
     )
     return 0

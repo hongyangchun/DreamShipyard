@@ -303,7 +303,8 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
         "Mat_S2_CarriageOak": dict(base_color=c_slot("bulwark_inner"), roughness=0.52, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
         "Mat_S2_BeamOak": dict(base_color=c_slot("deck_planks"), roughness=0.50, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.30),
         "Mat_S2_InnerBulwark": dict(base_color=c_slot("bulwark_inner"), roughness=0.56),
-        "Mat_S2_HempRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
+        "Mat_S2_KeelRudder": dict(base_color=c_slot("keel_rudder"), roughness=0.54, metallic=0.02, albedo_img=oak_c, normal_img=oak_n, uv_scale=(3.0, 3.0), normal_strength=0.62, multiply_base_color=True),
+        "Mat_S2_HempRope": dict(base_color=c_slot("running_rigging"), roughness=0.84),
         "Mat_S2_LedConduit": dict(base_color=(0.74, 0.28, 0.06, 1.0), roughness=0.38, emission_color=(0.9, 0.35, 0.08, 1.0), emission_strength=0.35),
         "Mat_Cradle": dict(base_color=c_slot("plinth"), roughness=0.38, metallic=0.02, normal_img=spar_n, uv_scale=(2.0, 2.0), normal_strength=0.25),
         "Mat_BirchFace5mm": dict(base_color=(0.56, 0.42, 0.25, 1.0), roughness=0.48, albedo_img=birch_c, normal_img=birch_n, uv_scale=(2.5, 2.5), normal_strength=0.30),
@@ -325,7 +326,7 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
         "Mat_S3_SparWood": dict(base_color=c_slot("spars"), roughness=0.48, albedo_img=spar_c, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.35, multiply_base_color=True),
         "Mat_S3_BlockWood": dict(base_color=c_slot("spars"), roughness=0.50),
         "Mat_S3_StandingRope": dict(base_color=c_slot("rigging"), roughness=0.84),
-        "Mat_S3_RunningRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
+        "Mat_S3_RunningRope": dict(base_color=c_slot("running_rigging"), roughness=0.84),
         "Mat_S3_BlackIron": dict(base_color=c_slot("iron_guns"), roughness=0.38, metallic=0.84),
         "Mat_S3_BlackLinenSail": dict(base_color=c_slot("sails"), roughness=0.88, albedo_img=sail_c, normal_img=sail_n, uv_scale=(1.0, 1.0), normal_strength=0.58, multiply_base_color=True),
         "Mat_S5_CapCoat": dict(base_color=c_slot("captain_coat"), roughness=0.72),
@@ -346,6 +347,19 @@ def _convert_all_materials_for_gltf(spec: dict[str, Any]) -> None:
         "Mat_S6_LedZone03": "LED-ZONE-03",
         "Mat_S6_LedZone04": "LED-ZONE-04",
     }
+    # Ensure dedicated Mat_S2_KeelRudder material for keel/stem/rudder & Mat_S5_CarvedEbony for S2 figurehead placeholder
+    keel_mat = bpy.data.materials.get("Mat_S2_KeelRudder") or bpy.data.materials.new("Mat_S2_KeelRudder")
+    for obj_name in ("Hull_KeelAndStem", "Hull_Rudder"):
+        kobj = bpy.data.objects.get(obj_name)
+        if kobj is not None and isinstance(kobj.data, bpy.types.Mesh):
+            kobj.data.materials.clear()
+            kobj.data.materials.append(keel_mat)
+    carved_mat = bpy.data.materials.get("Mat_S5_CarvedEbony")
+    fh_obj = bpy.data.objects.get("Hull_Figurehead")
+    if carved_mat is not None and fh_obj is not None and isinstance(fh_obj.data, bpy.types.Mesh):
+        fh_obj.data.materials.clear()
+        fh_obj.data.materials.append(carved_mat)
+
     for mat in bpy.data.materials:
         cfg = presets.get(mat.name)
         if cfg is not None:
@@ -562,7 +576,7 @@ def _resolve_led_zone(obj: bpy.types.Object) -> str | None:
 
 
 def _resolve_material_slot(obj: bpy.types.Object, pid: str, col_names: set[str]) -> str | None:
-    """Resolve canonical Sprint 6 semantic material slot (14 SSOT slots) deterministically."""
+    """Resolve canonical Sprint 6 semantic material slot (15 SSOT slots) deterministically."""
     if col_names & {"Stage0_BuildingJig", "Stage1_FullSkeleton", "Sprint2_InternalSkeleton"}:
         return None
     explicit = str(obj.get("material_slot", "") or "")
@@ -574,14 +588,26 @@ def _resolve_material_slot(obj: bpy.types.Object, pid: str, col_names: set[str])
     if nm == "FIG-CAPTAIN-JACKDAW" or pid == "FIG-CAPTAIN-JACKDAW":
         return "captain_coat"
     if nm == "FIG-MONKEY-COMPANION" or pid == "FIG-MONKEY-COMPANION":
-        return "captain_accent"
+        return None
     if nm in ("FIT-CRADLE", "PE-NAMEPLATE"):
         return "brass_pe" if nm == "PE-NAMEPLATE" else "plinth"
     if nm.startswith(("SCULPT-", "Hull_Figurehead")) and "Brass" not in nm:
         return "sculpt_relief"
+    # Running hemp cordage (running lines, lanyards, belaying coils, boltropes/gaskets, breeching, anchor tackle, deck coils)
+    if nm in (
+        "SAIL-FULL-BOLTROPES-AND-TIES",
+        "SAIL-FURLED-GASKETS",
+        "RIG-RUNNING-ALL",
+        "RIG-STANDING-LANYARDS",
+        "RIG-BELAYING-COILS",
+        "ORD-BREECHING-28",
+        "FIT-ANCHOR-TACKLE-P",
+        "FIT-ANCHOR-TACKLE-S",
+    ) or nm.startswith("PROP-ROPECOIL-"):
+        return "running_rigging"
     if nm.startswith(("Full_SAIL-", "Furled_SAIL-", "SAIL-")):
         return "sails"
-    if nm.startswith("RIG-") or nm in ("ORD-BREECHING-28", "FIT-ANCHOR-TACKLE-P", "FIT-ANCHOR-TACKLE-S") or nm.startswith("PROP-ROPECOIL-"):
+    if nm.startswith("RIG-"):
         return "rigging"
     if nm.startswith(("ORD-BARREL-", "FIT-ANCHOR-")) and "TACKLE" not in nm:
         return "iron_guns"

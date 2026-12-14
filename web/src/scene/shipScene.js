@@ -804,6 +804,28 @@ export class ShipSceneController {
     this.canvas.removeEventListener("pointerdown", this._onPointerDown);
     this.canvas.removeEventListener("pointermove", this._onPointerMove);
     this.canvas.removeEventListener("pointerup", this._onPointerUp);
+    const disposedGeos = new Set();
+    const disposedMats = new Set();
+    const disposedTex = new Set();
+    this.scene?.traverse((obj) => {
+      if (obj.geometry && !disposedGeos.has(obj.geometry)) {
+        disposedGeos.add(obj.geometry);
+        obj.geometry.dispose();
+      }
+      if (!obj.material) return;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const m of mats) {
+        if (!m || disposedMats.has(m)) continue;
+        disposedMats.add(m);
+        for (const val of Object.values(m)) {
+          if (val && val.isTexture && !disposedTex.has(val)) {
+            disposedTex.add(val);
+            val.dispose();
+          }
+        }
+        m.dispose();
+      }
+    });
     this.controls?.dispose();
     this.envRT?.dispose();
     this.renderer?.dispose();

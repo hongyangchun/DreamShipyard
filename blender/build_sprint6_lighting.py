@@ -264,6 +264,7 @@ def _recolor_material_slot_cycles(
 CYCLES_MAT_TO_SLOT: dict[str, str] = {
     "Mat_S2_CharredOakHull": "hull_outer",
     "Mat_CharredOak": "hull_outer",
+    "Mat_S2_KeelRudder": "keel_rudder",
     "Mat_S2_WalnutWale": "wales_trim",
     "Mat_CharredOakTrim": "wales_trim",
     "Mat_S2_TeakDeck": "deck_planks",
@@ -279,8 +280,8 @@ CYCLES_MAT_TO_SLOT: dict[str, str] = {
     "Mat_SparWood": "spars",
     "Mat_S3_BlockWood": "spars",
     "Mat_S3_StandingRope": "rigging",
-    "Mat_S3_RunningRope": "rigging",
-    "Mat_S2_HempRope": "rigging",
+    "Mat_S3_RunningRope": "running_rigging",
+    "Mat_S2_HempRope": "running_rigging",
     "Mat_Rigging": "rigging",
     "Mat_CannonMetal": "iron_guns",
     "Mat_S3_BlackIron": "iron_guns",

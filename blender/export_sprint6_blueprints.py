@@ -43,6 +43,23 @@ def _rows_to_csv(headers: list[str], rows: list[dict[str, Any]]) -> str:
     return buf.getvalue()
 
 
+def _wrap_words(text: str, max_chars: int = 72) -> list[str]:
+    """Wrap text cleanly on word boundaries without truncating any product code."""
+    words = text.split()
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if len(cand) <= max_chars or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
 def _resistor_svg(x0: float, y: float, width: float = 54.0, amp: float = 7.0) -> str:
     """Draw a clean IEEE/workshop zigzag resistor polyline from x0 to x0 + width at y."""
     lead = 8.0
@@ -179,13 +196,26 @@ def _build_led_hull_routing_bottom(els: list[str], spec: dict[str, Any], hull: H
     els.append(f'<line x1="80" y1="{wl_y:.1f}" x2="1520" y2="{wl_y:.1f}" stroke="#2b6cb0" stroke-width="1.0" stroke-dasharray="7,5" opacity="0.65"/>')
     els.append(f'<text x="1516" y="{wl_y - 5:.1f}" text-anchor="end" font-size="10" fill="#2b6cb0">DWL Z=95.0mm</text>')
 
-    # Plinth base + concealed USB-C/reed switch cavity
+    # Plinth base, 2 real keel support pedestals (X=-155, +155), concealed cavity & USB-C exit groove
     pl = spec["sprint6PaintingAndLighting"]["ledLightingSystem"]["plinthCavityMm"]
-    els.append(f'<rect x="{sx(-270):.1f}" y="{sz(-8):.1f}" width="{sx(270) - sx(-270):.1f}" height="{sz(-52) - sz(-8):.1f}" rx="4" fill="#5b3d28" stroke="#2d1c10" stroke-width="1.6"/>')
-    cav_x0, cav_x1 = sx(pl["xMinMm"]) - 28.0, sx(pl["xMaxMm"]) + 28.0
-    els.append(f'<rect x="{cav_x0:.1f}" y="{sz(-14):.1f}" width="{cav_x1 - cav_x0:.1f}" height="{sz(-48) - sz(-14):.1f}" rx="3" fill="#fff7df" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,2"/>')
-    els.append(f'<text x="{0.5 * (cav_x0 + cav_x1):.1f}" y="{sz(-26):.1f}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c2d12">PLINTH-BASE-01 HOLLOW CAVITY</text>')
-    els.append(f'<text x="{0.5 * (cav_x0 + cav_x1):.1f}" y="{sz(-41):.1f}" text-anchor="middle" font-size="9.0" fill="#9a3412">USB-C 5.0V + LED-SW-MAG + LED-DRV-PWM</text>')
+    groove = pl["usbCCableExitGrooveMm"]
+    els.append(f'<rect x="{sx(-270):.1f}" y="{sz(-25):.1f}" width="{sx(270) - sx(-270):.1f}" height="{sz(-48) - sz(-25):.1f}" rx="4" fill="#5b3d28" stroke="#2d1c10" stroke-width="1.6"/>')
+    # Real aft (X=-155) and fore (X=+155) walnut cradle pedestals reaching hull bottom
+    for ped_x in (-155.0, 155.0):
+        els.append(f'<rect x="{sx(ped_x - 7.0):.1f}" y="{sz(26.0):.1f}" width="{sx(ped_x + 7.0) - sx(ped_x - 7.0):.1f}" height="{sz(-25.0) - sz(26.0):.1f}" rx="2" fill="#6b482e" stroke="#2d1c10" stroke-width="1.4"/>')
+    els.append(f'<text x="{sx(-155.0) + 12:.1f}" y="{sz(-8.0):.1f}" font-size="8.6" font-weight="bold" fill="#7c2d12">AFT PEDESTAL (X=-155)</text>')
+    els.append(f'<text x="{sx(155.0) + 12:.1f}" y="{sz(-8.0):.1f}" font-size="8.6" fill="#64748b">FORE PEDESTAL (X=+155)</text>')
+
+    cav_x0, cav_x1 = sx(pl["xMinMm"]), sx(pl["xMaxMm"])
+    cav_y0, cav_y1 = sz(-30), sz(-47)
+    els.append(f'<rect x="{cav_x0:.1f}" y="{cav_y0:.1f}" width="{cav_x1 - cav_x0:.1f}" height="{cav_y1 - cav_y0:.1f}" rx="3" fill="#fff7df" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,2"/>')
+    els.append(f'<text x="{0.5 * (cav_x0 + cav_x1):.1f}" y="{0.5 * (cav_y0 + cav_y1) + 3.2:.1f}" text-anchor="middle" font-size="8.6" font-weight="bold" fill="#7c2d12">PLINTH-BASE-01 CAVITY (USB-C + REED + PWM)</text>')
+    # Recessed under-plinth USB-C cable exit groove (X=-110 -> -270, Z=-42mm)
+    gz = sz(float(groove["zCenterMm"]))
+    els.append(f'<line x1="{sx(float(groove["xStartMm"])):.1f}" y1="{gz:.1f}" x2="{sx(float(groove["xEndMm"])):.1f}" y2="{gz:.1f}" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="4,2"/>')
+    els.append(f'<line x1="{sx(-270):.1f}" y1="{gz:.1f}" x2="362.0" y2="{gz:.1f}" stroke="#0284c7" stroke-width="2.0"/>')
+    els.append(f'<rect x="44" y="{gz - 14:.1f}" width="318" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>')
+    els.append(f'<text x="52" y="{gz + 3:.1f}" font-size="9.0" font-weight="bold" fill="#0369a1">USB-C EXIT GROOVE: X=-110→-270, Z=-42mm (8mm W)</text>')
 
     # Hull sheer & keel silhouette from real SSOT stations
     stations = spec["hullLines"]["stations"]
@@ -207,13 +237,16 @@ def _build_led_hull_routing_bottom(els: list[str], spec: dict[str, Any], hull: H
     els.append(f'<rect x="{sx(float(cut["xMinMm"])):.1f}" y="{sz(150.0):.1f}" width="{sx(float(cut["xMaxMm"])) - sx(float(cut["xMinMm"])):.1f}" height="{sz(108.0) - sz(150.0):.1f}" fill="#fef3c7" fill-opacity="0.55" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>')
     els.append(f'<text x="{sx(8.0):.1f}" y="{sz(97.0):.1f}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">DK-CUTAWAY-MAIN (LIFT-OFF BAY)</text>')
 
-    # Wire routes from SSOT (enter cavity cleanly at left edge so cavity text stays 100% crisp)
+    # All 6 SSOT wire routes: aft pedestal entry (X=-155), sternpost chase, binnacle vertical riser, starboard clamp trunk & beam branches
     routes = spec["sprint6PaintingAndLighting"]["ledLightingSystem"]["wireRoutingMm"]
-    plinth_pts = [(-138.0, 0.0, -30.0)] + [tuple(p) for p in routes["plinthToSternEntry"][1:]]
+    plinth_pts = [(-110.0, 0.0, -34.0)] + [tuple(p) for p in routes["plinthToSternEntry"][1:]]
     route_styles = [
         (plinth_pts, "#c81e1e", "3.0", ""),
         (routes["sternChaseToLanterns"], "#ea580c", "3.6", ""),
+        (routes["binnacleBranchZone03"], "#0f766e", "2.6", ""),
         (routes["pobHullTrunkToBinnacleAndCutaway"], "#d97706", "2.6", "6,3"),
+        (routes["cutawayBranchAftZone04"], "#b45309", "2.2", ""),
+        (routes["cutawayBranchForeZone04"], "#b45309", "2.2", ""),
     ]
     for pts_list, rcol, rw, dash in route_styles:
         pts_str = " ".join(f"{sx(float(p[0])):.1f},{sz(float(p[2])):.1f}" for p in pts_list)
@@ -222,11 +255,11 @@ def _build_led_hull_routing_bottom(els: list[str], spec: dict[str, Any], hull: H
 
     # Zone glowing markers + clean non-overlapping callouts
     zone_markers = [
-        (-420.0, 286.0, "LED-ZONE-01", "3x 0603 Stern Lanterns", 224.0, 610.0, 204.0),
+        (-420.0, 286.0, "LED-ZONE-01", "3x 0603 Stern Lanterns", 224.0, 608.0, 204.0),
         (-395.0, 204.0, "LED-ZONE-02", "4x 0805 Stern & Q-Galleries", 42.0, 720.0, 168.0),
-        (-191.0, 198.6, "LED-ZONE-03", "1x 0402 Binnacle Lamp (X=-191)", 474.0, 610.0, 204.0),
-        (-44.0, 133.4, "LED-ZONE-04 (Aft)", "BEAM-06 Hanging Lantern (X=-44)", 724.0, 610.0, 212.0),
-        (42.0, 134.0, "LED-ZONE-04 (Fore)", "BEAM-02 Hanging Lantern (X=+42)", 980.0, 610.0, 212.0),
+        (-191.0, 198.6, "LED-ZONE-03", "1x 0402 Binnacle Riser (X=-191)", 474.0, 608.0, 208.0),
+        (-44.0, 133.4, "LED-ZONE-04 (Aft)", "BEAM-06 Branch (X=-44, Y=-34)", 724.0, 608.0, 212.0),
+        (42.0, 134.0, "LED-ZONE-04 (Fore)", "BEAM-02 Branch (X=+42, Y=-8)", 980.0, 608.0, 212.0),
     ]
     for wx, wz, title, desc, lx, ly, bw in zone_markers:
         px, py = sx(wx), sz(wz)
@@ -239,12 +272,13 @@ def _build_led_hull_routing_bottom(els: list[str], spec: dict[str, Any], hull: H
         els.append(f'<text x="{lx + 8:.1f}" y="{ly + 14:.1f}" font-size="10" font-weight="bold" fill="#78350f">{_xml_escape(title)}</text>')
         els.append(f'<text x="{lx + 8:.1f}" y="{ly + 28:.1f}" font-size="9.0" fill="#475569">{_xml_escape(desc)}</text>')
 
-    # Sternpost chase callout placed cleanly right of bow hull (x=1225..1550, y=610..700)
-    els.append('<rect x="1222" y="610" width="332" height="84" rx="6" fill="#f8f2e4" stroke="#b9a582" stroke-width="1.2"/>')
-    els.append('<text x="1234" y="630" font-size="10.5" font-weight="bold" fill="#1e293b">ROUTING CHECKLIST (ZERO CUTAWAY CONFLICT)</text>')
-    els.append('<text x="1234" y="649" font-size="9.6" fill="#334155">1. Sternpost 3.0mm chase feeds Zone 1 &amp; Zone 2.</text>')
-    els.append('<text x="1234" y="666" font-size="9.6" fill="#334155">2. POB trunk runs via BH-17..BH-11 lightening holes.</text>')
-    els.append('<text x="1234" y="683" font-size="9.6" fill="#334155">3. Zone 4 wires hug BEAM-02/06 under cutaway lid.</text>')
+    # Routing checklist box placed cleanly right of bow hull (x=1220..1554, y=608..710)
+    els.append('<rect x="1220" y="608" width="336" height="100" rx="6" fill="#f8f2e4" stroke="#b9a582" stroke-width="1.2"/>')
+    els.append('<text x="1232" y="627" font-size="10.2" font-weight="bold" fill="#1e293b">3D-VERIFIED ROUTING (ZERO INTERSECTION)</text>')
+    els.append('<text x="1232" y="645" font-size="9.2" fill="#334155">1. Power enters via real X=-155mm aft pedestal.</text>')
+    els.append('<text x="1232" y="661" font-size="9.2" fill="#334155">2. Aft bus feeds 3.0mm sternpost chase (Z1+Z2).</text>')
+    els.append('<text x="1232" y="677" font-size="9.2" fill="#334155">3. Teal vertical riser feeds Binnacle (Z3, X=-191).</text>')
+    els.append('<text x="1232" y="693" font-size="9.2" fill="#334155">4. Stbd clamp (Y=-68) clears cutaway &amp; feeds Z4.</text>')
 
 
 def build_led_wiring_schematic_svg(spec: dict[str, Any] | None = None) -> str:
@@ -289,20 +323,23 @@ def build_paint_swatch_map_svg(spec: dict[str, Any] | None = None) -> str:
         '<rect width="1600" height="1060" fill="#f5efe2"/>',
         '<rect x="28" y="18" width="1544" height="58" rx="8" fill="#16202e"/>',
         '<text x="46" y="44" font-size="20" font-weight="bold" fill="#f4d89b">DREAMSHIPYARD OBSIDIAN PEARL (1:50)  |  EXTENSION PACK B: 3 MUSEUM PAINT &amp; WEATHERING SCHEMES</text>',
-        '<text x="46" y="65" font-size="12" fill="#cbd5e1">Canonical 14-Slot PBR Palette  ·  Authentic Wood-Grain &amp; Patina Philosophy (Never Flat #000000)  ·  Tamiya / Vallejo / Wood Dye Recipes</text>',
+        '<text x="46" y="65" font-size="12" fill="#cbd5e1">Canonical 15-Slot PBR Palette (incl. Tan Hemp Running Rigging vs Tarred Standing)  ·  Never Flat #000000  ·  Tamiya / Vallejo / Wood Dye Recipes</text>',
     ]
 
     display_slots = [
         ("hull_outer", "Hull Outer"),
-        ("wales_trim", "Wales/Trim"),
+        ("wales_trim", "Wales / Trim"),
         ("deck_planks", "Deck Planks"),
         ("bulwark_inner", "Inner Bulw."),
+        ("keel_rudder", "Keel / Rudder"),
         ("sculpt_relief", "Reliefs"),
         ("brass_pe", "Brass / PE"),
         ("sails", "Linen Sails"),
-        ("spars", "Masts/Spars"),
+        ("spars", "Masts / Spars"),
+        ("rigging", "Standing Rig"),
+        ("running_rigging", "Running Hemp"),
         ("iron_guns", "28 Cannons"),
-        ("plinth", "Plinth"),
+        ("plinth", "Walnut Plinth"),
         ("captain_coat", "Capt. Coat"),
         ("captain_accent", "Capt. Accent"),
     ]
@@ -311,9 +348,9 @@ def build_paint_swatch_map_svg(spec: dict[str, Any] | None = None) -> str:
     for col_i, sid in enumerate(REQUIRED_SCHEME_IDS):
         sc = schemes[sid]
         cx = 28 + col_i * 522
-        cy = 90
+        cy = 86
         cw = 500
-        ch = 556
+        ch = 584
         hdr_colors = {
             "obsidian_weathered": "#1e1c1b",
             "admiralty_natural": "#6d4528",
@@ -325,40 +362,41 @@ def build_paint_swatch_map_svg(spec: dict[str, Any] | None = None) -> str:
             "storm_battleworn": "Wet tarred hull sheen, salt-crusted waterline & amber lantern glow",
         }
         els.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>')
-        els.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="52" rx="10" fill="{hdr_colors[sid]}"/>')
-        els.append(f'<text x="{cx + 16}" y="{cy + 24}" font-size="14.5" font-weight="bold" fill="#f5dca4">{_xml_escape(sc["labelEn"])}</text>')
-        els.append(f'<text x="{cx + 16}" y="{cy + 43}" font-size="10.2" fill="#d8dee9">{_xml_escape(hdr_sub[sid])}</text>')
+        els.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="48" rx="10" fill="{hdr_colors[sid]}"/>')
+        els.append(f'<text x="{cx + 16}" y="{cy + 22}" font-size="14.2" font-weight="bold" fill="#f5dca4">{_xml_escape(sc["labelEn"])}</text>')
+        els.append(f'<text x="{cx + 16}" y="{cy + 40}" font-size="10.0" fill="#d8dee9">{_xml_escape(hdr_sub[sid])}</text>')
 
-        # 12 Swatch grid (3 columns x 4 rows)
-        sw_w, sw_h = 150, 56
+        # All 15 Canonical Swatches (3 columns x 5 rows)
+        sw_w, sw_h = 150, 44
         for s_idx, (slot_k, slot_lbl) in enumerate(display_slots):
             r_i, c_i = divmod(s_idx, 3)
             sx0 = cx + 14 + c_i * 161
-            sy0 = cy + 64 + r_i * 66
+            sy0 = cy + 56 + r_i * 50
             mat = sc["materialSlots"][slot_k]
             hx = mat["baseColorHex"]
             txt_col = "#111827" if relative_luminance_srgb(hx) > 0.34 else "#f8fafc"
-            els.append(f'<rect x="{sx0}" y="{sy0}" width="{sw_w}" height="{sw_h}" rx="6" fill="{hx}" stroke="#64748b" stroke-width="1.1"/>')
-            els.append(f'<text x="{sx0 + 8}" y="{sy0 + 18}" font-size="10.5" font-weight="bold" fill="{txt_col}">{_xml_escape(slot_lbl)}</text>')
-            els.append(f'<text x="{sx0 + 8}" y="{sy0 + 34}" font-size="9.8" fill="{txt_col}">{hx.upper()}</text>')
-            els.append(f'<text x="{sx0 + 8}" y="{sy0 + 48}" font-size="9.0" fill="{txt_col}">R={mat["roughness"]:.2f}  M={mat["metalness"]:.2f}</text>')
+            els.append(f'<rect x="{sx0}" y="{sy0}" width="{sw_w}" height="{sw_h}" rx="5" fill="{hx}" stroke="#64748b" stroke-width="1.1"/>')
+            els.append(f'<text x="{sx0 + 8}" y="{sy0 + 17}" font-size="10.0" font-weight="bold" fill="{txt_col}">{_xml_escape(slot_lbl)}</text>')
+            els.append(f'<text x="{sx0 + 8}" y="{sy0 + 34}" font-size="8.6" fill="{txt_col}">{hx.upper()} · R={mat["roughness"]:.2f} M={mat["metalness"]:.2f}</text>')
 
-        # Hobbyist Paint Recipes panel inside each scheme card
-        ry0 = cy + 332
-        els.append(f'<rect x="{cx + 14}" y="{ry0}" width="{cw - 28}" height="212" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>')
-        els.append(f'<text x="{cx + 24}" y="{ry0 + 19}" font-size="10.8" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES</text>')
+        # Hobbyist Paint Recipes panel inside each scheme card (wrapped cleanly — ZERO `...` truncation!)
+        ry0 = cy + 312
+        els.append(f'<rect x="{cx + 14}" y="{ry0}" width="{cw - 28}" height="262" rx="7" fill="#f6f0e2" stroke="#d4c4a6" stroke-width="1.1"/>')
+        els.append(f'<text x="{cx + 24}" y="{ry0 + 18}" font-size="10.4" font-weight="bold" fill="#1e293b">WORKSHOP PAINT &amp; VARNISH RECIPES (COMPLETE CODES)</text>')
         for r_idx, rec in enumerate(sc["recipes"][:5]):
-            ry = ry0 + 38 + r_idx * 35
-            prod_txt = rec["products"]
-            if len(prod_txt) > 84:
-                prod_txt = prod_txt[:81] + "..."
-            els.append(f'<text x="{cx + 24}" y="{ry}" font-size="9.6" font-weight="bold" fill="#7c2d12">{_xml_escape(rec["zoneEn"])}  ({rec["slot"]})</text>')
-            els.append(f'<text x="{cx + 24}" y="{ry + 13}" font-size="8.6" fill="#334155">{_xml_escape(prod_txt)}</text>')
+            ry = ry0 + 37 + r_idx * 46
+            wrapped = _wrap_words(rec["products"], max_chars=70)
+            els.append(f'<text x="{cx + 24}" y="{ry}" font-size="9.4" font-weight="bold" fill="#7c2d12">{_xml_escape(rec["zoneEn"])}  ({rec["slot"]})</text>')
+            els.append(f'<text x="{cx + 24}" y="{ry + 12.5}" font-size="8.3" fill="#334155">{_xml_escape(wrapped[0])}</text>')
+            if len(wrapped) > 1:
+                els.append(f'<text x="{cx + 24}" y="{ry + 24.0}" font-size="8.3" fill="#334155">{_xml_escape(" ".join(wrapped[1:]))}</text>')
+            else:
+                els.append(f'<text x="{cx + 24}" y="{ry + 24.0}" font-size="8.1" fill="#64748b">Seal: {_xml_escape(rec["varnish"])}</text>')
 
     # Bottom Panel: Ship Material-Slot Callout Elevation + Philosophy Box
-    els.append('<rect x="28" y="662" width="1544" height="338" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>')
-    els.append('<rect x="28" y="662" width="1544" height="32" rx="10" fill="#233042"/>')
-    els.append('<text x="46" y="683" font-size="13.5" font-weight="bold" fill="#f2d59a">SHIP MATERIAL-SLOT CALLOUT MAP (14 CANONICAL GLB/WEBGL2 SLOTS) &amp; ANTI-FLAT-BLACK PHILOSOPHY</text>')
+    els.append('<rect x="28" y="680" width="1544" height="322" rx="10" fill="#fffdf8" stroke="#c8b99c" stroke-width="1.6"/>')
+    els.append('<rect x="28" y="680" width="1544" height="30" rx="10" fill="#233042"/>')
+    els.append('<text x="46" y="700" font-size="13.2" font-weight="bold" fill="#f2d59a">SHIP MATERIAL-SLOT CALLOUT MAP (15 CANONICAL GLB/WEBGL2 SLOTS) &amp; ANTI-FLAT-BLACK PHILOSOPHY</text>')
 
     # Stylized ship elevation cleanly centered between left callouts (x=44..202) and right callouts (x=766..936)
     def px(x_mm: float) -> float:
@@ -390,27 +428,27 @@ def build_paint_swatch_map_svg(spec: dict[str, Any] | None = None) -> str:
 
     # Clean non-overlapping slot callout badges strictly outside hull/bowsprit silhouette
     slot_callouts = [
-        (-420, 292, 44, 714, "brass_pe", "Stern Lanterns & PE"),
-        (-388, 224, 44, 766, "sculpt_relief", "Stern & Bow Carvings"),
-        (-175, 195, 44, 818, "captain_coat", "Captain & Accent"),
-        (-280, 72, 44, 870, "keel_rudder", "Keel & Rudder"),
-        (6, 760, 768, 710, "spars", "Tapered Masts & Spars"),
-        (205, 490, 768, 762, "sails", "14 Linen Sails"),
-        (160, 166, 768, 814, "deck_planks", "5 Cambered Decks"),
-        (190, 122, 768, 866, "hull_outer", "Planking / Wales / Guns"),
-        (140, -18, 768, 918, "plinth", "Walnut Plinth & LED Bay"),
+        (-420, 292, 44, 724, "brass_pe", "Stern Lanterns & PE"),
+        (-388, 224, 44, 774, "sculpt_relief", "Stern & Bow Carvings"),
+        (-175, 195, 44, 824, "captain_coat", "Captain & Accent"),
+        (-280, 72, 44, 874, "keel_rudder", "Keel & Rudder"),
+        (6, 760, 768, 720, "spars", "Tapered Masts & Spars"),
+        (110, 560, 768, 770, "rigging / running_rigging", "Tarred vs Tan Hemp"),
+        (205, 450, 768, 820, "sails", "14 Linen Sails"),
+        (170, 166, 768, 870, "deck_planks / hull_outer", "Decks, Planking & Guns"),
+        (140, -18, 768, 920, "plinth", "Walnut Plinth & LED Bay"),
     ]
     for wx, wz, bx, by, skey, slbl in slot_callouts:
         tx, ty = px(wx), py(wz)
-        lx = bx + 162 if bx < 400 else bx
+        lx = bx + 174 if bx < 400 else bx
         els.append(f'<line x1="{tx:.1f}" y1="{ty:.1f}" x2="{lx:.1f}" y2="{by + 17:.1f}" stroke="#92400e" stroke-width="1.1" stroke-dasharray="3,2"/>')
-        els.append(f'<rect x="{bx}" y="{by}" width="162" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>')
-        els.append(f'<text x="{bx + 8}" y="{by + 15}" font-size="10" font-weight="bold" fill="#7c2d12">{skey}</text>')
-        els.append(f'<text x="{bx + 8}" y="{by + 28}" font-size="9.0" fill="#334155">{_xml_escape(slbl)}</text>')
+        els.append(f'<rect x="{bx}" y="{by}" width="174" height="36" rx="5" fill="#faf5e8" stroke="#c8b38b" stroke-width="1.2"/>')
+        els.append(f'<text x="{bx + 8}" y="{by + 15}" font-size="9.5" font-weight="bold" fill="#7c2d12">{skey}</text>')
+        els.append(f'<text x="{bx + 8}" y="{by + 28}" font-size="8.8" fill="#334155">{_xml_escape(slbl)}</text>')
 
     # Right-side Anti-Dead-Black Philosophy Card
-    els.append('<rect x="960" y="710" width="590" height="272" rx="8" fill="#1b2432" stroke="#d4a44e" stroke-width="1.6"/>')
-    els.append('<text x="980" y="738" font-size="13.2" font-weight="bold" fill="#f5dca4">WHY NEVER FLAT #000000 BLACK ON A WOODEN SHIP?</text>')
+    els.append('<rect x="960" y="720" width="590" height="268" rx="8" fill="#1b2432" stroke="#d4a44e" stroke-width="1.6"/>')
+    els.append('<text x="980" y="746" font-size="13.0" font-weight="bold" fill="#f5dca4">WHY NEVER FLAT #000000 BLACK ON A WOODEN SHIP?</text>')
     phil_lines = [
         "1. Real charred-oak & pine-tar timber reflects warm umber/charcoal light (#1E1C1B).",
         "   Pure #000000 kills wood-grain relief, plank bevels & 1:50 museum scale depth.",
@@ -418,13 +456,13 @@ def build_paint_swatch_map_svg(spec: dict[str, Any] | None = None) -> str:
         "   drink the dark pigment while raised grain ridges stay subtly warm.",
         "3. Edge Highlights: Ultra-light drybrush of Vallejo 70.872 Chocolate Brown + 70.995",
         "   German Grey along wales, gunport frames & moldings catches gallery rim lighting.",
-        "4. Surface Sheen Separation: Sails stay dead-matte (R=0.88), hull is satin-matte",
-        "   (R=0.56), oiled teak decks glow warmly (R=0.50), brass catches specular highlights.",
+        "4. Surface Sheen & Cordage Separation: Tarred standing shrouds (#2A241E) contrast",
+        "   sharply against natural tan hemp running lines & breeching ropes (#9A7D52).",
         "5. Storm Variant: Wet tar coat lowers roughness to R=0.20–0.28 while salt-spray",
         "   waterline stippling & 2200K warm LEDs create high-contrast Atlantic drama.",
     ]
     for i, txt in enumerate(phil_lines):
-        els.append(f'<text x="980" y="{764 + i * 21}" font-size="10.6" fill="#e2e8f0">{_xml_escape(txt)}</text>')
+        els.append(f'<text x="980" y="{771 + i * 20.5}" font-size="10.4" fill="#e2e8f0">{_xml_escape(txt)}</text>')
 
     els.append('<rect x="28" y="1012" width="1544" height="32" rx="6" fill="#16202e"/>')
     els.append('<text x="46" y="1032" font-size="11.5" font-weight="bold" fill="#e6cfa0">FULL BILINGUAL PAINTING, MINIATURE &amp; LED WALKTHROUGH: docs/PAINTING_GUIDE.md  |  ALL 3 SCHEMES LIVE IN WEBGL2 WORKBENCH</text>')
@@ -446,7 +484,7 @@ def build_sprint6_readme(spec: dict[str, Any], parts: list[dict[str, Any]], bom_
         "- **完整工艺手册**: 详见 [`docs/PAINTING_GUIDE.md`](../../docs/PAINTING_GUIDE.md)（包含炭黑做旧/原木本色/风暴战损三套配方、35.6mm 黑曜船长微雕分步上色与 4 区 5V LED 焊接走线教程）。",
         "",
         "## 2. 矢量图纸 / Workshop Vector Diagrams",
-        "- `diagrams/paint_swatch_and_weathering_map.svg` — 三套博物馆涂装色卡、14 语义材质槽与田宫/郡士/AV 漆配方总表。",
+        "- `diagrams/paint_swatch_and_weathering_map.svg` — 三套博物馆涂装色卡、15 语义材质槽（含焦油静索与原麻动索独立分色）与田宫/郡士/AV 漆完整配方总表。",
         "- `diagrams/led_wiring_schematic.svg` — 5.0V USB-C、磁控干簧管开关、PWM 烛火驱动、4 路并联限流电阻欧姆定律图与船体 3.0mm 艉柱穿线剖面图。",
         "",
         "## 3. 4 区 5V 暖光 LED 欧姆定律核验 / 4-Zone 5V LED Electrical Summary",

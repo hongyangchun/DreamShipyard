@@ -204,15 +204,15 @@ def evaluate_led_circuit(spec: dict[str, Any] | None = None) -> tuple[dict[str, 
 
 
 def validate_paint_schemes(spec: dict[str, Any] | None = None) -> tuple[dict[str, Any], list[str]]:
-    """Validate all 3 museum paint schemes, 14 canonical PBR slots, non-dead-black rule & recipes."""
+    """Validate all 3 museum paint schemes, 15 canonical PBR slots, non-dead-black rule & recipes."""
     data = spec if spec is not None else load_ship_spec()
     s6 = data.get("sprint6PaintingAndLighting", {})
     canonical_slots = list(s6.get("canonicalMaterialSlots", []))
     schemes = s6.get("paintSchemes", {})
     errors: list[str] = []
 
-    if len(canonical_slots) != 14:
-        errors.append(f"Expected 14 canonical material slots, found {len(canonical_slots)}")
+    if len(canonical_slots) != 15:
+        errors.append(f"Expected 15 canonical material slots, found {len(canonical_slots)}")
     if s6.get("defaultScheme") != "obsidian_weathered":
         errors.append(f"Expected defaultScheme='obsidian_weathered', got {s6.get('defaultScheme')!r}")
 
@@ -251,6 +251,15 @@ def validate_paint_schemes(spec: dict[str, Any] | None = None) -> tuple[dict[str
             if str(slots["hull_outer"]["baseColorHex"]).lower() != "#1e1c1b":
                 errors.append(f"obsidian_weathered.hull_outer must be rich charcoal-ebony #1e1c1b, got {slots['hull_outer']['baseColorHex']}")
 
+        if "rigging" in slots and "running_rigging" in slots:
+            st_lum = relative_luminance_srgb(slots["rigging"]["baseColorHex"])
+            rn_lum = relative_luminance_srgb(slots["running_rigging"]["baseColorHex"])
+            if rn_lum <= st_lum * 2.0:
+                errors.append(
+                    f"Scheme `{sid}` running_rigging ({slots['running_rigging']['baseColorHex']}) must visibly contrast "
+                    f"against tarred standing rigging ({slots['rigging']['baseColorHex']})"
+                )
+
         recipes = sc.get("recipes", [])
         if len(recipes) < 4:
             errors.append(f"Scheme `{sid}` requires >= 4 hobbyist paint recipes, found {len(recipes)}")
@@ -277,7 +286,7 @@ def validate_paint_schemes(spec: dict[str, Any] | None = None) -> tuple[dict[str
 
 
 def validate_wire_routing(spec: dict[str, Any] | None = None) -> tuple[dict[str, Any], list[str]]:
-    """Verify LED wire polylines match Sprint 2 sternpost chase and clear removable cutaway deck opening."""
+    """Verify LED wire polylines enter via real X=-155mm aft pedestal, match Sprint 2 chase & clear cutaway."""
     data = spec if spec is not None else load_ship_spec()
     hull = HullLines(data)
     decks = {d["id"]: d for d in data["decksAndOrdnance"]["decks"]}
@@ -286,15 +295,45 @@ def validate_wire_routing(spec: dict[str, Any] | None = None) -> tuple[dict[str,
     routes = led.get("wireRoutingMm", {})
     errors: list[str] = []
 
+    required_routes = (
+        "plinthToSternEntry",
+        "sternChaseToLanterns",
+        "binnacleBranchZone03",
+        "pobHullTrunkToBinnacleAndCutaway",
+        "cutawayBranchAftZone04",
+        "cutawayBranchForeZone04",
+    )
+    for rk in required_routes:
+        if len(routes.get(rk, [])) < 2:
+            errors.append(f"Missing or incomplete LED wire route `{rk}`")
+
     s2_pts = data["sprint2HullAndFittings"]["sternAndLanternsMm"]["ledWireRoutePointsXZ"]
     s6_chase = routes.get("sternChaseToLanterns", [])
     s6_xz = [[float(p[0]), float(p[2])] for p in s6_chase]
     if s6_xz != list(reversed([[float(p[0]), float(p[1])] for p in s2_pts])):
         errors.append("sternChaseToLanterns waypoints must align strictly with Sprint 2 ledWireRoutePointsXZ")
 
-    # Verify POB trunk stays inside hull envelope and cleanly below DK-CUTAWAY-MAIN lid
+    # Verify plinthToSternEntry rises through real aft cradle pedestal (X in [-162, -148], |Y| <= 50)
+    plinth_pts = routes.get("plinthToSternEntry", [])
+    pedestal_riser_ok = False
+    for a, b in zip(plinth_pts, plinth_pts[1:]):
+        if float(a[2]) < 0.0 and float(b[2]) > 0.0:
+            if -162.0 <= float(a[0]) <= -148.0 and -162.0 <= float(b[0]) <= -148.0 and abs(float(a[1])) <= 50.0:
+                pedestal_riser_ok = True
+            else:
+                errors.append(f"plinthToSternEntry crosses Z=0 outside real X=-155mm aft pedestal: {a} -> {b}")
+    if not pedestal_riser_ok:
+        errors.append("plinthToSternEntry must include a vertical riser through the real X=-155mm aft cradle pedestal")
+
+    # Verify under-plinth USB-C recessed cable exit groove connects pocket to plinth aft exterior (-270mm)
+    groove = led.get("plinthCavityMm", {}).get("usbCCableExitGrooveMm", {})
+    if float(groove.get("xStartMm", 0.0)) != -110.0 or float(groove.get("xEndMm", 0.0)) != -270.0:
+        errors.append("plinthCavityMm.usbCCableExitGrooveMm must connect pocket aft wall (-110mm) to plinth aft face (-270mm)")
+
+    # Verify POB trunk stays inside hull envelope and cleanly outboard/below DK-CUTAWAY-MAIN lid
     cut = data["sprint2HullAndFittings"]["camberedDecksAndCutawayMm"]["removableCutaway"]
     cx0, cx1 = float(cut["xMinMm"]), float(cut["xMaxMm"])
+    y_stbd_cut = float(cut["yStbdMm"])
     trunk = routes.get("pobHullTrunkToBinnacleAndCutaway", [])
     total_len_mm = 0.0
     for route_pts in routes.values():
@@ -307,6 +346,8 @@ def validate_wire_routing(spec: dict[str, Any] | None = None) -> tuple[dict[str,
         if abs(py) > hb - 3.0:
             errors.append(f"pobHullTrunk point[{idx}] ({px},{py},{pz}) approaches/exits hull half-breadth {hb:.1f}mm")
         if cx0 <= px <= cx1:
+            if py > y_stbd_cut - 2.0:
+                errors.append(f"pobHullTrunk point[{idx}] Y={py:.1f}mm encroaches cutaway opening (yStbdMm={y_stbd_cut:.1f}mm)")
             z_dk = deck_z_at_mm(dk_w, px, py, hull.params_at_x(px).half_beam_mm)
             if pz > z_dk - 4.0:
                 errors.append(f"pobHullTrunk point[{idx}] Z={pz:.1f}mm encroaches removable cutaway lid (deck Z={z_dk:.1f}mm)")

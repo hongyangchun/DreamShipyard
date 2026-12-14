@@ -5,7 +5,7 @@
 - **完整工艺手册**: 详见 [`docs/PAINTING_GUIDE.md`](../../docs/PAINTING_GUIDE.md)（包含炭黑做旧/原木本色/风暴战损三套配方、35.6mm 黑曜船长微雕分步上色与 4 区 5V LED 焊接走线教程）。
 
 ## 2. 矢量图纸 / Workshop Vector Diagrams
-- `diagrams/paint_swatch_and_weathering_map.svg` — 三套博物馆涂装色卡、14 语义材质槽与田宫/郡士/AV 漆配方总表。
+- `diagrams/paint_swatch_and_weathering_map.svg` — 三套博物馆涂装色卡、15 语义材质槽（含焦油静索与原麻动索独立分色）与田宫/郡士/AV 漆完整配方总表。
 - `diagrams/led_wiring_schematic.svg` — 5.0V USB-C、磁控干簧管开关、PWM 烛火驱动、4 路并联限流电阻欧姆定律图与船体 3.0mm 艉柱穿线剖面图。
 
 ## 3. 4 区 5V 暖光 LED 欧姆定律核验 / 4-Zone 5V LED Electrical Summary

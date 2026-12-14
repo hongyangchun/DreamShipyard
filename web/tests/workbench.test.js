@@ -246,10 +246,11 @@ test("Sprint 5 Captain station switching, Upgrade Pack A toggle & STL/PE part se
   assert.ok(peHits.some((p) => p.partId === "PE-BRASS-01" && p.peRef.endsWith("PE-BRASS-01.svg")));
 });
 
-test("Sprint 6 paint schemes resolve all 14 canonical slots without flat #000000 black", () => {
+test("Sprint 6 paint schemes resolve all 15 canonical slots without flat #000000 black & preserve tan hemp contrast", () => {
   const schemeIds = ["obsidian_weathered", "admiralty_natural", "storm_battleworn"];
   const slots = catalog.canonicalMaterialSlots;
-  assert.equal(slots.length, 14);
+  assert.equal(slots.length, 15);
+  assert.ok(slots.includes("running_rigging"));
   assert.equal(catalog.defaultPaintScheme, "obsidian_weathered");
 
   for (const sid of schemeIds) {
@@ -262,6 +263,9 @@ test("Sprint 6 paint schemes resolve all 14 canonical slots without flat #000000
       assert.ok(mat.roughness >= 0.05 && mat.roughness <= 0.98);
       assert.ok(mat.metalness >= 0.0 && mat.metalness <= 1.0);
     }
+    const stand = resolvePaintSchemeMaterial(catalog, sid, "rigging");
+    const run = resolvePaintSchemeMaterial(catalog, sid, "running_rigging");
+    assert.notEqual(stand.baseColorHex.toLowerCase(), run.baseColorHex.toLowerCase());
   }
 
   const obsHull = resolvePaintSchemeMaterial(catalog, "obsidian_weathered", "hull_outer");

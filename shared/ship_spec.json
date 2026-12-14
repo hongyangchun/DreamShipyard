@@ -700,6 +700,7 @@
       "sails",
       "spars",
       "rigging",
+      "running_rigging",
       "iron_guns",
       "plinth",
       "captain_coat",
@@ -732,6 +733,7 @@
           "sails": { "baseColorHex": "#2b2d32", "roughness": 0.88, "metalness": 0.00, "envMapIntensity": 0.65, "coatWeight": 0.00, "coatRoughness": 0.85 },
           "spars": { "baseColorHex": "#593e28", "roughness": 0.48, "metalness": 0.00, "envMapIntensity": 0.85, "coatWeight": 0.14, "coatRoughness": 0.34 },
           "rigging": { "baseColorHex": "#2a241e", "roughness": 0.84, "metalness": 0.00, "envMapIntensity": 0.60, "coatWeight": 0.00, "coatRoughness": 0.80 },
+          "running_rigging": { "baseColorHex": "#9a7d52", "roughness": 0.84, "metalness": 0.00, "envMapIntensity": 0.68, "coatWeight": 0.00, "coatRoughness": 0.80 },
           "iron_guns": { "baseColorHex": "#343230", "roughness": 0.38, "metalness": 0.82, "envMapIntensity": 1.05, "coatWeight": 0.00, "coatRoughness": 0.30 },
           "plinth": { "baseColorHex": "#3d281a", "roughness": 0.38, "metalness": 0.02, "envMapIntensity": 1.00, "coatWeight": 0.18, "coatRoughness": 0.28 },
           "captain_coat": { "baseColorHex": "#2b313a", "roughness": 0.72, "metalness": 0.00, "envMapIntensity": 0.75, "coatWeight": 0.00, "coatRoughness": 0.70 },
@@ -771,6 +773,7 @@
           "sails": { "baseColorHex": "#dfd4be", "roughness": 0.86, "metalness": 0.00, "envMapIntensity": 0.80, "coatWeight": 0.00, "coatRoughness": 0.85 },
           "spars": { "baseColorHex": "#b6844c", "roughness": 0.40, "metalness": 0.00, "envMapIntensity": 0.95, "coatWeight": 0.18, "coatRoughness": 0.28 },
           "rigging": { "baseColorHex": "#5c4632", "roughness": 0.82, "metalness": 0.00, "envMapIntensity": 0.70, "coatWeight": 0.00, "coatRoughness": 0.80 },
+          "running_rigging": { "baseColorHex": "#b49669", "roughness": 0.82, "metalness": 0.00, "envMapIntensity": 0.74, "coatWeight": 0.00, "coatRoughness": 0.78 },
           "iron_guns": { "baseColorHex": "#3d3935", "roughness": 0.32, "metalness": 0.86, "envMapIntensity": 1.15, "coatWeight": 0.00, "coatRoughness": 0.26 },
           "plinth": { "baseColorHex": "#6d4528", "roughness": 0.34, "metalness": 0.02, "envMapIntensity": 1.05, "coatWeight": 0.24, "coatRoughness": 0.24 },
           "captain_coat": { "baseColorHex": "#8c633b", "roughness": 0.46, "metalness": 0.00, "envMapIntensity": 0.95, "coatWeight": 0.14, "coatRoughness": 0.32 },
@@ -810,6 +813,7 @@
           "sails": { "baseColorHex": "#1b1e24", "roughness": 0.62, "metalness": 0.02, "envMapIntensity": 0.95, "coatWeight": 0.18, "coatRoughness": 0.42 },
           "spars": { "baseColorHex": "#3b2d22", "roughness": 0.30, "metalness": 0.03, "envMapIntensity": 1.15, "coatWeight": 0.50, "coatRoughness": 0.20 },
           "rigging": { "baseColorHex": "#1e1c1a", "roughness": 0.58, "metalness": 0.02, "envMapIntensity": 0.85, "coatWeight": 0.20, "coatRoughness": 0.38 },
+          "running_rigging": { "baseColorHex": "#6c5940", "roughness": 0.64, "metalness": 0.02, "envMapIntensity": 0.88, "coatWeight": 0.16, "coatRoughness": 0.42 },
           "iron_guns": { "baseColorHex": "#222428", "roughness": 0.28, "metalness": 0.88, "envMapIntensity": 1.25, "coatWeight": 0.35, "coatRoughness": 0.18 },
           "plinth": { "baseColorHex": "#251c16", "roughness": 0.32, "metalness": 0.04, "envMapIntensity": 1.10, "coatWeight": 0.30, "coatRoughness": 0.22 },
           "captain_coat": { "baseColorHex": "#1e242d", "roughness": 0.42, "metalness": 0.02, "envMapIntensity": 1.00, "coatWeight": 0.35, "coatRoughness": 0.25 },
@@ -845,7 +849,15 @@
         "yMinMm": -45.0,
         "yMaxMm": 45.0,
         "depthMm": 14.0,
-        "usbCPortPosMm": [-110.0, 0.0, -34.0],
+        "usbCPortPosMm": [-110.0, 0.0, -41.0],
+        "usbCCableExitGrooveMm": {
+          "xStartMm": -110.0,
+          "xEndMm": -270.0,
+          "yCenterMm": 0.0,
+          "widthMm": 8.0,
+          "zCenterMm": -42.0,
+          "clearanceAboveFeltMm": 4.0
+        },
         "reedSwitchPosMm": [0.0, -78.0, -32.0]
       },
       "zones": [
@@ -1006,8 +1018,12 @@
       "wireRoutingMm": {
         "plinthToSternEntry": [
           [0.0, 0.0, -34.0],
-          [-260.0, 0.0, -28.0],
-          [-340.0, 0.0, 14.0],
+          [-155.0, 0.0, -34.0],
+          [-155.0, -14.0, -34.0],
+          [-155.0, -14.0, 26.0],
+          [-155.0, -14.0, 92.0],
+          [-218.0, -14.0, 92.0],
+          [-278.0, -14.0, 92.0],
           [-340.0, 0.0, 92.0]
         ],
         "sternChaseToLanterns": [
@@ -1018,14 +1034,32 @@
           [-404.0, 0.0, 268.0],
           [-416.0, 0.0, 274.0]
         ],
+        "binnacleBranchZone03": [
+          [-218.0, -14.0, 92.0],
+          [-218.0, -14.0, 166.0],
+          [-191.0, 0.0, 174.0],
+          [-191.0, 0.0, 198.6]
+        ],
         "pobHullTrunkToBinnacleAndCutaway": [
-          [-340.0, 0.0, 92.0],
-          [-278.0, 16.0, 92.0],
-          [-191.0, 14.0, 92.0],
-          [-102.0, 44.0, 96.0],
-          [-58.0, -52.0, 134.0],
-          [-44.0, -34.0, 137.0],
-          [42.0, -8.0, 138.0]
+          [-218.0, -14.0, 92.0],
+          [-218.0, -14.0, 140.5],
+          [-218.0, -68.0, 140.5],
+          [-155.0, -68.0, 140.5],
+          [-102.0, -68.0, 140.5],
+          [-44.0, -68.0, 140.5],
+          [42.0, -68.0, 140.5]
+        ],
+        "cutawayBranchAftZone04": [
+          [-44.0, -68.0, 140.5],
+          [-44.0, -68.0, 130.8],
+          [-44.0, -56.0, 130.8],
+          [-44.0, -34.0, 137.65]
+        ],
+        "cutawayBranchForeZone04": [
+          [42.0, -68.0, 140.5],
+          [42.0, -68.0, 130.8],
+          [42.0, -56.0, 130.8],
+          [42.0, -8.0, 138.45]
         ]
       }
     }
