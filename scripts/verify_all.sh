@@ -16,22 +16,25 @@ for arg in "$@"; do
   esac
 done
 
-echo "[1/6] Checking Python/Blender architecture guardrails..."
+echo "[1/7] Checking Python/Blender architecture guardrails..."
 python3 scripts/check_architecture.py
 
-echo "[2/6] Validating SSOT schema & BOM rules..."
+echo "[2/7] Validating SSOT schema & BOM rules..."
 python3 scripts/check_ssot_schema.py
 
-echo "[3/6] Running Sprint 1 manufacturability, 2D assembly, 1:1 dimensional & deterministic DXF/SVG/PDF audit..."
+echo "[3/7] Running Sprint 1 manufacturability, 2D assembly, 1:1 dimensional & deterministic DXF/SVG/PDF audit..."
 python3 scripts/check_sprint1_manufacturability.py --check-exports
 
-echo "[4/6] Running Sprint 2 planking continuity, 100% Part-ID/BOM & 1mm pearwood blueprint audit..."
+echo "[4/7] Running Sprint 2 planking continuity, 100% Part-ID/BOM & 1mm pearwood blueprint audit..."
 python3 scripts/check_sprint2_planking_and_bom.py --check-exports
 
-echo "[5/6] Running pure-Python unit test suite (Sprint 0 + Sprint 1 + Sprint 2)..."
+echo "[5/7] Running Sprint 3 rigging topology, bore matching, SHEET-RIG-01, Master BOM & Build Manual audit..."
+python3 scripts/check_sprint3_rigging_and_bom.py --check-exports
+
+echo "[6/7] Running pure-Python unit test suite (Sprint 0 + Sprint 1 + Sprint 2 + Sprint 3)..."
 python3 -m unittest discover -s tests/python -v
 
-echo "[6/6] Verifying deterministic Sprint 0 2D naval lines preview SVG..."
+echo "[7/7] Verifying deterministic Sprint 0 2D naval lines preview SVG..."
 python3 blender/export_lines_preview.py --check
 
 if [[ "$WITH_BLENDER" -eq 1 ]]; then
@@ -40,12 +43,14 @@ if [[ "$WITH_BLENDER" -eq 1 ]]; then
     echo "ERROR: Blender binary not found or not executable at: $BLENDER_BIN" >&2
     exit 1
   fi
-  echo "[7/9] Running headless Blender Sprint 0 3D silhouette verification..."
+  echo "[8/11] Running headless Blender Sprint 0 3D silhouette verification..."
   "$BLENDER_BIN" -b --python scripts/verify_blender_scene.py
-  echo "[8/9] Running headless Blender Sprint 1 3D manifold & BVHTree collision verification..."
+  echo "[9/11] Running headless Blender Sprint 1 3D manifold & BVHTree collision verification..."
   "$BLENDER_BIN" -b --python scripts/verify_sprint1_blender.py
-  echo "[9/9] Running headless Blender Sprint 2 3D manifold, gun-seating & BVHTree collision verification..."
+  echo "[10/11] Running headless Blender Sprint 2 3D manifold, gun-seating & BVHTree collision verification..."
   "$BLENDER_BIN" -b --python scripts/verify_sprint2_blender.py
+  echo "[11/11] Running headless Blender Sprint 3 3D manifold, dual-mode sails & rigging collision verification..."
+  "$BLENDER_BIN" -b --python scripts/verify_sprint3_blender.py
 fi
 
 echo "ALL CHECKS PASSED."

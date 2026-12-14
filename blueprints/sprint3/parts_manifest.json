@@ -1,0 +1,4822 @@
+{
+  "schemaVersion": "1.0.0",
+  "sprint": 3,
+  "project": "DreamShipyard",
+  "codename": "Obsidian Pearl",
+  "scale": "1:50",
+  "units": "mm",
+  "riggingSheetKerfMm": 0.12,
+  "riggingSheetCount": 1,
+  "riggingLaserPartCount": 28,
+  "sparCount": 27,
+  "sailCount": 14,
+  "standingLineCount": 246,
+  "runningLineCount": 87,
+  "deadeyeCount": 106,
+  "blockCount": 84,
+  "belayingPinCounts": {
+    "bulwark": 46,
+    "fifeRail": 22,
+    "total": 68
+  },
+  "clearancesMm": {
+    "minStayVsSailFullMm": 5.89,
+    "minStayVsSailFurledMm": 3.95,
+    "minChainplateVsGunportMm": 2.2,
+    "maxMastConcentricityErrMm": 0.0004
+  },
+  "cordageMetersByDia": {
+    "1.4": 0.75,
+    "1.2": 7.45,
+    "1.0": 1.08,
+    "0.9": 1.6,
+    "0.8": 6.94,
+    "0.5": 26.52,
+    "0.25": 28.2
+  },
+  "sailAreaNetM2": 0.291,
+  "sailAreaGrossM2": 0.349,
+  "totalRegisteredPartIds": 661,
+  "totalBomItems": 17,
+  "sheets": [
+    {
+      "sheetId": "SHEET-RIG-01",
+      "thicknessMm": 3.0,
+      "material": "birch_basswood_plywood_3mm",
+      "widthMm": 300.0,
+      "heightMm": 200.0,
+      "marginMm": 6.0,
+      "partSpacingMm": 3.0,
+      "partCount": 28,
+      "utilizationPct": 36.66,
+      "calibrationBoxMm": [
+        194.0,
+        172.0,
+        294.0,
+        192.0
+      ],
+      "dxfFile": "laser/SHEET-RIG-01.dxf",
+      "svgFile": "laser/SHEET-RIG-01.svg",
+      "partIds": [
+        "SPR-TOP-MAIN",
+        "SPR-TOP-FORE",
+        "SPR-TOP-MIZZEN",
+        "SPR-CHAN-MAIN-P",
+        "SPR-CHAN-MAIN-S",
+        "SPR-CHAN-FORE-P",
+        "SPR-CHAN-FORE-S",
+        "SPR-CHAN-MIZZEN-P",
+        "SPR-CHAN-MIZZEN-S",
+        "SPR-CAP-MAIN",
+        "SPR-JIG-RATLINE",
+        "SPR-JIG-DE-5MM",
+        "SPR-CAP-FORE",
+        "SPR-CAP-BOWSPRIT",
+        "SPR-JIG-DE-3.5MM",
+        "SPR-CAP-MIZZEN",
+        "SPR-FIFE-MAIN",
+        "SPR-CTREE-MAIN",
+        "SPR-FIFE-FORE",
+        "SPR-CTREE-FORE",
+        "SPR-FIFE-MIZZEN",
+        "SPR-TTREE-MAIN-P",
+        "SPR-TTREE-MAIN-S",
+        "SPR-CTREE-MIZZEN",
+        "SPR-TTREE-FORE-P",
+        "SPR-TTREE-FORE-S",
+        "SPR-TTREE-MIZZEN-P",
+        "SPR-TTREE-MIZZEN-S"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "partId": "SPR-TOP-MAIN",
+      "category": "fighting_top",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TOP-FORE",
+      "category": "fighting_top",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TOP-MIZZEN",
+      "category": "fighting_top",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CHAN-MAIN-P",
+      "category": "shroud_channel",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CHAN-MAIN-S",
+      "category": "shroud_channel",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CHAN-FORE-P",
+      "category": "shroud_channel",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CHAN-FORE-S",
+      "category": "shroud_channel",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CHAN-MIZZEN-P",
+      "category": "shroud_channel",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CHAN-MIZZEN-S",
+      "category": "shroud_channel",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CAP-MAIN",
+      "category": "mast_cap",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-JIG-RATLINE",
+      "category": "rigging_jig",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-JIG-DE-5MM",
+      "category": "rigging_jig",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CAP-FORE",
+      "category": "mast_cap",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CAP-BOWSPRIT",
+      "category": "mast_cap",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-JIG-DE-3.5MM",
+      "category": "rigging_jig",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CAP-MIZZEN",
+      "category": "mast_cap",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-FIFE-MAIN",
+      "category": "fife_rail",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CTREE-MAIN",
+      "category": "crosstree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-FIFE-FORE",
+      "category": "fife_rail",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CTREE-FORE",
+      "category": "crosstree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-FIFE-MIZZEN",
+      "category": "fife_rail",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TTREE-MAIN-P",
+      "category": "trestletree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TTREE-MAIN-S",
+      "category": "trestletree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-CTREE-MIZZEN",
+      "category": "crosstree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TTREE-FORE-P",
+      "category": "trestletree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TTREE-FORE-S",
+      "category": "trestletree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TTREE-MIZZEN-P",
+      "category": "trestletree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-TTREE-MIZZEN-S",
+      "category": "trestletree",
+      "source": "laser_3mm_rigging",
+      "sheetId": "SHEET-RIG-01",
+      "bomItemId": "BOM-S3-SHEET-RIG"
+    },
+    {
+      "partId": "SPR-MAST-FORE-LO",
+      "category": "mast_lower",
+      "source": "dowel_16mm",
+      "dowelStockDiaMm": 16.0,
+      "lengthMm": 406.39,
+      "bomItemId": "BOM-S3-DOWELS-LOWER"
+    },
+    {
+      "partId": "SPR-MAST-FORE-TM",
+      "category": "mast_upper",
+      "source": "dowel_12mm",
+      "dowelStockDiaMm": 12.0,
+      "lengthMm": 208.2,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-MAST-FORE-TG",
+      "category": "mast_upper",
+      "source": "dowel_8mm",
+      "dowelStockDiaMm": 8.0,
+      "lengthMm": 157.15,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-F1",
+      "category": "square_yard",
+      "source": "dowel_10mm",
+      "dowelStockDiaMm": 10.0,
+      "lengthMm": 268.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-F2",
+      "category": "square_yard",
+      "source": "dowel_8mm",
+      "dowelStockDiaMm": 8.0,
+      "lengthMm": 212.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-F3",
+      "category": "square_yard",
+      "source": "dowel_6mm",
+      "dowelStockDiaMm": 6.0,
+      "lengthMm": 152.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-F4",
+      "category": "square_yard",
+      "source": "dowel_5mm",
+      "dowelStockDiaMm": 5.0,
+      "lengthMm": 104.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-MAST-MAIN-LO",
+      "category": "mast_lower",
+      "source": "dowel_18mm",
+      "dowelStockDiaMm": 18.0,
+      "lengthMm": 449.09,
+      "bomItemId": "BOM-S3-DOWELS-LOWER"
+    },
+    {
+      "partId": "SPR-MAST-MAIN-TM",
+      "category": "mast_upper",
+      "source": "dowel_14mm",
+      "dowelStockDiaMm": 14.0,
+      "lengthMm": 232.57,
+      "bomItemId": "BOM-S3-DOWELS-LOWER"
+    },
+    {
+      "partId": "SPR-MAST-MAIN-TG",
+      "category": "mast_upper",
+      "source": "dowel_10mm",
+      "dowelStockDiaMm": 10.0,
+      "lengthMm": 180.44,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-M1",
+      "category": "square_yard",
+      "source": "dowel_12mm",
+      "dowelStockDiaMm": 12.0,
+      "lengthMm": 308.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-M2",
+      "category": "square_yard",
+      "source": "dowel_10mm",
+      "dowelStockDiaMm": 10.0,
+      "lengthMm": 246.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-M3",
+      "category": "square_yard",
+      "source": "dowel_8mm",
+      "dowelStockDiaMm": 8.0,
+      "lengthMm": 178.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-M4",
+      "category": "square_yard",
+      "source": "dowel_5mm",
+      "dowelStockDiaMm": 5.0,
+      "lengthMm": 120.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-MAST-MIZZEN-LO",
+      "category": "mast_lower",
+      "source": "dowel_14mm",
+      "dowelStockDiaMm": 14.0,
+      "lengthMm": 377.07,
+      "bomItemId": "BOM-S3-DOWELS-LOWER"
+    },
+    {
+      "partId": "SPR-MAST-MIZZEN-TM",
+      "category": "mast_upper",
+      "source": "dowel_10mm",
+      "dowelStockDiaMm": 10.0,
+      "lengthMm": 174.96,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-MAST-MIZZEN-TG",
+      "category": "mast_upper",
+      "source": "dowel_6mm",
+      "dowelStockDiaMm": 6.0,
+      "lengthMm": 129.71,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-Z1",
+      "category": "square_yard",
+      "source": "dowel_8mm",
+      "dowelStockDiaMm": 8.0,
+      "lengthMm": 208.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-Z2",
+      "category": "square_yard",
+      "source": "dowel_8mm",
+      "dowelStockDiaMm": 8.0,
+      "lengthMm": 164.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-Z3",
+      "category": "square_yard",
+      "source": "dowel_5mm",
+      "dowelStockDiaMm": 5.0,
+      "lengthMm": 116.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-SPANKER-BOOM",
+      "category": "spanker_spar",
+      "source": "dowel_8mm",
+      "dowelStockDiaMm": 8.0,
+      "lengthMm": 207.22,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-SPANKER-GAFF",
+      "category": "spanker_spar",
+      "source": "dowel_6mm",
+      "dowelStockDiaMm": 6.0,
+      "lengthMm": 187.13,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-BOWSPRIT",
+      "category": "bowsprit",
+      "source": "dowel_14mm",
+      "dowelStockDiaMm": 14.0,
+      "lengthMm": 184.02,
+      "bomItemId": "BOM-S3-DOWELS-LOWER"
+    },
+    {
+      "partId": "SPR-JIBBOOM",
+      "category": "bowsprit_upper",
+      "source": "dowel_10mm",
+      "dowelStockDiaMm": 10.0,
+      "lengthMm": 174.95,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-DOLPHIN-STRIKER",
+      "category": "bowsprit_upper",
+      "source": "dowel_5mm",
+      "dowelStockDiaMm": 5.0,
+      "lengthMm": 44.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-SPRITSAIL",
+      "category": "spritsail_yard",
+      "source": "dowel_6mm",
+      "dowelStockDiaMm": 6.0,
+      "lengthMm": 142.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "SPR-YARD-SPRITTOP",
+      "category": "spritsail_yard",
+      "source": "dowel_4mm",
+      "dowelStockDiaMm": 4.0,
+      "lengthMm": 96.0,
+      "bomItemId": "BOM-S3-DOWELS-SPARS"
+    },
+    {
+      "partId": "DE-F01P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F01P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F02P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F02P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F03P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F03P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F04P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F04P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F05P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F05P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F06P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F06P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F07P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F07P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-TM-F1P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-F2P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-F3P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-BK-F1P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-F01S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F01S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F02S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F02S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F03S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F03S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F04S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F04S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F05S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F05S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F06S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F06S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F07S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-F07S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-TM-F1S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-F2S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-F3S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-BK-F1S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-M01P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M01P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M02P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M02P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M03P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M03P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M04P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M04P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M05P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M05P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M06P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M06P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M07P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M07P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M08P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M08P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-TM-M1P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-M2P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-M3P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-M4P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-BK-M1P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-M01S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M01S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M02S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M02S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M03S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M03S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M04S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M04S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M05S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M05S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M06S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M06S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M07S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M07S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M08S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-M08S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-TM-M1S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-M2S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-M3S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-M4S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-BK-M1S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-Z01P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z01P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z02P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z02P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z03P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z03P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z04P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z04P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z05P-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z05P-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-TM-Z1P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-Z2P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-Z3P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-BK-Z1P",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-Z01S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z01S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z02S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z02S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z03S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z03S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z04S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z04S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z05S-LO",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-Z05S-UP",
+      "category": "deadeye",
+      "source": "DE-5MM",
+      "bomItemId": "BOM-S3-DEADEYES-5MM"
+    },
+    {
+      "partId": "DE-TM-Z1S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-Z2S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-TM-Z3S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "DE-BK-Z1S",
+      "category": "deadeye",
+      "source": "DE-3.5MM",
+      "bomItemId": "BOM-S3-DEADEYES-3.5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-F1",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F1-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F1-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F1-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F1-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-F2",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F2-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F2-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-F3",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-F4",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F4-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F4-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-F4-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-F4-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-M1",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M1-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M1-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M1-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M1-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-M2",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M2-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M2-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-M3",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-M4",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M4-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M4-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-M4-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-M4-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-Z1",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-Z1-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-Z1-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-Z1-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-Z1-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-Z2",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-Z2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-Z2-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-Z2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-Z2-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-HAL-SPR-YARD-Z3",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-Z3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-Z3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-LIFT-SPR-YARD-Z3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-BRACE-SPR-YARD-Z3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F1-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F1-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F4-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-F4-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M1-P",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M1-S",
+      "category": "block",
+      "source": "BLK-5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M4-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-M4-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-Z2-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-Z2-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-Z3-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SHEET-SAIL-Z3-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-JHAL-SAIL-FORE-STAYSAIL",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-JHAL-SAIL-OUTER-JIB",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-JHAL-SAIL-FLYING-JIB",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SPANKER-PEAK",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SPANKER-THROAT",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SPANKER-VANG-P",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SPANKER-SHEET-P",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "BLK-SPANKER-VANG-S",
+      "category": "block",
+      "source": "BLK-3.5MM-S",
+      "bomItemId": "BOM-S3-BLOCKS-3.5MM"
+    },
+    {
+      "partId": "BLK-SPANKER-SHEET-S",
+      "category": "block",
+      "source": "BLK-5MM-D",
+      "bomItemId": "BOM-S3-BLOCKS-5MM"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-01",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-02",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-03",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-04",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-05",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-06",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-07",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-08",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-09",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-10",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-11",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-12",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-13",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-14",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-15",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-16",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-17",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-18",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-19",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-20",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-21",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-22",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-23",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-24",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-25",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-26",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-27",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-28",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-29",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-30",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-31",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-32",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-33",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-34",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-35",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-36",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-37",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-38",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-39",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-40",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-41",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-42",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-43",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-44",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-45",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-CHAINPLATE-46",
+      "category": "chainplate",
+      "source": "etched_blackened_brass",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F01P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F01P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 227.29,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F02P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F02P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 224.56,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F03P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F03P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 221.85,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F04P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F04P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 219.29,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F05P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F05P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 217.06,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F06P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F06P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 215.19,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F07P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F07P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 213.53,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-01",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 53.96,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-02",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 51.06,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-03",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 48.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-04",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 45.24,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-05",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 42.34,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-06",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 39.43,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-07",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 36.53,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-08",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 33.63,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-09",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 30.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-10",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 27.85,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-11",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 24.96,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-12",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 22.09,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-13",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 19.22,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FP-14",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 16.38,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-F1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-F1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 184.29,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-F2P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-F2P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 184.37,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-F3P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-F3P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 184.6,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-BACKSTAY-F1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 422.48,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F01S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F01S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 227.29,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F02S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F02S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 224.56,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F03S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F03S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 221.85,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F04S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F04S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 219.29,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F05S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F05S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 217.06,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F06S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F06S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 215.19,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-F07S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-F07S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 213.53,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-01",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 53.96,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-02",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 51.06,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-03",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 48.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-04",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 45.24,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-05",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 42.34,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-06",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 39.43,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-07",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 36.53,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-08",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 33.63,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-09",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 30.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-10",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 27.85,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-11",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 24.96,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-12",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 22.09,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-13",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 19.22,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-FS-14",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 16.38,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-F1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-F1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 184.29,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-F2S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-F2S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 184.37,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-F3S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-F3S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 184.6,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-BACKSTAY-F1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 422.48,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M01P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M01P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 270.85,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M02P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M02P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 271.77,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M03P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M03P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 272.32,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M04P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M04P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 272.83,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M05P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M05P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 273.25,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M06P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M06P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 273.73,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M07P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M07P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 274.34,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M08P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M08P",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 275.1,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-01",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 69.07,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-02",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 65.12,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-03",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 61.17,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-04",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 57.22,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-05",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 53.27,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-06",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 49.32,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-07",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 45.37,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-08",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 41.42,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-09",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 37.47,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-10",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 33.52,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-11",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 29.57,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-12",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 25.63,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-13",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 21.68,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MP-14",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 17.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 208.65,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M2P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M2P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 208.79,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M3P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M3P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 209.0,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M4P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M4P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 209.27,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-BACKSTAY-M1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 487.88,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M01S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M01S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 270.85,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M02S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M02S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 271.77,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M03S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M03S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 272.32,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M04S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M04S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 272.83,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M05S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M05S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 273.25,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M06S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M06S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 273.73,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M07S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M07S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 274.34,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-M08S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-M08S",
+      "category": "rigging_standing",
+      "source": "cordage_1.2mm",
+      "diameterMm": 1.2,
+      "lengthMm": 275.1,
+      "bomItemId": "BOM-S3-CORD-1.2"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-01",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 69.07,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-02",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 65.12,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-03",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 61.17,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-04",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 57.22,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-05",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 53.27,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-06",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 49.32,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-07",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 45.37,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-08",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 41.42,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-09",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 37.47,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-10",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 33.52,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-11",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 29.57,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-12",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 25.63,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-13",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 21.68,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-MS-14",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 17.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 208.65,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M2S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M2S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 208.79,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M3S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M3S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 209.0,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-M4S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-M4S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 209.27,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-BACKSTAY-M1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 487.88,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z01P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z01P",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 151.07,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z02P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z02P",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 155.23,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z03P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z03P",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 159.93,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z04P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z04P",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 165.14,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z05P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z05P",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 170.76,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-01",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 47.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-02",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 44.69,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-03",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 42.23,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-04",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 39.77,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-05",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 37.32,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-06",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 34.86,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-07",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 32.42,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-08",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 29.98,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-09",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 27.56,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-10",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 25.14,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-11",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 22.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-12",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 20.36,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-13",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 18.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZP-14",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 15.69,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-Z1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-Z1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 154.08,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-Z2P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-Z2P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 154.47,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-Z3P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-Z3P",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 155.04,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-BACKSTAY-Z1P",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 312.77,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z01S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z01S",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 151.07,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z02S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z02S",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 155.23,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z03S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z03S",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 159.93,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z04S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z04S",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 165.14,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-LANYARD-Z05S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 8.8,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-SHROUD-Z05S",
+      "category": "rigging_standing",
+      "source": "cordage_0.9mm",
+      "diameterMm": 0.9,
+      "lengthMm": 170.76,
+      "bomItemId": "BOM-S3-CORD-0.9"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-01",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 47.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-02",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 44.69,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-03",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 42.23,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-04",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 39.77,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-05",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 37.32,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-06",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 34.86,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-07",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 32.42,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-08",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 29.98,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-09",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 27.56,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-10",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 25.14,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-11",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 22.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-12",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 20.36,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-13",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 18.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-RAT-ZS-14",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 15.69,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-Z1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-Z1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 154.08,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-Z2S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-Z2S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 154.47,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-TMLAN-Z3S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 7.0,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-TMSHROUD-Z3S",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 155.04,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-BACKSTAY-Z1S",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 312.77,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-BOBSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_1.4mm",
+      "diameterMm": 1.4,
+      "lengthMm": 150.83,
+      "bomItemId": "BOM-S3-CORD-1.4"
+    },
+    {
+      "partId": "RIG-ST-MARTINGALE-BACK",
+      "category": "rigging_standing",
+      "source": "cordage_1.0mm",
+      "diameterMm": 1.0,
+      "lengthMm": 118.27,
+      "bomItemId": "BOM-S3-CORD-1.0"
+    },
+    {
+      "partId": "RIG-ST-MARTINGALE-FORE",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 149.64,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-FORESTAY",
+      "category": "rigging_standing",
+      "source": "cordage_1.4mm",
+      "diameterMm": 1.4,
+      "lengthMm": 293.6,
+      "bomItemId": "BOM-S3-CORD-1.4"
+    },
+    {
+      "partId": "RIG-ST-FORETOPSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_1.0mm",
+      "diameterMm": 1.0,
+      "lengthMm": 413.92,
+      "bomItemId": "BOM-S3-CORD-1.0"
+    },
+    {
+      "partId": "RIG-ST-FORETOPGALSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 502.85,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-FLYINGJIBSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 570.29,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-MAINSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_1.4mm",
+      "diameterMm": 1.4,
+      "lengthMm": 302.46,
+      "bomItemId": "BOM-S3-CORD-1.4"
+    },
+    {
+      "partId": "RIG-ST-MAINTOPSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_1.0mm",
+      "diameterMm": 1.0,
+      "lengthMm": 276.19,
+      "bomItemId": "BOM-S3-CORD-1.0"
+    },
+    {
+      "partId": "RIG-ST-MAINTOPGALSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 276.71,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-MAINROYALSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 296.65,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-MIZZENSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_1.0mm",
+      "diameterMm": 1.0,
+      "lengthMm": 267.24,
+      "bomItemId": "BOM-S3-CORD-1.0"
+    },
+    {
+      "partId": "RIG-ST-MIZZENTOPSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_0.8mm",
+      "diameterMm": 0.8,
+      "lengthMm": 216.76,
+      "bomItemId": "BOM-S3-CORD-0.8"
+    },
+    {
+      "partId": "RIG-ST-MIZZENROYALSTAY",
+      "category": "rigging_standing",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 215.59,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F1-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 119.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F1-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 119.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F2-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 93.87,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F2-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 93.87,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F3-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 65.7,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F3-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 65.7,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F4-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 44.44,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-F4-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 44.44,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M1-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 137.31,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M1-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 137.31,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M2-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 109.19,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M2-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 109.19,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M3-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 77.4,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M3-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 77.4,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M4-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 51.45,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-M4-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 51.45,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z1-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 92.07,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z1-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 92.07,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z2-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 71.09,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z2-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 71.09,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z3-P",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 49.69,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-ST-FOOTROPE-SPR-YARD-Z3-S",
+      "category": "rigging_standing",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 49.69,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-F1",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 236.63,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 413.06,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 472.08,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 410.98,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 432.62,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-F2",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 367.01,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 500.62,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 586.34,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 497.88,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 553.58,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-F3",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 477.65,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 576.68,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 685.95,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 573.39,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 661.55,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-F4",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 557.7,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F4-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 633.04,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F4-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 758.93,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-F4-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 630.01,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-F4-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 741.9,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-M1",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 303.3,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 434.75,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 509.39,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 432.35,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 465.41,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-M2",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 448.05,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 547.11,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 636.91,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 544.04,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 599.65,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-M3",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 573.37,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 639.84,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 742.66,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 636.18,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 714.47,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-M4",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 663.56,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M4-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 704.99,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M4-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 752.15,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-M4-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 701.57,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-M4-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 734.58,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-Z1",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 220.2,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 333.41,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 396.29,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 330.64,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 428.17,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-Z2",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 331.25,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 418.25,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 498.61,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 414.89,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 524.57,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SPR-YARD-Z3",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 433.28,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 489.04,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 593.49,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-LIFT-SPR-YARD-Z3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 485.29,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-BRACE-SPR-YARD-Z3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 612.34,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 164.37,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 127.3,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 257.62,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 241.61,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 373.5,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 366.21,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F4-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 483.71,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-F4-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 478.97,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M1-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 116.89,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M1-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 108.71,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 263.21,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 262.4,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 404.14,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 404.56,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M4-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 529.06,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-M4-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 529.66,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-Z2-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 190.56,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-Z2-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 202.52,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-Z3-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 302.96,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-Z3-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 309.17,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-FORE-STAYSAIL",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 307.36,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SAIL-FORE-STAYSAIL",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 197.74,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-OUTER-JIB",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 376.22,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SAIL-OUTER-JIB",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 320.25,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SHEET-SAIL-FLYING-JIB",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 443.99,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-HAL-SAIL-FLYING-JIB",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 496.79,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SPANKER-PEAKHAL",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 487.32,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SPANKER-THROATHAL",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 188.19,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SPANKER-VANG-P",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 385.55,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SPANKER-SHEET-P",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 323.96,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "RIG-RN-SPANKER-VANG-S",
+      "category": "rigging_running",
+      "source": "cordage_0.25mm",
+      "diameterMm": 0.25,
+      "lengthMm": 385.55,
+      "bomItemId": "BOM-S3-CORD-0.25"
+    },
+    {
+      "partId": "RIG-RN-SPANKER-SHEET-S",
+      "category": "rigging_running",
+      "source": "cordage_0.5mm",
+      "diameterMm": 0.5,
+      "lengthMm": 323.96,
+      "bomItemId": "BOM-S3-CORD-0.5"
+    },
+    {
+      "partId": "SAIL-F1",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 37716.5,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-F2",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 25532.2,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-F3",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 15288.0,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-F4",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 7758.7,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-M1",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 48522.2,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-M2",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 32326.2,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-M3",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 20214.5,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-M4",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 9824.0,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-Z2",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 17072.6,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-Z3",
+      "category": "sail_square",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 10951.7,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-FORE-STAYSAIL",
+      "category": "sail_jib",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 8749.7,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-OUTER-JIB",
+      "category": "sail_jib",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 14476.3,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-FLYING-JIB",
+      "category": "sail_jib",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 21122.4,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "SAIL-SPANKER",
+      "category": "sail_spanker",
+      "source": "charcoal_black_linen",
+      "cutAreaMm2": 21492.9,
+      "bomItemId": "BOM-S3-SAILCLOTH"
+    },
+    {
+      "partId": "PIN-FIFE-F1",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F2",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F3",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F4",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F5",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F6",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F7",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-F8",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M1",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M2",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M3",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M4",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M5",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M6",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M7",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-M8",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-Z1",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-Z2",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-Z3",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-Z4",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-Z5",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "PIN-FIFE-Z6",
+      "category": "belaying_pin_fife",
+      "source": "antique_brass_pin_from_68_lot",
+      "bomItemId": "BOM-S3-CHAINPLATES"
+    },
+    {
+      "partId": "SPR-PATINA-KIT",
+      "category": "finish",
+      "source": "ebony_stain_oil_wax",
+      "bomItemId": "BOM-S3-FINISH"
+    }
+  ]
+}

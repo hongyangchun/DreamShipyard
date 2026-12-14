@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300.000mm" height="200.000mm" viewBox="0 0 300.000 200.000">
+<defs><style>text { font-family: Helvetica, Arial, sans-serif; }</style></defs>
+<rect width="300.000" height="200.000" fill="#FFFFFF"/>
+<g id="ENGRAVE_LINE" fill="none" stroke="#0000FF" stroke-width="0.18" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0.0000" y="0.0000" width="300.0000" height="200.0000" stroke-dasharray="4,2"/>
+  <rect id="CALIBRATION_BOX" x="194.0000" y="8.0000" width="100.0000" height="20.0000"/>
+  <line x1="204.0000" y1="28.0000" x2="204.0000" y2="24.5000"/>
+  <line x1="214.0000" y1="28.0000" x2="214.0000" y2="24.5000"/>
+  <line x1="224.0000" y1="28.0000" x2="224.0000" y2="24.5000"/>
+  <line x1="234.0000" y1="28.0000" x2="234.0000" y2="24.5000"/>
+  <line x1="244.0000" y1="28.0000" x2="244.0000" y2="22.0000"/>
+  <line x1="254.0000" y1="28.0000" x2="254.0000" y2="24.5000"/>
+  <line x1="264.0000" y1="28.0000" x2="264.0000" y2="24.5000"/>
+  <line x1="274.0000" y1="28.0000" x2="274.0000" y2="24.5000"/>
+  <line x1="284.0000" y1="28.0000" x2="284.0000" y2="24.5000"/>
+  <polyline data-part-id="SPR-TOP-MAIN" points="71.6400,190.7200 71.6400,144.5200"/>
+  <polyline data-part-id="SPR-TOP-MAIN" points="16.9200,190.7200 16.9200,144.5200"/>
+  <polyline data-part-id="SPR-TOP-FORE" points="144.0300,191.0200 144.0300,149.4400"/>
+  <polyline data-part-id="SPR-TOP-FORE" points="95.0700,191.0200 95.0700,149.4400"/>
+  <polyline data-part-id="SPR-TOP-MIZZEN" points="204.9800,191.4700 204.9800,156.8200"/>
+  <polyline data-part-id="SPR-TOP-MIZZEN" points="164.6600,191.4700 164.6600,156.8200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,183.7200 216.0900,183.7200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,161.2200 216.0900,161.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,152.5200 216.0900,152.5200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,143.8200 216.0900,143.8200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,135.1200 216.0900,135.1200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,126.4200 216.0900,126.4200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,117.7200 216.0900,117.7200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,108.9200 216.0900,108.9200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-P" points="219.5900,190.2200 216.0900,190.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="73.2800,124.7200 73.2800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="95.7800,124.7200 95.7800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="104.4800,124.7200 104.4800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="113.1800,124.7200 113.1800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="121.8800,124.7200 121.8800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="130.5800,124.7200 130.5800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="139.2800,124.7200 139.2800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="148.0800,124.7200 148.0800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-MAIN-S" points="66.7800,124.7200 66.7800,121.2200"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="19.2800,108.4500 19.2800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="28.7800,108.4500 28.7800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="38.2800,108.4500 38.2800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="47.7800,108.4500 47.7800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="57.2800,108.4500 57.2800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="66.7800,108.4500 66.7800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="76.2800,108.4500 76.2800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-P" points="9.7800,108.4500 9.7800,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="96.5500,108.4500 96.5500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="106.0500,108.4500 106.0500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="115.5500,108.4500 115.5500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="125.0500,108.4500 125.0500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="134.5500,108.4500 134.5500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="144.0500,108.4500 144.0500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="153.5500,108.4500 153.5500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-FORE-S" points="87.0500,108.4500 87.0500,104.9500"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-P" points="16.2800,93.6800 16.2800,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-P" points="28.2800,93.6800 28.2800,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-P" points="40.2800,93.6800 40.2800,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-P" points="52.2800,93.6800 52.2800,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-P" points="64.2800,93.6800 64.2800,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-P" points="9.7800,93.6800 9.7800,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-S" points="81.5500,93.6800 81.5500,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-S" points="93.5500,93.6800 93.5500,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-S" points="105.5500,93.6800 105.5500,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-S" points="117.5500,93.6800 117.5500,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-S" points="129.5500,93.6800 129.5500,90.1800"/>
+  <polyline data-part-id="SPR-CHAN-MIZZEN-S" points="75.0500,93.6800 75.0500,90.1800"/>
+  <polyline data-part-id="SPR-JIG-RATLINE" points="237.5600,170.5500 237.5600,167.0500"/>
+  <polyline data-part-id="SPR-JIG-RATLINE" points="247.0600,170.5500 247.0600,167.0500"/>
+  <polyline data-part-id="SPR-JIG-RATLINE" points="256.5600,170.5500 256.5600,167.0500"/>
+  <polyline data-part-id="SPR-JIG-RATLINE" points="266.0600,170.5500 266.0600,167.0500"/>
+  <polyline data-part-id="SPR-JIG-DE-5MM" points="236.5600,155.2200 236.5600,151.7200"/>
+  <polyline data-part-id="SPR-JIG-DE-5MM" points="246.0600,155.2200 246.0600,151.7200"/>
+  <polyline data-part-id="SPR-JIG-DE-5MM" points="255.5600,155.2200 255.5600,151.7200"/>
+  <polyline data-part-id="SPR-JIG-DE-5MM" points="265.0600,155.2200 265.0600,151.7200"/>
+  <polyline data-part-id="SPR-JIG-DE-3.5MM" points="164.8800,123.9800 164.8800,120.4800"/>
+  <polyline data-part-id="SPR-JIG-DE-3.5MM" points="174.3800,123.9800 174.3800,120.4800"/>
+  <polyline data-part-id="SPR-JIG-DE-3.5MM" points="183.8800,123.9800 183.8800,120.4800"/>
+  <polyline data-part-id="SPR-JIG-DE-3.5MM" points="193.3800,123.9800 193.3800,120.4800"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.8800,92.5800 234.8800,94.1800"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.0800,93.3800 235.6800,93.3800"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.8800,99.3900 234.8800,100.9900"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.0800,100.1900 235.6800,100.1900"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.8800,106.2100 234.8800,107.8100"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.0800,107.0100 235.6800,107.0100"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.8800,113.0200 234.8800,114.6200"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="234.0800,113.8200 235.6800,113.8200"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.8800,92.5800 205.8800,94.1800"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.0800,93.3800 206.6800,93.3800"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.8800,99.3900 205.8800,100.9900"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.0800,100.1900 206.6800,100.1900"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.8800,106.2100 205.8800,107.8100"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.0800,107.0100 206.6800,107.0100"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.8800,113.0200 205.8800,114.6200"/>
+  <polyline data-part-id="SPR-FIFE-MAIN" points="205.0800,113.8200 206.6800,113.8200"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="242.3500,114.0800 242.3500,112.4800"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="243.1500,113.2800 241.5500,113.2800"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="242.3500,107.7500 242.3500,106.1500"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="243.1500,106.9500 241.5500,106.9500"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="242.3500,101.4300 242.3500,99.8300"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="243.1500,100.6300 241.5500,100.6300"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="242.3500,95.1000 242.3500,93.5000"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="243.1500,94.3000 241.5500,94.3000"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.1500,114.0800 271.1500,112.4800"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.9500,113.2800 270.3500,113.2800"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.1500,107.7500 271.1500,106.1500"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.9500,106.9500 270.3500,106.9500"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.1500,101.4300 271.1500,99.8300"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.9500,100.6300 270.3500,100.6300"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.1500,95.1000 271.1500,93.5000"/>
+  <polyline data-part-id="SPR-FIFE-FORE" points="271.9500,94.3000 270.3500,94.3000"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="278.7800,83.6300 278.7800,85.2300"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="277.9800,84.4300 279.5800,84.4300"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="278.7800,92.3900 278.7800,93.9900"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="277.9800,93.1900 279.5800,93.1900"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="278.7800,101.1500 278.7800,102.7500"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="277.9800,101.9500 279.5800,101.9500"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="252.7800,83.6300 252.7800,85.2300"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="251.9800,84.4300 253.5800,84.4300"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="252.7800,92.3900 252.7800,93.9900"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="251.9800,93.1900 253.5800,93.1900"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="252.7800,101.1500 252.7800,102.7500"/>
+  <polyline data-part-id="SPR-FIFE-MIZZEN" points="251.9800,101.9500 253.5800,101.9500"/>
+</g>
+<g id="ENGRAVE_TEXT" fill="#0000FF" stroke="none">
+  <text x="244.0000" y="16.5000" font-size="3.6" text-anchor="middle">CAL 100.0 x 20.0 mm</text>
+  <text x="8.0000" y="13.5000" font-size="3.7" font-weight="bold">OBSIDIAN PEARL 1:50 | SHEET-RIG-01 (3.0mm MAST FITTINGS)</text>
+  <text x="8.0000" y="20.5000" font-size="3.0">KERF 0.12mm (+0.06/-0.06) | 28 PARTS | RED=CUT BLUE=ENGRAVE</text>
+  <text x="44.2800" y="184.1200" font-size="3.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 44.2800 184.1200)">TOP-M</text>
+  <text x="119.5500" y="185.0800" font-size="3.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 119.5500 185.0800)">TOP-F</text>
+  <text x="184.8200" y="186.5200" font-size="3.00" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 184.8200 186.5200)">TOP-Z</text>
+  <text x="223.7900" y="149.2200" font-size="2.60" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 223.7900 149.2200)">CHAN-MAIN-P</text>
+  <text x="107.7800" y="128.9200" font-size="2.60" text-anchor="middle" dominant-baseline="central">CHAN-MAIN-S</text>
+  <text x="43.2800" y="112.6500" font-size="2.60" text-anchor="middle" dominant-baseline="central">CHAN-FORE-P</text>
+  <text x="120.5500" y="112.6500" font-size="2.60" text-anchor="middle" dominant-baseline="central">CHAN-FORE-S</text>
+  <text x="37.2800" y="97.1300" font-size="2.60" text-anchor="middle" dominant-baseline="central">CHAN-MIZZEN-P</text>
+  <text x="102.5500" y="97.1300" font-size="2.60" text-anchor="middle" dominant-baseline="central">CHAN-MIZZEN-S</text>
+  <text x="248.1300" y="175.6200" font-size="2.20" text-anchor="middle" dominant-baseline="central">CAP-M</text>
+  <text x="258.3600" y="163.0500" font-size="2.40" text-anchor="middle" dominant-baseline="central">RATLINE 9.5mm</text>
+  <text x="253.3600" y="146.7200" font-size="2.40" text-anchor="middle" dominant-baseline="central">JIG DE5 8.8mm</text>
+  <text x="170.0800" y="129.0500" font-size="2.20" text-anchor="middle" dominant-baseline="central">CAP-F</text>
+  <text x="246.8600" y="122.3500" font-size="2.20" text-anchor="middle" dominant-baseline="central">CAP-BS</text>
+  <text x="179.2800" y="116.4800" font-size="2.40" text-anchor="middle" dominant-baseline="central">JIG DE3.5 7.0mm</text>
+  <text x="280.3200" y="179.1200" font-size="2.20" text-anchor="middle" dominant-baseline="central">CAP-Z</text>
+  <text x="220.3800" y="91.2800" font-size="2.20" text-anchor="middle" dominant-baseline="central">FIFE-MAIN</text>
+  <text x="285.1300" y="131.6600" font-size="2.20" text-anchor="middle" dominant-baseline="central">CT-M</text>
+  <text x="256.7500" y="115.0800" font-size="2.20" text-anchor="middle" dominant-baseline="central">FIFE-FORE</text>
+  <text x="158.3600" y="94.1800" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 158.3600 94.1800)">CT-F</text>
+  <text x="265.7800" y="82.8300" font-size="2.20" text-anchor="middle" dominant-baseline="central">FIFE-MIZZEN</text>
+  <text x="31.4800" y="127.8500" font-size="2.30" text-anchor="middle" dominant-baseline="central">TT-MP</text>
+  <text x="31.4800" y="84.3100" font-size="2.30" text-anchor="middle" dominant-baseline="central">TT-MS</text>
+  <text x="77.3100" y="79.4100" font-size="2.20" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 77.3100 79.4100)">CT-Z</text>
+  <text x="185.3100" y="86.0300" font-size="2.30" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 185.3100 86.0300)">TT-FP</text>
+  <text x="193.7800" y="86.0300" font-size="2.30" text-anchor="middle" dominant-baseline="central" transform="rotate(-90.00 193.7800 86.0300)">TT-FS</text>
+  <text x="218.5500" y="83.3100" font-size="2.30" text-anchor="middle" dominant-baseline="central">TT-ZP</text>
+  <text x="116.8400" y="81.1200" font-size="2.30" text-anchor="middle" dominant-baseline="central">TT-ZS</text>
+</g>
+<g id="CUT_INNER" fill="none" stroke="#FF0000" stroke-width="0.20" stroke-linejoin="round">
+  <polygon data-part-id="SPR-TOP-MAIN" data-hole="0" points="59.4200,175.0600 59.4200,151.1800 29.1400,151.1800 29.1400,175.0600"/>
+  <polygon data-part-id="SPR-TOP-FORE" data-hole="0" points="133.0900,176.9200 133.0900,155.4400 106.0100,155.4400 106.0100,176.9200"/>
+  <polygon data-part-id="SPR-TOP-MIZZEN" data-hole="0" points="195.9600,179.7100 195.9600,161.8300 173.6800,161.8300 173.6800,179.7100"/>
+  <polygon data-part-id="SPR-CAP-MAIN" data-hole="0" points="236.0200,188.0300 244.5400,188.0300 244.5400,179.5100 236.0200,179.5100"/>
+  <polygon data-part-id="SPR-CAP-MAIN" data-hole="1" points="260.2385,183.7700 259.6256,181.0847 257.9086,178.9321 255.4273,177.7370 252.6727,177.7370 250.1914,178.9321 248.4744,181.0847 247.8615,183.7700 248.4744,186.4553 250.1914,188.6079 252.6727,189.8030 255.4273,189.8030 257.9086,188.6079 259.6256,186.4553"/>
+  <polygon data-part-id="SPR-CAP-FORE" data-hole="0" points="159.2100,140.0700 166.6500,140.0700 166.6500,132.6300 159.2100,132.6300"/>
+  <polygon data-part-id="SPR-CAP-FORE" data-hole="1" points="180.9485,136.3500 180.4046,133.9687 178.8816,132.0591 176.6813,130.9990 174.2387,130.9990 172.0384,132.0591 170.5154,133.9687 169.9715,136.3500 170.5154,138.7313 172.0384,140.6409 174.2387,141.7010 176.6813,141.7010 178.8816,140.6409 180.4046,138.7313"/>
+  <polygon data-part-id="SPR-CAP-BOWSPRIT" data-hole="0" points="236.4200,132.3900 243.3000,132.3900 243.3000,125.5100 236.4200,125.5100"/>
+  <polygon data-part-id="SPR-CAP-BOWSPRIT" data-hole="1" points="256.6985,128.9500 256.2686,127.0677 255.0646,125.5581 253.3253,124.7200 251.3947,124.7200 249.6554,125.5581 248.4514,127.0677 248.0215,128.9500 248.4514,130.8323 249.6554,132.3419 251.3947,133.1800 253.3253,133.1800 255.0646,132.3419 256.2686,130.8323"/>
+  <polygon data-part-id="SPR-CAP-MIZZEN" data-hole="0" points="270.8300,188.6600 277.1100,188.6600 277.1100,182.3800 270.8300,182.3800"/>
+  <polygon data-part-id="SPR-CAP-MIZZEN" data-hole="1" points="289.8085,185.5200 289.3445,183.4857 288.0436,181.8541 286.1633,180.9490 284.0767,180.9490 282.1964,181.8541 280.8955,183.4857 280.4315,185.5200 280.8955,187.5543 282.1964,189.1859 284.0767,190.0910 286.1633,190.0910 288.0436,189.1859 289.3445,187.5543"/>
+</g>
+<g id="CUT_OUTER" fill="none" stroke="#FF0000" stroke-width="0.22" stroke-linejoin="round">
+  <polygon data-part-id="SPR-TOP-MAIN" points="8.5044,193.7800 80.0556,193.7800 82.3403,163.7180 81.3852,157.0273 78.5687,150.6717 74.0326,144.9722 68.0053,140.2140 60.7895,136.6347 52.7467,134.4127 44.2800,133.6598 35.8133,134.4127 27.7705,136.6347 20.5547,140.2140 14.5274,144.9722 9.9913,150.6717 7.1748,157.0273 6.2197,163.7180"/>
+  <polygon data-part-id="SPR-TOP-FORE" points="87.5344,193.7800 151.5656,193.7800 153.6103,166.7180 152.7562,160.6954 150.2348,154.9738 146.1747,149.8433 140.7814,145.5601 134.3236,142.3377 127.1268,140.3377 119.5500,139.6598 111.9732,140.3377 104.7764,142.3377 98.3186,145.5601 92.9253,149.8433 88.8652,154.9738 86.3438,160.6954 85.4897,166.7180"/>
+  <polygon data-part-id="SPR-TOP-MIZZEN" points="158.4443,193.7800 211.1957,193.7800 212.8803,171.2180 212.1763,166.1966 210.0990,161.4271 206.7540,157.1486 202.3107,153.5783 196.9908,150.8918 191.0619,149.2247 184.8200,148.6598 178.5781,149.2247 172.6492,150.8918 167.3293,153.5783 162.8860,157.1486 159.5410,161.4271 157.4637,166.1966 156.7597,171.2180"/>
+  <polygon data-part-id="SPR-CHAN-MAIN-P" points="229.1500,193.7800 229.1500,104.6600 216.0300,104.6600 216.0300,193.7800"/>
+  <polygon data-part-id="SPR-CHAN-MAIN-S" points="63.2200,134.2800 152.3400,134.2800 152.3400,121.1600 63.2200,121.1600"/>
+  <polygon data-part-id="SPR-CHAN-FORE-P" points="6.2200,118.0100 80.3400,118.0100 80.3400,104.8900 6.2200,104.8900"/>
+  <polygon data-part-id="SPR-CHAN-FORE-S" points="83.4900,118.0100 157.6100,118.0100 157.6100,104.8900 83.4900,104.8900"/>
+  <polygon data-part-id="SPR-CHAN-MIZZEN-P" points="6.2200,101.7400 68.3400,101.7400 68.3400,90.1200 6.2200,90.1200"/>
+  <polygon data-part-id="SPR-CHAN-MIZZEN-S" points="71.4900,101.7400 133.6100,101.7400 133.6100,90.1200 71.4900,90.1200"/>
+  <polygon data-part-id="SPR-CAP-MAIN" points="232.3000,193.7800 263.9600,193.7800 263.9600,173.7600 232.3000,173.7600"/>
+  <polygon data-part-id="SPR-JIG-RATLINE" points="232.3000,170.6100 284.4200,170.6100 284.4200,158.4900 232.3000,158.4900"/>
+  <polygon data-part-id="SPR-JIG-DE-5MM" points="232.3000,155.2800 274.4200,155.2800 274.4200,141.1600 232.3000,141.1600"/>
+  <polygon data-part-id="SPR-CAP-FORE" points="155.4900,145.5100 184.6700,145.5100 184.6700,127.1900 155.4900,127.1900"/>
+  <polygon data-part-id="SPR-CAP-BOWSPRIT" points="232.3000,137.5100 261.4200,137.5100 261.4200,120.3900 232.3000,120.3900"/>
+  <polygon data-part-id="SPR-JIG-DE-3.5MM" points="161.2200,124.0400 197.3400,124.0400 197.3400,111.9200 161.2200,111.9200"/>
+  <polygon data-part-id="SPR-CAP-MIZZEN" points="267.1100,193.7800 293.5300,193.7800 293.5300,177.2600 267.1100,177.2600"/>
+  <polygon data-part-id="SPR-FIFE-MAIN" points="203.7200,89.1200 203.7200,117.2400 208.0400,117.2400 208.0400,93.4400 232.7200,93.4400 232.7200,117.2400 237.0400,117.2400 237.0400,89.1200"/>
+  <polygon data-part-id="SPR-CTREE-MAIN" points="277.5700,155.2800 280.8900,155.2800 280.8900,133.3200 289.3700,133.3200 289.3700,155.2800 292.6900,155.2800 292.6900,108.0400 289.3700,108.0400 289.3700,130.0000 280.8900,130.0000 280.8900,108.0400 277.5700,108.0400"/>
+  <polygon data-part-id="SPR-FIFE-FORE" points="273.3100,117.2400 273.3100,91.1200 268.9900,91.1200 268.9900,112.9200 244.5100,112.9200 244.5100,91.1200 240.1900,91.1200 240.1900,117.2400"/>
+  <polygon data-part-id="SPR-CTREE-FORE" points="179.5000,101.7400 179.5000,98.4200 160.0200,98.4200 160.0200,89.9400 179.5000,89.9400 179.5000,86.6200 137.2200,86.6200 137.2200,89.9400 156.7000,89.9400 156.7000,98.4200 137.2200,98.4200 137.2200,101.7400"/>
+  <polygon data-part-id="SPR-FIFE-MIZZEN" points="250.7200,80.7700 250.7200,104.8900 254.8400,104.8900 254.8400,84.8900 276.7200,84.8900 276.7200,104.8900 280.8400,104.8900 280.8400,80.7700"/>
+  <polygon data-part-id="SPR-TTREE-MAIN-P" points="6.2200,130.5100 56.7400,130.5100 56.7400,125.1900 6.2200,125.1900"/>
+  <polygon data-part-id="SPR-TTREE-MAIN-S" points="6.2200,86.9700 56.7400,86.9700 56.7400,81.6500 6.2200,81.6500"/>
+  <polygon data-part-id="SPR-CTREE-MIZZEN" points="94.7300,86.9700 94.7300,83.6500 78.9700,83.6500 78.9700,75.1700 94.7300,75.1700 94.7300,71.8500 59.8900,71.8500 59.8900,75.1700 75.6500,75.1700 75.6500,83.6500 59.8900,83.6500 59.8900,86.9700"/>
+  <polygon data-part-id="SPR-TTREE-FORE-P" points="187.9700,108.7700 187.9700,63.2900 182.6500,63.2900 182.6500,108.7700"/>
+  <polygon data-part-id="SPR-TTREE-FORE-S" points="196.4400,108.7700 196.4400,63.2900 191.1200,63.2900 191.1200,108.7700"/>
+  <polygon data-part-id="SPR-TTREE-MIZZEN-P" points="199.5900,85.9700 237.5100,85.9700 237.5100,80.6500 199.5900,80.6500"/>
+  <polygon data-part-id="SPR-TTREE-MIZZEN-S" points="97.8800,83.7800 135.8000,83.7800 135.8000,78.4600 97.8800,78.4600"/>
+</g>
+</svg>
