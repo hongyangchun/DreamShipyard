@@ -95,7 +95,7 @@ def evaluate_cannon_recoil_mm(elapsed_sec: float, salute_cfg: dict[str, Any]) ->
         return 0.0
     t_out = float(salute_cfg.get("recoilOutSec", 0.14))
     t_ret = float(salute_cfg.get("recoilReturnSec", 0.65))
-    dist = float(salute_cfg.get("recoilDistanceMm", 14.0))
+    dist = float(salute_cfg.get("recoilDistanceMm", 10.5))
     if t >= t_out + t_ret:
         return 0.0
     if t < t_out:
@@ -165,8 +165,8 @@ def validate_sprint7_spec(spec: dict[str, Any], hull: HullLines | None = None) -
         errors.append("ensign.mounts must define at least one masthead/gaff mount")
     else:
         m0 = mounts[0]
-        if float(m0["hoistXMm"]) >= x_truck - 2.0:
-            errors.append(f"Main ensign hoistXMm={m0['hoistXMm']} too close to main truck X={x_truck:.2f}")
+        if float(m0.get("hoistXTopMm", m0["hoistXMm"])) >= x_truck - 1.5:
+            errors.append(f"Main ensign hoistXTopMm={m0.get('hoistXTopMm')} too close to main truck X={x_truck:.2f}")
         if float(m0["hoistZTopMm"]) > float(spec["principalDimensionsMm"]["heightOverall"]):
             errors.append("Main ensign hoistZTopMm exceeds principalDimensionsMm.heightOverall")
 
@@ -197,8 +197,9 @@ def validate_sprint7_spec(spec: dict[str, Any], hull: HullLines | None = None) -
     bs = s7.get("broadsideSalute", {})
     if int(bs.get("gunCount", 0)) != 14:
         errors.append(f"broadsideSalute.gunCount must be 14 starboard guns, got {bs.get('gunCount')}")
-    if abs(float(bs.get("recoilDistanceMm", 0.0)) - 14.0) > 1e-6:
-        errors.append(f"broadsideSalute.recoilDistanceMm must be 14.0mm, got {bs.get('recoilDistanceMm')}")
+    rec_mm = float(bs.get("recoilDistanceMm", 0.0))
+    if not (8.0 <= rec_mm <= 11.0):
+        errors.append(f"broadsideSalute.recoilDistanceMm must be in collision-free [8.0, 11.0]mm range, got {rec_mm}")
     if int(bs.get("rippleDelayMs", 0)) != 95:
         errors.append(f"broadsideSalute.rippleDelayMs must be 95ms, got {bs.get('rippleDelayMs')}")
 

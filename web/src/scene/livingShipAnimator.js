@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import {
+  computeCaptainPinAnchoredOffset,
   cubicEaseInOut,
   evaluateBroadsideGunStates,
   evaluateBroadsideHullRollRad,
@@ -179,15 +180,21 @@ export class LivingShipAnimator {
     const count = pos.count;
     const uArr = new Float32Array(count);
     const vArr = new Float32Array(count);
+    const uvAttr = geom.attributes && geom.attributes.uv;
 
     for (let i = 0; i < count; i += 1) {
       const vx = rest[i * 3];
       const vy = rest[i * 3 + 1];
       const vz = rest[i * 3 + 2];
       if (isEnsign) {
-        // Ensign hoist is at local x = 0, fly extends toward -X
-        uArr[i] = Math.min(1, Math.max(0, -vx / spanX));
-        vArr[i] = Math.min(1, Math.max(0, (vy - bb.min.y) / spanY));
+        // Use exact mesh UV u in [0,1] so raked hoist vertices stay strictly pinned (u === 0.0)!
+        if (uvAttr && uvAttr.count === count) {
+          uArr[i] = Math.min(1, Math.max(0, uvAttr.getX(i)));
+          vArr[i] = Math.min(1, Math.max(0, uvAttr.getY(i)));
+        } else {
+          uArr[i] = Math.min(1, Math.max(0, -vx / spanX));
+          vArr[i] = Math.min(1, Math.max(0, (vy - bb.min.y) / spanY));
+        }
       } else {
         // Sails: v=0 at top (pinned to yard/stay), v=1 at bottom (foot)
         vArr[i] = Math.min(1, Math.max(0, (bb.max.y - vy) / spanY));
@@ -498,18 +505,29 @@ export class LivingShipAnimator {
         : 0.0;
     }
 
-    // 6. Captain Jackdaw subtle organic motion strictly anchored at right-boot pin (0.000 mm lift)
+    // 6. Captain Jackdaw subtle organic motion pivoted strictly at SSOT right-boot pin (0.000mm pin lift)
+    let captainPinOffset = [0, 0, 0];
     if (captainRoot && captainRoot.visible) {
       const capMotion = evaluateCaptainLivingMotion(simTimeSec, windKnots, rudderDeg, this.capCfg);
-      captainRoot.rotation.x = capMotion.rollRad;
-      captainRoot.rotation.z = capMotion.pitchRad;
-      captainRoot.rotation.y = captainTargetYaw + capMotion.yawOffsetRad;
+      const pinMm = Array.isArray(this.capCfg.pinLocalOffsetMm) ? this.capCfg.pinLocalOffsetMm : [-0.8, -1.75, 0.0];
+      // Blender local (x, y, z) mm -> Three.js local (x, z, -y) m
+      const pinLocalThree = [Number(pinMm[0]) * 0.001, Number(pinMm[2]) * 0.001, -Number(pinMm[1]) * 0.001];
+      captainRoot.rotation.order = "YXZ";
+      captainRoot.rotation.set(capMotion.rollRad, captainTargetYaw + capMotion.yawOffsetRad, capMotion.pitchRad);
+      captainPinOffset = computeCaptainPinAnchoredOffset(
+        pinLocalThree,
+        captainTargetYaw,
+        capMotion.pitchRad,
+        capMotion.rollRad,
+        capMotion.yawOffsetRad
+      );
     }
 
     return {
       broadsideRollRad: hullRollRad,
       effectiveRudderDeg: rudderDeg,
       effectiveWheelDeg: wheelDeg,
+      captainPinOffset,
     };
   }
 

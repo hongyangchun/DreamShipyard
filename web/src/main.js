@@ -147,6 +147,24 @@ async function bootstrap() {
         hud.stopPlayback();
         hud.setStage(s, false, false);
       },
+      getAnimationDiagnostics: () => {
+        sceneCtrl.scene.updateMatrixWorld(true);
+        const cap = sceneCtrl.captainRoot;
+        const pinMm = catalog.sprint7LivingAnimations?.captainLivingMotion?.pinLocalOffsetMm || [-0.8, -1.75, 0.0];
+        let capPinWorld = null;
+        if (cap) {
+          const p = cap.localToWorld(
+            cap.position.clone().set(pinMm[0] * 0.001, pinMm[2] * 0.001, -pinMm[1] * 0.001)
+          );
+          capPinWorld = [p.x, p.y, p.z];
+        }
+        return {
+          shipPivotRot: [sceneCtrl.shipPivot.rotation.x, sceneCtrl.shipPivot.rotation.y, sceneCtrl.shipPivot.rotation.z],
+          shipPivotPos: [sceneCtrl.shipPivot.position.x, sceneCtrl.shipPivot.position.y, sceneCtrl.shipPivot.position.z],
+          captainPinWorld: capPinWorld,
+          isPlaying: state.isPlaying,
+        };
+      },
       setLang: (lang) => {
         state.lang = lang;
         hud.syncAllUi();

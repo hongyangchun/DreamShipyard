@@ -140,6 +140,12 @@ def _audit_catalog_and_glb(spec: dict[str, Any], s7_stats: dict[str, Any], error
         elif (nd.get("extras") or {}).get("animRole") != "ensign":
             errors.append(f"GLB node `{flag_nm}` missing animRole='ensign'")
 
+    hal_nd = nodes_by_name.get("FLAG-GAFF-HALYARD")
+    if hal_nd is None:
+        errors.append("GLB missing physical mizzen gaff-peak halyard node `FLAG-GAFF-HALYARD`")
+    elif (hal_nd.get("extras") or {}).get("materialSlot") != "running_rigging":
+        errors.append("GLB node `FLAG-GAFF-HALYARD` must have materialSlot='running_rigging'")
+
     if roles.get("starboard_cannon", 0) != 28:
         errors.append(f"Expected 28 starboard_cannon meshes (14 guns x barrel+carriage), got {roles.get('starboard_cannon', 0)}")
     if roles.get("sail", 0) < 14:

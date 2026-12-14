@@ -52,7 +52,9 @@ export class ShipSceneController {
     this.captainRoot = null;
     this.captainBasePos = new THREE.Vector3();
     this.captainTargetPos = new THREE.Vector3();
+    this.captainCurrentPos = new THREE.Vector3();
     this.captainTargetYaw = 0;
+    this._captainPinOffset = [0, 0, 0];
     this.nodeIndex = new Map();
     this.meshByUuid = new Map();
     this.selectedMeshes = new Set();
@@ -304,6 +306,7 @@ export class ShipSceneController {
         this.captainRoot = obj;
         this.captainBasePos.copy(obj.position);
         this.captainTargetPos.copy(obj.position);
+        this.captainCurrentPos.copy(obj.position);
         this.captainTargetYaw = obj.rotation.y;
       }
       if (!obj.isMesh) return;
@@ -642,7 +645,9 @@ export class ShipSceneController {
         );
         this.captainTargetYaw = ((Number(stCfg.yawDeg) || 0) * Math.PI) / 180;
         if (instantTransforms) {
+          this.captainCurrentPos.copy(this.captainTargetPos);
           this.captainRoot.position.copy(this.captainTargetPos);
+          this.captainRoot.rotation.order = "YXZ";
           this.captainRoot.rotation.set(0, this.captainTargetYaw, 0);
         }
       }
@@ -849,10 +854,13 @@ export class ShipSceneController {
     );
     const windKnots = st.windPaused ? 0.0 : Number(st.windKnots ?? 12.0);
     const ledOn = (st.ledMode || "flicker") !== "off";
+    const isOcean = st.stageMode === "ocean";
     const buoy = this.oceanEnv.update(this._simTimeSec, windKnots, ledOn);
+    this._captainPinOffset = animOut.captainPinOffset || [0, 0, 0];
 
-    this.shipPivot.position.set(0, this.waterlineYM + buoy.heaveM, 0);
-    this.shipPivot.rotation.set(buoy.rollRad + animOut.broadsideRollRad, 0, buoy.pitchRad);
+    // Never rock the solid walnut display plinth off the floor in Plinth mode!
+    this.shipPivot.position.set(0, this.waterlineYM + (isOcean ? buoy.heaveM : 0.0), 0);
+    this.shipPivot.rotation.set(isOcean ? buoy.rollRad + animOut.broadsideRollRad : 0.0, 0, isOcean ? buoy.pitchRad : 0.0);
   }
 
   start() {
@@ -870,9 +878,15 @@ export class ShipSceneController {
       // Smoothly animate cutaway lift, Captain station, explode, stage drop-in & cannon recoil
       const lerpAlpha = 1 - Math.exp(-9.5 * dt);
       if (this.captainRoot) {
-        if (this.captainRoot.position.distanceToSquared(this.captainTargetPos) > 1e-8) {
-          this.captainRoot.position.lerp(this.captainTargetPos, lerpAlpha);
+        if (this.captainCurrentPos.distanceToSquared(this.captainTargetPos) > 1e-8) {
+          this.captainCurrentPos.lerp(this.captainTargetPos, lerpAlpha);
         }
+        const [pdx, pdy, pdz] = this._captainPinOffset;
+        this.captainRoot.position.set(
+          this.captainCurrentPos.x + pdx,
+          this.captainCurrentPos.y + pdy,
+          this.captainCurrentPos.z + pdz
+        );
       }
       for (const rec of this.meshRecords) {
         if (rec.mesh === this.captainRoot) continue;
@@ -933,6 +947,14 @@ export class ShipSceneController {
   renderNow() {
     const nowSec = performance.now() * 0.001;
     this._stepLivingAnimations(nowSec, 0.0);
+    if (this.captainRoot) {
+      const [pdx, pdy, pdz] = this._captainPinOffset;
+      this.captainRoot.position.set(
+        this.captainCurrentPos.x + pdx,
+        this.captainCurrentPos.y + pdy,
+        this.captainCurrentPos.z + pdz
+      );
+    }
     for (const rec of this.meshRecords) {
       if (rec.mesh === this.captainRoot) continue;
       rec.mesh.position.set(

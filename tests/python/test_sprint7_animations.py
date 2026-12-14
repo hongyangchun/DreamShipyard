@@ -56,7 +56,7 @@ class TestSprint7LivingAnimationsAndOcean(unittest.TestCase):
 
         salute = s7["broadsideSalute"]
         self.assertEqual(evaluate_cannon_recoil_mm(0.0, salute), 0.0)
-        self.assertAlmostEqual(evaluate_cannon_recoil_mm(salute["recoilOutSec"], salute), 14.0, places=5)
+        self.assertAlmostEqual(evaluate_cannon_recoil_mm(salute["recoilOutSec"], salute), 10.5, places=5)
         self.assertEqual(evaluate_cannon_recoil_mm(salute["recoilOutSec"] + salute["recoilReturnSec"], salute), 0.0)
 
         drop = s7["stageDropAssembly"]

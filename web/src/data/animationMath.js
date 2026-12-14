@@ -171,7 +171,7 @@ export function evaluateCannonRecoilM(elapsedSec, saluteCfg = {}) {
   if (t <= 0) return 0.0;
   const tOut = Number(saluteCfg.recoilOutSec ?? 0.14);
   const tRet = Number(saluteCfg.recoilReturnSec ?? 0.65);
-  const distM = Number(saluteCfg.recoilDistanceMm ?? 14.0) * 0.001;
+  const distM = Number(saluteCfg.recoilDistanceMm ?? 10.5) * 0.001;
   if (t >= tOut + tRet) return 0.0;
   if (t < tOut) {
     const u = t / Math.max(1e-6, tOut);
@@ -301,4 +301,36 @@ export function evaluateCaptainLivingMotion(timeSec, windKnots, rudderDeg, capCf
     yawOffsetRad,
     bootLiftM: 0.0,
   };
+}
+
+/**
+ * Rotate a 3D local vector by Three.js Euler(rx, ry, rz, 'YXZ') — i.e., R = Ry(ry) * Rx(rx) * Rz(rz).
+ */
+export function rotateVecYXZ(vec, rx, ry, rz) {
+  const [vx, vy, vz] = vec;
+  const cz = Math.cos(rz);
+  const sz = Math.sin(rz);
+  const x1 = vx * cz - vy * sz;
+  const y1 = vx * sz + vy * cz;
+  const z1 = vz;
+
+  const cx = Math.cos(rx);
+  const sx = Math.sin(rx);
+  const x2 = x1;
+  const y2 = y1 * cx - z1 * sx;
+  const z2 = y1 * sx + z1 * cx;
+
+  const cy = Math.cos(ry);
+  const sy = Math.sin(ry);
+  return [x2 * cy + z2 * sy, y2, -x2 * sy + z2 * cy];
+}
+
+/**
+ * Compute exact position compensation [dx, dy, dz] so Captain Jackdaw pivots strictly
+ * around his SSOT 1.0mm right-boot pin (`pinLocalThreeM`) with 0.000000 mm pin excursion!
+ */
+export function computeCaptainPinAnchoredOffset(pinLocalThreeM, baseYawRad, pitchRad, rollRad, yawOffsetRad) {
+  const restPin = rotateVecYXZ(pinLocalThreeM, 0, baseYawRad, 0);
+  const livePin = rotateVecYXZ(pinLocalThreeM, rollRad, baseYawRad + yawOffsetRad, pitchRad);
+  return [restPin[0] - livePin[0], restPin[1] - livePin[1], restPin[2] - livePin[2]];
 }

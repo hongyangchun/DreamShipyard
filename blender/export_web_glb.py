@@ -734,6 +734,8 @@ def _resolve_material_slot(obj: bpy.types.Object, pid: str, col_names: set[str])
         return "bulwark_inner"
     if nm in ("FLAG-BLACK-ENSIGN", "FLAG-STERN-ENSIGN"):
         return "sails"
+    if nm == "FLAG-GAFF-HALYARD":
+        return "running_rigging"
     if nm == "FIG-CAPTAIN-JACKDAW" or pid == "FIG-CAPTAIN-JACKDAW":
         return "captain_coat"
     if nm == "FIG-MONKEY-COMPANION" or pid == "FIG-MONKEY-COMPANION":

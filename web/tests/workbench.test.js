@@ -19,6 +19,7 @@ import {
   summarizeBomCost,
 } from "../src/state/workbenchState.js";
 import {
+  computeCaptainPinAnchoredOffset,
   cubicEaseInOut,
   evaluateBroadsideGunStates,
   evaluateBroadsideHullRollRad,
@@ -33,6 +34,7 @@ import {
   evaluateStageDropOffsetM,
   evaluateWindEnvelope,
   RAD_TO_DEG,
+  rotateVecYXZ,
 } from "../src/data/animationMath.js";
 import { I18N } from "../src/ui/i18n.js";
 
@@ -399,9 +401,9 @@ test("Sprint 7 animationMath: broadside recoil exact 0 rest, sail ease, stage dr
   const drop = s7.stageDropAssembly;
   const cap = s7.captainLivingMotion;
 
-  // Cannon recoil: 0 at t<=0, exact 14.0mm peak, exact 0.000mm at rest
+  // Cannon recoil: 0 at t<=0, exact 10.5mm collision-free peak, exact 0.000mm at rest
   assert.equal(evaluateCannonRecoilM(0.0, salute), 0.0);
-  assert.ok(Math.abs(evaluateCannonRecoilM(salute.recoilOutSec, salute) - 0.014) < 1e-6);
+  assert.ok(Math.abs(evaluateCannonRecoilM(salute.recoilOutSec, salute) - 0.0105) < 1e-6);
   assert.equal(evaluateCannonRecoilM(salute.recoilOutSec + salute.recoilReturnSec, salute), 0.0);
   assert.equal(evaluateCannonRecoilM(5.0, salute), 0.0);
 
@@ -428,11 +430,22 @@ test("Sprint 7 animationMath: broadside recoil exact 0 rest, sail ease, stage dr
   assert.equal(evaluateStageDropOffsetM(drop.durationSec, 0.0, drop), 0.0);
   assert.equal(evaluateStageDropOffsetM(2.0, 0.24, drop), 0.0);
 
-  // Captain living motion: strictly zero boot lift across all conditions
-  for (const rud of [-30, 0, 28]) {
-    const cm = evaluateCaptainLivingMotion(1.75, 22.0, rud, cap);
-    assert.equal(cm.bootLiftM, 0.0);
-    assert.ok(Math.abs(cm.pitchRad * RAD_TO_DEG) <= cap.swayPitchMaxDeg + 1e-6);
-    assert.ok(Math.abs(cm.rollRad * RAD_TO_DEG) <= cap.swayRollMaxDeg + 1e-6);
+  // Captain living motion: strictly zero boot lift & exact 0.000000mm excursion at SSOT right-boot pin across all 3 stations
+  const pinMm = cap.pinLocalOffsetMm;
+  const pinLocalThree = [pinMm[0] * 0.001, pinMm[2] * 0.001, -pinMm[1] * 0.001];
+  for (const baseYawDeg of [-25, 14, 0]) {
+    const baseYaw = (baseYawDeg * Math.PI) / 180;
+    const restPin = rotateVecYXZ(pinLocalThree, 0, baseYaw, 0);
+    for (const rud of [-30, 0, 28]) {
+      const cm = evaluateCaptainLivingMotion(1.75, 22.0, rud, cap);
+      assert.equal(cm.bootLiftM, 0.0);
+      assert.ok(Math.abs(cm.pitchRad * RAD_TO_DEG) <= cap.swayPitchMaxDeg + 1e-6);
+      assert.ok(Math.abs(cm.rollRad * RAD_TO_DEG) <= cap.swayRollMaxDeg + 1e-6);
+      const off = computeCaptainPinAnchoredOffset(pinLocalThree, baseYaw, cm.pitchRad, cm.rollRad, cm.yawOffsetRad);
+      const liveRot = rotateVecYXZ(pinLocalThree, cm.rollRad, baseYaw + cm.yawOffsetRad, cm.pitchRad);
+      const actualPin = [off[0] + liveRot[0], off[1] + liveRot[1], off[2] + liveRot[2]];
+      const errM = Math.hypot(actualPin[0] - restPin[0], actualPin[1] - restPin[1], actualPin[2] - restPin[2]);
+      assert.ok(errM < 1e-9, `Captain boot pin drifted by ${errM * 1000} mm`);
+    }
   }
 });

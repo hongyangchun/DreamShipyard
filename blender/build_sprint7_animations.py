@@ -65,9 +65,11 @@ def _build_ensign_mesh_object(
     col: bpy.types.Collection,
     mat: bpy.types.Material,
 ) -> bpy.types.Object:
-    """Build a watertight `cols x rows` subdivided cloth banner recentered at its hoist midpoint."""
+    """Build a watertight `cols x rows` cloth banner whose hoist tracks exact spar/halyard rake."""
     name = str(mount["nodeName"])
-    x_hoist = float(mount["hoistXMm"])
+    x_bot = float(mount.get("hoistXBottomMm", mount["hoistXMm"]))
+    x_top = float(mount.get("hoistXTopMm", mount["hoistXMm"]))
+    x_mid = 0.5 * (x_bot + x_top)
     y_hoist = float(mount["hoistYMm"])
     z_bot = float(mount["hoistZBottomMm"])
     z_top = float(mount["hoistZTopMm"])
@@ -78,7 +80,7 @@ def _build_ensign_mesh_object(
     half_h = 0.5 * (z_top - z_bot)
     half_t = 0.14  # 0.28 mm crisp cloth thickness (watertight solid)
 
-    # Local coordinates relative to hoist midpoint `(x_hoist, y_hoist, z_mid)`
+    # Local coordinates relative to hoist midpoint `(x_mid, y_hoist, z_mid)`
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
@@ -87,12 +89,12 @@ def _build_ensign_mesh_object(
 
     for r in range(rows + 1):
         v = r / float(rows)  # 0 = bottom, 1 = top
+        hx_local = lerp(x_bot, x_top, v) - x_mid
         f_row: list[bmesh.types.BMVert] = []
         b_row: list[bmesh.types.BMVert] = []
         for c in range(cols + 1):
-            u = c / float(cols)  # 0 = hoist edge, 1 = fly tip
-            lx = -u * fly_len
-            # Subtle graceful fly taper & gentle natural rest ripple
+            u = c / float(cols)  # 0 = hoist edge (strictly anchored), 1 = fly tip
+            lx = hx_local - u * fly_len
             local_half_h = half_h * lerp(1.0, tip_ratio, u * u)
             droop = -2.2 * (u * u)
             lz = (2.0 * v - 1.0) * local_half_h + droop
@@ -130,7 +132,7 @@ def _build_ensign_mesh_object(
     mesh.update()
 
     obj = bpy.data.objects.new(name, mesh)
-    obj.location = Vector(pt_mm_to_m(x_hoist, y_hoist, z_mid))
+    obj.location = Vector(pt_mm_to_m(x_mid, y_hoist, z_mid))
     link_object(obj, col)
     assign_material(obj, mat)
     obj["part_id"] = "FLAG-BLACK-ENSIGN"
@@ -142,17 +144,83 @@ def _build_ensign_mesh_object(
     return obj
 
 
-def _split_rudder_and_pintles_with_pivot(spec: dict[str, Any]) -> list[bpy.types.Object]:
-    """Recenter `Hull_Rudder` -> `HULL-RUDDER` and split moving rudder pintle straps onto the pintle hinge."""
+def _build_ensign_halyard_object(
+    mount: dict[str, Any],
+    col: bpy.types.Collection,
+) -> bpy.types.Object | None:
+    """Build watertight physical mizzen gaff-peak ensign halyard anchoring FLAG-STERN-ENSIGN."""
+    if mount.get("anchorType") != "gaff_halyard":
+        return None
+    h_name = str(mount.get("halyardNodeName", "FLAG-GAFF-HALYARD"))
+    old = bpy.data.objects.get(h_name)
+    if old is not None:
+        bpy.data.objects.remove(old, do_unlink=True)
+
+    p_top = [float(v) for v in mount["halyardTopMm"]]
+    p_bot = [float(v) for v in mount["halyardBottomMm"]]
+    rad_m = mm_to_m(0.5 * float(mount.get("halyardDiaMm", 0.70)))
+    mat_rope = bpy.data.materials.get("Mat_S3_RunningRope") or bpy.data.materials.new("Mat_S3_RunningRope")
+    mat_rope["materialSlot"] = "running_rigging"
+
+    bm = bmesh.new()
+    append_tapered_cylinder_bm(
+        bm,
+        Vector(pt_mm_to_m(*p_top)),
+        Vector(pt_mm_to_m(*p_bot)),
+        rad_m,
+        rad_m,
+        segments=8,
+        cap_ends=True,
+    )
+    obj = finish_bmesh_object(bm, h_name, col, mat_rope, smooth=True)
+    obj["part_id"] = "RIG-RN-SPANKER-PEAKHAL"
+    obj["part_ids"] = ["RIG-RN-SPANKER-PEAKHAL"]
+    obj["material_slot"] = "running_rigging"
+    return obj
+
+
+def _split_rudder_and_pintles_with_pivot(spec: dict[str, Any], hull: HullLines) -> list[bpy.types.Object]:
+    """Build bearding-beveled `HULL-RUDDER` & split pintles on sternpost hinge for 0 collisions at +/-30 deg."""
     rud_piv = compute_rudder_pivot_mm(spec)
     x_aft = float(spec["principalDimensionsMm"]["xSternpostAft"])
     ks = spec["hullLines"]["keel"]
     kw = mm_to_m(float(ks["thicknessMm"]))
+    ht = 0.45 * float(ks["sternpostThicknessMm"])
     animated: list[bpy.types.Object] = []
 
     rud_obj = bpy.data.objects.get("Hull_Rudder") or bpy.data.objects.get("HULL-RUDDER")
     if rud_obj is not None:
         rud_obj.name = "HULL-RUDDER"
+        # Rebuild rudder blade with authentic 18th-century chamfered leading-edge bearding
+        # so +/-30 deg deflection clears the flat sternpost face at x_aft with zero BVHTree graze!
+        rud_xz = hull.rudder_profile_xz()
+        z_bot, z_top = rud_xz[0][1], rud_xz[3][1]
+        x_back_bot, z_back_bot = rud_xz[1]
+        x_back_top, z_back_top = rud_xz[2]
+        bm_r = bmesh.new()
+        # Cross-section profile (6 points): nose at x_aft - 0.85, beveled cheeks at x_aft - 3.1, aft edge
+        def _rud_ring(z_lead: float, x_aft_edge: float, z_aft_edge: float, aft_tap: float) -> list[bmesh.types.BMVert]:
+            return [
+                bm_r.verts.new(pt_mm_to_m(x_aft - 0.85, 0.0, z_lead)),
+                bm_r.verts.new(pt_mm_to_m(x_aft - 3.10, -ht, z_lead)),
+                bm_r.verts.new(pt_mm_to_m(x_aft_edge, -ht * aft_tap, z_aft_edge)),
+                bm_r.verts.new(pt_mm_to_m(x_aft_edge, ht * aft_tap, z_aft_edge)),
+                bm_r.verts.new(pt_mm_to_m(x_aft - 3.10, ht, z_lead)),
+            ]
+        r_bot = _rud_ring(z_bot, x_back_bot, z_back_bot, 0.65)
+        r_top = _rud_ring(z_top, x_back_top, z_back_top, 0.75)
+        bm_r.faces.new(list(reversed(r_bot)))
+        bm_r.faces.new(r_top)
+        n_ring = len(r_bot)
+        for i in range(n_ring):
+            j = (i + 1) % n_ring
+            bm_r.faces.new((r_bot[i], r_bot[j], r_top[j], r_top[i]))
+        bmesh.ops.recalc_face_normals(bm_r, faces=bm_r.faces)
+        bm_r.to_mesh(rud_obj.data)
+        bm_r.free()
+        rud_obj.matrix_world = Matrix.Identity(4)
+        rud_obj.data.update()
+
         _recenter_object_origin_mm(rud_obj, rud_piv)
         rud_obj["anim_role"] = "rudder"
         rud_obj["anim_pivot_mm"] = rud_piv
@@ -166,19 +234,19 @@ def _split_rudder_and_pintles_with_pivot(spec: dict[str, Any]) -> list[bpy.types
         col = pintle_obj.users_collection[0] if pintle_obj.users_collection else ensure_collection("Sprint2_Hull")
         mat = pintle_obj.data.materials[0] if pintle_obj.data.materials else bpy.data.materials.get("Mat_AntiqueBrass")
 
-        # Fixed gudgeons forward of sternpost aft face (x_aft + 0.2 .. x_aft + 7.2)
+        # Fixed gudgeons forward of sternpost aft face (x_aft + 0.3 .. x_aft + 7.3) + cylindrical pintle pin
         bm_fixed = bmesh.new()
         bm_blade = bmesh.new()
         for zm in (22.0, 52.0, 82.0, 110.0):
-            append_box_bm(bm_fixed, pt_mm_to_m(x_aft + 3.7, 0.0, zm), (mm_to_m(7.0), kw * 1.18, mm_to_m(3.4)))
-            append_box_bm(bm_blade, pt_mm_to_m(x_aft - 7.8, 0.0, zm), (mm_to_m(14.0), kw * 1.16, mm_to_m(3.4)))
-            # Cylindrical brass pintle pin right on the hinge axis
+            append_box_bm(bm_fixed, pt_mm_to_m(x_aft + 3.8, 0.0, zm), (mm_to_m(7.0), kw * 1.18, mm_to_m(3.4)))
+            # Swinging blade strap starts at x_aft - 3.0 (clears sternpost & pintle pin at +/-30 deg!)
+            append_box_bm(bm_blade, pt_mm_to_m(x_aft - 9.2, 0.0, zm), (mm_to_m(12.2), kw * 1.16, mm_to_m(3.4)))
             append_tapered_cylinder_bm(
                 bm_fixed,
-                Vector(pt_mm_to_m(x_aft, 0.0, zm - 2.2)),
-                Vector(pt_mm_to_m(x_aft, 0.0, zm + 2.2)),
-                mm_to_m(1.25),
-                mm_to_m(1.25),
+                Vector(pt_mm_to_m(x_aft - 0.1, 0.0, zm - 2.2)),
+                Vector(pt_mm_to_m(x_aft - 0.1, 0.0, zm + 2.2)),
+                mm_to_m(0.60),
+                mm_to_m(0.60),
                 segments=10,
             )
         bmesh.ops.recalc_face_normals(bm_fixed, faces=bm_fixed.faces)
@@ -336,6 +404,7 @@ def add_sprint7_animations_to_scene(spec: dict[str, Any], hull: HullLines) -> di
     mat_ens["materialSlot"] = "sails"
 
     ensign_objs: list[bpy.types.Object] = []
+    halyard_objs: list[bpy.types.Object] = []
     cols = int(ens_cfg["gridCols"])
     rows = int(ens_cfg["gridRows"])
     for mount in ens_cfg["mounts"]:
@@ -343,13 +412,17 @@ def add_sprint7_animations_to_scene(spec: dict[str, Any], hull: HullLines) -> di
         if old is not None:
             bpy.data.objects.remove(old, do_unlink=True)
         ensign_objs.append(_build_ensign_mesh_object(mount, cols, rows, col, mat_ens))
+        hal = _build_ensign_halyard_object(mount, col)
+        if hal is not None:
+            halyard_objs.append(hal)
 
-    rudder_objs = _split_rudder_and_pintles_with_pivot(spec)
+    rudder_objs = _split_rudder_and_pintles_with_pivot(spec, hull)
     helm_wheel = _split_helm_wheel_with_pivot(spec, hull)
     stbd_guns = _prepare_starboard_cannon_pivots(spec, hull)
 
     return {
         "ensignObjects": ensign_objs,
+        "halyardObjects": halyard_objs,
         "rudderObjects": rudder_objs,
         "helmWheelObject": helm_wheel,
         "starboardGunObjects": stbd_guns,

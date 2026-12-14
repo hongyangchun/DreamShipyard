@@ -128,7 +128,10 @@ export class HudController {
       const btn = el("button", "tick-btn", `S${st.stage}`);
       btn.type = "button";
       btn.title = st.titleZh;
-      btn.addEventListener("click", () => this.setStage(st.stage, false));
+      btn.addEventListener("click", () => {
+        this.stopPlayback();
+        this.setStage(st.stage, false);
+      });
       this.dom.stageTicks.appendChild(btn);
       this.tickButtons.push(btn);
     }
