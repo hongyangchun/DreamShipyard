@@ -16,6 +16,7 @@ import {
   SHIP_BOUNDS_M,
   summarizeBomCost,
 } from "../src/state/workbenchState.js";
+import { I18N } from "../src/ui/i18n.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.resolve(__dirname, "../public/data/ship_catalog.json");
@@ -150,4 +151,23 @@ test("part search, stage filter, and primary/related mesh node resolution", () =
   assert.equal(resolvePartToMeshNodes("BH-08", idx, 1)[0].name, "S1_BH-08");
   assert.equal(resolvePartToMeshNodes("BH-08", idx, 7)[0].name, "Skel_BH-08");
   assert.equal(resolvePartToMeshNodes("SPR-YARD-M1", idx, 7)[0].name, "SPR-MASTS");
+});
+
+test("every search placeholder example ID and domain alias GUN-U3 return non-empty results", () => {
+  const placeholderIds = [
+    ...(I18N.zh.searchPlaceholder.match(/[A-Z][A-Z0-9-]+/g) || []),
+    ...(I18N.en.searchPlaceholder.match(/[A-Z][A-Z0-9-]+/g) || []),
+    "GUN-U3",
+  ];
+  const uniqueIds = [...new Set(placeholderIds)].filter((tok) => tok.length >= 3);
+  assert.ok(uniqueIds.includes("BH-08"));
+  assert.ok(uniqueIds.includes("K-01A"));
+  assert.ok(uniqueIds.includes("ORD-BARREL-U03P"));
+  assert.ok(uniqueIds.includes("SAIL-SPANKER"));
+  assert.ok(uniqueIds.includes("GUN-U3"));
+
+  for (const token of uniqueIds) {
+    const hits = filterCatalogParts(catalog.parts, token, "all");
+    assert.ok(hits.length > 0, `Expected search token "${token}" to return >= 1 part, got 0`);
+  }
 });

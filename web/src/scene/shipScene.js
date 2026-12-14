@@ -435,7 +435,12 @@ export class ShipSceneController {
       }
     }
 
-    // 4. Selection Highlight
+    // 4. Clear stale hover if hovered mesh is now hidden
+    if (this.hoveredMesh && !this.hoveredMesh.visible) {
+      this._setHoveredMesh(null, null);
+    }
+
+    // 5. Selection Highlight
     const prevSelected = new Set(this.selectedMeshes);
     this.selectedMeshes.clear();
     if (state.selectedPartId) {
@@ -537,7 +542,8 @@ export class ShipSceneController {
       if (this.disposed) return;
       requestAnimationFrame(tick);
 
-      const dt = Math.min(0.08, (now - this.lastTime) / 1000);
+      const rawDtMs = now - this.lastTime;
+      const dt = Math.min(0.08, rawDtMs / 1000);
       this.lastTime = now;
 
       // Smoothly animate cutaway lift & explode offsets
@@ -565,14 +571,20 @@ export class ShipSceneController {
       this.controls.update();
       this.renderer.render(this.scene, this.activeCamera);
 
-      // Update lightweight FPS readout twice per second
-      this.frameCount += 1;
-      if (now - this.fpsAccumTime >= 500) {
-        this.currentFps = Math.round((this.frameCount * 1000) / (now - this.fpsAccumTime));
+      // Update lightweight FPS readout twice per second, ignoring tab-sleep / screenshot stalls (>250ms)
+      if (rawDtMs > 250) {
         this.frameCount = 0;
         this.fpsAccumTime = now;
-        if (this.visibleStats) {
-          this.callbacks.onMetrics?.(this.currentFps, this.visibleStats.visibleMeshes, this.visibleStats.visibleTris);
+      } else {
+        this.frameCount += 1;
+        const elapsedMs = now - this.fpsAccumTime;
+        if (elapsedMs >= 500 && this.frameCount >= 4) {
+          this.currentFps = Math.max(1, Math.min(120, Math.round((this.frameCount * 1000) / elapsedMs)));
+          this.frameCount = 0;
+          this.fpsAccumTime = now;
+          if (this.visibleStats) {
+            this.callbacks.onMetrics?.(this.currentFps, this.visibleStats.visibleMeshes, this.visibleStats.visibleTris);
+          }
         }
       }
     };
@@ -582,5 +594,16 @@ export class ShipSceneController {
   renderNow() {
     this.controls.update();
     this.renderer.render(this.scene, this.activeCamera);
+  }
+
+  dispose() {
+    this.disposed = true;
+    window.removeEventListener("resize", this._onResize);
+    this.canvas.removeEventListener("pointerdown", this._onPointerDown);
+    this.canvas.removeEventListener("pointermove", this._onPointerMove);
+    this.canvas.removeEventListener("pointerup", this._onPointerUp);
+    this.controls?.dispose();
+    this.envRT?.dispose();
+    this.renderer?.dispose();
   }
 }

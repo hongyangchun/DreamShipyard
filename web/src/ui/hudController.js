@@ -29,6 +29,9 @@ export class HudController {
     this.sceneCtrl = sceneCtrl;
     this.partsById = new Map(catalog.parts.map((p) => [p.partId, p]));
     this.playTimer = null;
+    this._lastBomLang = null;
+    this._lastPartsRenderKey = null;
+    this._lastInspectorKey = null;
 
     this._cacheDom();
     this._buildCameraButtons();
@@ -146,13 +149,7 @@ export class HudController {
       });
     }
 
-    this.dom.btnCutaway.addEventListener("click", () => {
-      this.state.cutawayOpen = !this.state.cutawayOpen;
-      if (this.state.cutawayOpen && this.state.stage < 3) {
-        this.state.stage = 3;
-      }
-      this.applyAndSync();
-    });
+    this.dom.btnCutaway.addEventListener("click", () => this.toggleCutaway());
 
     this.dom.chkJig.addEventListener("change", () => {
       this.state.jigOverride = this.dom.chkJig.checked;
@@ -247,8 +244,7 @@ export class HudController {
       if (lower === "r") {
         this.resetWorkbenchView();
       } else if (lower === "c") {
-        this.state.cutawayOpen = !this.state.cutawayOpen;
-        this.applyAndSync();
+        this.toggleCutaway();
       } else if (lower === "f") {
         const order = ["full", "furled", "none"];
         this.state.sailMode = order[(order.indexOf(this.state.sailMode) + 1) % order.length];
@@ -259,6 +255,16 @@ export class HudController {
         else this.startPlayback();
       }
     });
+  }
+
+  toggleCutaway() {
+    this.state.cutawayOpen = !this.state.cutawayOpen;
+    if (this.state.cutawayOpen && this.state.stage < 3) {
+      this.state.stage = 3;
+      this.state.jigOverride = null;
+      this.state.cradleOverride = null;
+    }
+    this.applyAndSync();
   }
 
   setStage(stageNum, autoCamera = false, instant = false) {
@@ -459,8 +465,12 @@ export class HudController {
   }
 
   _renderInspectorCard() {
-    const card = this.dom.inspectorCard;
     const lang = this.state.lang;
+    const inspKey = `${lang}|${this.state.selectedPartId || ""}`;
+    if (this._lastInspectorKey === inspKey) return;
+    this._lastInspectorKey = inspKey;
+
+    const card = this.dom.inspectorCard;
     card.textContent = "";
 
     const part = this.state.selectedPartId ? this.partsById.get(this.state.selectedPartId) : null;
@@ -489,7 +499,8 @@ export class HudController {
     const sheetText = part.laserSheet || t(lang, "fieldNoSheet");
     const bomTxt = `${part.bomId} · ${t(lang, "bomNet")} ${part.bomRow.netQty} / ${t(lang, "bomSpare")} ${part.bomRow.recommendedQtyWithSpare} ${part.bomRow.unit} · ¥${part.bomRow.estSubtotalCny.toFixed(2)}`;
     addField("fieldLaserSheet", `${sheetText}  |  ${bomTxt}`, true);
-    addField("fieldPdfRef", `${part.pdfRef}  ·  ${part.diagramRef}`, true);
+    addField("fieldPdfRef", part.pdfRef, true);
+    addField("fieldDiagramRef", part.diagramRef, true);
     card.appendChild(grid);
 
     const tipBox = el("div", "insp-tip");
@@ -512,6 +523,10 @@ export class HudController {
 
   _renderPartsList() {
     const lang = this.state.lang;
+    const renderKey = `${lang}|${this.state.searchQuery}|${this.state.stageFilter}|${this.state.selectedPartId || ""}`;
+    if (this._lastPartsRenderKey === renderKey) return;
+    this._lastPartsRenderKey = renderKey;
+
     const filtered = filterCatalogParts(this.catalog.parts, this.state.searchQuery, this.state.stageFilter);
     this.dom.partsCountBar.textContent = `${t(lang, "partsMatched")}: ${filtered.length} / ${this.catalog.parts.length}`;
 
@@ -534,11 +549,18 @@ export class HudController {
       row.addEventListener("click", () => this.selectPart(p.partId, true));
       frag.appendChild(row);
     }
+    if (filtered.length > cap) {
+      const msg = t(lang, "partsTruncated").replace("{shown}", String(cap)).replace("{total}", String(filtered.length));
+      frag.appendChild(el("div", "parts-truncation-hint", msg));
+    }
     list.appendChild(frag);
   }
 
   _renderBomDrawer() {
     const lang = this.state.lang;
+    if (this._lastBomLang === lang) return;
+    this._lastBomLang = lang;
+
     const total = summarizeBomCost(this.catalog.bom);
     this.dom.bomBanner.textContent = "";
     this.dom.bomBanner.appendChild(el("span", "", t(lang, "bomTotalLabel")));

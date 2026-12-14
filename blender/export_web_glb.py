@@ -218,7 +218,7 @@ def _configure_gltf_pbr_mat(
     emission_strength: float = 0.0,
 ) -> None:
     """Rewrite a Blender material into a clean glTF 2.0-native Principled BSDF graph."""
-    if not mat.use_nodes:
+    if mat.node_tree is None:
         mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()

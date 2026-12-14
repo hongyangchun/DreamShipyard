@@ -6,7 +6,10 @@ Enforces across `blender/*.py` and `scripts/*.py`:
 2. Zero circular imports among `blender/*.py`.
 3. Max 220 lines per function.
 4. No unused top-level imports (except explicit `# noqa`), parsing AST annotations accurately.
-5. Pure-Python modules (`ship_spec`, `hull_lines`, `export_lines_preview`) MUST NOT
+5. Pure-Python modules (all 12 modules in `PURE_PYTHON_MODULES`: `ship_spec`,
+   `hull_lines`, `export_lines_preview`, `skeleton_parts`, `blueprint_nesting`,
+   `export_laser_cut`, `export_tiled_pdf`, `sprint2_parts`, `export_sprint2_blueprints`,
+   `sprint3_rigging`, `export_sprint3_blueprints`, `export_web_catalog`) MUST NOT
    import `bpy` or `bmesh`.
 6. Canonical `PROJECT_DIR` definition inside `blender/*.py` belongs exclusively to `ship_spec.py`.
 """

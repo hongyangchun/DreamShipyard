@@ -130,7 +130,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "hero",
         "key": "1",
         "labelZh": "整船主视角",
-        "labelEn": "Hero 3/4",
+        "labelEn": "Hero",
         "position": [1.18, 0.56, 1.50],
         "target": [0.06, 0.35, 0.0],
         "fov": 38,
@@ -140,7 +140,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "stern",
         "key": "2",
         "labelZh": "尾楼三灯笼",
-        "labelEn": "Stern Lanterns",
+        "labelEn": "Stern",
         "position": [-0.88, 0.29, 0.42],
         "target": [-0.36, 0.21, 0.0],
         "fov": 36,
@@ -150,7 +150,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "cutaway",
         "key": "3",
         "labelZh": "底舱剖面",
-        "labelEn": "Midships Cutaway",
+        "labelEn": "Cutaway",
         "position": [0.16, 0.54, 0.68],
         "target": [0.01, 0.19, -0.01],
         "fov": 38,
@@ -160,7 +160,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "deck",
         "key": "4",
         "labelZh": "甲板火炮",
-        "labelEn": "Deck & Ordnance",
+        "labelEn": "Ordnance",
         "position": [-0.26, 0.44, 0.50],
         "target": [-0.03, 0.17, 0.0],
         "fov": 38,
@@ -170,7 +170,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "rigging",
         "key": "5",
         "labelZh": "桅楼索具",
-        "labelEn": "Tops & Rigging",
+        "labelEn": "Rigging",
         "position": [0.46, 0.46, 0.78],
         "target": [-0.02, 0.38, 0.0],
         "fov": 38,
@@ -180,7 +180,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "profile",
         "key": "6",
         "labelZh": "正交侧视",
-        "labelEn": "Profile Elevation",
+        "labelEn": "Profile",
         "position": [0.06, 0.38, 2.25],
         "target": [0.06, 0.38, 0.0],
         "fov": 26,
@@ -190,7 +190,7 @@ CAMERA_PRESETS: dict[str, dict[str, Any]] = {
         "id": "jig",
         "key": "7",
         "labelZh": "船台骨架",
-        "labelEn": "Skeleton & Jig",
+        "labelEn": "Jig",
         "position": [0.76, 0.40, 0.78],
         "target": [-0.01, 0.10, 0.0],
         "fov": 38,
@@ -419,7 +419,9 @@ def _human_names_and_tips(part_id: str, raw_cat: str, detail: dict[str, Any]) ->
         return (n_zh, n_en, "贴合甲板梁拱弧度修磨底缘后用微量中稠度快干胶定位，黄铜件先做哑光保护。", "Sand base to match local deck camber before bonding; seal antique brass fittings with matte coat.")
     if raw_cat in ("mast_lower", "mast_upper", "bowsprit", "bowsprit_upper", "square_yard", "spritsail_yard", "spanker_spar"):
         return (f"锥度实木桅杆/帆桁 {part_id}", f"Tapered Beechwood Spar {part_id}", "对照 1:1 锥度图用台钻夹持圆棒逐段砂纸打磨，保持同轴度误差 < 0.05mm 后薄涂哑光桐油。", "Chuck dowel in drill and sand to 1:1 taper profile (<0.05mm concentricity), then rub with matte tung oil.")
-    if raw_cat in ("fighting_top", "mast_cap", "crosstree", "trestletree", "shroud_channel", "fife_rail", "rigging_jig", "finish"):
+    if raw_cat == "finish":
+        return (f"博物馆涂装做旧套装 {part_id}", f"Museum Patina Finishing Kit {part_id}", "先涂乌黑炭化橡木染液凸显木纹层次，再薄擦哑光桐油定色，最后用蜂蜡捋顺全部索具防起毛。", "Apply charred-oak stain to accent wood grain, seal with matte tung oil, and wax rigging cordage with beeswax.")
+    if raw_cat in ("fighting_top", "mast_cap", "crosstree", "trestletree", "shroud_channel", "fife_rail", "rigging_jig"):
         return (f"3mm 激光桅楼/索具木件 {part_id}", f"3mm Laser-Cut Rigging Assembly {part_id}", "取自 SHEET-RIG-01，D 形桅楼与桅帽需先干装校核后倾角与同心度；拴绳架预留 φ0.9mm 铜钉孔。", "Cut from SHEET-RIG-01; dry-fit mast rake & alignment before gluing; pre-drill 0.9mm belaying pin holes.")
     if raw_cat in ("deadeye", "block", "chainplate", "belaying_pin_fife"):
         return (f"索具滑车/链板/拴绳钉 {part_id}", f"Rigging Hardware {part_id}", "滑车孔径均满足 >= 1.15× 穿绳直径，所有铁链板避让炮窗 >= 1.8mm；绑扎前用蜂蜡捋顺线毛。", "Block/deadeye bore >= 1.15x rope dia; chainplates clear gunports >= 1.8mm; beeswax lines before reeving.")

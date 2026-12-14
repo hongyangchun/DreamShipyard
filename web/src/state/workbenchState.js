@@ -152,7 +152,9 @@ export function filterCatalogParts(parts, query = "", stageFilter = "all") {
       (p.laserSheet && p.laserSheet.toLowerCase().includes(q)) ||
       p.bomId.toLowerCase().includes(q) ||
       p.materialZh.toLowerCase().includes(q) ||
-      p.materialEn.toLowerCase().includes(q)
+      p.materialEn.toLowerCase().includes(q) ||
+      (p.craftTipZh && p.craftTipZh.toLowerCase().includes(q)) ||
+      (p.craftTipEn && p.craftTipEn.toLowerCase().includes(q))
     );
   });
 }

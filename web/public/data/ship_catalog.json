@@ -136,7 +136,7 @@
       "id": "hero",
       "key": "1",
       "labelZh": "整船主视角",
-      "labelEn": "Hero 3/4",
+      "labelEn": "Hero",
       "position": [
         1.18,
         0.56,
@@ -154,7 +154,7 @@
       "id": "stern",
       "key": "2",
       "labelZh": "尾楼三灯笼",
-      "labelEn": "Stern Lanterns",
+      "labelEn": "Stern",
       "position": [
         -0.88,
         0.29,
@@ -172,7 +172,7 @@
       "id": "cutaway",
       "key": "3",
       "labelZh": "底舱剖面",
-      "labelEn": "Midships Cutaway",
+      "labelEn": "Cutaway",
       "position": [
         0.16,
         0.54,
@@ -190,7 +190,7 @@
       "id": "deck",
       "key": "4",
       "labelZh": "甲板火炮",
-      "labelEn": "Deck & Ordnance",
+      "labelEn": "Ordnance",
       "position": [
         -0.26,
         0.44,
@@ -208,7 +208,7 @@
       "id": "rigging",
       "key": "5",
       "labelZh": "桅楼索具",
-      "labelEn": "Tops & Rigging",
+      "labelEn": "Rigging",
       "position": [
         0.46,
         0.46,
@@ -226,7 +226,7 @@
       "id": "profile",
       "key": "6",
       "labelZh": "正交侧视",
-      "labelEn": "Profile Elevation",
+      "labelEn": "Profile",
       "position": [
         0.06,
         0.38,
@@ -244,7 +244,7 @@
       "id": "jig",
       "key": "7",
       "labelZh": "船台骨架",
-      "labelEn": "Skeleton & Jig",
+      "labelEn": "Jig",
       "position": [
         0.76,
         0.4,
@@ -28173,8 +28173,8 @@
     },
     {
       "partId": "SPR-PATINA-KIT",
-      "nameZh": "3mm 激光桅楼/索具木件 SPR-PATINA-KIT",
-      "nameEn": "3mm Laser-Cut Rigging Assembly SPR-PATINA-KIT",
+      "nameZh": "博物馆涂装做旧套装 SPR-PATINA-KIT",
+      "nameEn": "Museum Patina Finishing Kit SPR-PATINA-KIT",
       "sprint": 3,
       "stage": 5,
       "category": "masts",
@@ -28198,8 +28198,8 @@
         0.185,
         0.0
       ],
-      "craftTipZh": "取自 SHEET-RIG-01，D 形桅楼与桅帽需先干装校核后倾角与同心度；拴绳架预留 φ0.9mm 铜钉孔。",
-      "craftTipEn": "Cut from SHEET-RIG-01; dry-fit mast rake & alignment before gluing; pre-drill 0.9mm belaying pin holes."
+      "craftTipZh": "先涂乌黑炭化橡木染液凸显木纹层次，再薄擦哑光桐油定色，最后用蜂蜡捋顺全部索具防起毛。",
+      "craftTipEn": "Apply charred-oak stain to accent wood grain, seal with matte tung oil, and wax rigging cordage with beeswax."
     },
     {
       "partId": "SPR-SPANKER-BOOM",
