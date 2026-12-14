@@ -16,26 +16,36 @@ for arg in "$@"; do
   esac
 done
 
-echo "[1/7] Checking Python/Blender architecture guardrails..."
+echo "[1/10] Checking Python/Blender architecture guardrails..."
 python3 scripts/check_architecture.py
 
-echo "[2/7] Validating SSOT schema & BOM rules..."
+echo "[2/10] Validating SSOT schema & BOM rules..."
 python3 scripts/check_ssot_schema.py
 
-echo "[3/7] Running Sprint 1 manufacturability, 2D assembly, 1:1 dimensional & deterministic DXF/SVG/PDF audit..."
+echo "[3/10] Running Sprint 1 manufacturability, 2D assembly, 1:1 dimensional & deterministic DXF/SVG/PDF audit..."
 python3 scripts/check_sprint1_manufacturability.py --check-exports
 
-echo "[4/7] Running Sprint 2 planking continuity, 100% Part-ID/BOM & 1mm pearwood blueprint audit..."
+echo "[4/10] Running Sprint 2 planking continuity, 100% Part-ID/BOM & 1mm pearwood blueprint audit..."
 python3 scripts/check_sprint2_planking_and_bom.py --check-exports
 
-echo "[5/7] Running Sprint 3 rigging topology, bore matching, SHEET-RIG-01, Master BOM & Build Manual audit..."
+echo "[5/10] Running Sprint 3 rigging topology, bore matching, SHEET-RIG-01, Master BOM & Build Manual audit..."
 python3 scripts/check_sprint3_rigging_and_bom.py --check-exports
 
-echo "[6/7] Running pure-Python unit test suite (Sprint 0 + Sprint 1 + Sprint 2 + Sprint 3)..."
+echo "[6/10] Running Sprint 4 deterministic web catalog & cross-end GLB <-> BOM contract audit..."
+python3 blender/export_web_catalog.py --check
+python3 scripts/check_sprint4_web_contract.py
+
+echo "[7/10] Running pure-Python unit test suite (Sprint 0 + Sprint 1 + Sprint 2 + Sprint 3 + Sprint 4)..."
 python3 -m unittest discover -s tests/python -v
 
-echo "[7/7] Verifying deterministic Sprint 0 2D naval lines preview SVG..."
+echo "[8/10] Verifying deterministic Sprint 0 2D naval lines preview SVG..."
 python3 blender/export_lines_preview.py --check
+
+echo "[9/10] Running Web Living Blueprint unit tests (web/tests)..."
+(cd web && npm test)
+
+echo "[10/10] Building Web Living Blueprint production bundle (Vite)..."
+(cd web && npm run build)
 
 if [[ "$WITH_BLENDER" -eq 1 ]]; then
   BLENDER_BIN="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
@@ -43,14 +53,16 @@ if [[ "$WITH_BLENDER" -eq 1 ]]; then
     echo "ERROR: Blender binary not found or not executable at: $BLENDER_BIN" >&2
     exit 1
   fi
-  echo "[8/11] Running headless Blender Sprint 0 3D silhouette verification..."
+  echo "[11/15] Running headless Blender Sprint 0 3D silhouette verification..."
   "$BLENDER_BIN" -b --python scripts/verify_blender_scene.py
-  echo "[9/11] Running headless Blender Sprint 1 3D manifold & BVHTree collision verification..."
+  echo "[12/15] Running headless Blender Sprint 1 3D manifold & BVHTree collision verification..."
   "$BLENDER_BIN" -b --python scripts/verify_sprint1_blender.py
-  echo "[10/11] Running headless Blender Sprint 2 3D manifold, gun-seating & BVHTree collision verification..."
+  echo "[13/15] Running headless Blender Sprint 2 3D manifold, gun-seating & BVHTree collision verification..."
   "$BLENDER_BIN" -b --python scripts/verify_sprint2_blender.py
-  echo "[11/11] Running headless Blender Sprint 3 3D manifold, dual-mode sails & rigging collision verification..."
+  echo "[14/15] Running headless Blender Sprint 3 3D manifold, dual-mode sails & rigging collision verification..."
   "$BLENDER_BIN" -b --python scripts/verify_sprint3_blender.py
+  echo "[15/15] Running headless Blender Sprint 4 unified PBR GLB export verification..."
+  "$BLENDER_BIN" -b --python blender/export_web_glb.py -- --verify
 fi
 
 echo "ALL CHECKS PASSED."

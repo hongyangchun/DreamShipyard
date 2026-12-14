@@ -1,0 +1,173 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import {
+  clampStage,
+  computeClipPlaneConstant,
+  computeNodeTransformOffset,
+  createInitialState,
+  filterCatalogParts,
+  indexNodesByPartId,
+  isNodeVisible,
+  resolvePartToMeshNodes,
+  SHIP_BOUNDS_M,
+  summarizeBomCost,
+} from "../src/state/workbenchState.js";
+import { I18N } from "../src/ui/i18n.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CATALOG_PATH = path.resolve(__dirname, "../public/data/ship_catalog.json");
+const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf-8"));
+
+test("ship_catalog.json matches SSOT 965 parts, 33 BOM rows, ¥789.80 RMB and 8 stages", () => {
+  assert.equal(catalog.parts.length, 965);
+  assert.equal(catalog.bom.length, 33);
+  assert.equal(catalog.stages.length, 8);
+  assert.equal(Object.keys(catalog.cameraPresets).length, 7);
+  assert.equal(summarizeBomCost(catalog.bom), 789.8);
+
+  const bomIds = new Set(catalog.bom.map((b) => b.bomId));
+  for (const part of catalog.parts) {
+    assert.ok(part.partId.length > 0);
+    assert.ok(part.stage >= 0 && part.stage <= 7);
+    assert.ok(bomIds.has(part.bomId), `Invalid bomId ${part.bomId} on ${part.partId}`);
+    assert.equal(part.explodeVector.length, 3);
+    assert.ok(part.pdfRef.endsWith(".pdf"));
+    assert.ok(part.diagramRef.endsWith(".svg"));
+    assert.ok(part.craftTipZh.length > 5 && part.craftTipEn.length > 5);
+  }
+});
+
+test("stage visibility rules (0..7) & automatic jig/cradle swap work cleanly", () => {
+  const state = createInitialState();
+  const jigNode = { partId: "JIG-BASE-A", stage: 0, maxStage: 1, isJig: true };
+  const s1Bulkhead = { partId: "BH-08", stage: 1, maxStage: 1 };
+  const s2InternalBh = { partId: "BH-08", stage: 2 };
+  const cradleNode = { partId: "FIT-CRADLE", stage: 2, isDisplayPlinth: true };
+  const hullNode = { partId: "PLK-2-UPPER", stage: 2 };
+  const cannonNode = { partId: "ORD-BARREL-L01P", stage: 4 };
+
+  // Stage 0: only Jig visible
+  state.stage = 0;
+  assert.equal(isNodeVisible(jigNode, state), true);
+  assert.equal(isNodeVisible(s1Bulkhead, state), false);
+  assert.equal(isNodeVisible(cradleNode, state), false);
+
+  // Stage 1: Jig + full untrimmed birch skeleton visible
+  state.stage = 1;
+  assert.equal(isNodeVisible(jigNode, state), true);
+  assert.equal(isNodeVisible(s1Bulkhead, state), true);
+  assert.equal(isNodeVisible(s2InternalBh, state), false);
+  assert.equal(isNodeVisible(cradleNode, state), false);
+
+  // Stage 2: Jig auto-hides, walnut cradle & planked hull & trimmed internal skeleton appear
+  state.stage = 2;
+  assert.equal(isNodeVisible(jigNode, state), false);
+  assert.equal(isNodeVisible(s1Bulkhead, state), false);
+  assert.equal(isNodeVisible(s2InternalBh, state), true);
+  assert.equal(isNodeVisible(cradleNode, state), true);
+  assert.equal(isNodeVisible(hullNode, state), true);
+  assert.equal(isNodeVisible(cannonNode, state), false);
+
+  // Explicit override lets user toggle jig on even at Stage 7
+  state.stage = 7;
+  state.jigOverride = true;
+  assert.equal(isNodeVisible(jigNode, state), true);
+  assert.equal(isNodeVisible(cannonNode, state), true);
+});
+
+test("sail mode switching (full / furled / none) strictly gates Stage 7 sails", () => {
+  const state = createInitialState();
+  const fullSail = { partId: "SAIL-M1", stage: 7, sailMode: "full" };
+  const furledSail = { partId: "SAIL-M1", stage: 7, sailMode: "furled" };
+
+  state.stage = 7;
+  state.sailMode = "full";
+  assert.equal(isNodeVisible(fullSail, state), true);
+  assert.equal(isNodeVisible(furledSail, state), false);
+
+  state.sailMode = "furled";
+  assert.equal(isNodeVisible(fullSail, state), false);
+  assert.equal(isNodeVisible(furledSail, state), true);
+
+  state.sailMode = "none";
+  assert.equal(isNodeVisible(fullSail, state), false);
+  assert.equal(isNodeVisible(furledSail, state), false);
+
+  // Below Stage 7, sails never render regardless of sailMode
+  state.stage = 6;
+  state.sailMode = "full";
+  assert.equal(isNodeVisible(fullSail, state), false);
+});
+
+test("cutaway lift-off and explode vector transforms compose cleanly", () => {
+  const cutawayPart = catalog.parts.find((p) => p.partId === "DK-CUTAWAY-MAIN");
+  assert.ok(cutawayPart);
+
+  const closed = computeNodeTransformOffset(cutawayPart, { isCutaway: true }, { explode: 0, cutawayOpen: false });
+  assert.deepEqual(closed.offset, [0, 0, 0]);
+  assert.equal(closed.rotX, 0);
+
+  const lifted = computeNodeTransformOffset(cutawayPart, { isCutaway: true }, { explode: 0, cutawayOpen: true });
+  assert.ok(lifted.offset[1] > 0.07);
+  assert.ok(lifted.rotX < 0);
+
+  const exploded = computeNodeTransformOffset(cutawayPart, { isCutaway: true }, { explode: 1.5, cutawayOpen: false });
+  assert.deepEqual(exploded.offset, cutawayPart.explodeVector);
+});
+
+test("3-axis clipping plane constants clamp strictly to ship bounds", () => {
+  assert.equal(computeClipPlaneConstant("x", -1), SHIP_BOUNDS_M.xMin);
+  assert.equal(computeClipPlaneConstant("x", 2), SHIP_BOUNDS_M.xMax);
+  assert.equal(computeClipPlaneConstant("y", 0), SHIP_BOUNDS_M.yMin);
+  assert.equal(computeClipPlaneConstant("y", 1), SHIP_BOUNDS_M.yMax);
+  assert.equal(Math.abs(computeClipPlaneConstant("z", 0.5)), 0);
+  assert.throws(() => computeClipPlaneConstant("w", 0.5));
+  assert.equal(clampStage(-3), 0);
+  assert.equal(clampStage(12), 7);
+});
+
+test("part search, stage filter, and primary/related mesh node resolution", () => {
+  const bh08 = filterCatalogParts(catalog.parts, "BH-08", "all");
+  assert.equal(bh08.length, 1);
+  assert.equal(bh08[0].laserSheet, "SHEET-5MM-02");
+
+  const spanker = filterCatalogParts(catalog.parts, "SAIL-SPANKER", 7);
+  assert.equal(spanker.length, 1);
+  assert.equal(spanker[0].bomId, "BOM-S3-SAILCLOTH");
+
+  const sheetRig = filterCatalogParts(catalog.parts, "SHEET-RIG-01", "all");
+  assert.equal(sheetRig.length, 28);
+
+  const mockNodes = [
+    { name: "S1_BH-08", userData: { partId: "BH-08", stage: 1, maxStage: 1 } },
+    { name: "Skel_BH-08", userData: { partId: "BH-08", stage: 2 } },
+    { name: "SPR-MASTS", userData: { partId: "SPR-MAST-MAIN-LO", stage: 5, relatedPartIds: ["SPR-YARD-M1"] } },
+  ];
+  const idx = indexNodesByPartId(mockNodes);
+  assert.equal(resolvePartToMeshNodes("BH-08", idx, 1)[0].name, "S1_BH-08");
+  assert.equal(resolvePartToMeshNodes("BH-08", idx, 7)[0].name, "Skel_BH-08");
+  assert.equal(resolvePartToMeshNodes("SPR-YARD-M1", idx, 7)[0].name, "SPR-MASTS");
+});
+
+test("every search placeholder example ID and domain alias GUN-U3 return non-empty results", () => {
+  const placeholderIds = [
+    ...(I18N.zh.searchPlaceholder.match(/[A-Z][A-Z0-9-]+/g) || []),
+    ...(I18N.en.searchPlaceholder.match(/[A-Z][A-Z0-9-]+/g) || []),
+    "GUN-U3",
+  ];
+  const uniqueIds = [...new Set(placeholderIds)].filter((tok) => tok.length >= 3);
+  assert.ok(uniqueIds.includes("BH-08"));
+  assert.ok(uniqueIds.includes("K-01A"));
+  assert.ok(uniqueIds.includes("ORD-BARREL-U03P"));
+  assert.ok(uniqueIds.includes("SAIL-SPANKER"));
+  assert.ok(uniqueIds.includes("GUN-U3"));
+
+  for (const token of uniqueIds) {
+    const hits = filterCatalogParts(catalog.parts, token, "all");
+    assert.ok(hits.length > 0, `Expected search token "${token}" to return >= 1 part, got 0`);
+  }
+});

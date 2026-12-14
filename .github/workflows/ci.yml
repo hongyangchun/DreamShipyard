@@ -18,5 +18,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run DreamShipyard guardrails, SSOT validation & unit tests
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install Web Living Blueprint dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Run DreamShipyard full guardrails, SSOT, GLB contract, Python & Web tests + Vite build
         run: ./scripts/verify_all.sh

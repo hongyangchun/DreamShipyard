@@ -1,0 +1,103 @@
+import { ShipSceneController } from "./scene/shipScene.js";
+import { createInitialState } from "./state/workbenchState.js";
+import { HudController } from "./ui/hudController.js";
+
+async function bootstrap() {
+  const canvas = document.getElementById("ship-canvas");
+  const overlay = document.getElementById("loading-overlay");
+  const barFill = document.getElementById("loading-bar-fill");
+  const statusText = document.getElementById("loading-status-text");
+
+  const setProgress = (pct, note) => {
+    const clamped = Math.max(4, Math.min(100, Math.round(pct)));
+    if (barFill) barFill.style.width = `${clamped}%`;
+    if (statusText) statusText.textContent = note ? `${clamped}% · ${note}` : `${clamped}%`;
+  };
+
+  try {
+    setProgress(12, "Catalog");
+    const catResp = await fetch("./data/ship_catalog.json");
+    if (!catResp.ok) throw new Error(`Failed to fetch ship_catalog.json (${catResp.status})`);
+    const catalog = await catResp.json();
+
+    const state = createInitialState();
+    let hud = null;
+
+    const sceneCtrl = new ShipSceneController(canvas, catalog, {
+      onPartPicked: (partId) => hud && hud.selectPart(partId, false),
+      onPartHovered: (partId, ev) => hud && hud.updateHoverTooltip(partId, ev),
+      onMetrics: (fps, meshes, tris) => hud && hud.updateMetrics(fps, meshes, tris),
+    });
+
+    setProgress(24, "GLB 3D Mesh");
+    const loadStats = await sceneCtrl.loadModel("./models/obsidian_pearl.glb", (frac) => {
+      setProgress(24 + frac * 72, "GLB 3D Mesh");
+    });
+
+    hud = new HudController(catalog, state, sceneCtrl);
+    hud.applyAndSync(true);
+    sceneCtrl.setCameraPreset("hero", true);
+    sceneCtrl.start();
+
+    setProgress(100, "Ready");
+    if (overlay) overlay.classList.add("hidden");
+
+    // Expose clean deterministic API for live browser E2E inspection & verification
+    window.__DREAMSHIPYARD__ = {
+      ready: true,
+      loadStats,
+      state,
+      catalogMeta: catalog.meta,
+      setStage: (s, autoCam = false) => {
+        hud.stopPlayback();
+        hud.setStage(s, autoCam, true);
+        sceneCtrl.renderNow();
+      },
+      setSailMode: (mode) => {
+        state.sailMode = mode;
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setCutaway: (open) => {
+        state.cutawayOpen = Boolean(open);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setExplode: (val) => {
+        state.explode = Number(val);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setClip: (axis, enabled, val) => {
+        state.clip[`${axis}Enabled`] = Boolean(enabled);
+        if (val !== undefined) state.clip[`${axis}Value`] = Number(val);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setCameraPreset: (id) => {
+        state.activeCamera = id;
+        sceneCtrl.setCameraPreset(id, true);
+        hud.syncAllUi();
+        sceneCtrl.renderNow();
+      },
+      selectPart: (partId, focus = true) => {
+        hud.selectPart(partId, focus, true);
+        sceneCtrl.renderNow();
+      },
+      setBackdrop: (theme) => {
+        state.backdrop = theme;
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setLang: (lang) => {
+        state.lang = lang;
+        hud.syncAllUi();
+      },
+    };
+  } catch (err) {
+    console.error("DreamShipyard initialization failed:", err);
+    if (statusText) statusText.textContent = `Error: ${err.message}`;
+  }
+}
+
+bootstrap();

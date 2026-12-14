@@ -1,0 +1,609 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import {
+  computeClipPlaneConstant,
+  computeNodeTransformOffset,
+  indexNodesByPartId,
+  isNodeVisible,
+  resolvePartToMeshNodes,
+} from "../state/workbenchState.js";
+
+const BACKDROP_THEMES = {
+  museum: {
+    bgHex: 0x0b1019,
+    fogHex: 0x0b1019,
+    floorHex: 0x111723,
+    gridMain: 0x2a3548,
+    gridSub: 0x1a2230,
+    exposure: 1.08,
+    envIntensity: 0.42,
+    hemiSky: 0xc2d6f5,
+    hemiGround: 0x241a12,
+    hemiIntensity: 0.52,
+  },
+  workbench: {
+    bgHex: 0xebe3d5,
+    fogHex: 0xebe3d5,
+    floorHex: 0xdfd4c2,
+    gridMain: 0xbba98e,
+    gridSub: 0xd0c2ab,
+    exposure: 1.08,
+    envIntensity: 0.92,
+    hemiSky: 0xfff8ec,
+    hemiGround: 0x8b7355,
+    hemiIntensity: 0.95,
+  },
+};
+
+export class ShipSceneController {
+  constructor(canvas, catalog, callbacks = {}) {
+    this.canvas = canvas;
+    this.catalog = catalog;
+    this.callbacks = callbacks;
+    this.partsById = new Map(catalog.parts.map((p) => [p.partId, p]));
+
+    this.meshRecords = [];
+    this.nodeIndex = new Map();
+    this.meshByUuid = new Map();
+    this.selectedMeshes = new Set();
+    this.hoveredMesh = null;
+
+    this.cameraTween = null;
+    this.pointerDownPos = { x: 0, y: 0 };
+    this.raycaster = new THREE.Raycaster();
+    this.pointerNdc = new THREE.Vector2();
+
+    this.clipPlanes = {
+      x: new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.62),
+      y: new THREE.Plane(new THREE.Vector3(0, -1, 0), 0.86),
+      z: new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.0),
+    };
+
+    this.frameCount = 0;
+    this.fpsAccumTime = performance.now();
+    this.currentFps = 60;
+    this.lastTime = performance.now();
+    this.disposed = false;
+
+    this._initRendererAndScene();
+    this._initLightsAndStage();
+    this._initCamerasAndControls();
+    this._bindCanvasEvents();
+  }
+
+  _initRendererAndScene() {
+    this.renderer = new THREE.WebGLRenderer({
+      canvas: this.canvas,
+      antialias: true,
+      powerPreference: "high-performance",
+      alpha: false,
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = BACKDROP_THEMES.museum.exposure;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.localClippingEnabled = true;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(BACKDROP_THEMES.museum.bgHex);
+    this.scene.fog = new THREE.FogExp2(BACKDROP_THEMES.museum.fogHex, 0.14);
+
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const roomEnv = new RoomEnvironment();
+    this.envRT = pmrem.fromScene(roomEnv, 0.04);
+    this.scene.environment = this.envRT.texture;
+    this.scene.environmentIntensity = BACKDROP_THEMES.museum.envIntensity;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    this.shipRoot = new THREE.Group();
+    this.shipRoot.name = "ObsidianPearlRoot";
+    this.scene.add(this.shipRoot);
+  }
+
+  _initLightsAndStage() {
+    this.hemiLight = new THREE.HemisphereLight(0xc9dbf5, 0x261e16, 0.75);
+    this.scene.add(this.hemiLight);
+
+    // Warm museum gallery key light
+    this.keyLight = new THREE.DirectionalLight(0xfff1dc, 2.35);
+    this.keyLight.position.set(1.6, 2.1, 1.85);
+    this.keyLight.castShadow = true;
+    this.keyLight.shadow.mapSize.set(2048, 2048);
+    this.keyLight.shadow.camera.near = 0.4;
+    this.keyLight.shadow.camera.far = 6.5;
+    const d = 1.05;
+    this.keyLight.shadow.camera.left = -d;
+    this.keyLight.shadow.camera.right = d;
+    this.keyLight.shadow.camera.top = d;
+    this.keyLight.shadow.camera.bottom = -d;
+    this.keyLight.shadow.bias = -0.0004;
+    this.keyLight.shadow.normalBias = 0.012;
+    this.scene.add(this.keyLight);
+
+    // Cool museum rim light for obsidian hull & black linen sail edge separation
+    this.rimLight = new THREE.DirectionalLight(0x9bc4ff, 1.75);
+    this.rimLight.position.set(-1.35, 1.65, -1.75);
+    this.scene.add(this.rimLight);
+
+    // Warm bow & stern accent fill lights
+    this.bowFill = new THREE.DirectionalLight(0xffe9cc, 0.95);
+    this.bowFill.position.set(1.8, 0.85, -0.7);
+    this.scene.add(this.bowFill);
+
+    this.sternAccent = new THREE.DirectionalLight(0xffdba8, 0.9);
+    this.sternAccent.position.set(-1.55, 0.75, 0.95);
+    this.scene.add(this.sternAccent);
+
+    // Warm lantern glow & cutaway interior glow
+    this.sternLanternLight = new THREE.PointLight(0xffb44c, 0.48, 0.65, 1.8);
+    this.sternLanternLight.position.set(-0.44, 0.27, 0.0);
+    this.scene.add(this.sternLanternLight);
+
+    this.cutawayInteriorLight = new THREE.PointLight(0xffcb78, 0.0, 0.45, 1.6);
+    this.cutawayInteriorLight.position.set(0.01, 0.145, -0.01);
+    this.scene.add(this.cutawayInteriorLight);
+
+    // Gallery floor shadow receiver + subtle workbench scale grid
+    const floorGeo = new THREE.CircleGeometry(4.5, 64);
+    this.floorMat = new THREE.MeshStandardMaterial({
+      color: BACKDROP_THEMES.museum.floorHex,
+      roughness: 0.88,
+      metalness: 0.05,
+    });
+    this.floorMesh = new THREE.Mesh(floorGeo, this.floorMat);
+    this.floorMesh.rotation.x = -Math.PI / 2;
+    this.floorMesh.position.y = -0.049;
+    this.floorMesh.receiveShadow = true;
+    this.scene.add(this.floorMesh);
+
+    this.gridHelper = new THREE.GridHelper(2.4, 24, BACKDROP_THEMES.museum.gridMain, BACKDROP_THEMES.museum.gridSub);
+    this.gridHelper.position.y = -0.048;
+    this.gridHelper.material.opacity = 0.28;
+    this.gridHelper.material.transparent = true;
+    this.scene.add(this.gridHelper);
+  }
+
+  _initCamerasAndControls() {
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    this.perspCamera = new THREE.PerspectiveCamera(38, aspect, 0.02, 24);
+    const frustum = 0.92;
+    this.orthoCamera = new THREE.OrthographicCamera(
+      (-frustum * aspect) / 2,
+      (frustum * aspect) / 2,
+      frustum / 2,
+      -frustum / 2,
+      0.02,
+      24
+    );
+    this.activeCamera = this.perspCamera;
+
+    const hero = this.catalog.cameraPresets.hero;
+    this.perspCamera.position.set(...hero.position);
+    this.orthoCamera.position.set(...hero.position);
+
+    this.controls = new OrbitControls(this.activeCamera, this.canvas);
+    this.controls.target.set(...hero.target);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.075;
+    this.controls.minDistance = 0.18;
+    this.controls.maxDistance = 4.2;
+    this.controls.maxPolarAngle = Math.PI * 0.56;
+    this.controls.update();
+
+    this.controls.addEventListener("start", () => {
+      this.cameraTween = null;
+    });
+  }
+
+  _bindCanvasEvents() {
+    this._onResize = () => {
+      const w = window.innerWidth;
+      const h = Math.max(1, window.innerHeight);
+      const aspect = w / h;
+      this.renderer.setSize(w, h, false);
+      this.perspCamera.aspect = aspect;
+      this.perspCamera.updateProjectionMatrix();
+      const frustum = 0.92;
+      this.orthoCamera.left = (-frustum * aspect) / 2;
+      this.orthoCamera.right = (frustum * aspect) / 2;
+      this.orthoCamera.top = frustum / 2;
+      this.orthoCamera.bottom = -frustum / 2;
+      this.orthoCamera.updateProjectionMatrix();
+    };
+    window.addEventListener("resize", this._onResize);
+
+    this._onPointerDown = (ev) => {
+      this.pointerDownPos = { x: ev.clientX, y: ev.clientY };
+    };
+
+    this._onPointerMove = (ev) => {
+      if (ev.buttons !== 0) {
+        this._setHoveredMesh(null, ev);
+        return;
+      }
+      const hit = this._raycastVisibleMeshes(ev);
+      this._setHoveredMesh(hit ? hit.object : null, ev);
+    };
+
+    this._onPointerUp = (ev) => {
+      if (ev.button !== 0) return;
+      const dx = ev.clientX - this.pointerDownPos.x;
+      const dy = ev.clientY - this.pointerDownPos.y;
+      if (dx * dx + dy * dy > 25) return; // Dragged orbit, not click
+      const hit = this._raycastVisibleMeshes(ev);
+      if (hit && hit.object && hit.object.userData && hit.object.userData.partId) {
+        this.callbacks.onPartPicked?.(hit.object.userData.partId, hit.object);
+      }
+    };
+
+    this.canvas.addEventListener("pointerdown", this._onPointerDown);
+    this.canvas.addEventListener("pointermove", this._onPointerMove);
+    this.canvas.addEventListener("pointerup", this._onPointerUp);
+  }
+
+  async loadModel(url, onProgress) {
+    const loader = new GLTFLoader();
+    const gltf = await new Promise((resolve, reject) => {
+      loader.load(
+        url,
+        resolve,
+        (xhr) => {
+          if (xhr.lengthComputable && onProgress) {
+            onProgress(Math.min(1, xhr.loaded / xhr.total));
+          }
+        },
+        reject
+      );
+    });
+
+    const root = gltf.scene;
+    root.traverse((obj) => {
+      if (!obj.isMesh) return;
+      // Inherit extras from parent group node if multi-material primitive split occurred
+      if (!obj.userData.partId && obj.parent && obj.parent.userData && obj.parent.userData.partId) {
+        Object.assign(obj.userData, obj.parent.userData);
+      }
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+
+      // Clone material per mesh for independent selection emissive glow without side effects
+      if (Array.isArray(obj.material)) {
+        obj.material = obj.material.map((m) => this._prepareMaterial(m));
+      } else if (obj.material) {
+        obj.material = this._prepareMaterial(obj.material);
+      }
+
+      const partId = obj.userData.partId || null;
+      const basePos = obj.position.clone();
+      const baseRotX = obj.rotation.x;
+      const triCount = obj.geometry.index
+        ? obj.geometry.index.count / 3
+        : (obj.geometry.attributes.position ? obj.geometry.attributes.position.count / 3 : 0);
+
+      const rec = {
+        mesh: obj,
+        partId,
+        extras: { ...obj.userData },
+        basePos,
+        baseRotX,
+        targetOffset: new THREE.Vector3(),
+        currentOffset: new THREE.Vector3(),
+        targetRotX: baseRotX,
+        triCount: Math.round(triCount),
+      };
+      this.meshRecords.push(rec);
+      this.meshByUuid.set(obj.uuid, rec);
+    });
+
+    this.nodeIndex = indexNodesByPartId(this.meshRecords.map((r) => r.mesh));
+    this.shipRoot.add(root);
+    return {
+      meshCount: this.meshRecords.length,
+      triangleCount: this.meshRecords.reduce((a, r) => a + r.triCount, 0),
+    };
+  }
+
+  _prepareMaterial(mat) {
+    const cloned = mat.clone();
+    cloned.userData = {
+      origEmissive: cloned.emissive ? cloned.emissive.clone() : new THREE.Color(0x000000),
+      origEmissiveIntensity: cloned.emissiveIntensity ?? 1.0,
+      origSide: cloned.side,
+    };
+    return cloned;
+  }
+
+  _raycastVisibleMeshes(ev) {
+    const rect = this.canvas.getBoundingClientRect();
+    this.pointerNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+    this.pointerNdc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+    this.raycaster.setFromCamera(this.pointerNdc, this.activeCamera);
+
+    const visibleMeshes = [];
+    for (const rec of this.meshRecords) {
+      if (rec.mesh.visible) visibleMeshes.push(rec.mesh);
+    }
+    const hits = this.raycaster.intersectObjects(visibleMeshes, false);
+    if (!hits.length) return null;
+
+    // Respect active clipping planes so clicks never pick invisible clipped faces!
+    const activePlanes = this.renderer.clippingPlanes;
+    for (const hit of hits) {
+      if (activePlanes.length === 0 || activePlanes.every((pl) => pl.distanceToPoint(hit.point) >= -0.0005)) {
+        return hit;
+      }
+    }
+    return null;
+  }
+
+  _setHoveredMesh(mesh, ev) {
+    if (this.hoveredMesh !== mesh) {
+      const prev = this.hoveredMesh;
+      this.hoveredMesh = mesh;
+      if (prev) this._refreshMeshHighlight(prev);
+      if (mesh) this._refreshMeshHighlight(mesh);
+      this.canvas.style.cursor = mesh ? "pointer" : "grab";
+    }
+    const partId = mesh && mesh.userData ? mesh.userData.partId : null;
+    this.callbacks.onPartHovered?.(partId, ev);
+  }
+
+  _refreshMeshHighlight(mesh) {
+    const isSel = this.selectedMeshes.has(mesh);
+    const isHov = this.hoveredMesh === mesh;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const m of mats) {
+      if (!m || !m.emissive || !m.userData || !m.userData.origEmissive) continue;
+      if (isSel) {
+        m.emissive.setHex(0xe8a838);
+        m.emissiveIntensity = Math.max(0.68, m.userData.origEmissiveIntensity);
+      } else if (isHov) {
+        m.emissive.setHex(0xd4a44e);
+        m.emissiveIntensity = Math.max(0.28, m.userData.origEmissiveIntensity);
+      } else {
+        m.emissive.copy(m.userData.origEmissive);
+        m.emissiveIntensity = m.userData.origEmissiveIntensity;
+      }
+    }
+  }
+
+  applyState(state, instantTransforms = false) {
+    // 1. Theme / Backdrop
+    const theme = BACKDROP_THEMES[state.backdrop] || BACKDROP_THEMES.museum;
+    this.scene.background.setHex(theme.bgHex);
+    this.scene.fog.color.setHex(theme.fogHex);
+    this.floorMat.color.setHex(theme.floorHex);
+    this.renderer.toneMappingExposure = theme.exposure;
+    this.scene.environmentIntensity = theme.envIntensity;
+    this.hemiLight.color.setHex(theme.hemiSky);
+    this.hemiLight.groundColor.setHex(theme.hemiGround);
+    this.hemiLight.intensity = theme.hemiIntensity;
+
+    // 2. Active Clipping Planes
+    const activePlanes = [];
+    if (state.clip.xEnabled) {
+      this.clipPlanes.x.constant = computeClipPlaneConstant("x", state.clip.xValue);
+      activePlanes.push(this.clipPlanes.x);
+    }
+    if (state.clip.yEnabled) {
+      this.clipPlanes.y.constant = computeClipPlaneConstant("y", state.clip.yValue);
+      activePlanes.push(this.clipPlanes.y);
+    }
+    if (state.clip.zEnabled) {
+      this.clipPlanes.z.constant = computeClipPlaneConstant("z", state.clip.zValue);
+      activePlanes.push(this.clipPlanes.z);
+    }
+    this.renderer.clippingPlanes = activePlanes;
+    const isClipping = activePlanes.length > 0;
+
+    // 3. Stage visibility, sail mode, cutaway lift & explode offsets
+    this.sternLanternLight.intensity = state.stage >= 3 ? 0.52 : 0.0;
+    this.cutawayInteriorLight.intensity = state.stage >= 3 && state.cutawayOpen ? 0.72 : 0.0;
+
+    let visibleMeshes = 0;
+    let visibleTris = 0;
+
+    for (const rec of this.meshRecords) {
+      const vis = isNodeVisible(rec.extras, state);
+      rec.mesh.visible = vis;
+      if (vis) {
+        visibleMeshes += 1;
+        visibleTris += rec.triCount;
+      }
+      const catalogPart = this.partsById.get(rec.partId);
+      const { offset, rotX } = computeNodeTransformOffset(catalogPart, rec.extras, state);
+      rec.targetOffset.set(offset[0], offset[1], offset[2]);
+      rec.targetRotX = rec.baseRotX + rotX;
+
+      if (instantTransforms) {
+        rec.currentOffset.copy(rec.targetOffset);
+        rec.mesh.position.copy(rec.basePos).add(rec.currentOffset);
+        rec.mesh.rotation.x = rec.targetRotX;
+      }
+
+      const mats = Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material];
+      for (const m of mats) {
+        if (m && m.userData) {
+          m.side = isClipping ? THREE.DoubleSide : m.userData.origSide;
+        }
+      }
+    }
+
+    // 4. Clear stale hover if hovered mesh is now hidden
+    if (this.hoveredMesh && !this.hoveredMesh.visible) {
+      this._setHoveredMesh(null, null);
+    }
+
+    // 5. Selection Highlight
+    const prevSelected = new Set(this.selectedMeshes);
+    this.selectedMeshes.clear();
+    if (state.selectedPartId) {
+      const matches = resolvePartToMeshNodes(state.selectedPartId, this.nodeIndex, state.stage, state.sailMode);
+      for (const m of matches) this.selectedMeshes.add(m);
+    }
+    for (const m of prevSelected) this._refreshMeshHighlight(m);
+    for (const m of this.selectedMeshes) this._refreshMeshHighlight(m);
+
+    this.visibleStats = { visibleMeshes, visibleTris };
+    this.callbacks.onMetrics?.(this.currentFps, visibleMeshes, visibleTris);
+  }
+
+  setCameraPreset(presetId, instant = false) {
+    const preset = this.catalog.cameraPresets[presetId];
+    if (!preset) return;
+    const wantOrtho = Boolean(preset.ortho);
+    const nextCam = wantOrtho ? this.orthoCamera : this.perspCamera;
+
+    if (this.activeCamera !== nextCam) {
+      nextCam.position.copy(this.activeCamera.position);
+      this.activeCamera = nextCam;
+      this.controls.object = nextCam;
+    }
+
+    if (!wantOrtho && preset.fov) {
+      this.perspCamera.fov = preset.fov;
+      this.perspCamera.updateProjectionMatrix();
+    }
+    if (wantOrtho) {
+      this.orthoCamera.zoom = 0.78;
+      this.orthoCamera.updateProjectionMatrix();
+    }
+
+    const toPos = new THREE.Vector3(...preset.position);
+    const toTarget = new THREE.Vector3(...preset.target);
+    if (instant) {
+      this.cameraTween = null;
+      this.activeCamera.position.copy(toPos);
+      this.controls.target.copy(toTarget);
+      this.controls.update();
+      return;
+    }
+    this.cameraTween = {
+      startTime: performance.now(),
+      duration: 620,
+      fromPos: this.activeCamera.position.clone(),
+      toPos,
+      fromTarget: this.controls.target.clone(),
+      toTarget,
+    };
+  }
+
+  focusPart(partId, state, instant = false) {
+    const matches = resolvePartToMeshNodes(partId, this.nodeIndex, state.stage, state.sailMode);
+    if (!matches.length) return false;
+
+    const box = new THREE.Box3();
+    for (const m of matches) {
+      box.expandByObject(m);
+    }
+    if (box.isEmpty()) return false;
+
+    const center = box.getCenter(new THREE.Vector3());
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const radius = Math.max(0.06, Math.min(0.65, sphere.radius));
+
+    if (this.activeCamera !== this.perspCamera) {
+      this.perspCamera.position.copy(this.activeCamera.position);
+      this.activeCamera = this.perspCamera;
+      this.controls.object = this.perspCamera;
+    }
+
+    const viewDir = new THREE.Vector3(0.55, 0.42, 0.85).normalize();
+    const dist = Math.max(0.32, radius * 3.1);
+    const toPos = center.clone().addScaledVector(viewDir, dist);
+    toPos.y = Math.max(0.05, toPos.y);
+
+    if (instant) {
+      this.cameraTween = null;
+      this.activeCamera.position.copy(toPos);
+      this.controls.target.copy(center);
+      this.controls.update();
+      return true;
+    }
+    this.cameraTween = {
+      startTime: performance.now(),
+      duration: 580,
+      fromPos: this.activeCamera.position.clone(),
+      toPos,
+      fromTarget: this.controls.target.clone(),
+      toTarget: center,
+    };
+    return true;
+  }
+
+  start() {
+    const tick = (now) => {
+      if (this.disposed) return;
+      requestAnimationFrame(tick);
+
+      const rawDtMs = now - this.lastTime;
+      const dt = Math.min(0.08, rawDtMs / 1000);
+      this.lastTime = now;
+
+      // Smoothly animate cutaway lift & explode offsets
+      const lerpAlpha = 1 - Math.exp(-9.5 * dt);
+      for (const rec of this.meshRecords) {
+        if (rec.currentOffset.distanceToSquared(rec.targetOffset) > 1e-8) {
+          rec.currentOffset.lerp(rec.targetOffset, lerpAlpha);
+          rec.mesh.position.copy(rec.basePos).add(rec.currentOffset);
+        }
+        if (Math.abs(rec.mesh.rotation.x - rec.targetRotX) > 1e-4) {
+          rec.mesh.rotation.x += (rec.targetRotX - rec.mesh.rotation.x) * lerpAlpha;
+        }
+      }
+
+      // Smooth camera transition
+      if (this.cameraTween) {
+        const elapsed = (now - this.cameraTween.startTime) / this.cameraTween.duration;
+        const p = Math.min(1, Math.max(0, elapsed));
+        const ease = 1 - Math.pow(1 - p, 3);
+        this.activeCamera.position.lerpVectors(this.cameraTween.fromPos, this.cameraTween.toPos, ease);
+        this.controls.target.lerpVectors(this.cameraTween.fromTarget, this.cameraTween.toTarget, ease);
+        if (p >= 1) this.cameraTween = null;
+      }
+
+      this.controls.update();
+      this.renderer.render(this.scene, this.activeCamera);
+
+      // Update lightweight FPS readout twice per second, ignoring tab-sleep / screenshot stalls (>250ms)
+      if (rawDtMs > 250) {
+        this.frameCount = 0;
+        this.fpsAccumTime = now;
+      } else {
+        this.frameCount += 1;
+        const elapsedMs = now - this.fpsAccumTime;
+        if (elapsedMs >= 500 && this.frameCount >= 4) {
+          this.currentFps = Math.max(1, Math.min(120, Math.round((this.frameCount * 1000) / elapsedMs)));
+          this.frameCount = 0;
+          this.fpsAccumTime = now;
+          if (this.visibleStats) {
+            this.callbacks.onMetrics?.(this.currentFps, this.visibleStats.visibleMeshes, this.visibleStats.visibleTris);
+          }
+        }
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  renderNow() {
+    this.controls.update();
+    this.renderer.render(this.scene, this.activeCamera);
+  }
+
+  dispose() {
+    this.disposed = true;
+    window.removeEventListener("resize", this._onResize);
+    this.canvas.removeEventListener("pointerdown", this._onPointerDown);
+    this.canvas.removeEventListener("pointermove", this._onPointerMove);
+    this.canvas.removeEventListener("pointerup", this._onPointerUp);
+    this.controls?.dispose();
+    this.envRT?.dispose();
+    this.renderer?.dispose();
+  }
+}
