@@ -336,13 +336,16 @@ def _audit_master_bom_and_manual(topo: dict[str, Any], errors: list[str]) -> dic
         man = json.load(h)
     bom_ids: set[str] = set()
     bom_rows_by_id: dict[str, dict[str, str]] = {}
-    total_cny = 0.0
+    base_cny = 0.0
+    base_bom_cnt = 0
     with open(m_csv, "r", encoding="utf-8", newline="") as h:
         for row in csv.DictReader(h):
             iid = row["item_id"].strip()
             bom_ids.add(iid)
             bom_rows_by_id[iid] = row
-            total_cny += float(row["est_subtotal_cny"])
+            if int(row["sprint"]) in (1, 2, 3):
+                base_cny += float(row["est_subtotal_cny"])
+                base_bom_cnt += 1
             if float(row["net_qty"]) <= 0 or float(row["recommended_qty_with_spare"]) <= 0:
                 errors.append(f"MASTER_BOM {iid} has non-positive quantity")
 
@@ -352,8 +355,9 @@ def _audit_master_bom_and_manual(topo: dict[str, Any], errors: list[str]) -> dic
     if cp_row is None or int(round(float(cp_row["net_qty"]))) != cp_cnt:
         errors.append(f"MASTER_BOM BOM-S3-CHAINPLATES net_qty must equal {cp_cnt} (no duplicate fife-rail pins), got {cp_row['net_qty'] if cp_row else None}")
 
-    if not (500.0 <= total_cny <= 900.0):
-        errors.append(f"MASTER_BOM estimated Taobao cost {total_cny:.2f} RMB outside target [500, 900] RMB")
+    if base_bom_cnt != 33 or not (500.0 <= base_cny <= 900.0):
+        errors.append(f"MASTER_BOM base kit (Sprints 1-3) expected 33 rows in [500, 900] RMB, got {base_bom_cnt} rows / {base_cny:.2f} RMB")
+    total_cny = base_cny
 
     used_boms: set[str] = set()
     all_part_ids: set[str] = set()

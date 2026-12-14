@@ -31,6 +31,7 @@ if _THIS_DIR not in sys.path:
 
 from build_skeleton import extrude_part2d_to_object
 from build_sprint3_rigging import build_sprint3_scene
+from build_sprint5_sculpts import add_sprint5_to_scene
 from export_web_catalog import DEFAULT_CATALOG_PATH
 from hull_lines import HullLines
 from mesh_utils import create_tapered_cylinder, ensure_collection
@@ -309,6 +310,17 @@ def _convert_all_materials_for_gltf() -> None:
         "Mat_S3_RunningRope": dict(base_color=(0.34, 0.25, 0.14, 1.0), roughness=0.84),
         "Mat_S3_BlackIron": dict(base_color=(0.065, 0.068, 0.076, 1.0), roughness=0.38, metallic=0.86),
         "Mat_S3_BlackLinenSail": dict(base_color=(0.045, 0.048, 0.056, 1.0), roughness=0.88, albedo_img=sail_c, normal_img=sail_n, uv_scale=(1.0, 1.0), normal_strength=0.58),
+        "Mat_S5_CapCoat": dict(base_color=(0.095, 0.105, 0.125, 1.0), roughness=0.72),
+        "Mat_S5_CapLeather": dict(base_color=(0.14, 0.078, 0.042, 1.0), roughness=0.46),
+        "Mat_S5_CapBandana": dict(base_color=(0.48, 0.055, 0.042, 1.0), roughness=0.74),
+        "Mat_S5_CapShirt": dict(base_color=(0.74, 0.66, 0.54, 1.0), roughness=0.80),
+        "Mat_S5_CapSkin": dict(base_color=(0.56, 0.36, 0.24, 1.0), roughness=0.52),
+        "Mat_S5_CapHair": dict(base_color=(0.055, 0.038, 0.028, 1.0), roughness=0.68),
+        "Mat_S5_MonkeyFur": dict(base_color=(0.24, 0.14, 0.072, 1.0), roughness=0.72),
+        "Mat_S5_CarvedEbony": dict(base_color=(0.085, 0.068, 0.052, 1.0), roughness=0.38, metallic=0.06),
+        "Mat_S5_BarrelOak": dict(base_color=(0.24, 0.145, 0.075, 1.0), roughness=0.54, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.28),
+        "Mat_S5_BoatHull": dict(base_color=(0.16, 0.095, 0.048, 1.0), roughness=0.44, normal_img=spar_n, uv_scale=(3.0, 3.0), normal_strength=0.32),
+        "Mat_S5_BoatTrim": dict(base_color=(0.30, 0.185, 0.095, 1.0), roughness=0.46),
     }
     for mat in bpy.data.materials:
         cfg = presets.get(mat.name)
@@ -473,6 +485,19 @@ def _resolve_object_contract(obj: bpy.types.Object, catalog_by_id: dict[str, dic
     elif name == "SPR-MAST-IRONWORK":
         extras["stage"] = 5
         extras["category"] = "masts"
+    elif name in ("Hull_Figurehead", "Hull_FigureheadBrassEmblem"):
+        extras["replacedByUpgradePackA"] = True
+
+    if "Sprint5_MicroSculpts" in col_names or cat_entry.get("isUpgradePackA"):
+        extras["isUpgradePackA"] = True
+        if pid == "FIG-CAPTAIN-JACKDAW":
+            extras["isCaptain"] = True
+        if pid == "PE-NAMEPLATE":
+            extras["isDisplayPlinth"] = True
+        if cat_entry.get("stlRef"):
+            extras["stlRef"] = str(cat_entry["stlRef"])
+        if cat_entry.get("peRef"):
+            extras["peRef"] = str(cat_entry["peRef"])
 
     valid_related = sorted({r for r in raw_related if r in catalog_by_id and r != pid})
     if valid_related:
@@ -525,6 +550,7 @@ def export_unified_glb(out_glb: str = DEFAULT_GLB_PATH) -> dict[str, Any]:
     hull = HullLines(spec)
     build_sprint3_scene(sail_mode="full", save_blend_path=None)
     _add_sprint1_full_stage_meshes(spec, hull)
+    add_sprint5_to_scene(spec, hull, captain_station="helm", hide_s2_figurehead_placeholder=False)
     _convert_all_materials_for_gltf()
     stats = _cleanup_and_tag_scene(catalog_by_id)
 

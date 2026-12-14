@@ -476,6 +476,17 @@ select:focus-visible {
   border: 1px solid var(--border-subtle);
 }
 
+.segmented-row.segmented-4 {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+
+.check-pill.compact-pill {
+  padding: 2px 7px;
+  font-size: 11px;
+  gap: 4px;
+}
+
 .seg-btn {
   padding: 6px 4px;
   border: 1px solid transparent;

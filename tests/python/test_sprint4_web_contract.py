@@ -18,12 +18,16 @@ from export_web_catalog import build_web_catalog
 class TestSprint4WebContract(unittest.TestCase):
     def test_catalog_structure_and_totals(self) -> None:
         cat = build_web_catalog()
-        self.assertEqual(len(cat["parts"]), 965)
-        self.assertEqual(len(cat["bom"]), 33)
+        base_parts = [p for p in cat["parts"] if not p.get("isUpgradePackA")]
+        base_bom = [b for b in cat["bom"] if int(b["sprint"]) <= 3]
+        self.assertEqual(len(base_parts), 965)
+        self.assertEqual(len(cat["parts"]), 1008)
+        self.assertEqual(len(base_bom), 33)
+        self.assertEqual(len(cat["bom"]), 40)
         self.assertEqual(len(cat["stages"]), 8)
         self.assertEqual(len(cat["cameraPresets"]), 7)
         self.assertAlmostEqual(cat["meta"]["summary"]["estimatedTotalCostCny"], 789.8, places=2)
-        self.assertEqual(sum(s["partCount"] for s in cat["stages"]), 965)
+        self.assertEqual(sum(s["partCount"] for s in cat["stages"]), len(cat["parts"]))
 
         bh08 = next(p for p in cat["parts"] if p["partId"] == "BH-08")
         self.assertEqual(bh08["stage"], 1)

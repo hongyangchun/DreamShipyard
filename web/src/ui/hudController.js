@@ -57,6 +57,8 @@ export class HudController {
       triReadout: q("tri-readout"),
       hoverPill: q("hover-pill"),
       sailBtns: Array.from(document.querySelectorAll("[data-sail]")),
+      captainStationBtns: Array.from(document.querySelectorAll("[data-captain-station]")),
+      chkUpgradePackA: q("chk-upgrade-pack-a"),
       btnCutaway: q("btn-cutaway"),
       chkJig: q("chk-jig"),
       chkCradle: q("chk-cradle"),
@@ -145,6 +147,29 @@ export class HudController {
     for (const btn of this.dom.sailBtns) {
       btn.addEventListener("click", () => {
         this.state.sailMode = btn.dataset.sail;
+        this.applyAndSync();
+      });
+    }
+
+    for (const btn of this.dom.captainStationBtns) {
+      btn.addEventListener("click", () => {
+        const st = btn.dataset.captainStation;
+        this.state.captainStation = st;
+        if (st !== "hidden") {
+          this.state.upgradePackA = true;
+          const reqStage = st === "maintop" ? 5 : 4;
+          if (this.state.stage < reqStage) {
+            this.state.stage = reqStage;
+            this.state.jigOverride = null;
+            this.state.cradleOverride = null;
+          }
+        }
+        this.applyAndSync();
+      });
+    }
+    if (this.dom.chkUpgradePackA) {
+      this.dom.chkUpgradePackA.addEventListener("change", () => {
+        this.state.upgradePackA = this.dom.chkUpgradePackA.checked;
         this.applyAndSync();
       });
     }
@@ -326,6 +351,12 @@ export class HudController {
       return;
     }
     this.state.selectedPartId = partId;
+    if (part.isUpgradePackA) {
+      this.state.upgradePackA = true;
+      if (part.partId === "FIG-CAPTAIN-JACKDAW" && this.state.captainStation === "hidden") {
+        this.state.captainStation = "helm";
+      }
+    }
     if (this.state.stage < part.stage) {
       this.state.stage = part.stage;
       this.state.jigOverride = null;
@@ -394,9 +425,15 @@ export class HudController {
     this.dom.btnToggleRight.setAttribute("aria-expanded", String(!this.state.rightPanelCollapsed));
     this.dom.btnToggleRight.setAttribute("aria-label", t(lang, this.state.rightPanelCollapsed ? "expandRight" : "collapseRight"));
 
-    // Sail mode buttons
+    // Sail mode, Captain station & Upgrade Pack A buttons
     for (const btn of this.dom.sailBtns) {
       btn.classList.toggle("active", btn.dataset.sail === this.state.sailMode);
+    }
+    for (const btn of this.dom.captainStationBtns) {
+      btn.classList.toggle("active", btn.dataset.captainStation === this.state.captainStation);
+    }
+    if (this.dom.chkUpgradePackA) {
+      this.dom.chkUpgradePackA.checked = this.state.upgradePackA !== false;
     }
 
     // Cutaway, jig, cradle, explode
@@ -496,11 +533,19 @@ export class HudController {
 
     const matText = `${lang === "zh" ? part.materialZh : part.materialEn} · ${part.thicknessOrSize}`;
     addField("fieldMaterial", matText);
-    const sheetText = part.laserSheet || t(lang, "fieldNoSheet");
     const bomTxt = `${part.bomId} · ${t(lang, "bomNet")} ${part.bomRow.netQty} / ${t(lang, "bomSpare")} ${part.bomRow.recommendedQtyWithSpare} ${part.bomRow.unit} · ¥${part.bomRow.estSubtotalCny.toFixed(2)}`;
-    addField("fieldLaserSheet", `${sheetText}  |  ${bomTxt}`, true);
-    addField("fieldPdfRef", part.pdfRef, true);
-    addField("fieldDiagramRef", part.diagramRef, true);
+    if (part.stlRef) {
+      addField("fieldStlRef", `${part.stlRef.split("/").pop()}  (${part.stlRef})`, true);
+      addField("fieldLaserSheet", `Pack A · ${bomTxt}`, true);
+    } else if (part.peRef) {
+      addField("fieldPeRef", `PE-BRASS-01.dxf / .svg  (${part.peRef})`, true);
+      addField("fieldLaserSheet", `Pack A · ${bomTxt}`, true);
+    } else {
+      const sheetText = part.laserSheet || t(lang, "fieldNoSheet");
+      addField("fieldLaserSheet", `${sheetText}  |  ${bomTxt}`, true);
+      addField("fieldPdfRef", part.pdfRef, true);
+      addField("fieldDiagramRef", part.diagramRef, true);
+    }
     card.appendChild(grid);
 
     const tipBox = el("div", "insp-tip");
@@ -544,7 +589,14 @@ export class HudController {
       main.appendChild(el("span", "part-row-id", p.partId));
       main.appendChild(el("span", "part-row-name", lang === "zh" ? p.nameZh : p.nameEn));
 
-      const meta = el("span", "part-row-meta", p.laserSheet ? `${p.laserSheet} · S${p.stage}` : `S${p.stage}`);
+      const metaText = p.stlRef
+        ? `STL · S${p.stage}`
+        : p.peRef
+          ? `PE · S${p.stage}`
+          : p.laserSheet
+            ? `${p.laserSheet} · S${p.stage}`
+            : `S${p.stage}`;
+      const meta = el("span", "part-row-meta", metaText);
       row.append(main, meta);
       row.addEventListener("click", () => this.selectPart(p.partId, true));
       frag.appendChild(row);

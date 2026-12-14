@@ -22,7 +22,8 @@ _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 if _THIS_DIR not in sys.path:
     sys.path.insert(0, _THIS_DIR)
 
-from ship_spec import PROJECT_DIR, load_ship_spec
+from hull_lines import HullLines
+from ship_spec import PROJECT_DIR, deck_z_at_mm, load_ship_spec
 
 DEFAULT_CATALOG_PATH = os.path.join(PROJECT_DIR, "web", "public", "data", "ship_catalog.json")
 
@@ -225,8 +226,10 @@ def _load_bom_rows() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
 
 def _load_sprint_manifests() -> dict[str, dict[str, Any]]:
     details: dict[str, dict[str, Any]] = {}
-    for sprint in (1, 2, 3):
+    for sprint in (1, 2, 3, 5):
         path = os.path.join(PROJECT_DIR, "blueprints", f"sprint{sprint}", "parts_manifest.json")
+        if not os.path.exists(path):
+            continue
         with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
         for p in data.get("parts", []):
@@ -241,18 +244,20 @@ def _classify_stage_and_category(part_id: str, raw_cat: str) -> tuple[int, str]:
         return 0, "jig"
     if raw_cat in ("backbone", "keel_external", "bulkhead", "stringer", "subdeck"):
         return 1, "skeleton"
-    if raw_cat in ("first_planking", "second_planking", "rubbing_wales", "hull_carvings", "hull_hardware", "display_cradle"):
+    if raw_cat in ("first_planking", "second_planking", "rubbing_wales", "hull_carvings", "hull_hardware", "display_cradle", "sculpt_figurehead"):
         return 2, "planking"
     if raw_cat == "deck_cutaway":
         return 3, "cutaway"
     if raw_cat in ("deck_planking", "deck_beams"):
         return 3, "deck"
-    if raw_cat in ("stern_castle", "stern_windows", "stern_lanterns"):
+    if raw_cat in ("stern_castle", "stern_windows", "stern_lanterns", "sculpt_stern_relief"):
         return 3, "stern"
     if raw_cat in ("ordnance_barrel", "ordnance_carriage", "ordnance_gunport", "ordnance_hardware"):
         return 4, "ordnance"
-    if raw_cat in ("deck_hatches", "deck_ladders", "deck_furniture", "deck_fittings_brass"):
+    if raw_cat in ("deck_hatches", "deck_ladders", "deck_furniture", "deck_fittings_brass", "figure_captain", "figure_companion", "prop_deck_life", "boat_jolly"):
         return 4, "fittings"
+    if raw_cat == "photo_etch_brass":
+        return (2 if part_id in ("PE-NAMEPLATE", "PE-RUDDER-PINTLES") else (3 if part_id == "PE-LANTERN-GRILLES" else 4)), "fittings"
     if raw_cat in (
         "mast_lower", "mast_upper", "bowsprit", "bowsprit_upper", "square_yard",
         "spritsail_yard", "spanker_spar", "fighting_top", "mast_cap", "crosstree",
@@ -294,6 +299,13 @@ def _material_bilingual(bom_id: str, detail: dict[str, Any]) -> tuple[str, str, 
         "BOM-S3-CHAINPLATES": ("0.5mm 蚀刻黑化黄铜链板与桅箍", "0.5mm Etched Blackened-Brass Chainplate", "0.5 mm 蚀刻铜"),
         "BOM-S3-SAILCLOTH": ("0.18mm 细密风化炭黑亚麻帆布", "0.18mm Fine-Weave Charcoal-Black Linen", "0.18 mm 帆布 (+5mm 卷边)"),
         "BOM-S3-FINISH": ("炭化橡木乌黑木染、哑光桐油与蜂蜡套装", "Charred-Oak Dye, Matte Tung Oil & Wax", "100ml + 100ml + 蜡块"),
+        "BOM-S5-RESIN-CAPTAIN": ("12K 光固化高韧灰树脂微雕 (0.03mm 层厚)", "12K MSLA Grey Resin Micro-Sculpt (0.03mm)", "H35.6 mm + H8.5 mm"),
+        "BOM-S5-RESIN-FIGUREHEAD": ("12K 光固化高韧灰树脂艏雕 (0.03mm 层厚)", "12K MSLA Resin Baroque Figurehead (0.03mm)", "L56 mm · 5.15mm 艏膝槽"),
+        "BOM-S5-RESIN-STERN": ("12K 光固化高韧灰树脂尾楼浮雕七件套", "12K MSLA Resin Stern Relief Suite (7 pcs)", "0.03 mm 层厚精雕"),
+        "BOM-S5-RESIN-PROPS": ("12K 光固化树脂甲板生活微雕二十件套", "12K MSLA Resin Deck Life Props (20 pcs)", "酒桶/盘绳/炮弹架"),
+        "BOM-S5-RESIN-BOAT": ("12K 光固化树脂 1:50 小艇与船桨艇座套", "12K MSLA Resin 1:50 Jolly Boat + Oars & Chocks", "110 × 36 × 18 mm (壁>=1.4mm)"),
+        "BOM-S5-PE-BRASS": ("0.30mm 半硬 C260 黄铜双面蚀刻片 (PE-BRASS-01)", "0.30mm C260 Brass Photo-Etch Fret (PE-BRASS-01)", "120 × 80 × 0.30 mm (83件)"),
+        "BOM-S5-PINS-PAINT": ("φ1.0mm 黄铜插销丝与微雕水补土丙烯漆", "dia 1.0mm Brass Pin Wire & Miniature Acrylics", "φ1.0mm 铜丝 + 丙烯涂装"),
     }
     if bom_id in table:
         m_zh, m_en, size_str = table[bom_id]
@@ -305,7 +317,9 @@ def _material_bilingual(bom_id: str, detail: dict[str, Any]) -> tuple[str, str, 
     else:
         m_zh, m_en, size_str = ("船模定制材", "Custom Ship Model Stock", "1:50")
 
-    if "dowelStockDiaMm" in detail and "lengthMm" in detail:
+    if "sizeSpecMm" in detail:
+        size_str = str(detail["sizeSpecMm"])
+    elif "dowelStockDiaMm" in detail and "lengthMm" in detail:
         size_str = f"φ{detail['dowelStockDiaMm']} × L{detail['lengthMm']} mm"
     elif "diameterMm" in detail and "lengthMm" in detail:
         size_str = f"φ{detail['diameterMm']} × L{detail['lengthMm']} mm"
@@ -330,6 +344,10 @@ def _refs_for_part(sprint: int, raw_cat: str, sheet_id: str | None) -> tuple[str
         if raw_cat in ("first_planking", "second_planking", "rubbing_wales", "hull_carvings", "hull_hardware"):
             return (pdf, "blueprints/sprint2/diagrams/hull_planking_map.svg")
         return (pdf, "blueprints/sprint2/diagrams/deck_planking_and_cutaway.svg")
+    if sprint == 5:
+        if raw_cat == "photo_etch_brass":
+            return ("blueprints/sprint5/photo_etch/PE-BRASS-01.dxf", "blueprints/sprint5/photo_etch/PE-BRASS-01.svg")
+        return ("blueprints/sprint5/README.md", "blueprints/sprint5/photo_etch/PE-BRASS-01.svg")
     pdf3 = "blueprints/sprint3/pdf/sprint3_masts_rigging_A4_1to1.pdf"
     if sheet_id:
         return (pdf3, f"blueprints/sprint3/laser/{sheet_id}.svg")
@@ -429,7 +447,67 @@ def _human_names_and_tips(part_id: str, raw_cat: str, detail: dict[str, Any]) ->
         r_zh = "焦油黑色静索" if raw_cat == "rigging_standing" else "本色粗麻动索"
         r_en = "Tarred Standing Rigging Line" if raw_cat == "rigging_standing" else "Tan Hemp Running Rigging Line"
         return (f"{r_zh} {part_id}", f"{r_en} {part_id}", "先装黑色静索校直三桅受力平衡，再穿本色动索归位拴绳钉；保持与满/半收帆 >= 1.5mm 净空。", "Rig black standing lines first to equalize mast tension, then reeve tan running lines to belaying pins.")
+    if raw_cat in ("figure_captain", "figure_companion", "sculpt_figurehead", "sculpt_stern_relief", "prop_deck_life", "boat_jolly", "photo_etch_brass"):
+        return _sprint5_names_and_tips(part_id, raw_cat, side_zh, side_en)
     return (f"风化炭黑亚麻帆 {part_id}", f"Weathered Charcoal-Black Sail {part_id}", "按 1:1 纸样裁剪含 +5.0mm 卷边，沿帆缘缝制 0.5mm 帆边索；支持满帆鼓风或绳带捆扎半收帆展示。", "Cut to 1:1 pattern (+5.0mm hem), stitch 0.5mm bolt-rope; display either billowed full or lashed furled.")
+
+
+def _sprint5_names_and_tips(part_id: str, raw_cat: str, side_zh: str, side_en: str) -> tuple[str, str, str, str]:
+    if raw_cat == "figure_captain":
+        return (
+            "1:50 黑曜船长微雕 (35.6mm · 舵轮/船首/桅楼三站位)",
+            "1:50 Captain Jackdaw Sculpture (35.6mm · 3 Stations)",
+            "12K 树脂 0.03mm 层厚后仰 45° 打印；右靴底预留 φ1.0×2.5mm 黄铜插孔，可无损插装于舵轮/艏楼/主桅楼三站位。",
+            "Print in 12K resin (0.03mm layer, 45° tilt); right boot has a 1.0x2.5mm brass pin socket for helm/bowsprit/maintop stations.",
+        )
+    if raw_cat == "figure_companion":
+        return (
+            "1:50 船长随行小猴微雕 (8.5mm)",
+            "1:50 Ship's Capuchin Monkey (8.5mm)",
+            "与船长同版 12K 光固化打印，底面轻修后落座于后甲板 PROP-BARREL-01 朗姆酒桶顶面。",
+            "Print alongside Captain in 12K resin (0.03mm); seats flush atop quarterdeck rum barrel PROP-BARREL-01.",
+        )
+    if raw_cat == "sculpt_figurehead":
+        return (
+            "巴洛克展翼仕女艏雕 (12K 树脂升级件 · 5.15mm 艏膝槽)",
+            "Baroque Winged-Maiden Figurehead (12K Resin · 5.15mm Slot)",
+            "内置精确 5.15mm 艏膝卡槽（适配 5.0mm K-02C + 0.15mm 滑配合），45° 仰角打印，正面羽翼与面庞免支撑。",
+            "Features exact 5.15mm stem slot (5.0mm K-02C + 0.15mm clearance); print at 45° keeping wings & face support-free.",
+        )
+    if raw_cat == "sculpt_stern_relief":
+        m_map = {
+            "SCULPT-STERN-CREST": ("巴洛克尾楼海怪卷草额枋", "Baroque Stern Kraken-Crest Frieze"),
+            "SCULPT-STERN-PILASTER-P": ("左舷尾楼巴洛克女像柱", "Port Stern Caryatid Pilaster"),
+            "SCULPT-STERN-PILASTER-S": ("右舷尾楼巴洛克女像柱", "Starboard Stern Caryatid Pilaster"),
+            "SCULPT-QGAL-CUPOLA-P": ("左舷侧廊瓜棱巴洛克穹顶", "Port Quarter-Gallery Fluted Cupola"),
+            "SCULPT-QGAL-CUPOLA-S": ("右舷侧廊瓜棱巴洛克穹顶", "Starboard Quarter-Gallery Fluted Cupola"),
+            "SCULPT-QGAL-FINIAL-P": ("左舷侧廊莲瓣垂饰", "Port Quarter-Gallery Lotus Finial"),
+            "SCULPT-QGAL-FINIAL-S": ("右舷侧廊莲瓣垂饰", "Starboard Quarter-Gallery Lotus Finial"),
+        }
+        nz, ne = m_map.get(part_id, (f"尾楼巴洛克浮雕 {part_id}", f"Baroque Stern Relief {part_id}"))
+        return (nz, ne, "12K 树脂背面斜置 40° 打印；干装校核尾楼 3 盏古铜灯笼与后桅帆桁零碰撞后用慢干胶贴合。", "Print back-down at 40° in 12K resin; dry-fit clear of all 3 brass stern lanterns & spanker boom before bonding.")
+    if raw_cat == "prop_deck_life":
+        if part_id.startswith("PROP-BARREL"):
+            return (f"1:50 橡木铁箍朗姆酒桶 {part_id}", f"1:50 Coopered Oak Rum Barrel {part_id}", "12K 树脂 0.03mm 打印，橡木棕底色配黑色铁箍干扫，平贴甲板铺板。", "Print in 12K resin; paint weathered oak staves & blackened iron hoops, seat flush on deck planks.")
+        if part_id.startswith("PROP-ROPECOIL"):
+            return (f"1:50 佛兰德盘绳 {part_id}", f"1:50 Flemish Deck Rope Coil {part_id}", "平贴于舷墙拴绳架正下方甲板，麻绳本色干扫浅棕阴影。", "Seat flush on deck directly beneath bulwark belaying pinrails; dry-brush tan hemp highlights.")
+        return (f"1:50 三角炮弹架 (6枚3mm铁弹) {part_id}", f"1:50 Triangular Shot Garland (6x 3mm Shot) {part_id}", "平贴货舱围板与甲板边缘，木框涂旧橡木色、铁弹涂枪铁金属黑。", "Seat flush beside hatch coamings; paint oak frame & blackened gunmetal iron shot.")
+    if raw_cat == "boat_jolly":
+        if part_id == "BOAT-JOLLY-01":
+            return ("1:50 舰载小艇 (110×36×18mm · 7肋4坐板)", "1:50 Ship's Jolly Boat (110x36x18mm · 7 Ribs)", "壳壁 >= 1.4mm 防变形，船底朝下 45° 仰角打印（内部零支撑），横向坐落于主货舱双木艇座，完全避让可掀底舱。", "Wall >= 1.4mm for SLA durability; print keel-down at 45° (support-free interior), seats atop chocks clear of cutaway.")
+        if part_id.startswith("BOAT-OAR"):
+            return (f"1:50 舰载小艇木桨 {part_id}", f"1:50 Jolly Boat Miniature Oar {part_id}", "与小艇同版 12K 树脂打印，平置收拢于小艇内部坐板上。", "Printed on Jolly Boat resin plate; stows neatly lengthwise atop the interior thwarts.")
+        return (f"1:50 小艇弧形甲板艇座 {part_id}", f"1:50 Contoured Jolly Boat Chock {part_id}", "紧贴主货舱两侧甲板梁拱粘接，上方凹弧承托小艇船底并避让货舱格栅。", "Bond flush to weather deck flanking FIT-HATCH-MAIN; concave saddle cradles Jolly Boat clear of hatch.")
+    pe_map = {
+        "PE-BRASS-01": ("0.3mm 黄铜蚀刻片整版 (120×80mm · 83件)", "0.3mm Brass Photo-Etch Fret (120x80mm · 83 pcs)"),
+        "PE-NAMEPLATE": ("0.3mm 阳文蚀刻黄铜底座铭牌", "0.3mm Photo-Etch Brass Plinth Nameplate"),
+        "PE-LANTERN-GRILLES": ("0.3mm 蚀刻六角灯笼花窗格栅 (18片+3冠)", "0.3mm Etched Lantern Window Grilles (18+3 Crowns)"),
+        "PE-GUNPORT-HINGES": ("0.3mm 蚀刻百合花炮窗铰链 (56枚/28对)", "0.3mm Etched Gunport Strap Hinges (56 pcs / 28 pairs)"),
+        "PE-RUDDER-PINTLES": ("0.3mm 蚀刻舵叶黄铜铰链带 (4组)", "0.3mm Etched Rudder Pintle Straps (4 sets)"),
+        "PE-HELM-MEDALLION": ("0.3mm 蚀刻罗盘星舵轮中心徽章", "0.3mm Etched Helm Hub Medallion"),
+    }
+    nz, ne = pe_map.get(part_id, (f"0.3mm 黄铜蚀刻饰件 {part_id}", f"0.3mm Photo-Etch Brass {part_id}"))
+    return (nz, ne, "采用 0.30mm 半硬 C260 黄铜双面蚀刻（红=全蚀穿、蓝=0.15mm半蚀刻），用蚀刻剪剪断 0.45mm 微连接桥后用微量快干胶贴装。", "0.30mm half-hard C260 brass (RED=full etch, BLUE=0.15mm half-etch); snip 0.45mm micro-tabs flush and bond with CA.")
 
 
 def _explode_vector_for_part(part_id: str, stage: int, raw_cat: str, detail: dict[str, Any]) -> list[float]:
@@ -459,8 +537,14 @@ def _explode_vector_for_part(part_id: str, stage: int, raw_cat: str, detail: dic
         return [0.0, -0.015, 0.0]
     if raw_cat == "rubbing_wales":
         return [0.0, 0.0, 0.0]
-    if raw_cat == "hull_carvings":
+    if raw_cat == "hull_carvings" or raw_cat == "sculpt_figurehead":
         return [0.11, 0.02, 0.0]
+    if raw_cat == "sculpt_stern_relief":
+        return [-0.12, 0.075, 0.0]
+    if raw_cat in ("figure_captain", "figure_companion", "prop_deck_life", "boat_jolly"):
+        return [0.0, 0.145, 0.0]
+    if raw_cat == "photo_etch_brass":
+        return [0.0, -0.10, 0.02] if part_id == "PE-NAMEPLATE" else [0.0, 0.12, 0.0]
     if raw_cat == "hull_hardware":
         return [-0.09, 0.0, 0.0]
     if raw_cat == "deck_beams":
@@ -542,10 +626,14 @@ def build_web_catalog() -> dict[str, Any]:
             "stage": stage,
             "category": category,
             "rawCategory": raw_cat,
+            "isUpgradePackA": sprint == 5,
             "materialZh": mat_zh,
             "materialEn": mat_en,
             "thicknessOrSize": size_str,
             "laserSheet": sheet_id,
+            "stlRef": detail.get("stlRef"),
+            "peRef": detail.get("peRef"),
+            "peDxfRef": detail.get("peDxfRef"),
             "pdfRef": pdf_ref,
             "diagramRef": diag_ref,
             "bomId": bom_id,
@@ -567,6 +655,27 @@ def build_web_catalog() -> dict[str, Any]:
         entry["partCount"] = stage_counts[st["stage"]]
         stages_out.append(entry)
 
+    # Compute exact Three.js Y-up Captain Jackdaw station transforms directly from SSOT!
+    hull = HullLines(spec)
+    decks_by_id = {d["id"]: d for d in spec["decksAndOrdnance"]["decks"]}
+    captain_stations: dict[str, dict[str, Any]] = {}
+    s5_cap = spec.get("sprint5MicroCarvingAndFigures", {}).get("captain", {})
+    for st_key, st_cfg in s5_cap.get("stations", {}).items():
+        sx, sy = float(st_cfg["xMm"]), float(st_cfg["yMm"])
+        if "zMm" in st_cfg:
+            sz = float(st_cfg["zMm"])
+        else:
+            dk = decks_by_id[str(st_cfg["deckId"])]
+            sz = deck_z_at_mm(dk, sx, sy, hull.params_at_x(sx).half_beam_mm)
+        captain_stations[st_key] = {
+            "id": st_key,
+            "labelZh": str(st_cfg["labelZh"]),
+            "labelEn": str(st_cfg["labelEn"]),
+            "posMm": [round(sx, 3), round(sy, 3), round(sz, 3)],
+            "posThreeM": [round(sx * 0.001, 6), round(sz * 0.001, 6), round(-sy * 0.001, 6)],
+            "yawDeg": float(st_cfg["yawDeg"]),
+        }
+
     pr = spec["principalDimensionsMm"]
     return {
         "schemaVersion": "1.0.0",
@@ -583,6 +692,7 @@ def build_web_catalog() -> dict[str, Any]:
                 "draft": pr["draft"],
             },
             "summary": master["summary"],
+            "captainStations": captain_stations,
         },
         "stages": stages_out,
         "cameraPresets": CAMERA_PRESETS,

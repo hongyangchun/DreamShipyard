@@ -45,6 +45,10 @@ export class ShipSceneController {
     this.partsById = new Map(catalog.parts.map((p) => [p.partId, p]));
 
     this.meshRecords = [];
+    this.captainRoot = null;
+    this.captainBasePos = new THREE.Vector3();
+    this.captainTargetPos = new THREE.Vector3();
+    this.captainTargetYaw = 0;
     this.nodeIndex = new Map();
     this.meshByUuid = new Map();
     this.selectedMeshes = new Set();
@@ -264,6 +268,12 @@ export class ShipSceneController {
 
     const root = gltf.scene;
     root.traverse((obj) => {
+      if (obj.name === "FIG-CAPTAIN-JACKDAW" || (obj.userData && obj.userData.isCaptain && !this.captainRoot)) {
+        this.captainRoot = obj;
+        this.captainBasePos.copy(obj.position);
+        this.captainTargetPos.copy(obj.position);
+        this.captainTargetYaw = obj.rotation.y;
+      }
       if (!obj.isMesh) return;
       // Inherit extras from parent group node if multi-material primitive split occurred
       if (!obj.userData.partId && obj.parent && obj.parent.userData && obj.parent.userData.partId) {
@@ -402,9 +412,28 @@ export class ShipSceneController {
     this.renderer.clippingPlanes = activePlanes;
     const isClipping = activePlanes.length > 0;
 
-    // 3. Stage visibility, sail mode, cutaway lift & explode offsets
+    // 3. Stage visibility, sail mode, Captain station, Upgrade Pack A, cutaway lift & explode offsets
     this.sternLanternLight.intensity = state.stage >= 3 ? 0.52 : 0.0;
     this.cutawayInteriorLight.intensity = state.stage >= 3 && state.cutawayOpen ? 0.72 : 0.0;
+
+    if (this.captainRoot && state.captainStation && state.captainStation !== "hidden") {
+      const stations = this.catalog.meta && this.catalog.meta.captainStations;
+      const stCfg = stations && stations[state.captainStation];
+      if (stCfg && Array.isArray(stCfg.posThreeM)) {
+        const capPart = this.partsById.get("FIG-CAPTAIN-JACKDAW");
+        const exp = computeNodeTransformOffset(capPart, { isCaptain: true }, state);
+        this.captainTargetPos.set(
+          stCfg.posThreeM[0] + exp.offset[0],
+          stCfg.posThreeM[1] + exp.offset[1],
+          stCfg.posThreeM[2] + exp.offset[2]
+        );
+        this.captainTargetYaw = ((Number(stCfg.yawDeg) || 0) * Math.PI) / 180;
+        if (instantTransforms) {
+          this.captainRoot.position.copy(this.captainTargetPos);
+          this.captainRoot.rotation.set(0, this.captainTargetYaw, 0);
+        }
+      }
+    }
 
     let visibleMeshes = 0;
     let visibleTris = 0;
@@ -417,11 +446,17 @@ export class ShipSceneController {
         visibleTris += rec.triCount;
       }
       const catalogPart = this.partsById.get(rec.partId);
-      const { offset, rotX } = computeNodeTransformOffset(catalogPart, rec.extras, state);
-      rec.targetOffset.set(offset[0], offset[1], offset[2]);
-      rec.targetRotX = rec.baseRotX + rotX;
+      const isChildOfCaptainRoot = Boolean(this.captainRoot && rec.mesh !== this.captainRoot && rec.mesh.parent === this.captainRoot);
+      if (isChildOfCaptainRoot) {
+        rec.targetOffset.set(0, 0, 0);
+        rec.targetRotX = rec.baseRotX;
+      } else {
+        const { offset, rotX } = computeNodeTransformOffset(catalogPart, rec.extras, state);
+        rec.targetOffset.set(offset[0], offset[1], offset[2]);
+        rec.targetRotX = rec.baseRotX + rotX;
+      }
 
-      if (instantTransforms) {
+      if (instantTransforms && rec.mesh !== this.captainRoot) {
         rec.currentOffset.copy(rec.targetOffset);
         rec.mesh.position.copy(rec.basePos).add(rec.currentOffset);
         rec.mesh.rotation.x = rec.targetRotX;
@@ -444,7 +479,14 @@ export class ShipSceneController {
     const prevSelected = new Set(this.selectedMeshes);
     this.selectedMeshes.clear();
     if (state.selectedPartId) {
-      const matches = resolvePartToMeshNodes(state.selectedPartId, this.nodeIndex, state.stage, state.sailMode);
+      const matches = resolvePartToMeshNodes(
+        state.selectedPartId,
+        this.nodeIndex,
+        state.stage,
+        state.sailMode,
+        state.upgradePackA,
+        state.captainStation
+      );
       for (const m of matches) this.selectedMeshes.add(m);
     }
     for (const m of prevSelected) this._refreshMeshHighlight(m);
@@ -495,9 +537,17 @@ export class ShipSceneController {
   }
 
   focusPart(partId, state, instant = false) {
-    const matches = resolvePartToMeshNodes(partId, this.nodeIndex, state.stage, state.sailMode);
+    const matches = resolvePartToMeshNodes(
+      partId,
+      this.nodeIndex,
+      state.stage,
+      state.sailMode,
+      state.upgradePackA,
+      state.captainStation
+    );
     if (!matches.length) return false;
 
+    this.scene.updateMatrixWorld(true);
     const box = new THREE.Box3();
     for (const m of matches) {
       box.expandByObject(m);
@@ -506,7 +556,8 @@ export class ShipSceneController {
 
     const center = box.getCenter(new THREE.Vector3());
     const sphere = box.getBoundingSphere(new THREE.Sphere());
-    const radius = Math.max(0.06, Math.min(0.65, sphere.radius));
+    const isTinySculpt = sphere.radius < 0.045;
+    const radius = Math.max(0.035, Math.min(0.65, sphere.radius));
 
     if (this.activeCamera !== this.perspCamera) {
       this.perspCamera.position.copy(this.activeCamera.position);
@@ -514,8 +565,10 @@ export class ShipSceneController {
       this.controls.object = this.perspCamera;
     }
 
-    const viewDir = new THREE.Vector3(0.55, 0.42, 0.85).normalize();
-    const dist = Math.max(0.32, radius * 3.1);
+    const viewDir = isTinySculpt
+      ? new THREE.Vector3(0.45, 0.34, 0.88).normalize()
+      : new THREE.Vector3(0.55, 0.42, 0.85).normalize();
+    const dist = isTinySculpt ? Math.max(0.19, radius * 4.4) : Math.max(0.32, radius * 3.1);
     const toPos = center.clone().addScaledVector(viewDir, dist);
     toPos.y = Math.max(0.05, toPos.y);
 
@@ -546,9 +599,19 @@ export class ShipSceneController {
       const dt = Math.min(0.08, rawDtMs / 1000);
       this.lastTime = now;
 
-      // Smoothly animate cutaway lift & explode offsets
+      // Smoothly animate cutaway lift, Captain station & explode offsets
       const lerpAlpha = 1 - Math.exp(-9.5 * dt);
+      if (this.captainRoot) {
+        if (this.captainRoot.position.distanceToSquared(this.captainTargetPos) > 1e-8) {
+          this.captainRoot.position.lerp(this.captainTargetPos, lerpAlpha);
+        }
+        const dyaw = this.captainTargetYaw - this.captainRoot.rotation.y;
+        if (Math.abs(dyaw) > 1e-4) {
+          this.captainRoot.rotation.y += dyaw * lerpAlpha;
+        }
+      }
       for (const rec of this.meshRecords) {
+        if (rec.mesh === this.captainRoot) continue;
         if (rec.currentOffset.distanceToSquared(rec.targetOffset) > 1e-8) {
           rec.currentOffset.lerp(rec.targetOffset, lerpAlpha);
           rec.mesh.position.copy(rec.basePos).add(rec.currentOffset);

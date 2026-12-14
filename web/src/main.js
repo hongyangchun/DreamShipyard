@@ -58,6 +58,17 @@ async function bootstrap() {
         hud.applyAndSync(true);
         sceneCtrl.renderNow();
       },
+      setCaptainStation: (station) => {
+        state.captainStation = station;
+        if (station !== "hidden") state.upgradePackA = true;
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setUpgradePackA: (enabled) => {
+        state.upgradePackA = Boolean(enabled);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
       setCutaway: (open) => {
         state.cutawayOpen = Boolean(open);
         hud.applyAndSync(true);

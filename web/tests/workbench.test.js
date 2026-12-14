@@ -22,12 +22,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.resolve(__dirname, "../public/data/ship_catalog.json");
 const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf-8"));
 
-test("ship_catalog.json matches SSOT 965 parts, 33 BOM rows, ¥789.80 RMB and 8 stages", () => {
-  assert.equal(catalog.parts.length, 965);
-  assert.equal(catalog.bom.length, 33);
+test("ship_catalog.json preserves SSOT 965 base parts / 33 base BOM (¥789.80) + Sprint 5 Upgrade Pack A", () => {
+  const baseParts = catalog.parts.filter((p) => !p.isUpgradePackA);
+  const s5Parts = catalog.parts.filter((p) => p.isUpgradePackA);
+  const baseBom = catalog.bom.filter((b) => b.sprint <= 3);
+  const s5Bom = catalog.bom.filter((b) => b.sprint === 5);
+
+  assert.equal(baseParts.length, 965);
+  assert.equal(s5Parts.length, 43);
+  assert.equal(catalog.parts.length, 1008);
+  assert.equal(baseBom.length, 33);
+  assert.equal(s5Bom.length, 7);
+  assert.equal(catalog.bom.length, 40);
   assert.equal(catalog.stages.length, 8);
   assert.equal(Object.keys(catalog.cameraPresets).length, 7);
-  assert.equal(summarizeBomCost(catalog.bom), 789.8);
+  assert.equal(summarizeBomCost(baseBom), 789.8);
+  assert.equal(summarizeBomCost(s5Bom), 238.0);
+  assert.equal(Object.keys(catalog.meta.captainStations).length, 3);
 
   const bomIds = new Set(catalog.bom.map((b) => b.bomId));
   for (const part of catalog.parts) {
@@ -35,8 +46,12 @@ test("ship_catalog.json matches SSOT 965 parts, 33 BOM rows, ¥789.80 RMB and 8 
     assert.ok(part.stage >= 0 && part.stage <= 7);
     assert.ok(bomIds.has(part.bomId), `Invalid bomId ${part.bomId} on ${part.partId}`);
     assert.equal(part.explodeVector.length, 3);
-    assert.ok(part.pdfRef.endsWith(".pdf"));
-    assert.ok(part.diagramRef.endsWith(".svg"));
+    if (part.isUpgradePackA) {
+      assert.ok(part.stlRef || part.peRef, `Sprint 5 part ${part.partId} missing stlRef/peRef`);
+    } else {
+      assert.ok(part.pdfRef.endsWith(".pdf"));
+      assert.ok(part.diagramRef.endsWith(".svg"));
+    }
     assert.ok(part.craftTipZh.length > 5 && part.craftTipEn.length > 5);
   }
 });
@@ -170,4 +185,54 @@ test("every search placeholder example ID and domain alias GUN-U3 return non-emp
     const hits = filterCatalogParts(catalog.parts, token, "all");
     assert.ok(hits.length > 0, `Expected search token "${token}" to return >= 1 part, got 0`);
   }
+});
+
+test("Sprint 5 Captain station switching, Upgrade Pack A toggle & STL/PE part search", () => {
+  const state = createInitialState();
+  const captainNode = { partId: "FIG-CAPTAIN-JACKDAW", stage: 4, isUpgradePackA: true, isCaptain: true };
+  const boatNode = { partId: "BOAT-JOLLY-01", stage: 4, isUpgradePackA: true };
+  const s5Figurehead = { partId: "SCULPT-FIGUREHEAD", stage: 2, isUpgradePackA: true };
+  const s2Figurehead = { partId: "FIT-FIGUREHEAD", stage: 2, replacedByUpgradePackA: true };
+
+  // Default: Upgrade Pack A ON, Captain at helm -> S5 figurehead replaces S2 placeholder
+  assert.equal(state.upgradePackA, true);
+  assert.equal(state.captainStation, "helm");
+  assert.equal(isNodeVisible(captainNode, state), true);
+  assert.equal(isNodeVisible(boatNode, state), true);
+  assert.equal(isNodeVisible(s5Figurehead, state), true);
+  assert.equal(isNodeVisible(s2Figurehead, state), false);
+
+  // Switch Captain to bowsprit, maintop, and hidden
+  state.captainStation = "bowsprit";
+  assert.equal(isNodeVisible(captainNode, state), true);
+  state.captainStation = "maintop";
+  state.stage = 4;
+  assert.equal(isNodeVisible(captainNode, state), false); // Maintop requires Stage 5 mast
+  state.stage = 5;
+  assert.equal(isNodeVisible(captainNode, state), true);
+  state.captainStation = "hidden";
+  assert.equal(isNodeVisible(captainNode, state), false);
+  assert.equal(isNodeVisible(boatNode, state), true);
+
+  // Toggle Upgrade Pack A OFF -> hides all Sprint 5 meshes and restores Sprint 2 figurehead
+  state.stage = 7;
+  state.captainStation = "helm";
+  state.upgradePackA = false;
+  assert.equal(isNodeVisible(captainNode, state), false);
+  assert.equal(isNodeVisible(boatNode, state), false);
+  assert.equal(isNodeVisible(s5Figurehead, state), false);
+  assert.equal(isNodeVisible(s2Figurehead, state), true);
+
+  // Verify searching Sprint 5 flagship Part IDs
+  const capHits = filterCatalogParts(catalog.parts, "FIG-CAPTAIN-JACKDAW", "all");
+  assert.equal(capHits.length, 1);
+  assert.ok(capHits[0].stlRef.endsWith("FIG-CAPTAIN-JACKDAW_1to50_36mm.stl"));
+
+  const boatHits = filterCatalogParts(catalog.parts, "BOAT-JOLLY-01", "all");
+  assert.equal(boatHits.length, 7);
+  assert.ok(boatHits.some((p) => p.partId === "BOAT-JOLLY-01" && p.stlRef.endsWith("BOAT-JOLLY-01_1to50_110mm.stl")));
+
+  const peHits = filterCatalogParts(catalog.parts, "PE-BRASS-01", "all");
+  assert.ok(peHits.length >= 6);
+  assert.ok(peHits.some((p) => p.partId === "PE-BRASS-01" && p.peRef.endsWith("PE-BRASS-01.svg")));
 });
