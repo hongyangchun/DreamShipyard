@@ -135,6 +135,18 @@ function withSecurityHeaders(response) {
   });
 }
 
+function notFoundMediaResponse() {
+  return new Response("Not Found", {
+    status: 404,
+    headers: applySecurityHeaders(
+      new Headers({
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+      })
+    ),
+  });
+}
+
 async function handleMediaRequest(request, env, ctx, pathname) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     logEvent("warn", "media_method_not_allowed", { method: request.method, pathname });
@@ -142,6 +154,11 @@ async function handleMediaRequest(request, env, ctx, pathname) {
       status: 405,
       headers: applySecurityHeaders(new Headers({ allow: "GET, HEAD" })),
     });
+  }
+
+  if (!Object.hasOwn(MEDIA_SIZES, pathname)) {
+    logEvent("warn", "media_asset_not_in_manifest", { pathname });
+    return notFoundMediaResponse();
   }
 
   const upstream = await env.ASSETS.fetch(
@@ -152,6 +169,13 @@ async function handleMediaRequest(request, env, ctx, pathname) {
       logEvent("warn", "media_asset_not_ok", { pathname, status: upstream.status });
     }
     return withSecurityHeaders(upstream);
+  }
+
+  const upstreamContentType = (upstream.headers.get("content-type") || "").toLowerCase();
+  if (upstreamContentType.startsWith("text/html")) {
+    await upstream.body?.cancel().catch(() => {});
+    logEvent("warn", "media_spa_fallback_blocked", { pathname, upstreamContentType });
+    return notFoundMediaResponse();
   }
 
   const headers = applySecurityHeaders(

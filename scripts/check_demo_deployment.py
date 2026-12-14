@@ -83,6 +83,20 @@ def _check_cloudflare_config() -> list[str]:
         errs.append("Missing web/worker.js")
     if not os.path.isfile(os.path.join(ROOT, "web", "mediaManifest.js")):
         errs.append("Missing web/mediaManifest.js")
+    headers_path = os.path.join(ROOT, "web", "public", "_headers")
+    if not os.path.isfile(headers_path):
+        errs.append("Missing web/public/_headers for Cloudflare Static Assets security & cache headers")
+    else:
+        hdr_txt = open(headers_path, "r", encoding="utf-8").read()
+        for req_hdr in (
+            "X-Content-Type-Options: nosniff",
+            "Referrer-Policy: strict-origin-when-cross-origin",
+            "/assets/*",
+            "public, max-age=31536000, immutable",
+            "must-revalidate",
+        ):
+            if req_hdr not in hdr_txt:
+                errs.append(f"web/public/_headers missing required directive: {req_hdr}")
     return errs
 
 

@@ -236,3 +236,61 @@ test("worker passes through non-media SPA routes to ASSETS with security headers
   assert.ok((await res.text()).includes("Obsidian Pearl"));
   assert.equal(htmlEnv.getLastRequestUrl(), "https://ship.qiaclass.com/?watch=promo");
 });
+
+test("worker returns 404 no-store for unknown /media/* paths even when SPA ASSETS returns 200 text/html", async () => {
+  let assetsCalls = 0;
+  const spaHtml = "<!doctype html><html><body>SPA Index Fallback</body></html>";
+  const spaEnv = {
+    ASSETS: {
+      async fetch() {
+        assetsCalls += 1;
+        return new Response(spaHtml, {
+          status: 200,
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": String(spaHtml.length),
+          },
+        });
+      },
+    },
+  };
+
+  const getMissing = await worker.fetch(
+    new Request("https://ship.qiaclass.com/media/missing.mp4", { method: "GET" }),
+    spaEnv
+  );
+  assert.equal(getMissing.status, 404);
+  assert.equal(getMissing.headers.get("cache-control"), "no-store");
+  assert.equal(getMissing.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(getMissing.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+
+  const rangeMissing = await worker.fetch(
+    new Request("https://ship.qiaclass.com/media/missing.mp4", {
+      method: "GET",
+      headers: { Range: "bytes=0-100" },
+    }),
+    spaEnv
+  );
+  assert.equal(rangeMissing.status, 404);
+  assert.equal(rangeMissing.headers.get("cache-control"), "no-store");
+
+  const headMissing = await worker.fetch(
+    new Request("https://ship.qiaclass.com/media/missing.mp4", { method: "HEAD" }),
+    spaEnv
+  );
+  assert.equal(headMissing.status, 404);
+  assert.equal(headMissing.headers.get("cache-control"), "no-store");
+  assert.equal(assetsCalls, 0);
+
+  // Defense-in-depth: even for a manifest-listed path, block unexpected text/html SPA fallback
+  const htmlFallbackEnv = makeEnv(spaHtml, { contentType: "text/html; charset=utf-8" });
+  const blocked = await worker.fetch(
+    new Request("https://ship.qiaclass.com/media/obsidian-pearl-promo-v5.mp4", {
+      headers: { Range: "bytes=0-10" },
+    }),
+    htmlFallbackEnv
+  );
+  assert.equal(blocked.status, 404);
+  assert.equal(blocked.headers.get("cache-control"), "no-store");
+  assert.equal(htmlFallbackEnv.getLastTracker().wasCancelled(), true);
+});

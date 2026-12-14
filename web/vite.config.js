@@ -5,17 +5,28 @@ import { defineConfig } from "vite";
 import cfConfig from "./cloudflare.config.ts";
 import worker from "./worker.js";
 
-function createLocalAssetsBinding(publicDir) {
+function createLocalAssetsBinding(rootDir, publicDir) {
+  const indexHtmlPath = path.resolve(rootDir, "index.html");
+  const spaFallback = (method) => {
+    const html = fs.readFileSync(indexHtmlPath);
+    const headers = new Headers({
+      "content-type": "text/html; charset=utf-8",
+      "content-length": String(html.byteLength),
+    });
+    return new Response(method === "HEAD" ? null : html, { status: 200, headers });
+  };
+
   return {
     async fetch(req) {
       const { pathname } = new URL(req.url);
       const rel = pathname.replace(/^\/+/, "");
       const filePath = path.resolve(publicDir, rel);
+      // Mirror Cloudflare Workers Static Assets `notFoundHandling: "single-page-application"`
       if (!filePath.startsWith(publicDir + path.sep) || !fs.existsSync(filePath)) {
-        return new Response("Not Found", { status: 404 });
+        return spaFallback(req.method);
       }
       const stat = fs.statSync(filePath);
-      if (!stat.isFile()) return new Response("Not Found", { status: 404 });
+      if (!stat.isFile()) return spaFallback(req.method);
       const headers = new Headers({
         "content-length": String(stat.size),
         etag: `"${stat.size}-${Math.trunc(stat.mtimeMs)}"`,
@@ -43,7 +54,7 @@ function dreamshipyardCloudflarePlugin() {
     },
     configureServer(server) {
       const publicDir = path.resolve(rootDir, "public");
-      const assetsEnv = { ASSETS: createLocalAssetsBinding(publicDir) };
+      const assetsEnv = { ASSETS: createLocalAssetsBinding(rootDir, publicDir) };
       server.middlewares.use(async (req, res, next) => {
         const rawUrl = req.url || "/";
         if (!rawUrl.startsWith("/media/")) {
