@@ -21,13 +21,15 @@ class TestSprint4WebContract(unittest.TestCase):
         base_parts = [p for p in cat["parts"] if int(p["sprint"]) <= 3]
         pack_a_parts = [p for p in cat["parts"] if p.get("isUpgradePackA")]
         pack_b_parts = [p for p in cat["parts"] if p.get("isUpgradePackB")]
+        pack_c_parts = [p for p in cat["parts"] if p.get("isUpgradePackC")]
         base_bom = [b for b in cat["bom"] if int(b["sprint"]) <= 3]
         pack_a_bom = [b for b in cat["bom"] if int(b["sprint"]) == 5]
         pack_b_bom = [b for b in cat["bom"] if int(b["sprint"]) == 6]
         self.assertEqual(len(base_parts), 965)
         self.assertEqual(len(pack_a_parts), 43)
         self.assertEqual(len(pack_b_parts), 11)
-        self.assertEqual(len(cat["parts"]), 1019)
+        self.assertEqual(len(pack_c_parts), 1)
+        self.assertEqual(len(cat["parts"]), 1020)
         self.assertEqual(len(base_bom), 33)
         self.assertEqual(len(pack_a_bom), 7)
         self.assertEqual(len(pack_b_bom), 6)

@@ -86,6 +86,35 @@
         </div>
 
         <div class="panel-scroll">
+          <!-- Sprint 7 Extension Pack C: Living Ship Animations & Moonlight Ocean Mode -->
+          <section class="control-group living-group">
+            <div class="group-head-row">
+              <h3 class="group-label" data-i18n="secLiving">活船与海洋</h3>
+              <button type="button" id="btn-wind-pause" class="mini-pill-btn" aria-pressed="false" data-i18n="windPause">⏸ 暂停</button>
+            </div>
+            <div class="segmented-row segmented-2" role="group" aria-label="Stage Environment Mode">
+              <button type="button" class="seg-btn active" data-stage-mode="plinth" data-i18n="stagePlinth">胡桃木展台</button>
+              <button type="button" class="seg-btn" data-stage-mode="ocean" data-i18n="stageOcean">月夜出海</button>
+            </div>
+            <div class="slider-block compact-slider">
+              <div class="slider-head">
+                <label for="slider-wind" data-i18n="windLabel">海风 Wind</label>
+                <output id="out-wind" for="slider-wind">12 kt</output>
+              </div>
+              <input type="range" id="slider-wind" min="0" max="28" step="1" value="12" aria-valuetext="12 kt" />
+            </div>
+            <div class="slider-block compact-slider">
+              <div class="slider-head">
+                <label for="slider-helm" data-i18n="helmLabel">舵角 Helm</label>
+                <output id="out-helm" for="slider-helm">0°</output>
+              </div>
+              <input type="range" id="slider-helm" min="-30" max="30" step="1" value="0" aria-valuetext="0°" />
+            </div>
+            <button type="button" id="btn-broadside" class="action-toggle-btn broadside-btn" data-i18n="broadsideBtn">
+              右舷齐射礼炮 (B)
+            </button>
+          </section>
+
           <!-- Sprint 6 Extension Pack B: Paint & Weathering Finish + 4-Zone 5V Warm LEDs -->
           <section class="control-group">
             <h3 class="group-label" data-i18n="secFinish">涂装方案 (P)</h3>
@@ -216,7 +245,7 @@
       <aside id="right-panel" class="hud-panel right-panel" aria-label="Living Blueprint Inspector and Catalog">
         <div class="panel-header">
           <h2 class="panel-title" data-i18n="inspectorTitle">活体蓝图检视器</h2>
-          <span class="panel-tag">1019 PARTS · A+B</span>
+          <span class="panel-tag">1020 PARTS · A+B+C</span>
         </div>
 
         <!-- Selected Part Inspector Card -->
@@ -230,7 +259,7 @@
         <div class="drawer-tabs">
           <div class="tablist" role="tablist" aria-label="Parts and BOM Directory">
             <button type="button" id="tab-parts" role="tab" aria-selected="true" class="tab-btn" data-tab="parts" data-i18n="tabParts">
-              零件目录 (1019)
+              零件目录 (1020)
             </button>
             <button type="button" id="tab-bom" role="tab" aria-selected="false" class="tab-btn" data-tab="bom" data-i18n="tabBom">
               物料总表 BOM (46)

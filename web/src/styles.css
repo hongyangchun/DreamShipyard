@@ -476,9 +476,53 @@ select:focus-visible {
   border: 1px solid var(--border-subtle);
 }
 
+.segmented-row.segmented-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .segmented-row.segmented-4 {
   grid-template-columns: repeat(4, 1fr);
   gap: 3px;
+}
+
+.mini-pill-btn {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mini-pill-btn:hover,
+.mini-pill-btn[aria-pressed="true"] {
+  background: var(--brass-soft);
+  border-color: var(--border-strong);
+  color: var(--brass-bright);
+}
+
+.compact-slider input[type="range"] {
+  block-size: 20px;
+}
+
+.broadside-btn {
+  padding: 7px 10px;
+  background: linear-gradient(135deg, rgba(212, 164, 78, 0.24), rgba(196, 102, 42, 0.24));
+  border-color: var(--border-strong);
+  color: var(--brass-bright);
+}
+
+.broadside-btn:hover {
+  background: linear-gradient(135deg, rgba(212, 164, 78, 0.38), rgba(218, 114, 46, 0.36));
+}
+
+.broadside-btn:active {
+  background: var(--brass);
+  color: #11141b;
 }
 
 .check-pill.compact-pill {

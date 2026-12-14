@@ -21,6 +21,10 @@ export function createInitialState() {
     sailMode: "full", // "full" | "furled" | "none"
     paintScheme: "obsidian_weathered", // "obsidian_weathered" | "admiralty_natural" | "storm_battleworn"
     ledMode: "flicker", // "flicker" | "steady" | "off"
+    stageMode: "plinth", // "plinth" | "ocean"
+    windKnots: 12.0, // 0..28 knots
+    windPaused: false,
+    helmRudderDeg: 0.0, // -30..+30 degrees
     captainStation: "helm", // "helm" | "bowsprit" | "maintop" | "hidden"
     upgradePackA: true,
     cutawayOpen: false,
@@ -57,11 +61,13 @@ export function clampStage(stage) {
 }
 
 export function isJigVisibleForState(state) {
+  if (state.stageMode === "ocean") return false;
   if (typeof state.jigOverride === "boolean") return state.jigOverride;
   return state.stage <= 1;
 }
 
 export function isCradleVisibleForState(state) {
+  if (state.stageMode === "ocean") return false;
   if (typeof state.cradleOverride === "boolean") return state.cradleOverride;
   return state.stage >= 2;
 }

@@ -56,6 +56,13 @@ export class HudController {
       meshReadout: q("mesh-readout"),
       triReadout: q("tri-readout"),
       hoverPill: q("hover-pill"),
+      stageModeBtns: Array.from(document.querySelectorAll("[data-stage-mode]")),
+      btnWindPause: q("btn-wind-pause"),
+      sliderWind: q("slider-wind"),
+      outWind: q("out-wind"),
+      sliderHelm: q("slider-helm"),
+      outHelm: q("out-helm"),
+      btnBroadside: q("btn-broadside"),
       paintSchemeBtns: Array.from(document.querySelectorAll("[data-paint-scheme]")),
       ledModeBtns: Array.from(document.querySelectorAll("[data-led-mode]")),
       sailBtns: Array.from(document.querySelectorAll("[data-sail]")),
@@ -145,6 +152,40 @@ export class HudController {
       this.syncAllUi();
     });
     this.dom.btnResetView.addEventListener("click", () => this.resetWorkbenchView());
+
+    for (const btn of this.dom.stageModeBtns) {
+      btn.addEventListener("click", () => {
+        this.state.stageMode = btn.dataset.stageMode;
+        if (this.state.stageMode === "ocean" && this.state.stage < 2) {
+          this.state.stage = 7;
+        }
+        this.applyAndSync();
+      });
+    }
+    if (this.dom.btnWindPause) {
+      this.dom.btnWindPause.addEventListener("click", () => {
+        this.state.windPaused = !this.state.windPaused;
+        this.applyAndSync();
+      });
+    }
+    if (this.dom.sliderWind) {
+      this.dom.sliderWind.addEventListener("input", () => {
+        this.state.windKnots = Number(this.dom.sliderWind.value);
+        if (this.state.windKnots > 0 && this.state.windPaused) {
+          this.state.windPaused = false;
+        }
+        this.applyAndSync();
+      });
+    }
+    if (this.dom.sliderHelm) {
+      this.dom.sliderHelm.addEventListener("input", () => {
+        this.state.helmRudderDeg = Number(this.dom.sliderHelm.value);
+        this.applyAndSync();
+      });
+    }
+    if (this.dom.btnBroadside) {
+      this.dom.btnBroadside.addEventListener("click", () => this.fireBroadside());
+    }
 
     for (const btn of this.dom.paintSchemeBtns) {
       btn.addEventListener("click", () => {
@@ -297,12 +338,24 @@ export class HudController {
         const order = ["flicker", "steady", "off"];
         this.state.ledMode = order[(order.indexOf(this.state.ledMode) + 1) % order.length];
         this.applyAndSync();
+      } else if (lower === "b") {
+        this.fireBroadside();
       } else if (ev.key === " ") {
         ev.preventDefault();
         if (this.state.isPlaying) this.stopPlayback();
         else this.startPlayback();
       }
     });
+  }
+
+  fireBroadside() {
+    if (this.state.stage < 4) {
+      this.state.stage = 7;
+      this.state.jigOverride = null;
+      this.state.cradleOverride = null;
+      this.applyAndSync(true);
+    }
+    this.sceneCtrl.triggerBroadsideSalute();
   }
 
   toggleCutaway() {
@@ -358,6 +411,7 @@ export class HudController {
     this.stopPlayback();
     this.state.explode = 0;
     this.state.cutawayOpen = false;
+    this.state.helmRudderDeg = 0;
     this.state.clip.xEnabled = false;
     this.state.clip.yEnabled = false;
     this.state.clip.zEnabled = false;
@@ -434,6 +488,8 @@ export class HudController {
         node.textContent = t(lang, this.state.cutawayOpen ? "cutawayClose" : "cutawayToggle");
       } else if (key === "timelinePlay") {
         node.textContent = t(lang, this.state.isPlaying ? "timelinePause" : "timelinePlay");
+      } else if (key === "windPause") {
+        node.textContent = t(lang, this.state.windPaused ? "windPlay" : "windPause");
       } else {
         node.textContent = t(lang, key);
       }
@@ -448,7 +504,27 @@ export class HudController {
     this.dom.btnToggleRight.setAttribute("aria-expanded", String(!this.state.rightPanelCollapsed));
     this.dom.btnToggleRight.setAttribute("aria-label", t(lang, this.state.rightPanelCollapsed ? "expandRight" : "collapseRight"));
 
-    // Paint scheme, LED mode, Sail mode, Captain station & Upgrade Pack A buttons
+    // Stage mode, Wind, Helm, Paint scheme, LED mode, Sail mode, Captain station & Upgrade Pack A
+    for (const btn of this.dom.stageModeBtns) {
+      btn.classList.toggle("active", btn.dataset.stageMode === this.state.stageMode);
+    }
+    if (this.dom.btnWindPause) {
+      this.dom.btnWindPause.setAttribute("aria-pressed", String(Boolean(this.state.windPaused)));
+    }
+    if (this.dom.sliderWind) {
+      const kt = Math.round(Number(this.state.windKnots ?? 12));
+      this.dom.sliderWind.value = String(kt);
+      this.dom.sliderWind.setAttribute("aria-valuetext", `${kt} kt`);
+      this.dom.outWind.textContent = `${kt} kt`;
+      syncSliderVars(this.dom.sliderWind);
+    }
+    if (this.dom.sliderHelm) {
+      const deg = Math.round(Number(this.state.helmRudderDeg ?? 0));
+      this.dom.sliderHelm.value = String(deg);
+      this.dom.sliderHelm.setAttribute("aria-valuetext", `${deg > 0 ? "+" : ""}${deg}°`);
+      this.dom.outHelm.textContent = `${deg > 0 ? "+" : ""}${deg}°`;
+      syncSliderVars(this.dom.sliderHelm);
+    }
     for (const btn of this.dom.paintSchemeBtns) {
       btn.classList.toggle("active", btn.dataset.paintScheme === this.state.paintScheme);
     }

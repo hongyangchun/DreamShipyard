@@ -11,6 +11,8 @@ import {
   resolvePaintSchemeMaterial,
   resolvePartToMeshNodes,
 } from "../state/workbenchState.js";
+import { LivingShipAnimator } from "./livingShipAnimator.js";
+import { OceanEnvironment } from "./oceanEnvironment.js";
 
 const BACKDROP_THEMES = {
   museum: {
@@ -62,6 +64,12 @@ export class ShipSceneController {
     this._ledEmissiveScale = 1.0;
     this._ledStage = 7;
     this._ledCutawayOpen = false;
+    this._oceanLedBoost = 1.0;
+    this._simTimeSec = 0.0;
+    this._latestState = null;
+    this._prevSailMode = "full";
+    this._prevStage = 7;
+    this.waterlineYM = Number((catalog.sprint7LivingAnimations && catalog.sprint7LivingAnimations.waterlineYThreeM) ?? 0.095);
 
     this.cameraTween = null;
     this.pointerDownPos = { x: 0, y: 0 };
@@ -114,9 +122,18 @@ export class ShipSceneController {
     roomEnv.dispose();
     pmrem.dispose();
 
+    this.shipPivot = new THREE.Group();
+    this.shipPivot.name = "ObsidianPearlBuoyancyPivot";
+    this.shipPivot.position.set(0, this.waterlineYM, 0);
+    this.scene.add(this.shipPivot);
+
     this.shipRoot = new THREE.Group();
     this.shipRoot.name = "ObsidianPearlRoot";
-    this.scene.add(this.shipRoot);
+    this.shipRoot.position.set(0, -this.waterlineYM, 0);
+    this.shipPivot.add(this.shipRoot);
+
+    this.oceanEnv = new OceanEnvironment(this.scene, this.catalog);
+    this.livingAnimator = new LivingShipAnimator(this.shipRoot, this.catalog);
   }
 
   _initLightsAndStage() {
@@ -164,7 +181,7 @@ export class ShipSceneController {
         zoneId: z.zoneId,
         baseIntensity: Number(z.basePointLightIntensity || 0.5),
       };
-      this.scene.add(pl);
+      this.shipRoot.add(pl);
       this.ledZoneLights.set(z.zoneId, pl);
     }
 
@@ -320,6 +337,8 @@ export class ShipSceneController {
         targetOffset: new THREE.Vector3(),
         currentOffset: new THREE.Vector3(),
         targetRotX: baseRotX,
+        animDropY: 0.0,
+        animRecoilZ: 0.0,
         triCount: Math.round(triCount),
       };
       this.meshRecords.push(rec);
@@ -344,6 +363,7 @@ export class ShipSceneController {
 
     this.nodeIndex = indexNodesByPartId(this.meshRecords.map((r) => r.mesh));
     this.shipRoot.add(root);
+    this.livingAnimator.bindMeshRecords(this.meshRecords);
     return {
       meshCount: this.meshRecords.length,
       triangleCount: this.meshRecords.reduce((a, r) => a + r.triCount, 0),
@@ -388,6 +408,19 @@ export class ShipSceneController {
       for (const m of mats) {
         if (!m || !m.userData || m.userData.ledZone) continue;
         const mName = m.userData.materialName || "";
+        if (mName === "Mat_S7_BlackEnsign") {
+          if (schemeId === "admiralty_natural") {
+            m.color.setRGB(0.95, 0.90, 0.80);
+            m.roughness = 0.82;
+          } else if (schemeId === "storm_battleworn") {
+            m.color.setRGB(0.76, 0.82, 0.92);
+            m.roughness = 0.58;
+          } else {
+            m.color.setRGB(0.92, 0.94, 0.98);
+            m.roughness = 0.84;
+          }
+          continue;
+        }
         if (capBoxwoodNames.has(mName)) {
           if (schemeId === "admiralty_natural") {
             const box = resolvePaintSchemeMaterial(this.catalog, schemeId, "sculpt_relief");
@@ -419,7 +452,7 @@ export class ShipSceneController {
   _updateLedLighting(timeSec) {
     const mode = this._ledMode || "flicker";
     const ledSys = this.catalog.ledLightingSystem;
-    const emScale = this._ledEmissiveScale || 1.0;
+    const emScale = (this._ledEmissiveScale || 1.0) * (this._oceanLedBoost || 1.0);
 
     for (const [zoneId, pl] of this.ledZoneLights.entries()) {
       const stageOk = zoneId === "LED-ZONE-03" ? this._ledStage >= 4 : this._ledStage >= 3;
@@ -501,7 +534,26 @@ export class ShipSceneController {
   }
 
   applyState(state, instantTransforms = false) {
-    // 1. Theme / Backdrop + Paint Scheme Scene Mood Balance
+    this._latestState = state;
+    const nowSec = performance.now() * 0.001;
+
+    // Track transitions for smooth Sprint 7 sail transition & 8-stage drop-in cascade
+    if (this._prevSailMode !== state.sailMode) {
+      this.livingAnimator.notifySailModeChange(this._prevSailMode, state.sailMode, nowSec, instantTransforms);
+      this._prevSailMode = state.sailMode;
+    }
+    if (this._prevStage !== state.stage) {
+      this.livingAnimator.notifyStageChange(this._prevStage, state.stage, this.meshRecords, nowSec, instantTransforms);
+      this._prevStage = state.stage;
+    }
+
+    // 1. Theme / Backdrop + Stage Environment Mode (`plinth` vs `ocean`) + Paint Mood
+    const isOcean = state.stageMode === "ocean";
+    this.oceanEnv.setActive(isOcean);
+    this.floorMesh.visible = !isOcean;
+    this.gridHelper.visible = !isOcean;
+    this.controls.maxPolarAngle = isOcean ? Math.PI * 0.485 : Math.PI * 0.56;
+
     const theme = BACKDROP_THEMES[state.backdrop] || BACKDROP_THEMES.museum;
     const schemeId = state.paintScheme || this.catalog.defaultPaintScheme || "obsidian_weathered";
     const scheme = this.catalog.paintSchemes && this.catalog.paintSchemes[schemeId];
@@ -509,16 +561,49 @@ export class ShipSceneController {
     const ledOn = (state.ledMode || "flicker") !== "off";
     const ledDim = ledOn && state.backdrop === "museum" ? 0.92 : 1.0;
 
-    this.scene.background.setHex(theme.bgHex);
-    this.scene.fog.color.setHex(theme.fogHex);
-    this.floorMat.color.setHex(theme.floorHex);
-    this.renderer.toneMappingExposure = theme.exposure + Number(mood.exposureOffset || 0);
-    this.scene.environmentIntensity = theme.envIntensity * Number(mood.envScale || 1.0) * ledDim;
-    this.hemiLight.color.setHex(theme.hemiSky);
-    this.hemiLight.groundColor.setHex(theme.hemiGround);
-    this.hemiLight.intensity = theme.hemiIntensity * ledDim;
-    this.keyLight.intensity = 2.35 * Number(mood.keyScale || 1.0) * ledDim;
-    this.rimLight.color.set(mood.rimTintHex || "#9bc4ff");
+    const ocMode = this.catalog.sprint7LivingAnimations?.stageEnvironmentModes?.modes?.ocean;
+    this._oceanLedBoost = isOcean ? Number((ocMode && ocMode.ledContrastBoost) ?? 1.38) : 1.0;
+
+    if (isOcean) {
+      this.scene.background.setHex(0x040b18);
+      this.scene.fog.color.setHex(0x08162a);
+      this.scene.fog.density = 0.055;
+      this.renderer.toneMappingExposure = 1.06 + Number(mood.exposureOffset || 0);
+      this.scene.environmentIntensity = 0.34 * Number(mood.envScale || 1.0);
+      this.hemiLight.color.setHex(0x7ca6dc);
+      this.hemiLight.groundColor.setHex(0x091628);
+      this.hemiLight.intensity = 0.56;
+      this.keyLight.color.setHex(0xd4e6ff);
+      this.keyLight.position.set(-1.65, 1.95, -1.75);
+      this.keyLight.intensity = 1.85 * Number(mood.keyScale || 1.0);
+      this.rimLight.color.setHex(0x9bc7ff);
+      this.rimLight.position.set(1.45, 1.55, 1.65);
+      this.rimLight.intensity = 1.65;
+      this.bowFill.intensity = 0.55;
+      this.sternAccent.intensity = 0.48;
+    } else {
+      this.scene.background.setHex(theme.bgHex);
+      this.scene.fog.color.setHex(theme.fogHex);
+      this.scene.fog.density = 0.14;
+      this.floorMat.color.setHex(theme.floorHex);
+      this.renderer.toneMappingExposure = theme.exposure + Number(mood.exposureOffset || 0);
+      this.scene.environmentIntensity = theme.envIntensity * Number(mood.envScale || 1.0) * ledDim;
+      this.hemiLight.color.setHex(theme.hemiSky);
+      this.hemiLight.groundColor.setHex(theme.hemiGround);
+      this.hemiLight.intensity = theme.hemiIntensity * ledDim;
+      this.keyLight.color.setHex(0xfff1dc);
+      this.keyLight.position.set(1.6, 2.1, 1.85);
+      this.keyLight.intensity = 2.35 * Number(mood.keyScale || 1.0) * ledDim;
+      this.rimLight.color.set(mood.rimTintHex || "#9bc4ff");
+      this.rimLight.position.set(-1.35, 1.65, -1.75);
+      this.rimLight.intensity = 1.75;
+      this.bowFill.intensity = 0.95;
+      this.sternAccent.intensity = 0.9;
+      if (!this.livingAnimator.saluteActive) {
+        this.shipPivot.position.set(0, this.waterlineYM, 0);
+        this.shipPivot.rotation.set(0, 0, 0);
+      }
+    }
 
     // 2. Active Clipping Planes
     const activePlanes = [];
@@ -586,8 +671,14 @@ export class ShipSceneController {
 
       if (instantTransforms && rec.mesh !== this.captainRoot) {
         rec.currentOffset.copy(rec.targetOffset);
-        rec.mesh.position.copy(rec.basePos).add(rec.currentOffset);
-        rec.mesh.rotation.x = rec.targetRotX;
+        rec.mesh.position.set(
+          rec.basePos.x + rec.currentOffset.x,
+          rec.basePos.y + rec.currentOffset.y + (rec.animDropY || 0),
+          rec.basePos.z + rec.currentOffset.z + (rec.animRecoilZ || 0)
+        );
+        if (rec.extras.animRole !== "helm_wheel") {
+          rec.mesh.rotation.x = rec.targetRotX;
+        }
       }
 
       const mats = Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material];
@@ -725,33 +816,80 @@ export class ShipSceneController {
     return true;
   }
 
+  triggerBroadsideSalute() {
+    this.livingAnimator.triggerBroadsideSalute(performance.now() * 0.001);
+  }
+
+  setCameraCustom(position, target, fov = 38) {
+    this.cameraTween = null;
+    if (this.activeCamera !== this.perspCamera) {
+      this.activeCamera = this.perspCamera;
+      this.controls.object = this.perspCamera;
+    }
+    this.perspCamera.fov = fov;
+    this.perspCamera.updateProjectionMatrix();
+    this.perspCamera.position.set(position[0], position[1], position[2]);
+    this.controls.target.set(target[0], target[1], target[2]);
+    this.controls.update();
+  }
+
+  _stepLivingAnimations(nowSec, dt) {
+    const st = this._latestState;
+    if (!st) return;
+    if (!st.windPaused) {
+      this._simTimeSec += dt;
+    }
+    const animOut = this.livingAnimator.update(
+      nowSec,
+      this._simTimeSec,
+      st,
+      this.meshRecords,
+      this.captainRoot,
+      this.captainTargetYaw
+    );
+    const windKnots = st.windPaused ? 0.0 : Number(st.windKnots ?? 12.0);
+    const ledOn = (st.ledMode || "flicker") !== "off";
+    const buoy = this.oceanEnv.update(this._simTimeSec, windKnots, ledOn);
+
+    this.shipPivot.position.set(0, this.waterlineYM + buoy.heaveM, 0);
+    this.shipPivot.rotation.set(buoy.rollRad + animOut.broadsideRollRad, 0, buoy.pitchRad);
+  }
+
   start() {
     const tick = (now) => {
       if (this.disposed) return;
       requestAnimationFrame(tick);
 
       const rawDtMs = now - this.lastTime;
-      const dt = Math.min(0.08, rawDtMs / 1000);
+      const dt = Math.min(0.08, Math.max(0, rawDtMs / 1000));
       this.lastTime = now;
+      const nowSec = now * 0.001;
 
-      // Smoothly animate cutaway lift, Captain station & explode offsets
+      this._stepLivingAnimations(nowSec, dt);
+
+      // Smoothly animate cutaway lift, Captain station, explode, stage drop-in & cannon recoil
       const lerpAlpha = 1 - Math.exp(-9.5 * dt);
       if (this.captainRoot) {
         if (this.captainRoot.position.distanceToSquared(this.captainTargetPos) > 1e-8) {
           this.captainRoot.position.lerp(this.captainTargetPos, lerpAlpha);
-        }
-        const dyaw = this.captainTargetYaw - this.captainRoot.rotation.y;
-        if (Math.abs(dyaw) > 1e-4) {
-          this.captainRoot.rotation.y += dyaw * lerpAlpha;
         }
       }
       for (const rec of this.meshRecords) {
         if (rec.mesh === this.captainRoot) continue;
         if (rec.currentOffset.distanceToSquared(rec.targetOffset) > 1e-8) {
           rec.currentOffset.lerp(rec.targetOffset, lerpAlpha);
-          rec.mesh.position.copy(rec.basePos).add(rec.currentOffset);
         }
-        if (Math.abs(rec.mesh.rotation.x - rec.targetRotX) > 1e-4) {
+        const tx = rec.basePos.x + rec.currentOffset.x;
+        const ty = rec.basePos.y + rec.currentOffset.y + (rec.animDropY || 0);
+        const tz = rec.basePos.z + rec.currentOffset.z + (rec.animRecoilZ || 0);
+        if (
+          Math.abs(rec.mesh.position.x - tx) > 1e-7 ||
+          Math.abs(rec.mesh.position.y - ty) > 1e-7 ||
+          Math.abs(rec.mesh.position.z - tz) > 1e-7
+        ) {
+          rec.mesh.position.set(tx, ty, tz);
+        }
+        if (rec.extras.animRole !== "helm_wheel" && Math.abs(rec.mesh.rotation.x - rec.targetRotX) > 1e-4) {
           rec.mesh.rotation.x += (rec.targetRotX - rec.mesh.rotation.x) * lerpAlpha;
         }
       }
@@ -767,7 +905,7 @@ export class ShipSceneController {
       }
 
       // Live 4-Zone 5V LED organic candlelight flicker animation
-      this._updateLedLighting(now * 0.001);
+      this._updateLedLighting(nowSec);
 
       this.controls.update();
       this.renderer.render(this.scene, this.activeCamera);
@@ -793,13 +931,25 @@ export class ShipSceneController {
   }
 
   renderNow() {
-    this._updateLedLighting(performance.now() * 0.001);
+    const nowSec = performance.now() * 0.001;
+    this._stepLivingAnimations(nowSec, 0.0);
+    for (const rec of this.meshRecords) {
+      if (rec.mesh === this.captainRoot) continue;
+      rec.mesh.position.set(
+        rec.basePos.x + rec.currentOffset.x,
+        rec.basePos.y + rec.currentOffset.y + (rec.animDropY || 0),
+        rec.basePos.z + rec.currentOffset.z + (rec.animRecoilZ || 0)
+      );
+    }
+    this._updateLedLighting(nowSec);
     this.controls.update();
     this.renderer.render(this.scene, this.activeCamera);
   }
 
   dispose() {
     this.disposed = true;
+    this.oceanEnv?.dispose();
+    this.livingAnimator?.dispose();
     window.removeEventListener("resize", this._onResize);
     this.canvas.removeEventListener("pointerdown", this._onPointerDown);
     this.canvas.removeEventListener("pointermove", this._onPointerMove);

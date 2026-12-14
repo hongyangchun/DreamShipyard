@@ -110,6 +110,43 @@ async function bootstrap() {
         hud.applyAndSync(true);
         sceneCtrl.renderNow();
       },
+      setStageMode: (mode) => {
+        state.stageMode = mode === "ocean" ? "ocean" : "plinth";
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setWindKnots: (knots) => {
+        state.windKnots = Number(knots);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setWindPaused: (paused) => {
+        state.windPaused = Boolean(paused);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setHelmRudderDeg: (deg) => {
+        state.helmRudderDeg = Number(deg);
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      fireBroadside: () => {
+        hud.fireBroadside();
+        sceneCtrl.renderNow();
+      },
+      setCameraCustom: (pos, target, fov = 38) => {
+        sceneCtrl.setCameraCustom(pos, target, fov);
+        sceneCtrl.renderNow();
+      },
+      setPanelsCollapsed: (left, right) => {
+        state.leftPanelCollapsed = Boolean(left);
+        state.rightPanelCollapsed = Boolean(right);
+        hud.syncAllUi();
+      },
+      setStageAnimated: (s) => {
+        hud.stopPlayback();
+        hud.setStage(s, false, false);
+      },
       setLang: (lang) => {
         state.lang = lang;
         hud.syncAllUi();

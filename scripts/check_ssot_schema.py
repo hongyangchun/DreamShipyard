@@ -437,7 +437,16 @@ def validate_ship_spec() -> list[str]:
     _validate_sprint3_rigging_and_sails(spec, errors)
     _validate_sprint5_micro_carving(spec, errors)
     _validate_sprint6_painting_and_led(spec, errors)
+    _validate_sprint7_living_animations(spec, hull, errors)
     return errors
+
+
+def _validate_sprint7_living_animations(spec: dict[str, Any], hull: HullLines, errors: list[str]) -> None:
+    """Validate Sprint 7 Living Ship Animations & Moonlight Ocean SSOT section."""
+    from sprint7_animations import validate_sprint7_spec
+
+    _, s7_errs = validate_sprint7_spec(spec, hull)
+    errors.extend(s7_errs)
 
 
 def _validate_sprint6_painting_and_led(spec: dict[str, Any], errors: list[str]) -> None:

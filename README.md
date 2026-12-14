@@ -5,9 +5,9 @@
 通过 **Single Source of Truth (SSOT)** 参数化驱动，统一生成：
 1. **Blender 5.3 参数化三维数字孪生与 Cycles 博物馆级渲染**（Sprint 0–3 全部实木骨架、双层蒙皮、28 门双层火炮、尾楼三灯笼、341 条动静索与双态炭黑亚麻帆）
 2. **双轨实木造船图纸**：11 张激光切割 DXF/SVG 排版 + A4 1:1 分页可打印 PDF 蓝图（带 3mm 船台胎架 Building Jig）+ 全船 965 零件 Master BOM（33 行，预估 **¥789.80 RMB**）与中文建造手册
-3. **WebGL2 Three.js 交互式「活体蓝图」3D 工作台 (`web/`)**：8 阶段建造时间轴、3 套涂装与 4 区 5V 烛火 LED 实时切换、满帆/半收帆/无帆切换、可掀底舱剖面、三轴剖切面、爆炸装配视图与点击即查全船 1,019 零件（965 基础件 + 43 Pack A + 11 Pack B）活体蓝图卡片
+3. **WebGL2 Three.js 交互式「活体蓝图」3D 工作台 (`web/`)**：8 阶段建造时间轴（支持落位动画）、月夜微浪出海模式（DWL `95.0 mm` Gerstner 海浪与船体浮态）、鼓风满帆与原创黑曜战旗、15:1 舵轮—舵叶机械联动、14 门右舷齐射礼炮、3 套涂装与 4 区 5V 烛火 LED 实时切换、满帆/半收帆/无帆切换、可掀底舱剖面、三轴剖切面、爆炸装配视图与点击即查全船 1,020 零件（965 基础件 + 43 Pack A + 11 Pack B + 1 Pack C 原创黑曜战旗）活体蓝图卡片
 
-![Sprint 4 Web Living Blueprint Overview](renders/sprint4/sprint4_web_overview_sheet.png)
+![Sprint 7 Living Ship & Moonlight Ocean Overview](renders/sprint7/sprint7_overview_sheet.png)
 
 ---
 
@@ -22,7 +22,7 @@ npm run dev
 打开终端提示的本地地址（默认 `http://127.0.0.1:5173`）即可在浏览器中交互浏览：
 - **8 阶段建造时间轴（Stage 0 → Stage 7）**：从 3mm 船台胎架、5mm 桦木互锁骨架、双层炭化橡木蒙皮、梁拱柚木甲板与尾楼三灯笼、28 门双层火炮与黄铜舾装，一路拼装至三桅锥度桅杆、341 条动静索与 14 面风化炭黑亚麻帆。
 - **点击任意 3D 部件**：高亮定位并弹出「活体蓝图检视器」，直连零件编号、激光板号（`SHEET-*`）、A4 1:1 分页 PDF、矢量工程图、Master BOM 采购行与木工/索具工艺要点。
-- **快捷交互**：`1–7` 切换 7 个博物馆机位 · `C` 掀开/盖回底舱甲板 · `F` 循环满帆/半收帆/无帆 · `R` 重置视角 · `Space` 自动建造演播。
+- **快捷交互**：`1–7` 切换 7 个博物馆机位 · `P` 切换 3 套涂装方案 · `L` 切换 4 区 5V 暖光 LED · `F` 平滑切换满帆/半收帆/无帆 · `C` 掀开/盖回底舱甲板 · `B` 触发 14 门右舷齐射礼炮 · `R` 重置视角 · `Space` 播放 8 阶段落位建造演播。
 
 ---
 
@@ -43,7 +43,7 @@ npm run dev
 
 ---
 
-## 全周期交付成果（Sprint 0 – Sprint 6）
+## 全周期交付成果（Sprint 0 – Sprint 7 · Base Kit + Extension Packs A, B, C）
 
 - **Sprint 0（轮廓与型线基石）**：SSOT 主规范、17 站 PCHIP 船体数学、2D 型线图 [`lines_preview.svg`](renders/sprint0/lines_preview.svg) 与 Cycles 四视角预览 [`sprint0_overview_sheet.png`](renders/sprint0/sprint0_overview_sheet.png)。
 - **Sprint 1（POB 骨架与船台胎架）**：48 个 5mm 桦木 / 3mm 椴木零件、7 张激光板（`SHEET-5MM-01..04`, `SHEET-3MM-01..03`）、0.12mm 切缝 + 0.10mm 卡槽配合补偿与 A4 1:1 分页 PDF（[`blueprints/sprint1/`](blueprints/sprint1/)）。
@@ -58,6 +58,14 @@ npm run dev
 
 ![Sprint 6 Paint Schemes & 4-Zone 5V LED Overview](renders/sprint6/sprint6_overview_sheet.png)
 ![Sprint 6 WebGL2 Paint & LED Controls](renders/sprint6/05_web_paint_and_led_controls.png)
+- **Sprint 7（Extension Pack C — WebGL2 活船动效引擎与月夜微浪出海模式）**：
+  - **一键「胡桃木展台 ↔ 月夜出海」场景模式**：自动隐藏胡桃木底座与 3mm 胎架，激活精准对齐设计水线 **`DWL = 95.0 mm`** 的 4 阶 Gerstner GLSL 实时月夜海浪、星空天球、满月银光倒影、船首尾白浪尾流、限制在 SSOT 物理边界内（纵摇 `<= 2.2°` / 横摇 `<= 3.2°` / 垂荡 `<= 6.5 mm`）的船体浮态摇曳，并增强 4 区 5V 暖光 LED 的海面反光对比。
+  - **原创黑曜海盗战旗 (`FLAG-BLACK-ENSIGN`) 与风力布料动效**：主桅顶帽与后桅斜桁双战旗（`18×8` 水密细分网格，交叉弯刀 + 八向罗盘渡鸦原创纹章，复用现有 `BOM-S3-SAILCLOTH` 帆布余料，`¥0` 额外 BOM 成本），配合 `0–28 kt` 实时海风驱动全部 14 面满帆与战旗波动及 `1.6s` 平滑收放帆过渡。
+  - **真实机械枢轴联动与右舷 14 门礼炮齐射 (`B`)**：`HULL-RUDDER` 绕艉柱铰链轴（`±30°`）与 `FIT-HELM-WHEEL` 绕水平舵轴（`±450°`，精确 `15:1` / `2.5` 圈锁止比）同步联动；右舷 14 门火炮按 `95 ms` 错峰连锁击发（`14.0 mm` 真实后坐力并精确归零、暖金炮口焰与顺风黑火药硝烟）；黑曜船长呼吸微动严格锚定右靴 `1.0 mm` 插销零悬空；8 阶段落位建造动画与零重叠双语 HUD（`60 FPS`）。
+
+![Sprint 7 Moonlight Ocean Hero](renders/sprint7/01_moonlight_ocean_hero.png)
+![Sprint 7 Starboard Broadside Salute](renders/sprint7/02_starboard_broadside_salute.png)
+![Sprint 7 WebGL2 Living Ship Controls HUD](renders/sprint7/05_web_living_controls_hud.png)
 
 ---
 
@@ -75,9 +83,9 @@ DreamShipyard/
 │   ├── public/data/ship_catalog.json
 │   ├── src/                        # state/, scene/, ui/, styles.css, main.js
 │   └── tests/workbench.test.js     # Node 单元测试
-├── renders/sprint0..6/             # 各阶段 Cycles 与浏览器 WebGL2 验收图集
+├── renders/sprint0..7/             # 各阶段 Cycles 与浏览器 WebGL2 验收图集
 ├── scripts/                        # 架构红线、SSOT、各 Sprint 工艺与跨端 GLB 契约校验脚本
-├── tests/python/                   # 纯 Python 单元测试套件（Sprint 0..6）
+├── tests/python/                   # 纯 Python 单元测试套件（Sprint 0..7）
 └── .github/workflows/ci.yml        # GitHub Actions Python + Node 22 + Vite CI
 ```
 
@@ -89,7 +97,7 @@ DreamShipyard/
 # 运行全部纯 Python 校验 + 跨端 GLB/BOM 契约 + Node 单测 + Vite 生产构建
 ./scripts/verify_all.sh
 
-# 连同本地 Blender 5.3 Headless 全周期（Sprint 0–6）三维校验与 GLB 导出验证一起运行
+# 连同本地 Blender 5.3 Headless 全周期（Sprint 0–7）三维校验与 GLB 导出验证一起运行
 ./scripts/verify_all.sh --with-blender
 
 # 重新生成 Web 目录 JSON 与统一 PBR GLB

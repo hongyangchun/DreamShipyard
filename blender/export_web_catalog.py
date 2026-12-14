@@ -25,6 +25,7 @@ if _THIS_DIR not in sys.path:
 from hull_lines import HullLines
 from ship_spec import PROJECT_DIR, deck_z_at_mm, load_ship_spec
 from sprint6_paint_and_led import evaluate_led_circuit
+from sprint7_animations import build_sprint7_catalog_payload
 
 DEFAULT_CATALOG_PATH = os.path.join(PROJECT_DIR, "web", "public", "data", "ship_catalog.json")
 
@@ -671,6 +672,7 @@ def build_web_catalog() -> dict[str, Any]:
             "rawCategory": raw_cat,
             "isUpgradePackA": sprint == 5,
             "isUpgradePackB": sprint == 6,
+            "isUpgradePackC": False,
             "packageTier": "upgrade_pack_b" if sprint == 6 else ("upgrade_pack_a" if sprint == 5 else "base"),
             "materialZh": mat_zh,
             "materialEn": mat_en,
@@ -693,6 +695,45 @@ def build_web_catalog() -> dict[str, Any]:
             "craftTipZh": tip_zh,
             "craftTipEn": tip_en,
         })
+
+    # Sprint 7 Extension Pack C: Original Black Pirate Ensign cut from existing BOM-S3-SAILCLOTH offcuts (¥0 extra)
+    if "sprint7LivingAnimations" in spec and "BOM-S3-SAILCLOTH" in bom_by_id:
+        ens_bom = bom_by_id["BOM-S3-SAILCLOTH"]
+        stage_counts[7] += 1
+        parts_out.append({
+            "partId": "FLAG-BLACK-ENSIGN",
+            "nameZh": "原创黑曜海盗战旗 (主桅顶+后桅斜桁 · 0.18mm 炭黑亚麻)",
+            "nameEn": "Original Obsidian Pearl Black Ensign (Main Truck & Gaff Peak)",
+            "sprint": 7,
+            "stage": 7,
+            "category": "sails_full",
+            "rawCategory": "flag_ensign",
+            "isUpgradePackA": False,
+            "isUpgradePackB": False,
+            "isUpgradePackC": True,
+            "packageTier": "upgrade_pack_c",
+            "materialZh": "0.18mm 细密风化炭黑亚麻帆布余料 (BOM-S3-SAILCLOTH · ¥0 额外耗材)",
+            "materialEn": "0.18mm Charcoal-Black Linen Offcut (BOM-S3-SAILCLOTH · ¥0 Extra)",
+            "thicknessOrSize": "96×36mm 主桅战旗 + 54×28mm 尾桁战旗",
+            "laserSheet": None,
+            "stlRef": None,
+            "peRef": None,
+            "peDxfRef": None,
+            "pdfRef": "blueprints/sprint3/pdf/sprint3_masts_rigging_A4_1to1.pdf",
+            "diagramRef": "blueprints/sprint3/diagrams/sail_cutting_patterns_1to1.svg",
+            "bomId": "BOM-S3-SAILCLOTH",
+            "bomRow": {
+                "netQty": ens_bom["netQty"],
+                "recommendedQtyWithSpare": ens_bom["recommendedQtyWithSpare"],
+                "unit": ens_bom["unit"],
+                "estUnitCny": ens_bom["estUnitCny"],
+                "estSubtotalCny": ens_bom["estSubtotalCny"],
+            },
+            "explodeVector": [0.0, 0.275, 0.0],
+            "craftTipZh": "利用炭黑亚麻帆布裁剪余料制作，双面手绘原创交叉弯刀与罗盘渡鸦纹章，以 1:4 稀释白乳胶定型微风波浪轮廓。",
+            "craftTipEn": "Cut from existing charcoal-linen sailcloth offcuts (zero extra BOM cost); paint the original crossed-cutlass compass crest and shape waves with 1:4 PVA.",
+        })
+        parts_out.sort(key=lambda item: item["partId"])
 
     stages_out = []
     for st in STAGES_DEF:
@@ -723,6 +764,7 @@ def build_web_catalog() -> dict[str, Any]:
 
     s6_spec = spec.get("sprint6PaintingAndLighting", {})
     led_summary, _ = evaluate_led_circuit(spec) if s6_spec else ({}, [])
+    s7_payload = build_sprint7_catalog_payload(spec, hull) if "sprint7LivingAnimations" in spec else {}
 
     pr = spec["principalDimensionsMm"]
     return {
@@ -749,6 +791,7 @@ def build_web_catalog() -> dict[str, Any]:
             **s6_spec.get("ledLightingSystem", {}),
             "summary": led_summary,
         },
+        "sprint7LivingAnimations": s7_payload,
         "stages": stages_out,
         "cameraPresets": CAMERA_PRESETS,
         "bom": bom_rows,
