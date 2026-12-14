@@ -9,9 +9,11 @@ import {
   computeClipPlaneConstant,
   computeNodeTransformOffset,
   createInitialState,
+  evaluateLedZoneFactor,
   filterCatalogParts,
   indexNodesByPartId,
   isNodeVisible,
+  resolvePaintSchemeMaterial,
   resolvePartToMeshNodes,
   SHIP_BOUNDS_M,
   summarizeBomCost,
@@ -22,22 +24,27 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const CATALOG_PATH = path.resolve(__dirname, "../public/data/ship_catalog.json");
 const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf-8"));
 
-test("ship_catalog.json preserves SSOT 965 base parts / 33 base BOM (¥789.80) + Sprint 5 Upgrade Pack A", () => {
-  const baseParts = catalog.parts.filter((p) => !p.isUpgradePackA);
+test("ship_catalog.json preserves SSOT 965 base parts / 33 base BOM (¥789.80) + Pack A + Pack B", () => {
+  const baseParts = catalog.parts.filter((p) => p.sprint <= 3);
   const s5Parts = catalog.parts.filter((p) => p.isUpgradePackA);
+  const s6Parts = catalog.parts.filter((p) => p.isUpgradePackB);
   const baseBom = catalog.bom.filter((b) => b.sprint <= 3);
   const s5Bom = catalog.bom.filter((b) => b.sprint === 5);
+  const s6Bom = catalog.bom.filter((b) => b.sprint === 6);
 
   assert.equal(baseParts.length, 965);
   assert.equal(s5Parts.length, 43);
-  assert.equal(catalog.parts.length, 1008);
+  assert.equal(s6Parts.length, 11);
+  assert.equal(catalog.parts.length, 1019);
   assert.equal(baseBom.length, 33);
   assert.equal(s5Bom.length, 7);
-  assert.equal(catalog.bom.length, 40);
+  assert.equal(s6Bom.length, 6);
+  assert.equal(catalog.bom.length, 46);
   assert.equal(catalog.stages.length, 8);
   assert.equal(Object.keys(catalog.cameraPresets).length, 7);
   assert.equal(summarizeBomCost(baseBom), 789.8);
   assert.equal(summarizeBomCost(s5Bom), 238.0);
+  assert.equal(summarizeBomCost(s6Bom), 242.0);
   assert.equal(Object.keys(catalog.meta.captainStations).length, 3);
 
   const bomIds = new Set(catalog.bom.map((b) => b.bomId));
@@ -48,6 +55,8 @@ test("ship_catalog.json preserves SSOT 965 base parts / 33 base BOM (¥789.80) +
     assert.equal(part.explodeVector.length, 3);
     if (part.isUpgradePackA) {
       assert.ok(part.stlRef || part.peRef, `Sprint 5 part ${part.partId} missing stlRef/peRef`);
+    } else if (part.isUpgradePackB) {
+      assert.ok(part.diagramRef.endsWith(".svg"), `Sprint 6 part ${part.partId} missing diagramRef`);
     } else {
       assert.ok(part.pdfRef.endsWith(".pdf"));
       assert.ok(part.diagramRef.endsWith(".svg"));
@@ -235,4 +244,59 @@ test("Sprint 5 Captain station switching, Upgrade Pack A toggle & STL/PE part se
   const peHits = filterCatalogParts(catalog.parts, "PE-BRASS-01", "all");
   assert.ok(peHits.length >= 6);
   assert.ok(peHits.some((p) => p.partId === "PE-BRASS-01" && p.peRef.endsWith("PE-BRASS-01.svg")));
+});
+
+test("Sprint 6 paint schemes resolve all 14 canonical slots without flat #000000 black", () => {
+  const schemeIds = ["obsidian_weathered", "admiralty_natural", "storm_battleworn"];
+  const slots = catalog.canonicalMaterialSlots;
+  assert.equal(slots.length, 14);
+  assert.equal(catalog.defaultPaintScheme, "obsidian_weathered");
+
+  for (const sid of schemeIds) {
+    assert.ok(catalog.paintSchemes[sid], `Missing scheme ${sid}`);
+    for (const slot of slots) {
+      const mat = resolvePaintSchemeMaterial(catalog, sid, slot);
+      assert.ok(mat, `Failed to resolve ${sid}.${slot}`);
+      assert.match(mat.baseColorHex, /^#[0-9a-fA-F]{6}$/);
+      assert.notEqual(mat.baseColorHex.toLowerCase(), "#000000");
+      assert.ok(mat.roughness >= 0.05 && mat.roughness <= 0.98);
+      assert.ok(mat.metalness >= 0.0 && mat.metalness <= 1.0);
+    }
+  }
+
+  const obsHull = resolvePaintSchemeMaterial(catalog, "obsidian_weathered", "hull_outer");
+  const admHull = resolvePaintSchemeMaterial(catalog, "admiralty_natural", "hull_outer");
+  const stmHull = resolvePaintSchemeMaterial(catalog, "storm_battleworn", "hull_outer");
+  assert.equal(obsHull.baseColorHex.toLowerCase(), "#1e1c1b");
+  assert.notEqual(admHull.baseColorHex.toLowerCase(), obsHull.baseColorHex.toLowerCase());
+  assert.ok(stmHull.roughness < obsHull.roughness, "Storm wet tar hull must be glossier than Obsidian");
+  assert.equal(resolvePaintSchemeMaterial(catalog, "obsidian_weathered", "nonexistent_slot"), null);
+});
+
+test("Sprint 6 4-zone 5V LED catalog contract and deterministic flicker waveform bounds", () => {
+  const led = catalog.ledLightingSystem;
+  assert.ok(led && led.summary);
+  assert.equal(led.supplyVoltageV, 5.0);
+  assert.equal(led.zones.length, 4);
+  assert.equal(led.summary.totalLedCount, 10);
+  assert.ok(led.summary.totalSystemCurrentMa <= 180.0);
+  assert.ok(Math.abs(led.summary.totalSystemCurrentMa - 135.45) < 0.1);
+
+  const zones = ["LED-ZONE-01", "LED-ZONE-02", "LED-ZONE-03", "LED-ZONE-04"];
+  const fl = led.modes.flicker;
+  for (const zid of zones) {
+    assert.equal(evaluateLedZoneFactor(1.25, zid, "off", led), 0.0);
+    assert.equal(evaluateLedZoneFactor(1.25, zid, "steady", led), 1.0);
+    const v1 = evaluateLedZoneFactor(2.345, zid, "flicker", led);
+    const v2 = evaluateLedZoneFactor(2.345, zid, "flicker", led);
+    assert.equal(v1, v2, "Flicker function must be strictly deterministic");
+    for (let k = 0; k < 50; k += 1) {
+      const f = evaluateLedZoneFactor(k * 0.11, zid, "flicker", led);
+      assert.ok(f >= fl.minFactor && f <= fl.maxFactor, `Flicker ${zid} out of bounds: ${f}`);
+    }
+  }
+  // Zones should be phase-shifted so candles flicker organically out of lockstep
+  const f1 = evaluateLedZoneFactor(0.42, "LED-ZONE-01", "flicker", led);
+  const f2 = evaluateLedZoneFactor(0.42, "LED-ZONE-02", "flicker", led);
+  assert.notEqual(f1, f2);
 });

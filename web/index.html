@@ -86,6 +86,25 @@
         </div>
 
         <div class="panel-scroll">
+          <!-- Sprint 6 Extension Pack B: Paint & Weathering Finish + 4-Zone 5V Warm LEDs -->
+          <section class="control-group">
+            <h3 class="group-label" data-i18n="secFinish">涂装方案 (P)</h3>
+            <div class="segmented-row" role="group" aria-label="Paint and Weathering Scheme">
+              <button type="button" class="seg-btn active" data-paint-scheme="obsidian_weathered" data-i18n="schemeObsidian">炭黑做旧</button>
+              <button type="button" class="seg-btn" data-paint-scheme="admiralty_natural" data-i18n="schemeAdmiralty">原木本色</button>
+              <button type="button" class="seg-btn" data-paint-scheme="storm_battleworn" data-i18n="schemeStorm">风暴战损</button>
+            </div>
+            <div class="group-head-row">
+              <h3 class="group-label" data-i18n="secLed">5V 暖光 LED (L)</h3>
+              <span class="panel-tag" data-i18n="ledStatusTag">4区·135mA</span>
+            </div>
+            <div class="segmented-row" role="group" aria-label="5V Warm LED Mode">
+              <button type="button" class="seg-btn active" data-led-mode="flicker" data-i18n="ledFlicker">烛火</button>
+              <button type="button" class="seg-btn" data-led-mode="steady" data-i18n="ledSteady">常亮</button>
+              <button type="button" class="seg-btn" data-led-mode="off" data-i18n="ledOff">关</button>
+            </div>
+          </section>
+
           <!-- Sail Mode -->
           <section class="control-group">
             <h3 class="group-label" data-i18n="secSails">帆装模式 (F)</h3>
@@ -197,7 +216,7 @@
       <aside id="right-panel" class="hud-panel right-panel" aria-label="Living Blueprint Inspector and Catalog">
         <div class="panel-header">
           <h2 class="panel-title" data-i18n="inspectorTitle">活体蓝图检视器</h2>
-          <span class="panel-tag">1008 PARTS · PACK A</span>
+          <span class="panel-tag">1019 PARTS · A+B</span>
         </div>
 
         <!-- Selected Part Inspector Card -->
@@ -211,10 +230,10 @@
         <div class="drawer-tabs">
           <div class="tablist" role="tablist" aria-label="Parts and BOM Directory">
             <button type="button" id="tab-parts" role="tab" aria-selected="true" class="tab-btn" data-tab="parts" data-i18n="tabParts">
-              零件目录 (1008)
+              零件目录 (1019)
             </button>
             <button type="button" id="tab-bom" role="tab" aria-selected="false" class="tab-btn" data-tab="bom" data-i18n="tabBom">
-              物料总表 BOM (40)
+              物料总表 BOM (46)
             </button>
           </div>
 

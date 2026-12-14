@@ -19,11 +19,15 @@
     "sprint5PhotoEtchSheets": 1,
     "sprint5ResinStlSets": 6,
     "upgradePackACostCny": 238.0,
-    "totalParts": 1008,
+    "sprint6Parts": 11,
+    "sprint6BomItems": 6,
+    "upgradePackBCostCny": 242.0,
+    "totalParts": 1019,
     "totalLaserSheets": 11,
-    "totalBomItems": 40,
+    "totalBomItems": 46,
     "estimatedTotalCostCny": 789.8,
-    "estimatedTotalWithUpgradePackACny": 1027.8
+    "estimatedTotalWithUpgradePackACny": 1027.8,
+    "estimatedTotalWithAllPacksCny": 1269.8
   },
   "bomRows": [
     {
@@ -545,6 +549,84 @@
       "est_unit_cny": "28.00",
       "est_subtotal_cny": "28.00",
       "notes": "[Optional Upgrade Pack A] Pins Captain Jackdaw cleanly to helm/bowsprit/maintop & finishes carvings"
+    },
+    {
+      "sprint": 6,
+      "item_id": "BOM-S6-WOOD-STAIN",
+      "category": "upgrade_pack_b_finish",
+      "material": "Wood Stain, India Ink, Pure Tung Oil, Beeswax & Ultra-Matte Varnish Kit",
+      "spec_mm": "3x 100ml stain/ink/oil + 60ml matte varnish",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "kit",
+      "est_unit_cny": "48.00",
+      "est_subtotal_cny": "48.00",
+      "notes": "[Optional Upgrade Pack B] Supports all 3 hull/deck/sail schemes (Obsidian / Admiralty / Storm)"
+    },
+    {
+      "sprint": 6,
+      "item_id": "BOM-S6-MINI-PAINTS",
+      "category": "upgrade_pack_b_paint",
+      "material": "Vallejo Model Color & Tamiya Miniature Acrylics, Primer & Sepia/Black Wash Set",
+      "spec_mm": "12x 17ml acrylics + 60ml grey primer + 2 washes",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "86.00",
+      "est_subtotal_cny": "86.00",
+      "notes": "[Optional Upgrade Pack B] Hand-painting 35.6mm Captain Jackdaw, 8.5mm Monkey, Baroque reliefs & brass patina"
+    },
+    {
+      "sprint": 6,
+      "item_id": "BOM-S6-BRUSH-TOOLS",
+      "category": "upgrade_pack_b_tools",
+      "material": "Sable Miniature Detail Brushes (#000/#0/#2 + Drybrush), Wet Palette & Sanding Sponges",
+      "spec_mm": "5 brushes + wet palette + 400#-2000# sponges",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "kit",
+      "est_unit_cny": "32.00",
+      "est_subtotal_cny": "32.00",
+      "notes": "[Optional Upgrade Pack B] Precision glazing, wood-grain drybrushing & resin prep consumables"
+    },
+    {
+      "sprint": 6,
+      "item_id": "BOM-S6-LED-CTRL",
+      "category": "upgrade_pack_b_led",
+      "material": "5V USB-C Breakout + Concealed Magnetic Reed Switch + Candle-Flicker PWM Driver & Magnet",
+      "spec_mm": "5.0V USB-C + SS14 diode + reed switch + PWM",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "set",
+      "est_unit_cny": "28.00",
+      "est_subtotal_cny": "28.00",
+      "notes": "[Optional Upgrade Pack B] Installs inside PLINTH-BASE-01 cavity; wave magnet by PE-NAMEPLATE to cycle Flicker/Steady/Off"
+    },
+    {
+      "sprint": 6,
+      "item_id": "BOM-S6-LED-SMDS",
+      "category": "upgrade_pack_b_led",
+      "material": "Pre-Wired Warm SMD LEDs: 3x 0603 (2200K) + 4x 0805 (2700K) + 1x 0402 (2200K) + 2x 0805 (2400K)",
+      "spec_mm": "10 active SMD LEDs (14 pcs w/ 1.4x spare)",
+      "net_qty": "10",
+      "recommended_qty_with_spare": "14",
+      "unit": "pcs",
+      "est_unit_cny": "1.80",
+      "est_subtotal_cny": "25.20",
+      "notes": "[Optional Upgrade Pack B] Parallel 4-zone warm candlelight array (135.45 mA total @ 5.0V <= 180 mA)"
+    },
+    {
+      "sprint": 6,
+      "item_id": "BOM-S6-LED-WIRE-RES",
+      "category": "upgrade_pack_b_led",
+      "material": "1/8W Metal-Film Resistors (200/220/330 Ohm), 0.15mm Enameled Magnet Wire, Shrink Tube & Beam Lanterns",
+      "spec_mm": "20x 1/8W resistors + 10m 0.15mm wire + fittings",
+      "net_qty": "1",
+      "recommended_qty_with_spare": "1",
+      "unit": "kit",
+      "est_unit_cny": "22.80",
+      "est_subtotal_cny": "22.80",
+      "notes": "[Optional Upgrade Pack B] Routes through Sprint 2 3.0mm sternpost chase & POB skeleton clear of cutaway lid"
     }
   ],
   "parts": [
@@ -7661,6 +7743,117 @@
       "bomItemId": "BOM-S5-PE-BRASS",
       "auxiliaryBomIds": [],
       "optionalUpgradePack": "A"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-SW-MAG",
+      "category": "led_control",
+      "bomItemId": "BOM-S6-LED-CTRL",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-DRV-PWM",
+      "category": "led_control",
+      "bomItemId": "BOM-S6-LED-CTRL",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-ZONE-01",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-ZONE-02",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-ZONE-03",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-ZONE-04",
+      "category": "led_zone",
+      "bomItemId": "BOM-S6-LED-SMDS",
+      "auxiliaryBomIds": [
+        "BOM-S6-LED-WIRE-RES"
+      ],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-BINNACLE-GLOW",
+      "category": "led_hardware",
+      "bomItemId": "BOM-S6-LED-WIRE-RES",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-CUTAWAY-LANTERN-01",
+      "category": "led_hardware",
+      "bomItemId": "BOM-S6-LED-WIRE-RES",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "LED-CUTAWAY-LANTERN-02",
+      "category": "led_hardware",
+      "bomItemId": "BOM-S6-LED-WIRE-RES",
+      "auxiliaryBomIds": [],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "FINISH-WOOD-SCHEME",
+      "category": "paint_finish",
+      "bomItemId": "BOM-S6-WOOD-STAIN",
+      "auxiliaryBomIds": [
+        "BOM-S6-BRUSH-TOOLS"
+      ],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
+    },
+    {
+      "sprint": 6,
+      "partId": "FINISH-MINI-ACRYLIC",
+      "category": "paint_finish",
+      "bomItemId": "BOM-S6-MINI-PAINTS",
+      "auxiliaryBomIds": [
+        "BOM-S6-BRUSH-TOOLS"
+      ],
+      "optionalUpgradePack": "B",
+      "packageTier": "upgrade_pack_b"
     }
   ]
 }

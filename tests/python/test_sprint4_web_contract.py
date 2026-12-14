@@ -18,12 +18,20 @@ from export_web_catalog import build_web_catalog
 class TestSprint4WebContract(unittest.TestCase):
     def test_catalog_structure_and_totals(self) -> None:
         cat = build_web_catalog()
-        base_parts = [p for p in cat["parts"] if not p.get("isUpgradePackA")]
+        base_parts = [p for p in cat["parts"] if int(p["sprint"]) <= 3]
+        pack_a_parts = [p for p in cat["parts"] if p.get("isUpgradePackA")]
+        pack_b_parts = [p for p in cat["parts"] if p.get("isUpgradePackB")]
         base_bom = [b for b in cat["bom"] if int(b["sprint"]) <= 3]
+        pack_a_bom = [b for b in cat["bom"] if int(b["sprint"]) == 5]
+        pack_b_bom = [b for b in cat["bom"] if int(b["sprint"]) == 6]
         self.assertEqual(len(base_parts), 965)
-        self.assertEqual(len(cat["parts"]), 1008)
+        self.assertEqual(len(pack_a_parts), 43)
+        self.assertEqual(len(pack_b_parts), 11)
+        self.assertEqual(len(cat["parts"]), 1019)
         self.assertEqual(len(base_bom), 33)
-        self.assertEqual(len(cat["bom"]), 40)
+        self.assertEqual(len(pack_a_bom), 7)
+        self.assertEqual(len(pack_b_bom), 6)
+        self.assertEqual(len(cat["bom"]), 46)
         self.assertEqual(len(cat["stages"]), 8)
         self.assertEqual(len(cat["cameraPresets"]), 7)
         self.assertAlmostEqual(cat["meta"]["summary"]["estimatedTotalCostCny"], 789.8, places=2)

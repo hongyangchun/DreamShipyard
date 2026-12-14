@@ -43,13 +43,21 @@ npm run dev
 
 ---
 
-## 全周期交付成果（Sprint 0 – Sprint 4）
+## 全周期交付成果（Sprint 0 – Sprint 6）
 
 - **Sprint 0（轮廓与型线基石）**：SSOT 主规范、17 站 PCHIP 船体数学、2D 型线图 [`lines_preview.svg`](renders/sprint0/lines_preview.svg) 与 Cycles 四视角预览 [`sprint0_overview_sheet.png`](renders/sprint0/sprint0_overview_sheet.png)。
 - **Sprint 1（POB 骨架与船台胎架）**：48 个 5mm 桦木 / 3mm 椴木零件、7 张激光板（`SHEET-5MM-01..04`, `SHEET-3MM-01..03`）、0.12mm 切缝 + 0.10mm 卡槽配合补偿与 A4 1:1 分页 PDF（[`blueprints/sprint1/`](blueprints/sprint1/)）。
 - **Sprint 2（双层蒙皮、火炮与尾楼）**：240 个注册零件、3 张 1mm 瑞士梨木激光板（`SHEET-1MM-01..03`）、4-Butt 错缝蒙皮与甲板图、可掀 `DK-CUTAWAY-MAIN` 底舱剖面、28 门双层火炮与 3 盏微 LED 古铜灯笼（[`blueprints/sprint2/`](blueprints/sprint2/)）。
-- **Sprint 3（三桅索具、双态帆与总装手册）**：677 个注册零件、1 张 3mm 索具激光板（`SHEET-RIG-01`）、27 根锥度桅杆/帆桁、106 三眼滑车、92 滑车、341 条零穿模动静索、14 面双态炭黑亚麻帆、全船 [`MASTER_BOM.csv`](blueprints/master/MASTER_BOM.csv) 与中文建造手册 [`docs/BUILD_MANUAL_ZH.md`](docs/BUILD_MANUAL_ZH.md)。
-- **Sprint 4（WebGL2 3D「活体蓝图」工作台）**：统一 PBR GLB 导出管线（`blender/export_web_glb.py`）、确定性 965 零件目录生成器（`blender/export_web_catalog.py`）、Three.js WebGL2 交互工作台（[`web/`](web/)）、跨端 GLB ↔ BOM 契约守卫（`scripts/check_sprint4_web_contract.py`）与实测浏览器 E2E 渲染图集（[`renders/sprint4/`](renders/sprint4/)）。
+- **Sprint 3（三桅索具、双态帆与总装手册）**：677 个注册零件、1 张 3mm 索具激光板（`SHEET-RIG-01`）、27 根锥度桅杆/帆桁、106 三眼滑车、92 滑车、341 条零穿模动静索、14 面双态炭黑亚麻帆、全船 [`MASTER_BOM.csv`](blueprints/master/MASTER_BOM.csv) 与中文建造手册 [`docs/BUILD_MANUAL.md`](docs/BUILD_MANUAL.md)。
+- **Sprint 4（WebGL2 3D「活体蓝图」工作台）**：统一 PBR GLB 导出管线（`blender/export_web_glb.py`）、确定性零件目录生成器（`blender/export_web_catalog.py`）、Three.js WebGL2 交互工作台（[`web/`](web/)）、跨端 GLB ↔ BOM 契约守卫与实测浏览器 E2E 渲染图集（[`renders/sprint4/`](renders/sprint4/)）。
+- **Sprint 5（Extension Pack A — 1:50 黑曜船长微雕、12K 树脂船饰与 0.3mm 黄铜蚀刻片）**：43 项升级零件（`+¥238.00 RMB`）、6 份水密 12K 光固化二进制 STL（`1.28 MiB`）、`120×80×0.30 mm` `PE-BRASS-01` 黄铜蚀刻片（83 件）与三站位船长交互切换（[`blueprints/sprint5/`](blueprints/sprint5/)）。
+- **Sprint 6（Extension Pack B — 博物馆涂装做旧系统、微雕人物上色与 4 区 5V 烛火暖光 LED 电路）**：
+  - **3 套博物馆级涂装方案（14 语义材质槽）**：`炭黑做旧（默认 #1E1C1B 非死黑）` / `博物馆原木本色（梨木/胡桃/冬青/黄杨）` / `风暴战损（湿润柏油与盐霜）`，WebGL2 实时切换并完整保留木纹与亚麻帆缝线。
+  - **4 区 5V USB-C / 隐蔽磁控干簧管烛火 LED 电路**：`10` 颗暖光微 SMD（`2200K–2700K`，独立 `1/8W` 限流电阻，总电流 **`135.45 mA @ 5.0 V`** `<< 180 mA`，最高电阻功耗 `0.045 W`），复用 Sprint 2 `3.0 mm` 艉柱暗管且零干涉可掀底舱。
+  - **双语涂装与电路实战手册**：[`docs/PAINTING_GUIDE.md`](docs/PAINTING_GUIDE.md) · [`paint_swatch_and_weathering_map.svg`](blueprints/sprint6/diagrams/paint_swatch_and_weathering_map.svg) · [`led_wiring_schematic.svg`](blueprints/sprint6/diagrams/led_wiring_schematic.svg) · [`sprint6_bom.csv`](blueprints/sprint6/sprint6_bom.csv)（6 项物料，预估 **`+¥242.00 RMB`**）。
+
+![Sprint 6 Paint Schemes & 4-Zone 5V LED Overview](renders/sprint6/sprint6_overview_sheet.png)
+![Sprint 6 WebGL2 Paint & LED Controls](renders/sprint6/05_web_paint_and_led_controls.png)
 
 ---
 

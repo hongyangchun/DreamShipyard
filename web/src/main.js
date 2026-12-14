@@ -58,6 +58,16 @@ async function bootstrap() {
         hud.applyAndSync(true);
         sceneCtrl.renderNow();
       },
+      setPaintScheme: (schemeId) => {
+        state.paintScheme = schemeId;
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
+      setLedMode: (mode) => {
+        state.ledMode = mode;
+        hud.applyAndSync(true);
+        sceneCtrl.renderNow();
+      },
       setCaptainStation: (station) => {
         state.captainStation = station;
         if (station !== "hidden") state.upgradePackA = true;

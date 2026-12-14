@@ -56,6 +56,8 @@ export class HudController {
       meshReadout: q("mesh-readout"),
       triReadout: q("tri-readout"),
       hoverPill: q("hover-pill"),
+      paintSchemeBtns: Array.from(document.querySelectorAll("[data-paint-scheme]")),
+      ledModeBtns: Array.from(document.querySelectorAll("[data-led-mode]")),
       sailBtns: Array.from(document.querySelectorAll("[data-sail]")),
       captainStationBtns: Array.from(document.querySelectorAll("[data-captain-station]")),
       chkUpgradePackA: q("chk-upgrade-pack-a"),
@@ -143,6 +145,19 @@ export class HudController {
       this.syncAllUi();
     });
     this.dom.btnResetView.addEventListener("click", () => this.resetWorkbenchView());
+
+    for (const btn of this.dom.paintSchemeBtns) {
+      btn.addEventListener("click", () => {
+        this.state.paintScheme = btn.dataset.paintScheme;
+        this.applyAndSync();
+      });
+    }
+    for (const btn of this.dom.ledModeBtns) {
+      btn.addEventListener("click", () => {
+        this.state.ledMode = btn.dataset.ledMode;
+        this.applyAndSync();
+      });
+    }
 
     for (const btn of this.dom.sailBtns) {
       btn.addEventListener("click", () => {
@@ -273,6 +288,14 @@ export class HudController {
       } else if (lower === "f") {
         const order = ["full", "furled", "none"];
         this.state.sailMode = order[(order.indexOf(this.state.sailMode) + 1) % order.length];
+        this.applyAndSync();
+      } else if (lower === "p") {
+        const order = ["obsidian_weathered", "admiralty_natural", "storm_battleworn"];
+        this.state.paintScheme = order[(order.indexOf(this.state.paintScheme) + 1) % order.length];
+        this.applyAndSync();
+      } else if (lower === "l") {
+        const order = ["flicker", "steady", "off"];
+        this.state.ledMode = order[(order.indexOf(this.state.ledMode) + 1) % order.length];
         this.applyAndSync();
       } else if (ev.key === " ") {
         ev.preventDefault();
@@ -425,7 +448,13 @@ export class HudController {
     this.dom.btnToggleRight.setAttribute("aria-expanded", String(!this.state.rightPanelCollapsed));
     this.dom.btnToggleRight.setAttribute("aria-label", t(lang, this.state.rightPanelCollapsed ? "expandRight" : "collapseRight"));
 
-    // Sail mode, Captain station & Upgrade Pack A buttons
+    // Paint scheme, LED mode, Sail mode, Captain station & Upgrade Pack A buttons
+    for (const btn of this.dom.paintSchemeBtns) {
+      btn.classList.toggle("active", btn.dataset.paintScheme === this.state.paintScheme);
+    }
+    for (const btn of this.dom.ledModeBtns) {
+      btn.classList.toggle("active", btn.dataset.ledMode === this.state.ledMode);
+    }
     for (const btn of this.dom.sailBtns) {
       btn.classList.toggle("active", btn.dataset.sail === this.state.sailMode);
     }
