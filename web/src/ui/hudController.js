@@ -23,11 +23,13 @@ function el(tag, className, text) {
 }
 
 export class HudController {
-  constructor(catalog, state, sceneCtrl) {
+  constructor(catalog, state, sceneCtrl, options = {}) {
     this.catalog = catalog;
     this.state = state;
     this.sceneCtrl = sceneCtrl;
-    this.partsById = new Map(catalog.parts.map((p) => [p.partId, p]));
+    this._ensureFullCatalog = typeof options.ensureFullCatalog === "function" ? options.ensureFullCatalog : null;
+    this.fullCatalogLoaded = Array.isArray(catalog.parts) && catalog.parts.length > 0 && Array.isArray(catalog.bom);
+    this.partsById = new Map((catalog.parts || []).map((p) => [p.partId, p]));
     this.playTimer = null;
     this._lastBomLang = null;
     this._lastPartsRenderKey = null;
@@ -39,6 +41,27 @@ export class HudController {
     this._renderBomDrawer();
     this._bindEvents();
     this.syncAllUi();
+  }
+
+  setFullCatalog(fullCatalog) {
+    if (!fullCatalog || this.fullCatalogLoaded) return;
+    this.catalog = fullCatalog;
+    this.partsById = new Map((fullCatalog.parts || []).map((p) => [p.partId, p]));
+    this.fullCatalogLoaded = true;
+    this._lastBomLang = null;
+    this._lastPartsRenderKey = null;
+    this._lastInspectorKey = null;
+    this._renderInspectorCard();
+    this._renderPartsList();
+    this._renderBomDrawer();
+  }
+
+  _requestFullCatalog() {
+    if (this.fullCatalogLoaded || !this._ensureFullCatalog) return null;
+    return this._ensureFullCatalog().then((full) => {
+      if (full) this.setFullCatalog(full);
+      return full;
+    });
   }
 
   _cacheDom() {
@@ -282,6 +305,7 @@ export class HudController {
     });
 
     this.dom.sliderExplode.addEventListener("input", () => {
+      this._requestFullCatalog();
       this.state.explode = Number(this.dom.sliderExplode.value) / 100;
       this.applyAndSync();
     });
@@ -326,12 +350,14 @@ export class HudController {
     // Accessible tablist with click & arrow-key switching
     this.dom.tabBtns.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
+        this._requestFullCatalog();
         this.state.drawerTab = btn.dataset.tab;
         this._syncTabs();
       });
       btn.addEventListener("keydown", (ev) => {
         if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
           ev.preventDefault();
+          this._requestFullCatalog();
           const next = this.dom.tabBtns[(idx + (ev.key === "ArrowRight" ? 1 : -1) + this.dom.tabBtns.length) % this.dom.tabBtns.length];
           this.state.drawerTab = next.dataset.tab;
           this._syncTabs();
@@ -340,11 +366,16 @@ export class HudController {
       });
     });
 
+    this.dom.partsSearch.addEventListener("focus", () => {
+      this._requestFullCatalog();
+    });
     this.dom.partsSearch.addEventListener("input", () => {
+      this._requestFullCatalog();
       this.state.searchQuery = this.dom.partsSearch.value;
       this._renderPartsList();
     });
     this.dom.partsStageFilter.addEventListener("change", () => {
+      this._requestFullCatalog();
       this.state.stageFilter = this.dom.partsStageFilter.value;
       this._renderPartsList();
     });
@@ -410,6 +441,12 @@ export class HudController {
     }
     const video = this.dom.promoVideo;
     if (video) {
+      if (!video.getAttribute("poster") && video.dataset.poster) {
+        video.poster = video.dataset.poster;
+      }
+      if (!video.getAttribute("src") && video.dataset.src) {
+        video.src = video.dataset.src;
+      }
       if (video.readyState === 0) video.load();
       if (attemptPlay) {
         video.play().catch(() => {});
@@ -512,8 +549,26 @@ export class HudController {
   }
 
   selectPart(partId, shouldFocus = false, instant = false) {
+    if (!partId) {
+      this.state.selectedPartId = null;
+      this.applyAndSync(instant);
+      return;
+    }
     const part = this.partsById.get(partId);
     if (!part) {
+      if (!this.fullCatalogLoaded && this._ensureFullCatalog) {
+        this.state.selectedPartId = partId;
+        this.state.rightPanelCollapsed = false;
+        this.applyAndSync(instant);
+        if (shouldFocus) {
+          this.sceneCtrl.focusPart(partId, this.state, instant);
+        }
+        return this._requestFullCatalog().then(() => {
+          if (this.state.selectedPartId === partId) {
+            this.selectPart(partId, shouldFocus, instant);
+          }
+        });
+      }
       this.state.selectedPartId = null;
       this.applyAndSync(instant);
       return;
@@ -544,6 +599,13 @@ export class HudController {
     }
     const part = this.partsById.get(partId);
     if (!part) {
+      if (!this.fullCatalogLoaded) {
+        this.dom.hoverPill.textContent = partId;
+        this.dom.hoverPill.style.left = `${Math.min(window.innerWidth - 260, ev.clientX + 14)}px`;
+        this.dom.hoverPill.style.top = `${Math.max(66, ev.clientY - 30)}px`;
+        this.dom.hoverPill.hidden = false;
+        return;
+      }
       this.dom.hoverPill.hidden = true;
       return;
     }
@@ -702,12 +764,20 @@ export class HudController {
 
   _renderInspectorCard() {
     const lang = this.state.lang;
-    const inspKey = `${lang}|${this.state.selectedPartId || ""}`;
+    const inspKey = `${lang}|${this.fullCatalogLoaded ? "1" : "0"}|${this.state.selectedPartId || ""}`;
     if (this._lastInspectorKey === inspKey) return;
     this._lastInspectorKey = inspKey;
 
     const card = this.dom.inspectorCard;
     card.textContent = "";
+
+    if (this.state.selectedPartId && !this.fullCatalogLoaded) {
+      const top = el("div", "insp-top");
+      top.appendChild(el("span", "insp-id", this.state.selectedPartId));
+      card.appendChild(top);
+      card.appendChild(el("p", "inspector-empty", t(lang, "catalogLoading")));
+      return;
+    }
 
     const part = this.state.selectedPartId ? this.partsById.get(this.state.selectedPartId) : null;
     if (!part) {
@@ -767,14 +837,22 @@ export class HudController {
 
   _renderPartsList() {
     const lang = this.state.lang;
-    const renderKey = `${lang}|${this.state.searchQuery}|${this.state.stageFilter}|${this.state.selectedPartId || ""}`;
+    const renderKey = `${lang}|${this.fullCatalogLoaded ? "1" : "0"}|${this.state.searchQuery}|${this.state.stageFilter}|${this.state.selectedPartId || ""}`;
     if (this._lastPartsRenderKey === renderKey) return;
     this._lastPartsRenderKey = renderKey;
+
+    const list = this.dom.partsList;
+    if (!this.fullCatalogLoaded) {
+      const total = this.catalog.summary?.partsCount || 1020;
+      this.dom.partsCountBar.textContent = `${t(lang, "partsMatched")}: ${total}`;
+      list.textContent = "";
+      list.appendChild(el("div", "parts-truncation-hint", t(lang, "catalogLoading")));
+      return;
+    }
 
     const filtered = filterCatalogParts(this.catalog.parts, this.state.searchQuery, this.state.stageFilter);
     this.dom.partsCountBar.textContent = `${t(lang, "partsMatched")}: ${filtered.length} / ${this.catalog.parts.length}`;
 
-    const list = this.dom.partsList;
     list.textContent = "";
     const cap = Math.min(filtered.length, 160);
     const frag = document.createDocumentFragment();
@@ -809,8 +887,17 @@ export class HudController {
 
   _renderBomDrawer() {
     const lang = this.state.lang;
-    if (this._lastBomLang === lang) return;
-    this._lastBomLang = lang;
+    const bomKey = `${lang}|${this.fullCatalogLoaded ? "1" : "0"}`;
+    if (this._lastBomLang === bomKey) return;
+    this._lastBomLang = bomKey;
+
+    if (!this.fullCatalogLoaded) {
+      this.dom.bomBanner.textContent = "";
+      this.dom.bomBanner.appendChild(el("span", "", t(lang, "bomTotalLabel")));
+      this.dom.bomList.textContent = "";
+      this.dom.bomList.appendChild(el("div", "parts-truncation-hint", t(lang, "catalogLoading")));
+      return;
+    }
 
     const total = summarizeBomCost(this.catalog.bom);
     this.dom.bomBanner.textContent = "";

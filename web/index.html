@@ -39,8 +39,17 @@
       <main class="viewport-stage" aria-label="Obsidian Pearl 3D Viewport">
         <canvas id="ship-canvas" class="ship-canvas"></canvas>
 
-        <!-- Loading Overlay -->
+        <!-- Loading Overlay with instant inline WebP preview backdrop -->
         <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+          <img
+            class="loading-backdrop-img"
+            src="%LOADING_PREVIEW_DATA_URI%"
+            alt=""
+            aria-hidden="true"
+            decoding="sync"
+            fetchpriority="high"
+          />
+          <div class="loading-backdrop-scrim" aria-hidden="true"></div>
           <div class="loading-card">
             <div class="loading-emblem" aria-hidden="true">⚓</div>
             <h1 class="loading-title" data-i18n="loadingTitle">正在载入黑曜珍珠号 1:50 三维数字孪生…</h1>
@@ -48,7 +57,7 @@
             <div class="loading-bar-track" aria-hidden="true">
               <div id="loading-bar-fill" class="loading-bar-fill"></div>
             </div>
-            <p id="loading-status-text" class="loading-pct">0%</p>
+            <p id="loading-status-text" class="loading-pct">加载 3D 船体 · 0%</p>
           </div>
         </div>
 
@@ -392,10 +401,10 @@
             id="promo-video"
             class="promo-video"
             controls
-            preload="metadata"
+            preload="none"
             playsinline
-            poster="/media/obsidian-pearl-promo-poster.jpg"
-            src="/media/obsidian-pearl-promo-v5.mp4"
+            data-poster="/media/obsidian-pearl-promo-poster.jpg"
+            data-src="/media/obsidian-pearl-promo-v5.mp4"
           ></video>
         </div>
 

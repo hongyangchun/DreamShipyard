@@ -26,7 +26,12 @@ BLENDER_DIR = os.path.join(ROOT, "blender")
 if BLENDER_DIR not in sys.path:
     sys.path.insert(0, BLENDER_DIR)
 
-from export_web_catalog import DEFAULT_CATALOG_PATH, render_catalog_json
+from export_web_catalog import (
+    DEFAULT_BOOTSTRAP_PATH,
+    DEFAULT_CATALOG_PATH,
+    render_bootstrap_json,
+    render_catalog_json,
+)
 
 GLB_PATH = os.path.join(ROOT, "web", "public", "models", "obsidian_pearl.glb")
 BOM_CSV_PATH = os.path.join(ROOT, "blueprints", "master", "MASTER_BOM.csv")
@@ -100,6 +105,12 @@ def audit_sprint4_web_contract() -> tuple[list[str], dict[str, Any]]:
     expected_catalog_txt = render_catalog_json()
     if existing_catalog_txt != expected_catalog_txt:
         errors.append("web/public/data/ship_catalog.json is out of sync with export_web_catalog.py")
+    if not os.path.exists(DEFAULT_BOOTSTRAP_PATH):
+        errors.append(f"Missing bootstrap file: {DEFAULT_BOOTSTRAP_PATH}")
+    else:
+        with open(DEFAULT_BOOTSTRAP_PATH, "r", encoding="utf-8") as fh:
+            if fh.read() != render_bootstrap_json():
+                errors.append("web/public/data/ship_bootstrap.json is out of sync with export_web_catalog.py")
 
     catalog = json.loads(existing_catalog_txt)
     parts_by_id = {p["partId"]: p for p in catalog.get("parts", [])}

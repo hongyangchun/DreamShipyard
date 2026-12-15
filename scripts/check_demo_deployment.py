@@ -15,6 +15,8 @@ Pure Python (NO bpy, NO external binaries) so GitHub Actions CI validates:
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import os
 import re
 import struct
@@ -25,6 +27,19 @@ CF_ASSET_CAP_BYTES = 25 * 1024 * 1024
 PROMO_MP4_CAP_BYTES = 22 * 1024 * 1024
 POSTER_JPG_CAP_BYTES = 350 * 1024
 README_POSTER_PNG_CAP_BYTES = 900 * 1024
+GLB_RAW_CAP_BYTES = 4 * 1024 * 1024
+GLB_BR_CAP_BYTES = 850 * 1024
+BOOTSTRAP_RAW_CAP_BYTES = 18 * 1024
+BOOTSTRAP_BR_CAP_BYTES = 6 * 1024
+LOADING_PREVIEW_WEBP_CAP_BYTES = 20 * 1024
+FORBIDDEN_CDN_HOSTS = (
+    "gstatic.com",
+    "unpkg.com",
+    "jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+)
 
 
 def _check_mp4_faststart(path: str) -> list[str]:
@@ -69,6 +84,9 @@ def _check_cloudflare_config() -> list[str]:
         ("ship.qiaclass.com", "custom domain `ship.qiaclass.com`"),
         ("workersDev: true", "`workersDev: true`"),
         ('"/media/*"', "`runWorkerFirst` covering `/media/*`"),
+        ('"/models/*"', "`runWorkerFirst` covering `/models/*`"),
+        ('"/data/*"', "`runWorkerFirst` covering `/data/*`"),
+        ('"/draco/*"', "`runWorkerFirst` covering `/draco/*`"),
         ('type: "assets"', "`ASSETS: { type: \"assets\" }`"),
         ("observability:", "`observability` block"),
         ("logs:", "`observability.logs`"),
@@ -83,6 +101,8 @@ def _check_cloudflare_config() -> list[str]:
         errs.append("Missing web/worker.js")
     if not os.path.isfile(os.path.join(ROOT, "web", "mediaManifest.js")):
         errs.append("Missing web/mediaManifest.js")
+    if not os.path.isfile(os.path.join(ROOT, "web", "assetManifest.js")):
+        errs.append("Missing web/assetManifest.js")
     headers_path = os.path.join(ROOT, "web", "public", "_headers")
     if not os.path.isfile(headers_path):
         errs.append("Missing web/public/_headers for Cloudflare Static Assets security & cache headers")
@@ -136,8 +156,59 @@ def _check_media_assets_and_manifest() -> list[str]:
             if fh.read(8) != b"\x89PNG\r\n\x1a\n":
                 errs.append("renders/promo_video_poster.png is not a valid PNG")
 
-    if os.path.isfile(glb_path) and os.path.getsize(glb_path) >= CF_ASSET_CAP_BYTES:
-        errs.append("web/public/models/obsidian_pearl.glb exceeds 25 MiB Cloudflare Workers cap")
+    if os.path.isfile(glb_path):
+        glb_sz = os.path.getsize(glb_path)
+        if glb_sz >= CF_ASSET_CAP_BYTES:
+            errs.append("web/public/models/obsidian_pearl.glb exceeds 25 MiB Cloudflare Workers cap")
+        if glb_sz > GLB_RAW_CAP_BYTES:
+            errs.append(f"web/public/models/obsidian_pearl.glb raw {glb_sz / (1024 * 1024):.2f} MiB exceeds 4.0 MiB budget")
+
+    boot_path = os.path.join(ROOT, "web", "public", "data", "ship_bootstrap.json")
+    if not os.path.isfile(boot_path):
+        errs.append("Missing web/public/data/ship_bootstrap.json")
+    elif os.path.getsize(boot_path) > BOOTSTRAP_RAW_CAP_BYTES:
+        errs.append(f"ship_bootstrap.json raw {os.path.getsize(boot_path)} B exceeds 18 KiB budget")
+
+    preview_webp = os.path.join(ROOT, "web", "src", "assets", "loading-preview.webp")
+    if not os.path.isfile(preview_webp):
+        errs.append("Missing web/src/assets/loading-preview.webp")
+    else:
+        if os.path.getsize(preview_webp) > LOADING_PREVIEW_WEBP_CAP_BYTES:
+            errs.append(f"loading-preview.webp ({os.path.getsize(preview_webp)} B) exceeds 20 KiB budget")
+        with open(preview_webp, "rb") as fh:
+            hdr = fh.read(12)
+            if hdr[:4] != b"RIFF" or hdr[8:12] != b"WEBP":
+                errs.append("web/src/assets/loading-preview.webp is not a valid WebP image")
+
+    asset_manifest_path = os.path.join(ROOT, "web", "assetManifest.js")
+    if os.path.isfile(asset_manifest_path):
+        am_txt = open(asset_manifest_path, "r", encoding="utf-8").read()
+        pattern = re.compile(
+            r"""["'](/(?:models|data|draco)/[^"']+)["']\s*:\s*Object\.freeze\(\{[^}]*?"""
+            r"""hash:\s*["']([0-9a-f]{8})["'][^}]*?"""
+            r"""raw:\s*(\d+)[^}]*?"""
+            r"""br:\s*(\d+|null)[^}]*?"""
+            r"""gz:\s*(\d+|null)""",
+            re.S,
+        )
+        am_entries = {m.group(1): (m.group(2), int(m.group(3)), None if m.group(4) == "null" else int(m.group(4))) for m in pattern.finditer(am_txt)}
+        for req_url in ("/models/obsidian_pearl.glb", "/data/ship_bootstrap.json", "/data/ship_catalog.json"):
+            if req_url not in am_entries:
+                errs.append(f"web/assetManifest.js missing required entry: {req_url}")
+                continue
+            m_hash, m_raw, m_br = am_entries[req_url]
+            disk_p = os.path.join(ROOT, "web", "public", req_url.lstrip("/"))
+            if not os.path.isfile(disk_p):
+                errs.append(f"Missing disk file for assetManifest entry: {req_url}")
+                continue
+            raw_bytes = open(disk_p, "rb").read()
+            actual_hash = hashlib.sha256(raw_bytes).hexdigest()[:8]
+            if m_hash != actual_hash or m_raw != len(raw_bytes):
+                errs.append(f"web/assetManifest.js drift for {req_url}: manifest=({m_hash},{m_raw}) vs disk=({actual_hash},{len(raw_bytes)})")
+            if req_url == "/models/obsidian_pearl.glb" and (m_br is None or m_br > GLB_BR_CAP_BYTES):
+                errs.append(f"GLB Brotli size {m_br} B exceeds {GLB_BR_CAP_BYTES} B budget")
+            if req_url == "/data/ship_bootstrap.json" and (m_br is None or m_br > BOOTSTRAP_BR_CAP_BYTES):
+                errs.append(f"ship_bootstrap.json Brotli size {m_br} B exceeds {BOOTSTRAP_BR_CAP_BYTES} B budget")
 
     manifest_path = os.path.join(ROOT, "web", "mediaManifest.js")
     if os.path.isdir(media_dir) and os.path.isfile(manifest_path):
@@ -200,20 +271,72 @@ def _check_html_and_readme() -> list[str]:
     return errs
 
 
+def _check_dist_bundle_and_zero_cdn(require_dist: bool = False) -> list[str]:
+    errs: list[str] = []
+    dist_dir = os.path.join(ROOT, "web", "dist")
+    if not os.path.isdir(dist_dir):
+        if require_dist:
+            errs.append("Missing web/dist/ build output for --check-dist audit")
+        return errs
+
+    glb_br = os.path.join(dist_dir, "models", "obsidian_pearl.glb.br")
+    boot_br = os.path.join(dist_dir, "data", "ship_bootstrap.json.br")
+    cat_br = os.path.join(dist_dir, "data", "ship_catalog.json.br")
+    for p, cap, label in (
+        (glb_br, GLB_BR_CAP_BYTES, "dist/models/obsidian_pearl.glb.br"),
+        (boot_br, BOOTSTRAP_BR_CAP_BYTES, "dist/data/ship_bootstrap.json.br"),
+        (cat_br, 100 * 1024, "dist/data/ship_catalog.json.br"),
+    ):
+        if not os.path.isfile(p):
+            errs.append(f"Missing pre-compressed asset: {label}")
+        elif os.path.getsize(p) > cap:
+            errs.append(f"{label} ({os.path.getsize(p)} B) exceeds {cap} B budget")
+
+    scan_files = [os.path.join(dist_dir, "index.html")]
+    assets_dir = os.path.join(dist_dir, "assets")
+    if os.path.isdir(assets_dir):
+        for nm in sorted(os.listdir(assets_dir)):
+            if nm.endswith(".js") or nm.endswith(".css"):
+                scan_files.append(os.path.join(assets_dir, nm))
+
+    for fp in scan_files:
+        if not os.path.isfile(fp):
+            continue
+        content = open(fp, "r", encoding="utf-8", errors="ignore").read()
+        for host in FORBIDDEN_CDN_HOSTS:
+            if host in content:
+                errs.append(f"Forbidden external CDN `{host}` found in {os.path.relpath(fp, ROOT)}")
+
+    idx_html = os.path.join(dist_dir, "index.html")
+    if os.path.isfile(idx_html):
+        idx_txt = open(idx_html, "r", encoding="utf-8").read()
+        for req_tag in ('rel="preload"', "/models/obsidian_pearl.glb?v=", "/data/ship_bootstrap.json?v=", "__DREAMSHIPYARD_ASSETS__"):
+            if req_tag not in idx_txt:
+                errs.append(f"web/dist/index.html missing performance directive: {req_tag}")
+    return errs
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Audit Cloudflare Workers deployment, media & performance budgets.")
+    parser.add_argument("--check-dist", action="store_true", help="Require and audit web/dist/ pre-compressed assets & zero CDN links")
+    args = parser.parse_args()
+
     errors = []
     errors.extend(_check_cloudflare_config())
     errors.extend(_check_media_assets_and_manifest())
     errors.extend(_check_html_and_readme())
+    errors.extend(_check_dist_bundle_and_zero_cdn(require_dist=args.check_dist))
     if errors:
         print("DEMO DEPLOYMENT & PROMO MEDIA AUDIT FAILED:")
         for err in errors:
             print(f"  - {err}")
         return 1
     mp4_mib = os.path.getsize(os.path.join(ROOT, "web", "public", "media", "obsidian-pearl-promo-v5.mp4")) / (1024 * 1024)
+    glb_mib = os.path.getsize(os.path.join(ROOT, "web", "public", "models", "obsidian_pearl.glb")) / (1024 * 1024)
     print(
-        f"OK: Online demo & promo video guardrail passed "
-        f"(cloudflare.config.ts + logs/traces, MP4 {mp4_mib:.2f} MiB faststart, posters, OG meta & README links verified)."
+        f"OK: Online demo, promo media & edge-compression guardrail passed "
+        f"(cloudflare.config.ts + logs/traces, GLB {glb_mib:.2f} MiB raw, MP4 {mp4_mib:.2f} MiB faststart, "
+        f"assetManifest, posters, OG meta, zero-CDN & README links verified)."
     )
     return 0
 

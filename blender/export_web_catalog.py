@@ -28,6 +28,7 @@ from sprint6_paint_and_led import evaluate_led_circuit
 from sprint7_animations import build_sprint7_catalog_payload
 
 DEFAULT_CATALOG_PATH = os.path.join(PROJECT_DIR, "web", "public", "data", "ship_catalog.json")
+DEFAULT_BOOTSTRAP_PATH = os.path.join(PROJECT_DIR, "web", "public", "data", "ship_bootstrap.json")
 
 STAGES_DEF: list[dict[str, Any]] = [
     {
@@ -799,35 +800,158 @@ def build_web_catalog() -> dict[str, Any]:
     }
 
 
-def render_catalog_json() -> str:
-    return json.dumps(build_web_catalog(), ensure_ascii=False, indent=2) + "\n"
+def build_web_bootstrap(catalog: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Build compact first-frame bootstrap payload without heavy 1,020-part inspector catalog or fabrication manuals."""
+    cat = build_web_catalog() if catalog is None else catalog
+
+    compact_schemes: dict[str, Any] = {}
+    for sid, sch in cat.get("paintSchemes", {}).items():
+        compact_schemes[sid] = {
+            "id": sch.get("id", sid),
+            "emissiveScale": sch.get("emissiveScale", 1.0),
+            "sceneMood": sch.get("sceneMood", {}),
+            "materialSlots": {
+                slot_name: {
+                    "baseColorHex": m["baseColorHex"],
+                    "roughness": m["roughness"],
+                    "metalness": m["metalness"],
+                    "envMapIntensity": m["envMapIntensity"],
+                }
+                for slot_name, m in sch.get("materialSlots", {}).items()
+            },
+        }
+
+    led_src = cat.get("ledLightingSystem", {})
+    compact_led = {
+        "modes": led_src.get("modes", {}),
+        "zones": [
+            {
+                "zoneId": z["zoneId"],
+                "colorHex": z.get("colorHex", "#ffaa44"),
+                "lightPosThreeM": z.get("lightPosThreeM"),
+                "basePointLightIntensity": z.get("basePointLightIntensity", 0.5),
+                "pointLightDistanceM": z.get("pointLightDistanceM", 0.45),
+            }
+            for z in led_src.get("zones", [])
+        ],
+    }
+
+    s7_src = cat.get("sprint7LivingAnimations", {})
+    compact_s7 = {
+        "waterlineYThreeM": s7_src.get("waterlineYThreeM", 0.095),
+        "windSimulation": s7_src.get("windSimulation", {}),
+        "helmRudderLinkage": s7_src.get("helmRudderLinkage", {}),
+        "sailTransition": s7_src.get("sailTransition", {}),
+        "broadsideSalute": s7_src.get("broadsideSalute", {}),
+        "stageDropAssembly": s7_src.get("stageDropAssembly", {}),
+        "captainLivingMotion": s7_src.get("captainLivingMotion", {}),
+        "stageEnvironmentModes": s7_src.get("stageEnvironmentModes", {}),
+        "starboardGuns": [
+            {
+                "gunTag": g["gunTag"],
+                "muzzlePosThreeM": g["muzzlePosThreeM"],
+                "rippleIndex": g["rippleIndex"],
+            }
+            for g in s7_src.get("starboardGuns", [])
+        ],
+    }
+
+    compact_stages = [
+        {
+            "stage": st["stage"],
+            "id": st["id"],
+            "titleZh": st["titleZh"],
+            "titleEn": st["titleEn"],
+            "descriptionZh": st["descriptionZh"],
+            "descriptionEn": st["descriptionEn"],
+            "cameraPreset": st["cameraPreset"],
+            "partCount": st["partCount"],
+        }
+        for st in cat.get("stages", [])
+    ]
+
+    meta_src = cat.get("meta", {})
+    compact_stations = {
+        st_id: {"posThreeM": st_val["posThreeM"], "yawDeg": st_val["yawDeg"]}
+        for st_id, st_val in meta_src.get("captainStations", {}).items()
+    }
+
+    return {
+        "schemaVersion": cat["schemaVersion"],
+        "meta": {
+            "project": meta_src.get("project"),
+            "codename": meta_src.get("codename"),
+            "scale": meta_src.get("scale"),
+            "units": meta_src.get("units", "mm"),
+            "dimensionsMm": meta_src.get("dimensionsMm", {}),
+            "captainStations": compact_stations,
+            "summary": {
+                "estimatedTotalCostCny": meta_src.get("summary", {}).get("estimatedTotalCostCny", 789.8),
+            },
+        },
+        "paintSchemes": compact_schemes,
+        "defaultPaintScheme": cat["defaultPaintScheme"],
+        "canonicalMaterialSlots": cat["canonicalMaterialSlots"],
+        "ledLightingSystem": compact_led,
+        "sprint7LivingAnimations": compact_s7,
+        "stages": compact_stages,
+        "cameraPresets": cat["cameraPresets"],
+        "summary": {
+            "partsCount": len(cat["parts"]),
+            "bomCount": len(cat["bom"]),
+            "estimatedTotalCostCny": meta_src.get("summary", {}).get("estimatedTotalCostCny", 789.8),
+        },
+    }
+
+
+def render_catalog_json(catalog: dict[str, Any] | None = None) -> str:
+    cat = build_web_catalog() if catalog is None else catalog
+    return json.dumps(cat, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def render_bootstrap_json(catalog: dict[str, Any] | None = None) -> str:
+    return json.dumps(build_web_bootstrap(catalog), ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate or verify web/public/data/ship_catalog.json.")
-    parser.add_argument("--out", default=DEFAULT_CATALOG_PATH, help="Output JSON path")
-    parser.add_argument("--check", action="store_true", help="Verify existing catalog matches deterministic output")
+    parser = argparse.ArgumentParser(description="Generate or verify web/public/data/ship_catalog.json & ship_bootstrap.json.")
+    parser.add_argument("--out", default=DEFAULT_CATALOG_PATH, help="Output catalog JSON path")
+    parser.add_argument("--bootstrap-out", default=DEFAULT_BOOTSTRAP_PATH, help="Output bootstrap JSON path")
+    parser.add_argument("--check", action="store_true", help="Verify existing catalog & bootstrap match deterministic output")
     args = parser.parse_args(argv)
 
-    rendered = render_catalog_json()
+    catalog = build_web_catalog()
+    rendered = render_catalog_json(catalog)
+    rendered_boot = render_bootstrap_json(catalog)
     if args.check:
-        if not os.path.exists(args.out):
-            print(f"ERROR: Missing catalog file: {args.out}", file=sys.stderr)
-            return 1
-        with open(args.out, "r", encoding="utf-8") as fh:
-            existing = fh.read()
-        if existing != rendered:
-            print(f"ERROR: {args.out} is out of sync with SSOT/Master manifests. Re-run blender/export_web_catalog.py.", file=sys.stderr)
-            return 1
-        data = json.loads(rendered)
-        print(f"OK: ship_catalog.json deterministic check passed ({len(data['parts'])} parts, {len(data['bom'])} BOM rows, 8 stages).")
+        for path, expected, label in (
+            (args.out, rendered, "ship_catalog.json"),
+            (args.bootstrap_out, rendered_boot, "ship_bootstrap.json"),
+        ):
+            if not os.path.exists(path):
+                print(f"ERROR: Missing {label} file: {path}", file=sys.stderr)
+                return 1
+            with open(path, "r", encoding="utf-8") as fh:
+                existing = fh.read()
+            if existing != expected:
+                print(f"ERROR: {path} is out of sync with SSOT/Master manifests. Re-run blender/export_web_catalog.py.", file=sys.stderr)
+                return 1
+        print(
+            f"OK: ship_catalog.json ({len(rendered.encode('utf-8')):,} B) & "
+            f"ship_bootstrap.json ({len(rendered_boot.encode('utf-8')):,} B) deterministic check passed "
+            f"({len(catalog['parts'])} parts, {len(catalog['bom'])} BOM rows, 8 stages)."
+        )
         return 0
 
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        fh.write(rendered)
-    data = json.loads(rendered)
-    print(f"Wrote {args.out} ({len(data['parts'])} parts, {len(data['bom'])} BOM rows, ¥{data['meta']['summary']['estimatedTotalCostCny']:.2f} RMB).")
+    for path, content in ((args.out, rendered), (args.bootstrap_out, rendered_boot)):
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(content)
+    print(
+        f"Wrote {args.out} ({len(rendered.encode('utf-8')):,} B) and {args.bootstrap_out} "
+        f"({len(rendered_boot.encode('utf-8')):,} B) — {len(catalog['parts'])} parts, "
+        f"{len(catalog['bom'])} BOM rows, ¥{catalog['meta']['summary']['estimatedTotalCostCny']:.2f} RMB."
+    )
     return 0
 
 
